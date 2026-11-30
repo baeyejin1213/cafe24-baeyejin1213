@@ -5,7 +5,7 @@
 <!-- 아래 코드부터 복사하기 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
 
 <div id="promotion_box" class="promotion_box">
@@ -21,7 +21,7 @@
                     <div class="poster">
                         <picture>
                             <source srcset="/morenvyimg/promotion/261201_LegodtHoliday/poster_m.webp" media="(max-width: 1024px)">
-                            <img src="/morenvyimg/promotion/261201_LegodtHoliday/poster_pc.webp" alt="니트를 입은 레고트 텀블러와 진저브레드 장식">
+                            <img src="/morenvyimg/promotion/261201_LegodtHoliday/poster_pc_v2.webp" alt="니트를 입은 레고트 텀블러와 진저브레드 장식">
                         </picture>
                         <div class="poster_txt outfit">
                             <h2 class="p_tit">Legodt<br>Holiday</h2>
@@ -47,10 +47,10 @@
                         <button type="button" data-target=".p_sec03">자세히</button>
                     </div>
                     <ul class="sg_list">
-                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb1.webp" alt=""></span><span class="sg_txt"><strong>모듈 슬리브</strong><span>텀블러 모듈 1개당 1개, 컬러 랜덤</span></span></li>
-                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb2.webp" alt=""></span><span class="sg_txt"><strong>캐리어 휠 4p</strong><span>캐리어 1개당 1세트, 컬러 랜덤</span></span></li>
-                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb3.webp" alt=""></span><span class="sg_txt"><strong>치키 플러시 키링</strong><span>가방 1개당 1개, 디자인 랜덤</span></span></li>
-                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb4.webp" alt=""></span><span class="sg_txt"><strong>쇼핑백 + 치키 키링<em class="chip green">선택</em></strong><span>7만원 이상, 사이즈·디자인 선택</span></span></li>
+                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb1_v2.webp" alt=""></span><span class="sg_txt"><strong>모듈 슬리브</strong><span>텀블러 모듈 1개당 1개, 컬러 랜덤</span></span></li>
+                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb2_v2.webp" alt=""></span><span class="sg_txt"><strong>캐리어 휠 4p</strong><span>캐리어 1개당 1세트, 컬러 랜덤</span></span></li>
+                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb3_v2.webp" alt=""></span><span class="sg_txt"><strong>치키 플러시 키링</strong><span>가방 1개당 1개, 디자인 랜덤</span></span></li>
+                        <li><span class="sg_img"><img src="/morenvyimg/promotion/261201_LegodtHoliday/gthumb4_v2.webp" alt=""></span><span class="sg_txt"><strong>쇼핑백 + 치키 키링<em class="chip green">선택</em></strong><span>7만원 이상, 사이즈·디자인 선택</span></span></li>
                     </ul>
                 </div>
             </div>
@@ -464,40 +464,40 @@
 
     /* 레이아웃 : PC 왼쪽 고정 포스터 + 오른쪽 스크롤 */
     #promotion_box .p_wrap {display: flex; align-items: flex-start;}
-    #promotion_box .p_side {position: sticky; top: 0; flex: none; width: 40.625%; height: 100vh; background: #fff url("/morenvyimg/promotion/261201_LegodtHoliday/side_bg_pc.webp") center / cover no-repeat; overflow: hidden;}
+    #promotion_box .p_side {position: sticky; top: 0; flex: none; width: 39.583%; height: 100vh; background: #fff url("/morenvyimg/promotion/261201_LegodtHoliday/side_bg_pc_v2.webp") center / cover no-repeat; overflow: hidden;}
     #promotion_box .p_main {flex: 1; min-width: 0; overflow-x: clip;}
     #promotion_box .inner {padding: 0 clamp(5rem, 5.208vw, 10rem);}
 
     /* 기획전 키비주얼 */
-    #promotion_box .side_in {display: flex; flex-direction: column; height: 100%; padding: clamp(2rem, 2.083vw, 4rem) clamp(5rem, 5.208vw, 10rem);}
+    #promotion_box .side_in {display: flex; flex-direction: column; height: 100%; padding: clamp(2rem, 2.083vw, 4rem) clamp(2.35rem, 2.448vw, 4.7rem);}
     #promotion_box .side_kv {display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;}
     #promotion_box .side_top {display: flex; align-items: center; justify-content: space-between; flex: none; color: #fff;}
     #promotion_box .side_top .year {font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.4; font-weight: 600;}
     #promotion_box .side_top .dday {padding: clamp(0.4rem, 0.417vw, 0.8rem) clamp(1.2rem, 1.25vw, 2.4rem); border-radius: 100px; background-color: #CF1938; font-size: clamp(1.2rem, 0.625vw, 1.2rem); line-height: 1.4; font-weight: 600;}
-    #promotion_box .poster {position: relative; flex: 0 1 clamp(23rem, 23.958vw, 46rem); min-height: 0; margin-top: clamp(1rem, 1.042vw, 2rem); border-radius: clamp(1.2rem, 1.25vw, 2.4rem); overflow: hidden;}
+    #promotion_box .poster {position: relative; flex: 0 1 clamp(26.25rem, 27.344vw, 52.5rem); min-height: 0; margin-top: clamp(0.8rem, 0.833vw, 1.6rem); border-radius: clamp(1.2rem, 1.25vw, 2.4rem); overflow: hidden;}
     #promotion_box .poster picture,
     #promotion_box .poster img {height: 100%;}
     #promotion_box .poster img {object-fit: cover;}
-    #promotion_box .poster_txt {position: absolute; top: clamp(1.65rem, 1.719vw, 3.3rem); left: clamp(2rem, 2.083vw, 4rem); color: #CF1938; animation: fadeInUp 1.2s .2s ease both;}
+    #promotion_box .poster_txt {position: absolute; top: clamp(2rem, 2.083vw, 4rem); left: clamp(2rem, 2.083vw, 4rem); color: #CF1938; animation: fadeInUp 1.2s .2s ease both;}
     #promotion_box .p_tit {font-size: clamp(3.24rem, 2.813vw, 5.4rem); line-height: 1.2; font-weight: 800; letter-spacing: 0;}
-    #promotion_box .p_date {margin-top: clamp(1.15rem, 1.198vw, 2.3rem); font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.35; font-weight: 500;}
+    #promotion_box .p_date {margin-top: clamp(0.8rem, 0.833vw, 1.6rem); font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.35; font-weight: 500;}
 
     #promotion_box .p_navi {flex: none; margin-top: clamp(0.8rem, 0.833vw, 1.6rem);}
-    #promotion_box .navi_in {display: flex; flex-wrap: wrap; gap: clamp(0.4rem, 0.417vw, 0.8rem);}
-    #promotion_box .navi_in button {padding: clamp(0.4rem, 0.417vw, 0.8rem) clamp(0.8rem, 0.833vw, 1.6rem); border-radius: 50px; background-color: #F0F0F0; font-size: clamp(1.2rem, 0.729vw, 1.4rem); line-height: 1.5; font-weight: 600; color: rgba(102, 102, 102, .6); white-space: nowrap; transition: background-color .3s, color .3s;}
+    #promotion_box .navi_in {display: flex; flex-wrap: wrap; justify-content: space-between; gap: clamp(0.4rem, 0.417vw, 0.8rem) clamp(0.2rem, 0.208vw, 0.4rem);}
+    #promotion_box .navi_in button {padding: clamp(0.4rem, 0.417vw, 0.8rem) clamp(1.2rem, 1.25vw, 2.4rem); border-radius: 50px; background-color: #F0F0F0; font-size: clamp(1.2rem, 0.729vw, 1.4rem); line-height: 1.5; font-weight: 600; color: rgba(102, 102, 102, .6); white-space: nowrap; transition: background-color .3s, color .3s;}
     #promotion_box .navi_in button.on {background-color: #CF1938; color: #fff;}
 
-    #promotion_box .side_gift {flex: none; margin-top: clamp(2.3rem, 2.396vw, 4.6rem);}
-    #promotion_box .sg_head {display: flex; align-items: center; justify-content: space-between; font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.4; color: #fff;}
+    #promotion_box .side_gift {flex: none; margin-top: clamp(1.4rem, 1.458vw, 2.8rem);}
+    #promotion_box .sg_head {display: flex; align-items: center; justify-content: space-between; font-size: clamp(1.2rem, 0.729vw, 1.4rem); line-height: 1.4; color: #fff;}
     #promotion_box .sg_head p {font-weight: 600;}
     #promotion_box .sg_head button {font-weight: 700; color: #E8E8E8;}
-    #promotion_box .sg_list {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 0.521vw, 1rem); margin-top: clamp(1rem, 1.042vw, 2rem);}
-    #promotion_box .sg_list li {display: flex; align-items: center; gap: clamp(0.5rem, 0.521vw, 1rem); min-width: 0; padding: clamp(0.4rem, 0.417vw, 0.8rem); border-radius: clamp(0.6rem, 0.625vw, 1.2rem); background-color: #fff;}
-    #promotion_box .sg_img {flex: none; width: clamp(3.6rem, 3.75vw, 7.2rem); border-radius: clamp(0.6rem, 0.625vw, 1.2rem); overflow: hidden;}
-    #promotion_box .sg_txt {display: flex; flex-direction: column; gap: clamp(0.5rem, 0.521vw, 1rem); min-width: 0;}
-    #promotion_box .sg_txt strong {display: flex; align-items: center; gap: clamp(0.25rem, 0.26vw, 0.5rem); font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.1; font-weight: 700;}
-    #promotion_box .sg_txt strong .chip {padding: clamp(0.1rem, 0.104vw, 0.2rem) clamp(0.4rem, 0.417vw, 0.8rem);}
-    #promotion_box .sg_txt > span {font-family: "Noto Sans KR", "SUIT Variable", sans-serif; font-size: clamp(1.2rem, 0.729vw, 1.4rem); line-height: 1.1; color: #666;}
+    #promotion_box .sg_list {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 0.521vw, 1rem); margin-top: clamp(0.4rem, 0.417vw, 0.8rem);}
+    #promotion_box .sg_list li {display: flex; align-items: center; gap: clamp(0.5rem, 0.521vw, 1rem); min-width: 0; padding: clamp(0.4rem, 0.417vw, 0.8rem) clamp(1.2rem, 1.25vw, 2.4rem) clamp(0.4rem, 0.417vw, 0.8rem) clamp(0.4rem, 0.417vw, 0.8rem); border-radius: clamp(0.6rem, 0.625vw, 1.2rem); background-color: #fff;}
+    #promotion_box .sg_img {flex: none; width: clamp(2.8rem, 2.917vw, 5.6rem); border-radius: clamp(0.467rem, 0.486vw, 0.933rem); overflow: hidden;}
+    #promotion_box .sg_txt {display: flex; flex-direction: column; gap: clamp(0.4rem, 0.417vw, 0.8rem); min-width: 0;}
+    #promotion_box .sg_txt strong {display: flex; align-items: center; gap: clamp(0.25rem, 0.26vw, 0.5rem); font-size: clamp(1.2rem, 0.729vw, 1.4rem); line-height: 1.1; font-weight: 700;}
+    #promotion_box .sg_txt strong .chip {padding: clamp(0.1rem, 0.104vw, 0.2rem) clamp(0.4rem, 0.417vw, 0.8rem); font-size: clamp(1.2rem, 0.625vw, 1.2rem);}
+    #promotion_box .sg_txt > span {font-size: clamp(1.2rem, 0.677vw, 1.3rem); line-height: 1.1; color: #666;}
 
     /* 섹션 공통 */
     #promotion_box .sec_head .tit {display: flex; flex-direction: column; gap: clamp(0.6rem, 0.625vw, 1.2rem); font-size: clamp(2.16rem, 1.875vw, 3.6rem); line-height: 1; letter-spacing: -0.03em;}
@@ -695,7 +695,7 @@
         #promotion_box .p_date {margin-top: clamp(0.85rem, 2.778vw, 1.5rem); font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
 
         #promotion_box .p_navi {position: sticky; top: 0; z-index: 50; margin: 0; background-color: #CF1938;}
-        #promotion_box .navi_in {flex-wrap: nowrap; gap: clamp(0.85rem, 2.778vw, 1.5rem); padding: clamp(0.51rem, 1.667vw, 0.9rem) clamp(1.7rem, 5.556vw, 3rem) clamp(0.51rem, 1.667vw, 0.9rem) clamp(1.36rem, 4.444vw, 2.4rem); overflow-x: auto; scrollbar-width: none;}
+        #promotion_box .navi_in {flex-wrap: nowrap; justify-content: flex-start; gap: clamp(0.85rem, 2.778vw, 1.5rem); padding: clamp(0.51rem, 1.667vw, 0.9rem) clamp(1.7rem, 5.556vw, 3rem) clamp(0.51rem, 1.667vw, 0.9rem) clamp(1.36rem, 4.444vw, 2.4rem); overflow-x: auto; scrollbar-width: none;}
         #promotion_box .navi_in::-webkit-scrollbar {display: none;}
         #promotion_box .navi_in button {flex: none; padding: clamp(0.68rem, 2.222vw, 1.2rem) clamp(1.19rem, 3.889vw, 2.1rem) clamp(0.595rem, 1.944vw, 1.05rem); background-color: transparent; font-size: clamp(1.19rem, 3.889vw, 2.1rem); line-height: 1.15; color: rgba(255, 255, 255, .6);}
         #promotion_box .navi_in button.on {background-color: #fff; color: #CF1938;}
@@ -777,14 +777,14 @@
         #promotion_box .p_sec05 .sec_head .tit span {font-weight: 600;}
         #promotion_box .p_sec06 .prd_group {margin-top: clamp(2.55rem, 8.333vw, 4.5rem);}
         #promotion_box .p_sec06 .prd_group + .prd_group {margin-top: clamp(2.04rem, 6.667vw, 3.6rem);}
-        #promotion_box .p_sec06 .pg_tit {gap: 0 clamp(0.34rem, 1.111vw, 0.6rem); font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
+        #promotion_box .p_sec06 .pg_tit {gap: 0 clamp(0.34rem, 1.111vw, 0.6rem); font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
         #promotion_box .p_sec06 .slide_box {margin-top: clamp(1.19rem, 3.889vw, 2.1rem);}
         #promotion_box .p_sec06 .prd_item {width: clamp(15.3rem, 50vw, 27rem);}
         #promotion_box .p_sec06 .prd_img {border-radius: clamp(0.68rem, 2.222vw, 1.2rem);}
         #promotion_box .p_sec06 .prd_tag {top: clamp(0.85rem, 2.778vw, 1.5rem); left: clamp(0.85rem, 2.778vw, 1.5rem); padding: clamp(0.255rem, 0.833vw, 0.45rem) clamp(0.51rem, 1.667vw, 0.9rem); font-size: clamp(0.85rem, 2.778vw, 1.5rem);}
         #promotion_box .p_sec06 .prd_txt {gap: clamp(0.51rem, 1.667vw, 0.9rem); padding: 0 clamp(0.85rem, 2.778vw, 1.5rem) clamp(0.85rem, 2.778vw, 1.5rem); margin-top: clamp(0.85rem, 2.778vw, 1.5rem);}
-        #promotion_box .p_sec06 .prd_name {font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
-        #promotion_box .p_sec06 .prd_price {gap: 0 clamp(0.17rem, 0.556vw, 0.3rem); font-size: clamp(1.105rem, 3.611vw, 1.95rem); line-height: 1.54;}
+        #promotion_box .p_sec06 .prd_name {font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #promotion_box .p_sec06 .prd_price {gap: 0 clamp(0.17rem, 0.556vw, 0.3rem); padding-bottom: clamp(0.68rem, 2.222vw, 1.2rem); font-size: clamp(1.105rem, 3.611vw, 1.95rem); line-height: 1.54;}
         #promotion_box .p_sec06 .prd_price .pct {margin-right: clamp(0.17rem, 0.556vw, 0.3rem);}
         #promotion_box .p_sec06 .prd_price del {font-size: clamp(0.935rem, 3.056vw, 1.65rem);}
 
