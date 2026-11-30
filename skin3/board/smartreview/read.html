@@ -1,0 +1,252 @@
+<!-- 비동기로 전달할 템플릿 영역(반드시 포함이 되어있어야함) -->
+<div class="reviewArea" id="ec-board-read-wrapper" style="display:none;">
+    <div class="loadingBar">
+        <p>처리중입니다. 잠시만 기다려 주세요.</p>
+        <img src="//img.echosting.cafe24.com/suio/ico_loading.gif" alt="" />
+    </div>
+</div>
+<div class="reviewArea" async_module="smartreview_dispRead" async_type="template">
+    <!-- 비동기로 처리전 노출되는 섹션 -->
+    <div async_section="before" style="display:none;">
+        <div class="loadingBar">
+            <p>처리중입니다. 잠시만 기다려 주세요.</p>
+            <img src="//img.echosting.cafe24.com/suio/ico_loading.gif" alt="" />
+        </div>
+    </div>
+    <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+    <div async_section="after" style="display:none;">
+        {$*csrf} <!-- 보안필수 -->
+        <div id="ec-board-review-read">
+            <div class="dimmed"></div>
+            <div class="reviewWrap ec-board-review-wrap">
+                <div  class="reviewLayer typeRead">
+                    <h2>리뷰상세</h2>
+                    <div class="reviewContent">
+                        <div class="prdInfo">
+                            <p class="reviewThumb">
+                                <a href="/product/detail.html?product_no={$*product_no}" class="ec-board-product-link">{$*img_product_tiny_image}</a>
+                            </p>
+                            <div class="summary">
+                                <p class="icon">{$*display_product_new_icon} {$*display_product_recommand_icon} {$*display_product_soldout_icon} {$*display_product_stock_icon}</p>
+                                <a href="/product/detail.html?product_no={$*product_no}" class="heading ec-board-product-link"><strong>{$*product_name|cut:50,...}</strong></a>
+                                <p class="price">{$*product_price} {$*product_tax_type_text}</p>
+                                <div class="info">
+                                    <dl>
+                                        <dt>리뷰</dt>
+                                        <dd>{$*product_review_count}</dd>
+                                    </dl>
+                                    <dl class="{$*product_rating_display}">
+                                        <dt>평점</dt>
+                                        <dd>{$*product_rating}</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 관리자 메뉴-->
+                        <div async_module="smartreview_dispReadMileage" async_type="template" class="ec-board-mileage-wrapper">
+                            <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+                            <div async_section="after" style="display:none;" class="mileage">
+                                <p class="name">{$*display_group_icon} <a href="{$*display_member_admin_link}" class="{$*display_member_admin_link_class}"><strong>{$*writer_name}</strong></a></p>
+                                <!-- 적립금 지급 전 -->
+                                <p class="desc {$*desc_todo_display}">
+                                    <span class="label">{$*mileage_input_tag}</span>
+                                    <span class="label">{$*mileage_input_tag}</span>
+                                </p>
+                                <a href="#none" class="btnGive ec-board-milage-set-btn {$*desc_todo_display}" data-type="{$*member_type}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_give_mileage.gif" alt="적립금 지급" /></a>
+                                <!-- 적립금 지급 후 -->
+                                <p class="desc {$*desc_done_display}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/ico_mileage_complete.gif" alt="적립완료" /> <strong>{$*done_price}{$*done_price_tail}</strong><span class="date">{$*done_date}</span></p>
+                            </div>
+                        </div>
+                        <!-- //관리자 메뉴-->
+                        <div async_module="smartreview_dispReadAddItem" async_type="template" class="{$*display_adding_item}">
+                            <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+                            <div async_section="after" style="display:none;" class="addItem">
+                                <table border="1" summary="">
+                                <caption>추가항목</caption>
+                                <colgroup>
+                                    <col style="width:110px;" />
+                                    <col style="width:auto;" />
+                                </colgroup>
+                                <tbody>
+                                    <tr class="{$*adding_item_info_display}">
+                                        <th scope="row">{$*item_name}</th>
+                                        <td>{$*item_value}</td>
+                                    </tr>
+                                    <tr class="{$*adding_item_info_display}">
+                                        <th scope="row">{$*item_name}</th>
+                                        <td>{$*item_value}</td>
+                                    </tr>
+                                    <tr class="{$*product_option_info_display}">
+                                        <th scope="row">선택한 옵션</th>
+                                        <td>
+                                            <div class="prdOption">
+                                                <p class="normal {$*normal_product_info_display}"><span class="option">{$*display_product_option_info} <strong class="etc {$*normal_product_order_quantity_display}">외 {$*display_normal_product_order_quantity}개 구매</strong></span></p>
+                                                <ul class="set {$*set_product_info_display}">
+                                                    {$*display_product_set_info}
+                                                </ul>
+                                                <p class="etc {$*set_product_info_etc_display}"><span class="etcCount {$*set_product_others_count_display}">외 {$*display_set_product_others_count}개 구성상품 포함 <strong class="subInfo {$*set_product_order_quantity_display}">외 {$*display_set_product_order_quantity}개 구매</strong></span></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                </table>
+                            </div>
+                            <div async_section="error" style="display:none;">
+                            </div>
+                        </div>
+                        <div class="view">
+                            <div class="text ec-board-content">{$*display_content}</div>
+                            <div async_module="smartreview_dispFiles" async_type="template" class="{$*view_display}">
+                                <a href="#none" class="ec-board-zoom-view-btn" data-index="{$*index}">{$*img_src}</a><br />
+                                <a href="#none" class="ec-board-zoom-view-btn" data-index="{$*index}">{$*img_src}</a><br />
+                            </div>
+                        </div>
+                        <div class="social">
+                            <button type="button" class="btnLike ec-board-like {$*display_like_selected}" data-no="{$*no}">좋아요</button>
+                            <button type="button" class="btnShare ec-board-share  {$*sns_share_display}">공유하기</button>
+                            <div class="shareLayer">
+                                <ul>
+                                    <li><img src="//img.echosting.cafe24.com/skin/base/board/review/ico_facebook.gif" alt="페이스북" /> <a href="#none" class="ec-board-share-facebook" data-no="{$*no}">페이스북</a></li>
+                                    <li><img src="//img.echosting.cafe24.com/skin/base/board/review/ico_kakao_story.gif" alt="카카오스토리" /> <a href="#none" class="ec-board-share-kakao" data-no="{$*no}">카카오스토리</a></li>
+                                    <li class="{$*sns_share_instagram_display}"><img src="//img.echosting.cafe24.com/skin/base/board/review/ico_instagram.gif" alt="인스타그램" /> <a href="#none" class="ec-board-share-instagram" data-no="{$*no}">인스타그램</a></li>
+                                </ul>
+                                <span class="edge"></span>
+                            </div>
+                        </div>
+                        <div class="miniButton">
+                            <span class="left {$*admin_display}">
+                                해당글을
+                                <a href="#none" data-state_show="{$*state_show}" class="ec-board-state-show-btn"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_post.gif" alt="게시" class="{$*show_status_display} ec-board-state-show" /><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_post_no.gif" alt="게시안함" class="{$*hide_status_display} ec-board-state-hide" /></a>
+                            </span>
+                            <a href="#none" class="ec-board-review-delete-btn {$*delete_btn_display}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_delete.gif" alt="삭제" /></a>
+                            <a href="#none" class="ec-board-review-modify-btn {$*modify_btn_display}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_modify.gif" alt="수정" /></a>
+                        </div>
+                        <!-- 코멘트 모듈 -->
+                        <div async_module="smartreview_dispComment" async_type="template" class="ec-board-comment-wrapper">
+                            <!-- 비동기로 처리전 노출되는 섹션 -->
+                            <div async_section="before">
+                                <div class="loading">
+                                    <img src="//img.echosting.cafe24.com/skin/base/board/review/ico_loading.gif" alt="로딩중입니다. 잠시만 기다려 주세요" />
+                                </div>
+                            </div>
+                            <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+                            <div async_section="after" style="display:none;">
+                                {$*csrf} <!-- 보안필수 -->
+                                <div class="commentWrite {$*no_right_class}">
+                                    <p class="count">댓글 <strong class="ec-board-comment-count">{$*count_comment}</strong>개</p>
+                                    <div async_module="smartreview_dispCommentWrite" async_type="template" class="writeForm">
+                                        <div async_section="before">
+                                            <div class="loading">
+                                                <img src="//img.echosting.cafe24.com/skin/base/board/review/ico_loading.gif" alt="로딩중입니다. 잠시만 기다려 주세요" />
+                                            </div>
+                                        </div>
+                                        <div async_section="after" style="display:none;">
+                                            <textarea class="ec-board-comment-textarea"></textarea>
+                                            <a href="#none" class="btnSubmit ec-board-comment-write-btn"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_comment_submit.gif" alt="등록" /></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div async_module="smartreview_dispCommentList" async_type="template" class="commentList ec-board-comment-list">
+                                    <!-- 비동기로 처리전 노출되는 섹션 -->
+                                    <div async_section="before">
+                                        <div class="loading">
+                                            <img src="//img.echosting.cafe24.com/skin/base/board/review/ico_loading.gif" alt="로딩중입니다. 잠시만 기다려 주세요" />
+                                        </div>
+                                    </div>
+                                    <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+                                    <div async_section="after" style="display:none;">
+                                        <ul class="{$*exist_display}">
+                                            <li class="ec-board-comment-layer" data-comment_no="{$*no}">
+                                                <p class="summary"><span class="ec-board-comment-icon">{$*display_group_icon}{$*display_nick_icon}</span> <a href="{$*display_member_admin_link}" class="{$*display_member_admin_link_class}"><strong class="name ec-board-comment-writer">{$*display_writer}</strong></a> <span class="date ec-board-comment-date">{$*write_date}</span></p>
+                                                <div class="comment ec-board-comment-content">
+                                                    {$*display_content}
+                                                </div>
+                                                <div class="writeForm ec-board-comment-modify-content" style="display:none;">
+                                                    <textarea class="ec-board-comment-modify-textarea">{$*content}</textarea>
+                                                    <a href="#none" class="btnModify ec-board-comment-modify-btn"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_comment_modify.gif" alt="수정" /></a>
+                                                </div>
+                                                <div class="button">
+                                                    <button type="button" class="btnComment modify {$*modify_display} ec-board-comment-modify-view-btn">수정</button>
+                                                    <button type="button" class="btnComment delete {$*delete_display} ec-board-comment-delete-btn">삭제</button>
+                                                    <button type="button" class="btnComment cancel ec-board-comment-modify-cancel-btn" style="display:none;">취소</button>
+                                                </div>
+                                            </li>
+                                            <li class="ec-board-comment-layer" data-comment_no="{$*no}">
+                                                <p class="summary"><span class="ec-board-comment-icon">{$*display_group_icon}{$*display_nick_icon}</span> <a href="{$*display_member_admin_link}" class="{$*display_member_admin_link_class}"><strong class="name ec-board-comment-writer">{$*display_writer}</strong></a> <span class="date ec-board-comment-date">{$*write_date}</span></p>
+                                                <div class="comment ec-board-comment-content">
+                                                    {$*display_content}
+                                                </div>
+                                                <div class="writeForm ec-board-comment-modify-content" style="display:none;">
+                                                    <textarea class="ec-board-comment-modify-textarea">{$*content}</textarea>
+                                                    <a href="#none" class="btnModify ec-board-comment-modify-btn"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/review/btn_comment_modify.gif" alt="수정" /></a>
+                                                </div>
+                                                <div class="button">
+                                                    <button type="button" class="btnComment modify {$*modify_display} ec-board-comment-modify-view-btn">수정</button>
+                                                    <button type="button" class="btnComment delete {$*delete_display} ec-board-comment-delete-btn">삭제</button>
+                                                    <button type="button" class="btnComment cancel ec-board-comment-modify-cancel-btn" style="display:none;">취소</button>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                        <div class="commentListEmpty {$*empty_display}">
+                                            작성된 댓글이 없습니다.
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btnMore {$*more_display} ec-board-comment-more-btn" style="display:none;"><span>더 보기</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fixedBar">
+                         <div class="writerInfo">
+                            <h3 class="writer">{$*display_group_icon}{$*display_nick_icon}<a href="/board/smartreview/collect_writer.html?convert_id={$*convert_id}" class="ec-board-member-link" data-writer="{$*display_writer}"><strong>{$*display_writer}</strong></a> 님의 리뷰</h3>
+                            <div class="ec-board-grade ec-board-grade-read ec-board-star large"></div>
+                            <div class="info">
+                                <dl>
+                                    <dt>리뷰 조회수</dt>
+                                    <dd>{$*count_hit}</dd>
+                                </dl>
+                                <dl>
+                                    <dt>리뷰의 댓글</dt>
+                                    <dd class="ec-board-comment-count">{$*count_comment}</dd>
+                                </dl>
+                                <dl>
+                                    <dt>이 리뷰가 좋아요</dt>
+                                    <dd class="ec-board-like-count">{$*count_like}</dd>
+                                </dl>
+                                <dl>
+                                    <dt>리뷰작성일</dt>
+                                    <dd>{$*write_date}</dd>
+                                </dl>
+                            </div>
+                            <h4 class="heading">다른 상품 리뷰</h4>
+                            <div async_module="smartreview_dispRecentReview" async_type="template">
+                                <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+                                <div async_section="after" style="display:none;">
+                                    <ul class="otherList {$*exist_display}">
+                                        <li><a href="#none" onclick="{$*display_read_link_onclick}">{$*img_src_thumb_figure}</a></li>
+                                        <li><a href="#none" onclick="{$*display_read_link_onclick}">{$*img_src_thumb_figure}</a></li>
+                                    </ul>
+                                    <p class="empty {$*empty_display}">다른 상품 리뷰가 아직 없습니다.</p>
+                                </div>
+                            </div>
+                            <h4 class="heading">최근 리뷰에 남긴 <strong>#태그</strong></h4>
+                            <div async_module="smartreview_dispRecentHashtag" async_type="template">
+                                <!-- 비동기로 처리된 이후 노출되는 섹션 -->
+                                <div async_section="after" style="display:none;">
+                                    <p class="recently {$*exist_display}">
+                                        <a href="/board/smartreview/collect_hashtag.html?hashtag={$*hashtag_link}" class="hashTag">#{$*hashtag}</a>
+                                        <a href="/board/smartreview/collect_hashtag.html?hashtag={$*hashtag_link}" class="hashTag">#{$*hashtag}</a>
+                                    </p>
+                                    <p class="empty {$*empty_display}">최근 리뷰에 남긴 #태그가 아직 없습니다.</p>
+                                </div>
+                            </div>
+                            <div class="close">
+                                <button type="button" class="btnClose ec-board-list-read-close">닫기</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

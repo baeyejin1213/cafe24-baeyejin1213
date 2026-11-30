@@ -1,0 +1,300 @@
+<!-- OTHERS -->
+
+<!-- class="class명" : 중복되지 않게 지정 
+===================================-->
+<div class="others">
+
+ <!-- TOP SPOT -->
+ <div class="main-slide">
+
+ <!-- 
+ data-cycle-pager=".class명 .main-slide .cycle-pager"
+ data-cycle-prev=".class명 .main-slide .cycle-prev"
+ data-cycle-next=".class명 .main-slide .cycle-next"
+ ====================================================-->
+ <div class="cycle-slideshow" 
+ data-cycle-fx="scrollHorz"
+ data-cycle-timeout="10000"
+ data-cycle-speed="600"
+ data-cycle-slides="> div"
+ data-cycle-pager=".others .main-slide .cycle-pager"
+ data-cycle-prev=".others .main-slide .cycle-prev"
+ data-cycle-next=".others .main-slide .cycle-next"
+ data-cycle-auto-height="calc">
+ 
+ 
+ <!--@import(/main_common_slide3.html)-->
+ 
+ <!--@import(/main_common_slide2.html)-->
+ 
+ <!--@import(/main_common_slide.html)-->
+
+ <!-- NVP -->
+ <div>
+ <div class="spotImg"><img src="/web/EVENT/230208_NVP/main_PC_1400x432.jpg" alt=""/></div>
+ <div class="spotInfo">
+ <p class="moreTxt"><a href="/product/list.html?cate_no=1014" style="border-top:30px solid #000; color:#fff"><span class="tx">Go see now</span></a></p>
+ <div class="txt">
+ <p class="t1" module="Layout_stateLogon">{$name}</p>
+ <p class="t1">YG PLUS's new value proposition</p>
+ <p class="t2">With virtual artists Ian and Sana!</p>
+ </div>
+ </div>
+ </div>
+ 
+ <!-- 백하나-->
+ <div>
+ <div class="spotImg"><img src="/web/EVENT/230127_101/main_PC_1400x432.jpg" alt=""/></div>
+ <div class="spotInfo">
+ <p class="moreTxt"><a href="/product/list.html?cate_no=1012" style="border-top:30px solid #000; color:#fff"><span class="tx">Go see now</span></a></p>
+ <div class="txt">
+ <p class="t1" module="Layout_stateLogon">{$name}</p>
+ <p class="t1">ONEZERONE Baek Hana's order 💫</p>
+ <p class="t2">Only available at YG SELECT</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- VINI -->
+ <div>
+ <div class="spotImg"><img src="/web/MAIN/BANNER/9%20OTHER/210121_mb_pc_1400x432_ohters.jpg" alt=""/></div>
+ <div class="spotInfo">
+ <p class="moreTxt"><a href="/product/list.html?cate_no=568" style="border-top:30px solid #000; color:#ffffff"><span class="tx">Go see now</span></a></p>
+ <div class="txt">
+ <p class="t1" module="Layout_stateLogon">{$name}</p>
+ <p class="t1">Are you curious about VIINI’s hidden charm?</p>
+ <p class="t2">#VIINI #DIMENSION #KWONHYUNBIN</p>
+ </div>
+ </div>
+ </div> 
+ 
+ <!-- YGX -->
+ <div>
+ <div class="spotImg"><img src="/web/MAIN/BANNER/9%20OTHER/210108_mb_pc_1400x432.jpg" alt=""/></div>
+ <div class="spotInfo">
+ <p class="moreTxt"><a href="/product/list.html?cate_no=660" style="border-top:30px solid #c8af60; color:#000000"><span class="tx">Go see now</span></a></p>
+ <div class="txt">
+ <p class="t1" module="Layout_stateLogon">{$name}</p>
+ <p class="t1">The hot topic YGX! Come check out the official items</p>
+ <p class="t2">I can be a dancer with these clothes</p>
+ </div>
+ </div>
+ </div>
+
+ 
+ <!-- 4 -->
+ <div>
+ <div class="spotImg"><img src="/web/MAIN/BANNER/9%20OTHER/ot2.jpg" alt=""/></div>
+ <div class="spotInfo">
+ <p class="moreTxt"><a href="/product/list.html?cate_no=49" style="border-top:30px solid #000; color:#ffffff"><span class="tx">see more</span></a></p>
+ <div class="txt">
+ <p class="t1" module="Layout_stateLogon">{$name}</p>
+ <p class="t1">All I can think about is JANG KI YONG</p>
+ <p class="t2">If it's cute, you have to have it</p>
+ </div>
+ </div>
+ </div>
+ 
+ 
+ </div>
+ <div class="cycle-control">
+ <span class="cycle-prev"><img src="/web/MAIN/BANNER/pc/main_slide_prev.png" alt="이전"/></span>
+ <span class="cycle-next"><img src="/web/MAIN/BANNER/pc/main_slide_next.png" alt="다음"/></span>
+ </div>
+ <div class="cycle-pager"></div>
+ </div>
+ <!-- //TOP SPOT --> 
+
+ <!-- 타임딜 배너 -->
+ <div id="timeDealWrap"></div>
+ 
+ 
+ <!-- WHAT'S HOT : PRODUCT 1 -->
+ <div class="whatsHot" module="product_listmain_63">
+ <div class="tit">
+ <p><span>WHAT'S</span><br /><span>HOT</span></p> 
+ </div>
+ <div class="whatsHotList">
+ <div class="box">
+ <!--
+ $count = 6
+ ※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+ ※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+ -->
+
+ <!-- 
+ data-cycle-prev=".class명 .whatsHotList .cycle-prev"
+ data-cycle-next=".class명 .whatsHotList .cycle-next"
+ ====================================================-->
+ <ul class="hotList prdList cycle-slideshow"
+ data-cycle-fx="carousel"
+ data-cycle-carousel-visible="3"
+ data-cycle-carousel-fluid="true"
+ data-cycle-timeout="3000"
+ data-cycle-slides="> li"
+ data-cycle-prev=".others .whatsHotList .cycle-prev"
+ data-cycle-next=".others .whatsHotList .cycle-next"
+ data-cycle-auto-height="calc">
+ <!--@import(/product/prd_main_item1.html)-->
+ </ul>
+ <div class="cycle-control">
+ <span class="cycle-prev"><img src="/web/MAIN/BANNER/pc/main_prd_prev.png" alt="이전"/></span>
+ <span class="cycle-next"><img src="/web/MAIN/BANNER/pc/main_prd_next.png" alt="다음"/></span>
+ </div>
+ </div>
+ </div>
+ </div><!-- //WHAT'S HOT : PRODUCT 1 -->
+
+
+ <!-- BANNER 1 -->
+ <div class="mainBannerArea">
+
+ 
+ <!-- 2단 배너 -->
+ <div class="wideBn2" style="background-color:#fff;"><!-- 좌측 배경 색 -->
+ <div class="main-inner">
+ <ul>
+ <li><a href="/product/detail.html?product_no=5235"><img src="/web/MAIN/BANNER/UPDATE/221031/PC/OTHERS/line_pc_600x100_1_kor.jpg" alt=""/></a>
+ </li>
+ <li class="right">
+ <a href="/product/detail.html?product_no=5140"><img src="/web/MAIN/BANNER/UPDATE/221031/PC/OTHERS/line_pc_600x100_2_kor.jpg" alt=""/></a>
+ </li>
+ </ul>
+ </div>
+ <span class="wideBn2-span" style="background-color:#fff;"></span--><!-- 우측 배경 색 -->
+ </div>
+ 
+ <!-- 와이드 배너 -->
+
+ <!--@import(/main_common_wide_bn.html)-->
+ 
+ </div>
+
+ 
+ <!-- 해시태그 -->
+ <div class="hashWrap">
+ 
+ 
+ <!-- #ALL_ABOUT_VIINI -->
+ <div class="mainProduct" module="product_listmain_230">
+ <!--
+ $count = 10
+ --> 
+ <div class="mainTit">
+ <p class="tit">#<span>ALL_ABOUT_VIINI</span></p>
+ <p class="stit">All about Kwon Hyun-bin</p>
+ </div>
+ <div class="mainList">
+ <ul>
+ <!--@import(/product/prd_main_item3.html)-->
+ </ul>
+ </div>
+ </div>
+ 
+ 
+ <!-- #SELECT_PHONECASE -->
+ <div class="mainProduct" module="product_listmain_212">
+ <!--
+ $count = 10
+ --> 
+ <div class="mainTit">
+ <p class="tit">#<span>SELECT_PHONECASE</span></p>
+ <p class="stit">Together in everyday life</p>
+ </div>
+ <div class="mainList">
+ <ul>
+ <!--@import(/product/prd_main_item3.html)-->
+ </ul>
+ </div>
+ </div>
+ 
+ 
+ <!-- #XACADEMY_DAILY -->
+ <div class="mainProduct" module="product_listmain_168">
+ <!--
+ $count = 10
+ --> 
+ <div class="mainTit">
+ <p class="tit">#<span>XACADEMY_DAILY</span></p>
+ <p class="stit">Just wear this and you're done!</p>
+ </div>
+ <div class="mainList">
+ <ul>
+ <!--@import(/product/prd_main_item3.html)-->
+ </ul>
+ </div>
+ </div>
+ 
+ 
+
+ <!-- YOUTUBE -->
+ <div class="mainMovArea mainMovArea1">
+ <div class="main-inner">
+ <ul>
+ <li><iframe width="600" height="338" src="https://www.youtube.com/embed/dE3LI-eUo6s?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></li>
+ <li class="">
+ <div>
+ <a href="https://www.youtube.com/channel/UCBTiJkU51Q2O4ydwZM5p0pQ" target="_blank">
+ <p class="txt1"><strong>YG SELECT</strong> YOUTUBE</p>
+ <p>Find more videos related to ARTIST</p>
+ <span><img src="/web/MAIN/BANNER/pc/main_mov_arr.png" alt=""/></span>
+ </a>
+ </div>
+ </li>
+ </ul>
+ </div> 
+ </div>
+
+
+ 
+
+ 
+ 
+ <!--@import(/main_common_wide_bn2.html)-->
+ 
+ 
+ <!-- ALL ABOUT : PRODUCT 6 -->
+ <div class="mainProduct more-product-list" module="product_listmain_68">
+ <!--
+ $count = 20
+ ※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+ ※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+ -->
+ <div class="mainTit">
+ <p class="tit">#ALL_ABOUT_<span>OTHERS</span></p>
+ <p class="stit"><span>OTHERS</span>Everything about</p>
+ </div>
+ <div class="mainList">
+ <ul>
+ <!--@import(/product/prd_main_item3.html)-->
+ </ul>
+ </div>
+ <div class="more">
+ <a href="/product/list.html?cate_no=51" class="btn_moreGray"><span class="more-title">+</span></a>
+ </div>
+ </div><!-- //ALL ABOUT : PRODUCT 6 -->
+ 
+ </div>
+
+
+ <!-- BANNER 2 -->
+ <div class="mainBannerArea" style="display:none;">
+ <!-- 2단 배너 -->
+ <div class="wideBn3">
+ <div class="main-inner">
+ <ul>
+ <li style="background-color:#ddd;"><!-- 좌측 배경 색 -->
+ <a href="#none"><img src="/web/MAIN/BANNER/pc/main_bn3.png" alt=""/></a>
+ </li>
+ <li class="right" style="background-color:#222;"><!-- 우측 배경 색 -->
+ <a href="#none">
+ <span class="wideTxt1" style="color:#e81010;">G-DRAGON Act III : motte3</span>
+ <span class="wideTxt2" style="color:#fff;">MD RELEASE</span>
+ </a>
+ </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+</div>

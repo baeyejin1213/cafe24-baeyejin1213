@@ -1,0 +1,184 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+<style type="text/css">  
+    @font-face {
+        font-family:'GmarketSans'; 
+        font-style: normal;
+        font-weight: 100;
+        src: url(/web/MAIN/QUIZ/GmarketSansLight.woff) format('woff');
+    }
+    @font-face {
+        font-family:'GmarketSans'; 
+        font-style: normal;
+        font-weight: 300;
+        src: url(/web/MAIN/QUIZ/GmarketSansMedium.woff) format('woff');
+    }
+    @font-face {
+        font-family:'GmarketSans'; 
+        font-style: normal;
+        font-weight: 500;
+        src: url(/web/MAIN/QUIZ/GmarketSansBold.woff) format('woff');
+    }
+    
+    .modal{position: fixed; top: 0;left: 0; z-index: 1050; display:none;	opacity:0; visibility:hidden; width: 100%; height: 100%; overflow: hidden; outline: 0;    background: rgba(0,0,0,0.5);}
+    .modal.show{opacity:1; visibility:visible;}
+    .modal-dialog { position: relative; width: auto; margin: 0 1rem; pointer-events: none;}
+    .modal.fade .modal-dialog { transition: transform 0.3s ease-out; transform: translate(0, -50px);}    
+    .modal.show .modal-dialog {transform: none;}  
+    .modal-dialog-centered {display: block; text-align: center;  font-size: 0;  height: 100%;}
+    .modal-dialog-centered::before {  display: inline-block; height: 100%; content: ""; vertical-align: middle; width: 1px; }   
+    .modal-content {position: relative; display: inline-block; width: calc(600px - 1px); pointer-events: auto; background-color: #fff; border-radius: 20px; padding: 25px 20px; outline: 0;  box-sizing: border-box; vertical-align: middle;}
+    .quizWrap .state_logoff,.quizWrap .state_logon{    background: #83CCDB; text-align:center;}
+    .fade { transition: opacity 0.2s linear;}
+    .friEventBtn input{    border: 0;  font-size: 0.1px;  color: #fff;  padding: 0; margin: 0; height: 1px; width: 1px;}
+     #quizIframe{width:100%}
+    .quizWrap {width: 1080px;margin:0 auto; background: #83CCDB;}
+    .quiz_box_wrap { position: relative; background: #282B32; padding-top: 50px}
+    .quiz_notice {font-family:'GmarketSans';width: 1080px;box-sizing:border-box;padding:0 8%;white-space: pre-line; text-align: center; word-break: keep-all;font-size: 14px; line-height:1.6; background: #C7F9B2; color: #000; padding-bottom: 70px; font-weight: 300;  margin: 0 auto;}
+    .quizLayerBtn{font-family:'GmarketSans';display: inline-block;text-align: center;background: #C7F9B2;padding: 0 60px;text-align: center; color: #000; font-weight: 300; font-size: 30px;border-radius: 50px; margin: 60px 0 47px; line-height: 81px; height: 77px;}
+    .quizLayerBtn2{font-family:'GmarketSans';display: inline-block;text-align: center;background: #C7F9B2;padding: 0 60px;text-align: center; color: #000; font-weight: 300; font-size: 30px;border-radius: 50px; margin: 60px 0 47px; line-height: 81px; height: 77px;}
+    .modal-top{box-shadow: rgb(0 0 0 / 10%) 0 6px 5px;position: absolute;top: 0;left: 0;width: 100%;height: 60px;}
+    .modal-bottom{padding-top:60px}
+    .quiz_notice  strong{font-weight:500; display:block;}
+    .embed-container{text-align:center; padding-top:40px}
+</style>  
+
+<div module="Layout_Dummy">
+    <div class="quizWrap">
+        <p><img src="/web/MAIN/TEUME/210420_event_pc_01.jpg" class="fr-fic fr-dib"></p>
+        <div class="embed-container">
+			<iframe src="https://www.youtube.com/embed/MpMbOnImnpE" style="max-width:800px; width:100%; height:100%; min-height:450px;" frameborder="0" allowfullscreen=""></iframe>
+		</div>
+        <p><img src="/web/MAIN/TEUME/210420_event_pc_02.jpg" class="fr-fic fr-dib"></p>
+        <div module="Layout_stateLogoff" class="state_logoff quizBtnWrap">
+           <a class="cbtn quizLayerBtn" href="#none">선정결과 확인하기</a>
+             <!--<a class="cbtn quizLayerBtn2" href="#none" style="cursor:default">종료된 이벤트입니다</a>-->
+        </div>			
+        <div module="Layout_stateLogon" class="state_logon quizBtnWrap">
+            <a class="cbtn quizLayerBtn" href="#none">선정결과 확인하기</a>
+           <!-- <a class="cbtn quizLayerBtn2" href="#none" style="cursor:default">종료된 이벤트입니다</a>-->
+        </div>
+        <span class="friEventBtn" module="Layout_stateLogon">
+            <input id="id_text" type="text">
+        </span>
+        <div class="layer-popup modal fade" id="car">  
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">  
+                    <div class="modal-top">  
+                        <div>
+                            <span class="modal-title" style="position:absolute; left:50%; top: 50%; transform: translate(-50%,-50%); font-size:20px;color:#83CCDB;width:100%;font-weight:bold">[트메단] 모집 선정자 발표!</span>
+                            <!--<span class="idCopyBtn" style="position:absolute; left:3%; top: 50%; transform: translateY(-50%); font-size:14px;border-radius: 20px;padding: 4px 8px;border: 1px solid #83CCDB; color:#83CCDB; cursor:pointer">내 아이디 복사</span>-->
+                            <a href="javascript:void(0);" class="link close closeBtn headerLink_close" style="top: 50%;transform: translateY(-50%);position: absolute;right: 3%;"><img src="/web/MAIN/QUIZ/close.png" style="height:25px;"></a>
+                        </div>  
+                    </div>  
+                    <div class="modal-bottom">  
+                        <div style="position:relative;">
+                            <table border="1" cellpadding="0" cellspacing="0" dir="ltr" style="font-size:13px;font-family:Arial;border-collapse:collapse;border:none;" xmlns="http://www.w3.org/1999/xhtml">
+                                <tbody>
+
+                                    <tr>
+                                        <td data-sheets-value='{"1":2,"2":"유튜브 채널명"}' style="padding:8px 3px 8px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#83CCDB;font-weight:bold;text-align:center;  font-size:16px; color:#000;">YOUTUBE 채널명</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"쟈분젤 jabunjel"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">쟈분젤 jabunjel</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"지슬랑Gslang"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">지슬랑Gslang</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"알재덕친"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">알재덕친</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"정응JeongEung"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">정응JeongEung</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"솔"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">솔</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"더 워크테이블 THE WORKTABLE"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">더 워크테이블 THE WORKTABLE</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"더쿠채널"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#ffffff;font-size:15px;text-align:center;">더쿠채널</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"fromJ"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#fff;font-size:15px;text-align:center;">fromJ</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"pops in chi"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#fff;font-size:15px;text-align:center;">pops in chi</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"Carissa Euginia"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#fff;font-size:15px;text-align:center;">Carissa Euginia</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"매일리나 Everyday with Lina"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#fff;font-size:15px;text-align:center;">매일리나 Everyday with Lina</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td data-sheets-formula='=LEFT(R[0]C[-2],3)&"****"' data-sheets-value='{"1":2,"2":"ありさAlisa"}' style="padding:6px 3px 6px 3px;vertical-align:middle;border:1px solid #f5f5f5;background-color:#fff;font-size:15px;text-align:center;">ありさAlisa</td>
+
+                                    </tr>
+
+                                </tbody>
+                                <tfoot><tr><td><strong style="text-align: center;display: block;margin-top: 25px;letter-spacing: -0.05em;color: #fa2c1b;">* 선정되신 분들께는 응모 시 제출해 주신 메일로 안내 메일이 발송되었으니 확인 부탁드립니다.</strong></td></tr></tfoot>
+                            </table>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>
+        </div>  
+        <div class="quiz_notice">
+            
+            <strong>체험단 Q&amp;A</strong>
+🙋 영상에 얼굴이 꼭 나와야 하나요?
+✔️영상 내 꼭 본인 얼굴이 노출되어야 하지는 않습니다. 
+✔️단, 본인 얼굴 혹은 영상 출연이 협의 된 인물 외 타인의 얼굴이 노출되지 않도록 주의해주시기 바랍니다.(EX. 카페 손님, 공원의 보행자 등)
+✔️또한, 내레이션 삽입 시 체험단 본인의 음성으로 삽입 해 주세요.
+
+🙋 휴대폰으로 촬영을 해도 되나요?
+✔️네! 꼭 고품질의 카메라로 촬영을 하지 않아도 됩니다. 단, MD가 효과적으로 소개될 수 있도록 영상이 흔들리지 않게 주의 해 주세요. 
+✔️화질: HD(1080P) 이상 화질로 업로드 해 주세요.
+
+🙋 콘텐츠 제작은 어떻게 하나요?
+✔️각 미션별 소개해야 하는 MD 정보와, 콘텐츠, 썸네일, 제목, 설명에 포함되어야 하는 키워드, 태그 등을 메일로 전달 드립니다. 콘텐츠 제작 시 메일로 전달 드리는 영상 제작 가이드를 반드시 참고하셔서 제작해주세요.
+
+🙋 영상 길이는 얼마나 길어야 하나요?
+✔️5분 ~ 30분
+✔️MD 소개가 충분히 이루어질 수 있는 길이로 제작해주시면 됩니다.
+
+
+            
+<strong>🟥 패널티 기준</strong>
+일정 횟수 이상의 패널티를 받게 되는 경우, 체험단 자격이 박탈되고 지급 상품이 회수 될 수 있습니다.
+
+💢 연락두절 및 미션 미준수
+💢 체험단 선정 후 단순 변심으로 인한 취소
+💢 콘텐츠 미업로드 & 업로드 기간 미준수
+💢 광고성 문구 기재 미준수
+💢 콘텐츠 비공개 및 삭제 (최소 6개월 이상 유지)
+💢 제공받은 제품의 재판매
+💢 허위사실 유포 및 악의적인 비방
+            
+            
+<span style="color:#666">
+* 본 이벤트는 YG SELECT 회원 대상 이벤트입니다. 로그인 후 참여 부탁드립니다.
+* 이벤트 참여시 개인정보 수집 및 이용에 동의하는 것으로 간주하며, 수집된 개인정보는 응모자 확인 및 상품 발송 목적으로 활용됩니다.
+* 선정결과 안내를 위해, 응모시 입력하신 응모자 정보로 SMS (혹은 E-mail) 발송 예정이며, 연락처 오기재/미기재 시 선정대상에서 제외 될 수 있습니다.
+* 선정된 체험단 대상자가 사이트 회원 탈퇴 시 체험단에서 제외됩니다.
+* 해당 이벤트 내용 및 경품은 주최측 사정에 따라 사전 고지 없이 변경되거나 종료될 수 있습니다.</span>
+
+            </div>
+    </div>
+</div>
+
+
+ <!--@js(/js/quiz.js)-->

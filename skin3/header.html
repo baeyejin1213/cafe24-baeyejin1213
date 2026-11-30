@@ -1,0 +1,483 @@
+<style>
+    body #header{min-height:124px;}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner{padding-left:35px;}
+    body #header .headerGnb{border-top:1px solid #e2e2e2;height:88px;}
+    body #header .headerTop{height:40px; line-height:40px;}
+    body #header .headerTop .topRight ul li a{line-height:40px;}
+    body #header .headerTop .topLeft,body #header .headerTop .topRight{padding:0;}
+    body #header .headerTop .topRight ul li{background:none;}
+    .topLeftCont{}
+    .topLeftCont img{vertical-align:middle;}
+    body #header .headerTop .topLeft a{margin-left:0; font-size:12px; color:#000; font-weight:bold;    padding: 0;}
+    body #header .headerTop .topLeft img{display:inline-block; margin:0 10px 0 10px; margin-top:-2px;}
+    body #header .headerTop .topLeft a:hover{border:0 !important; padding:0 !important;}
+    body #header .headerTop .topLeft span{font-size:11px;    padding: 0;}
+    body #header .headerTop .topRight .langSel .langBox{background:none; border:0; padding:0;}
+    body #header .headerTop .topRight .langSel .langBox p.lng_ko .txt{
+        background: url(/web/2023/PC/lang_ico.png) no-repeat;
+        background-position: center right;padding-right: 15px;
+    }
+    body #header .headerTop .topRight .langSel .langBox p span{vertical-align:middle;}
+    body #header .headerTop .topRight ul li a,body #header .headerTop .topRight .langSel .langBox p.lng_ko .txt{font-size:13px; color:#000; font-weight:bold;}
+    body #header .headerGnb .inner .gnbArea > ul > li a.depth1{font-size:18px; color:#000; font-weight:bold;height:74px;}
+    body #header .headerTop .topRight ul li a{padding:0;}
+    body #header .headerTop .topRight ul li a:hover{padding:0; border:0; margin:0;}
+    body #header .headerGnb .inner .gnbArea{padding-top:14px;}
+    body #header .headerTop .topRight .langSel .langBox p .ico {
+    display: inline-block;
+    margin: 1px 8px 0 0;}
+    body #header .headerGnb .inner .tlogo{top:30px;}
+    body #header .headerGnb .inner .rightMenu{top:30px;}
+    body #header .headerTop .topRight .langSel .langBox p{padding:0;}
+    body #header .headerTop .topRight .langSel{margin-top:0;}
+    body #header .headerTop .topRight .langSel .langBox.langOn{border:0;}
+    body #header .headerGnb .inner .gnbArea > ul.tboard{padding:0; background:none;}
+	body #header .headerGnb .inner .gnbArea > ul.tmenu{padding:0;}
+    body #header .headerGnb .inner .rightMenu ul li img{display:none !important;}
+    
+    #header .headerGnb .inner .rightMenu ul li.ico_search_li{background:none;}
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(1) a{background:url(/web/2023/PC/header_ico01.png) no-repeat; width:31px; height:31px; background-size:31px 31px;}
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(2) a{background:url(/web/2023/PC/header_ico02.png) no-repeat; width:33px; height:31px; background-size:33px 31px;}
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(3) a{background:url(/web/2023/PC/header_ico03.png) no-repeat; width:23px; height:31px; background-size:23px 31px;}
+    body #header .headerGnb .inner .rightMenu ul li a.ico_app{background:url(/web/2023/PC/header_ico04.png) no-repeat; width:58px; height:31px; background-size:58px 31px;}
+    body #header .headerGnb .inner .rightMenu ul.appdown{border:0;}
+    body #header .headerGnb .inner .rightMenu ul.handyMenu{padding-right:0;}
+    body #header .headerTop .topRight .langSel{
+        float: none; position:absolute;
+    z-index: 10;
+    right: 0;
+    background: #fff;
+    }
+    #header .headerTop .topRight ul{margin-right:68px;}
+    body #header .headerGnb .inner .gnbArea > ul > li{position:relative;}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea {
+    display: none;
+    margin-left: 0;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    width: 520px;
+    height: auto;
+    border-top:0;
+    border-bottom: 1px solid #ebebeb;
+    background: #fff;
+    z-index: 100;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea.customDepth{width:250px;}
+    
+    body #footer .footerTop .box{width:auto;}
+    body .companyInfo{overflow:hidden;}
+    body .companyInfo_l{float:left;width:540px; margin-right:25px}
+    body .companyInfo_r{float:left;    width: calc(100% - 565px);}
+    .layer_shadow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 3;
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    -ms-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+}
+    .layer_shadow.on {
+    opacity: 1;
+    visibility: visible;
+}
+#mySearch{display: none;
+    width: 100%;
+    position: absolute;
+    z-index: 15;
+    top: 83px;
+    left: 0;
+    background: #fff; 
+    border-top: 0;}
+
+    .slide_search .inputTypeText {
+    position: relative;
+    width: 605px;
+    height: 53px;
+        margin:0 auto;
+    padding: 0 50px 0 0;
+    color: #111;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 53px;
+    text-indent: 20px;
+    background-color: #fff;
+    border: 0;
+    border-bottom: 4px solid #000;
+        display:inline-block; vertical-align:middle;
+        box-sizing:border-box;
+}
+    .slide_search .search_cont {
+     position: absolute;
+    top: -2px;
+    right: -7px;
+    width: 32px;
+    padding: 10px;
+    cursor: pointer;
+       
+}
+    .slide_search .autoDrop {
+    display: none;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 20px 20px;
+    height: auto;
+    line-height: 1;
+    position: absolute;
+    width: 100%;
+    max-width: 518px;
+    top: 100%;
+    z-index: 1;
+}
+    .slide_search fieldset {
+    position: relative;
+    font-size: 0;
+    max-width: 605px;
+        text-align:left;
+        margin: 125px auto 32px;
+}
+    .slide_search .closebtn_box {
+       display: inline-block;
+    vertical-align: middle;
+    /* margin-left: 15px; */
+    position: absolute;
+    right: 7px;
+    top: -100px;
+}
+    .slide_search .search_inner {
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    padding-bottom: 275px;
+    max-width: 1200px;
+    position: relative;
+}
+    .slide_search .search_inner .search_title {
+    padding: 88px 0 50px;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #000;
+}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner .depth2Area{width:520px; padding:26px 40px; background:#fff;     box-sizing: border-box;}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner{width:auto; padding:0;}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner .topArtist{display:none !important;}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner .depth2Area ul li{width:auto}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner .depth2Area ul{    column-width: 214px;}
+    body #header .headerGnb .inner .gnbArea > ul > li:before{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 6px;
+    background: 0 0;
+    transition: .4s;
+    -webkit-transition: .4s;
+    }
+    
+     body #header .headerGnb .inner .gnbArea > ul > li.active:before,  body #header .headerGnb .inner .gnbArea > ul > li:hover:before {
+    right:0px;
+    background-color: #000;
+}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea.customDepth .inner .depth2Area{width:auto; }
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner .depth2Area ul li a{font-size:16px; line-height:40px;}
+    body #header .headerGnb .inner .gnbArea > ul > li .depthArea .inner .depth2Area ul li a:hover{text-decoration:none;}
+    
+    
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(1) a{background:url(/web/2023/SVG/SEARCH_black.svg) no-repeat;
+        background-position: center center;
+    background-size: 100% auto;
+    height: 20px;
+    width: 20px;
+    vertical-align: middle;}
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(2) a{background:url(/web/2023/SVG/HEART_black.svg) no-repeat;
+    background-position: center center;
+    background-size: 100% auto;     vertical-align: middle;
+    height: 20px;
+    width:24px;
+    }
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(3) a{background:url(/web/2023/SVG/notice.svg) no-repeat;
+    height: 23px;     vertical-align: middle;
+    background-position: center center;
+    }
+    body #header .headerGnb .inner .rightMenu ul li:nth-child(4) a{    background: url(/web/2023/SVG/cart_black.svg) no-repeat;
+    background-size: 100% auto;
+    height: 25px;
+    vertical-align: middle;
+    width: 24px;
+    background-position: center center;
+        }
+        body #header .headerGnb .inner .rightMenu ul li a.ico_app{background:url(/web/2023/SVG/APP%20DOWN.svg) no-repeat;
+        width: 45px;
+    height: 22px;    background-position: center center;     vertical-align: middle;
+    background-size: 100% auto; 
+    }
+    .tlogo a{width:175px;    display: block;}
+    
+    .topLeftCont{font-size:0;}
+    body #header .headerTop .topLeft a,body #header .headerTop .topLeft span{vertical-align:middle;}
+    body #header .headerGnb .inner .rightMenu ul li {
+    padding-left: 21px;
+    position: relative;
+    float: none;
+        display: inline-block;
+    vertical-align: middle;
+    height: auto !important;
+}
+     body #header .headerGnb .inner .rightMenu ul{font-size:0;}
+    body #header .headerGnb .inner .rightMenu ul li{padding-left:27px;}
+    body #header .headerGnb .inner .gnbArea{margin-left:205px;}
+    body #header .headerGnb .inner .rightMenu ul li.ico_search_li {
+    background: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+    body #header .headerGnb .inner .rightMenu ul.handyMenu li:nth-child(2),body #header .headerGnb .inner .rightMenu ul.handyMenu li:nth-child(3){margin-right:6px;}
+    body #header .headerGnb .inner .rightMenu ul.appdown{margin-top:2px;}
+    .xans-search-hotkeyword {overflow:hidden; width:605px; margin:0 auto;}
+   .xans-search-hotkeyword ul{font-size:0; float:left; width: calc(100% - 180px);}
+        .xans-search-hotkeyword li{position:relative; display:inline-block;width:calc(100% / 2); padding-left:30px;   margin-bottom:10px;  box-sizing: border-box;}
+        .xans-search-hotkeyword li a{font-size:14px; font-weight:500;}
+        .xans-search-hotkeyword .searchTit{float:left;font-size:20px; font-weight:bold; margin-right:0;width: 180px;}
+    
+    .xans-search-hotkeyword li:before{
+    font-size:15px;
+        font-weight:500;
+    color:#000;
+    padding:0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 9;
+}
+.xans-search-hotkeyword li:nth-child(1):before{content:'1';  }
+    .xans-search-hotkeyword li:nth-child(2):before{content:'2';  }
+    .xans-search-hotkeyword li:nth-child(3):before{content:'3';  }
+    .xans-search-hotkeyword li:nth-child(4):before{content:'4';  }
+    .xans-search-hotkeyword li:nth-child(5):before{content:'5';  }
+    .xans-search-hotkeyword li:nth-child(6):before{content:'6';  }
+    .xans-search-hotkeyword li:nth-child(7):before{content:'7';  }
+    .xans-search-hotkeyword li:nth-child(8):before{content:'8';  }
+    .xans-search-hotkeyword li:nth-child(9):before{content:'9';  }
+    .xans-search-hotkeyword li:nth-child(10):before{content:'10';  }
+    
+    .slide_search .inputTypeText::placeholder{font-family: 'klavikame';}
+
+    body #header .headerGnb .inner .rightMenu ul.handyMenu li:nth-child(3) .count {top:-2px;}
+
+    .showcase-gnb-wrap {
+        height: 60px;
+        display: inline-block;
+        font-family: 'klavikame', sans-serif !important;
+        align-content: center;
+        padding: 0 20px;
+    }
+
+    .showcase-gnb {
+        font-size: 18px;
+        font-weight: bold;
+        color: #fff; /* White color */
+        position: relative;
+        text-transform: uppercase;
+    }
+
+    .showcase-gnb::before {
+        content: 'FOCUS';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #DA303A;
+        width: 0; /* width로 애니메이션 적용 */
+        height: 100%;
+        overflow: hidden;
+        background-color: #fff; /* 애니메이션 중 배경 숨김 */
+        border-right: 2px solid #DA303A;
+        animation: animate 3.5s ease-in-out infinite;
+        -webkit-animation: animate 3.5s ease-in-out infinite; /* Safari용 */
+        padding-right: 2px;
+    }
+
+    @keyframes animate {
+        0% {
+            width: 0; /* 시작: 텍스트 숨김 */
+        }
+        50% {
+            width: 100%; /* 텍스트 완전히 표시 */
+        }
+        75% {
+            width: 100%; /* 2초간 정지 */
+        }
+        100% {
+            width: 0; /* 텍스트 다시 숨김 */
+        }
+    }
+
+    @-webkit-keyframes animate {
+        0% {
+            width: 0;
+        }
+        50% {
+            width: 100%;
+        }
+        75% {
+            width: 100%;
+        }
+        100% {
+            width: 0;
+        }
+    }
+
+
+    </style>
+
+<div id="header">
+    <div class="headerTop">
+        <div class="topLeft displaynone">
+            <p class="topLeftCont">
+                <a href="">JOIN US</a>
+                <img src="/web/2023/PC/top_join.png">
+                <span class="topJoinText">신규 회원가입 시 2,000원 할인쿠폰 지급!</span>
+                
+            </p>
+        </div>
+        <div class="topRight">
+            <ul>
+                <li class="first" module="Layout_stateLogon"><a href="{$action_logout}">LOGOUT</a></li>
+                <li module="Layout_stateLogon"><a href="/myshop/index.html">MYPAGE</a></li>
+                <li class="first" module="Layout_statelogoff"><a href="/member/login.html">로그인</a></li>
+                <li module="Layout_statelogoff"><a href="/member/join.html">회원가입</a></li>
+                <!-- <li><a href="/myshop/order/list.html">ORDER</a></li>-->
+            </ul>
+            <div class="langSel">
+                <div class="langBox">
+                     <p class="defalutLang lng_ko"><span class="ico"></span><span class="txt">KOR</span></p>
+                     <p class="lng_en"><a href="//en.ygselect.com/" target="_blank"><span class="ico"></span><span class="txt">ENG</span></a></p>
+                     <p class="lng_jp"><a href="//jp.ygselect.com/" target="_blank"><span class="ico"></span><span class="txt">JPY</span></a></p>
+                     <p class="lng_cn"><a href="//cn.ygselect.com/" target="_blank"><span class="ico"></span><span class="txt">CHN</span></a></p>
+                </div>
+            </div>			
+			<!-- 멀티쇼핑몰 리스트형 -->
+			<div module="Layout_multishopList" class="list displaynone">
+				<!--@css(/css/module/layout/multishopList.css)-->
+				<button type="button" class="toggle"><span><img src="//img.cafe24.com/img/common/global/{$current_language_code}_18x12.png" alt="" /> {$current_language}</span></button>
+				<ul module="Layout_multishopListitem">
+					<li class="{$selected_class}">
+						<a href="//{$shop_domain}/">
+							<img src="//img.cafe24.com/img/common/global/{$language}_32x24.png" alt="" />
+							<span class="name">{$locale_language}</span>
+							<span class="unit">{$currency_code}</span>
+						</a>
+					</li>
+					<li class="{$selected_class}">
+						<a href="//{$shop_domain}/">
+							<img src="//img.cafe24.com/img/common/global/{$language}_32x24.png" alt="" />
+							<span class="name">{$locale_language}</span>
+							<span class="unit">{$currency_code}</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+        </div>
+    </div><!-- //headerTop -->
+
+    <div class="headerGnb">
+        <div class="inner">
+			<!-- 로고 -->
+            <h1 module="Layout_LogoTop" class="tlogo"><a href="/index.html"><img src="/web/logo/YG SELECT_Signature_black.png" style="width: 175px; height: 20px; background-size: contain; background-repeat: no-repeat; display: block;" alt="{$mall_name}" /></a></h1>
+            <div module="Layout_category" class="gnbArea">
+				<!--@js(/js/module/layout/category_2.js)-->
+				
+				<ul class="tmenu cate_wrap">
+					<li class="cli" id="cateList_{$cate_no}" data-param="{$param}"><a href="/{$design_page_url}{$param}" class="depth1">{$name_or_img_tag}</a></li>
+					<li class="cli" id="cateList_{$cate_no}" data-param="{$param}"><a href="/product/list.html{$param}" class="depth1">{$name_or_img_tag}</a></li>
+					<li class="cli" id="cateList_{$cate_no}" data-param="{$param}"><a href="/product/list.html{$param}" class="depth1">{$name_or_img_tag}</a></li>
+                    <!--li class="cli"><a href="javascript:void(0);" class="depth1">CUSTOM</a>
+                    
+                        <div class="depthArea depList customDepth" style="display: none;">
+                            <div class="inner">
+                                <div class="depth2Area">
+                                    <ul>
+                                       
+                                        <li><a href="https://bit.ly/3HKOxPD">WINNER</a></li>
+                                        <li><a href="https://bit.ly/40DcEZn">TREASURE</a></li>
+				                     </ul>
+                                    </div>
+                                   
+                            </div>
+                        </div>
+                    </li-->
+                </ul>                
+                <ul class="tboard">
+                    <li><a href="/board/event/list.html?board_no=12&category_no=1" class="depth1">EVENT</a></li>
+                    <li><a href="/board/gallery/list.html?board_no=26&category_no=1" class="depth1">NEWS</a></li>
+                    <li><a href="/board/story/list.html?board_no=8&search_date=all" class="depth1">STORY</a></li>
+                    <!--li><a href="/board/select_plus/list.html?board_no=16" class="depth1">SELECT+</a></li-->
+                    <!--li><a href="/board/product/list.html?board_no=4" class="depth1">REVIEW</a></li-->
+                </ul>
+                <div class="showcase-gnb-wrap displaynone"><a href="/board/focus/read.html?no=510388&board_no=23" class="showcase-gnb">FOCUS</a></div>
+            </div><!-- //gnbArea -->
+            <div class="rightMenu">
+                <ul class="handyMenu">
+                    <li class="ico_search_li"><a href="#none" class="ico_search" id="top_search_open">search</a></li>
+                    <li module="myshop_main"><a href="/myshop/wish_list.html" class="ico_heart"><img src="/web/2023/SVG/HEART_black.svg" /><span class="count  {$wish_count_display_class}">{$wish_count}</span></a></li>
+                    <li><a href="/board/notice/list.html?board_no=1&search_date=all&page=1" class=""></a></li>
+                    <li module="Layout_orderBasketcount"><a href="/order/basket.html" class="ico_cart">cart<span class="count {$basket_count_display|display} {$basket_count_display_class}"><span class="{$basket_count_class}">{$basket_count}</span></span></a></li>
+					
+                </ul>
+                <ul class="appdown displaynone">                
+                    <li><a href="/shopinfo/appdown.html" class="ico_app">app download</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        
+        <!-- 상단 검색창 -->
+        <div id="mySearch" class="slide_search">
+            <div class="search_inner">
+                <div module="Layout_SearchHeader">
+                    <!--
+$product_page=/product/detail.html
+$category_page=/product/list.html
+-->
+                    <!-- 상단 검색창 문구 수정하는곳 -->
+                  
+                   <fieldset title="SEARCH" class="on">
+                        <legend>SEARCH</legend>
+                        {$form.keyword}<input type="image" src="/web/2023/SVG/SEARCH_bl.svg" alt="검색" class="search_cont" onclick="{$action_search_submit}"/>
+                        <div class="closebtn_box"><a href="javascript:;" id="top_search_close"><img src="/web/2023/SVG/CANCEL_gray.svg" style="height:19px"></a></div>
+                    </fieldset>
+                </div>
+
+                <div class="top_keyword">
+
+                    <div module="search_hotkeyword">
+                        <div class="searchTit">인기검색어</div>
+                        <ul>
+                            <li><a href="{$hot_keyword_url}">{$hot_keyword_name}</a></li>
+                            <li><a href="{$hot_keyword_url}">{$hot_keyword_name}</a></li>
+                        </ul>
+                        
+                    </div>
+                </div>
+               
+            </div>
+        </div><!-- //mySearch -->
+    </div><!-- //search -->
+   
+
+  
+
+</div>

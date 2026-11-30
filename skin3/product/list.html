@@ -1,0 +1,230 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@js(/js/remove_list_bn.js)-->
+<style>
+    #productClass .brandLeft ul.menuCategory li a:hover, #productClass .brandLeft ul.menuCategory li.selected > a, #productClass .brandLeft ul.menuCategory li a.active,#productClass .brandLeft ul.menuCategory li a{font-family:'Pretendard', Arial, Dotum, AppleGothic, Helvetica, sans-serif !important;}
+     body .ec-base-product .prdList .description .name a span{font-size:12px !important;}
+      #contents{padding-top:0 !important;}
+     .title-image .banner.origin{opacity:0;}.main_ran_line_banner{display:none;}.main_ran_line_banner li,.main_bl_line_banner,.main_line_banner {display: none;}
+      </style>
+
+<!-- 상단 배너 : 관리자 연동 배너 -->
+<div class="title-image" module="product_headcategory">
+	<p class="banner origin">{$top_image1_tag}{$top_image2_tag}{$top_image3_tag}</p>
+    <div class="banner main_ran_line_banner">
+        <ul>
+            <li><a href="/board/event/read.html?no=459798&board_no=12"><img src="/web/EVENT/TO_INFINITY_MD/list_pc_1200x100.jpg" alt=""></a></li>
+            <!--
+            <li><a href="/product/list.html?cate_no=760"><img src="/web/MAIN/BANNER/3%20WINNER/211117_1_list_pc_1200x100.jpg" alt=""></a></li>
+            <li><a href="/product/list.html?cate_no=761"><img src="/web/MAIN/BANNER/3%20WINNER/211117_2_list_pc_1200x100.jpg" alt=""></a></li>
+			-->
+        </ul>
+    </div>
+
+    <!--@import(/banner/list_banner_app.html)-->
+
+    
+</div>
+
+<div id="productClass">
+
+	<!-- 좌측 카테고리 -->
+	<div class="brandLeft" style="display:none">
+		<!--@import(/product/list_left.html)-->  
+	</div>
+
+	<!-- 우측 상품 진열 -->
+	<div class="prd-list-wrap" style="display:none">
+		<div>
+			<!-- 감춤 : 경로 참조중 : 삭제 금지 -->
+			<div class="path displaynone" module="product_headcategory">
+				<span>현재 위치</span>
+				<ol>
+					<li><a href="/">홈</a></li>
+					<li class="{$disp_cate_1|display}"><a href="{$link_product_list_1}">{$name_1}</a></li>
+					<li class="{$disp_cate_2|display}"><a href="{$link_product_list_2}">{$name_2}</a></li>
+					<li class="{$disp_cate_3|display}"><a href="{$link_product_list_3}">{$name_3}</a></li>
+					<li class="{$disp_cate_4|display}"><strong><a href="{$link_product_list_4}">{$name_4}</a></strong></li>
+				</ol>
+			</div>
+			<!--// 감춤 : 경로 참조중 : 삭제 금지 -->
+
+			<!-- 아티스트별 상단 -->
+			<div class="artist-top">
+				<!--@import(/product/artist_top.html)-->  
+			</div>
+		</div>
+
+		<!-- 쇼핑큐레이션 -->
+		<!--(/product/shoppQ/searchConditionData.html)-->
+
+		<!-- 정렬 방식 -->
+		<div module="product_normalmenu">
+			<div class="function" id="{$listmenu_position}">
+				<ul id="type" module="product_Orderby">
+					<li><a href="{$param}" {$style}>{$sort_name}</a></li>
+					<li><a href="{$param}" {$style}>{$sort_name}</a></li>
+				</ul>
+			</div>
+		</div>
+
+        <div module="product_listfunding" class="ec-base-product typeThumb">
+            <!--
+                $count = 8
+                    ※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+                    ※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+            -->
+            <h2>예약결제 상품</h2>
+            <ul class="prdList fundingList grid4">
+                <!--@css(/css/module/layout/fundingList.css)-->
+                 <li>
+                    <div class="thumbnail">
+                        <a href="{$link_product_detail}">
+                            <div class="fundingImg">
+                                <img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" /><span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span>
+                            </div>
+                            <!-- 진행예정 -->
+                            <div class="message {$funding_ready_display|display}">
+                                <i class="iconClock"></i>
+                                <p>{$funding_start_date}<br>오픈예정</p>
+                            </div>
+                            <!-- 진행완료 -->
+                            <div class="message success {$funding_end_display|display}">
+                                <i class="iconGift"></i>
+                                <p><em>성공</em>{$achievement_percent}%</p>
+                            </div>
+                            <!-- 진행완료(실패) -->
+                            <div class="message end {$funding_fail_display|display}">
+                                <i class="iconEnd"></i>
+                                <p><em>종료</em>{$achievement_percent}%</p>
+                            </div>
+                        </a>
+                        <div class="likeButton likePrd {$disp_likeprd_class}"><button type="button">{$disp_likeprd_icon} <strong>{$disp_likeprd_count}</strong></button></div>
+                    </div>
+                    <div class="description">
+                        <div class="title">
+                            <strong class="name">{$product_name}</strong>
+                            <!-- 진행예정 -->
+                            <div class="prdState {$funding_ready_display|display}">
+                                <span class="state">오픈예정</span>
+                            </div>
+                            <!-- 진행중 -->
+                            <div class="prdState {$funding_doing_display|display}">
+                                <span>D-{$remain_date}</span>
+                            </div>
+                            <!-- 진행완료 -->
+                            <div class="prdState {$funding_end_display|display}">
+                                <span class="state">성공</span>
+                                <span class="money">{$current_money}</span>
+                            </div>
+                            <!-- 진행완료(실패) -->
+                            <div class="prdState {$funding_fail_display|display}">
+                                <span class="state">종료</span>
+                                <span class="money">{$current_money}</span>
+                            </div>
+                        </div>
+                        <p class="summary"> {$summary_desc} </p>
+                        <div class="fundingStatus {$funding_doing_display|display}">
+                            <span class="perNumber">{$achievement_percent}%</span>
+                            <span class="monenyNum">{$current_money}</span>
+                            <span class="graphBar">
+                                <span style="width:{$progress}%"></span>
+                            </span>
+                        </div>
+                    </div>
+                </li>
+                 <li>
+                    <div class="thumbnail">
+                        <a href="{$link_product_detail}">
+                            <div class="fundingImg">
+                                <img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" /><span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span>
+                            </div>
+                            <!-- 진행예정 -->
+                            <div class="message {$funding_ready_display|display}">
+                                <i class="iconClock"></i>
+                                <p>{$funding_start_date}<br>오픈예정</p>
+                            </div>
+                            <!-- 진행완료 -->
+                            <div class="message success {$funding_end_display|display}">
+                                <i class="iconGift"></i>
+                                <p><em>성공</em>{$achievement_percent}%</p>
+                            </div>
+                            <!-- 진행완료(실패) -->
+                            <div class="message end {$funding_fail_display|display}">
+                                <i class="iconEnd"></i>
+                                <p><em>종료</em>{$achievement_percent}%</p>
+                            </div>
+                        </a>
+                        <div class="likeButton likePrd {$disp_likeprd_class}"><button type="button">{$disp_likeprd_icon} <strong>{$disp_likeprd_count}</strong></button></div>
+                    </div>
+                    <div class="description">
+                        <div class="title">
+                            <strong class="name">{$product_name}</strong>
+                            <!-- 진행예정 -->
+                            <div class="prdState {$funding_ready_display|display}">
+                                <span class="state">오픈예정</span>
+                            </div>
+                            <!-- 진행중 -->
+                            <div class="prdState {$funding_doing_display|display}">
+                                <span>D-{$remain_date}</span>
+                            </div>
+                            <!-- 진행완료 -->
+                            <div class="prdState {$funding_end_display|display}">
+                                <span class="state">성공</span>
+                                <span class="money">{$current_money}</span>
+                            </div>
+                            <!-- 진행완료(실패) -->
+                            <div class="prdState {$funding_fail_display|display}">
+                                <span class="state">종료</span>
+                                <span class="money">{$current_money}</span>
+                            </div>
+                        </div>
+                        <p class="summary"> {$summary_desc} </p>
+                        <div class="fundingStatus {$funding_doing_display|display}">
+                            <span class="perNumber">{$achievement_percent}%</span>
+                            <span class="monenyNum">{$current_money}</span>
+                            <span class="graphBar">
+                                <span style="width:{$progress}%"></span>
+                            </span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        
+		<!-- 상품 일반 진열 -->
+		<div module="product_normalpackage">
+			<!--@css(/css/module/product/listnormal.css)-->
+
+			<div module="product_listnormal" class="ec-base-product">
+				<!--
+					$count = 1000
+						※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+						※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+					$basket_result = /product/add_basket.html
+					$basket_option = /product/basket_option.html
+				-->
+				<ul class="prdList grid4">
+					<!--@import(/product/prd_item.html)-->
+				</ul>
+				<div class="more product-more">
+					<a href="javascript:;" class="btn_moreGray"><span class="more-title">+</span></a>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<script>
+    (function(){
+        window.__ABH_V3__ = 'v3_css_inject';
+        var hideCates = ['46','1318','1235'];
+        var cateMatch = location.pathname.match(/\/category\/[^\/]*\/(\d+)/);
+        var cateNo = cateMatch ? cateMatch[1] : new URLSearchParams(location.search).get('cate_no');
+        if(!cateNo || hideCates.indexOf(cateNo) === -1) return;
+        var style = document.createElement('style');
+        style.textContent = '.banner.main_line_banner.ARTIST.n8n-bn{display:none!important;}';
+        document.head.appendChild(style);
+    })();
+</script>
+<!--@js(/js/ranListBn.js)-->

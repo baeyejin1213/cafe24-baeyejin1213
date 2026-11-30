@@ -1,0 +1,200 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+  @import url("https://use.typekit.net/ern6zkw.css");
+  @font-face {
+    font-family: 'Suisse';
+    src: url('/web/EVENT/2608_bigbang/Suisse_Int_l_SemiBold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: 'Suisse';
+    src: url('/web/EVENT/2608_bigbang/Suisse_Int_l_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html[lang="ko"] .mobile-container {
+    font-family: 'Pretendard', sans-serif; letter-spacing:-0.02em;
+  }
+  
+  html[lang="en"] .mobile-container {
+    font-family: 'Pretendard', sans-serif; letter-spacing:-0.02em;
+  }
+  
+  html[lang="ja"] .mobile-container {
+    font-family: 'source-han-sans-japanese', sans-serif;
+  }
+  
+  html[lang="zh"] .mobile-container {
+    font-family: 'source-han-sans-simplified-c', sans-serif;
+  }
+  
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-container img{width:100%;}
+  .Suisse {
+    font-family: 'Suisse', sans-serif !important;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  
+  #wrap{    background: #f7f7f7;}
+  #contents {    padding: 40px 0 40px!important;}
+  
+  .Suisse_b {
+    font-family: 'Suisse', sans-serif !important;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  
+  .mobile-container {
+    width: 100%;
+    max-width: 402px;
+    padding: 30px 0;
+    margin: 0 auto;
+    background: #ffffff;
+    container-type: inline-size;
+  }
+  
+  .mobile-container .top_logo {width:100%;   padding: 0 5%;}
+  .mobile-container .line{width:100%;   padding: 22px 3% 0;}
+  .mobile-container .txt{margin:32px 0 36px; text-align:center;}
+  .mobile-container .txt .p1{  font-size: clamp(15px, 3.731cqw, 20px);}
+  .mobile-container .txt .p2{  font-size: clamp(16px, 3.98cqw, 21px);}
+  /* 402px 기준 비율(%)로 계산 → 해상도가 작아지면 내용물도 함께 줄어듦 */
+  .lang-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0 5%;
+    width:100%;
+  }
+  
+  .lang-btn {
+  
+    width: 100%;
+    aspect-ratio: 354 / 61;
+    background: #FFFFFF;
+    border: 0.25cqw solid #000000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 5.224%;
+    padding-right: 4.975%;
+    text-decoration: none;
+    margin-bottom: 2.985%;
+      transition: background 0.2s ease;
+  }
+  
+  
+  .lang-btn:hover {
+    background: rgba(0, 0, 0, 0.07);
+    border: 0.4cqw solid #000000;
+  }
+  
+  .lang-btn:last-child {
+    margin-bottom: 0;
+  }
+  
+  .lang-btn__name {
+    color: #111111;
+    font-weight: 700;
+    font-size: clamp(13px, 4.104cqw, 20px);
+    
+  }
+  
+  .lang-btn__right {
+    display: flex;
+    align-items: center;
+  }
+  
+  .lang-btn__currency {
+    color: rgba(0, 0, 0, 0.50);
+    font-weight: 500;
+    font-size: clamp(12px, 2.985cqw, 16px);
+    line-height:100%;
+    
+  }
+  
+  .lang-btn__arrow {
+    color: rgba(0, 0, 0, 0.50);
+    font-weight: 400;
+    font-size: clamp(12px, 2.985cqw, 16px);
+    margin-left: 1.493cqw;
+  }
+  
+  .logo_b {
+    width: 19.900%;   /* 80 ÷ 402 × 100 */
+    height: auto;
+    display: block;
+    margin: 60px auto 0;
+  }
+  
+  
+  </style>
+  
+  <div class="mobile-container">
+    <div class="top_logo">
+  <img src="/web/EVENT/2608_bigbang/logo.png">
+  </div>
+  <div class="line"><img src="/web/EVENT/2608_bigbang/line.png"></div>
+  <div class="txt">
+  <p class="p1">현장픽업 안내 페이지로 이동합니다.</p>
+  <p class="Suisse p2">Select your language to continue.</p>
+  
+  </div>
+    <div class="lang-list">
+  
+      <a class="lang-btn" href="/promotion/BIGBANG_2026.html" target="_blank" rel="noopener noreferrer">
+        <span class="lang-btn__name">한국어</span>
+        <span class="lang-btn__right">
+          <span class="lang-btn__currency">KRW</span>
+          <span class="lang-btn__arrow">→</span>
+        </span>
+      </a>
+  
+      <a class="lang-btn" href="https://en.ygselect.com/promotion/BIGBANG_2026.html" target="_blank" rel="noopener noreferrer">
+        <span class="lang-btn__name">English</span>
+        <span class="lang-btn__right">
+          <span class="lang-btn__currency">USD</span>
+          <span class="lang-btn__arrow">→</span>
+        </span>
+      </a>
+  
+      <a class="lang-btn" href="https://jp.ygselect.com/promotion/BIGBANG_2026.html" target="_blank" rel="noopener noreferrer">
+        <span class="lang-btn__name">日本語</span>
+        <span class="lang-btn__right">
+          <span class="lang-btn__currency">JPY</span>
+          <span class="lang-btn__arrow">→</span>
+        </span>
+      </a>
+  
+      <a class="lang-btn" href="https://cn.ygselect.com/promotion/BIGBANG_2026.html" target="_blank" rel="noopener noreferrer">
+        <span class="lang-btn__name">中文</span>
+        <span class="lang-btn__right">
+          <span class="lang-btn__currency">USD</span>
+          <span class="lang-btn__arrow">→</span>
+        </span>
+      </a>
+  
+    </div>
+    
+    <div class="logo_b"><img src="/web/EVENT/2608_bigbang/logo_b.png"></div>
+  </div>
+  
+  
+  

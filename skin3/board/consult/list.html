@@ -1,0 +1,90 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div module="Board_ListPackage_9">
+    <!--@css(/css/module/board/listPackage.css)-->
+    <div module="board_title_9">
+        <div class="path displaynone">
+            <span>현재 위치</span>
+            <ol>
+                <li><a href="/">홈</a></li>
+                <li><a href="/myshop/index.html">마이쇼핑</a></li>
+                <li title="현재 위치"><strong>{$board_name}</strong></li>
+            </ol>
+        </div>
+    </div>
+
+	<!--@import(/myshop/mypage_header.html)-->
+
+	<div id="inquiry" class="myshop">
+		<div class="page-body">
+			<div class="leftInfoForm">
+				<div class="tit">
+					<p>현재 처리중인<br>문의 내역이 없습니다.</p>
+				</div>
+				<ul> 
+					<li>자주하는 질문은 <span class="fc-red f-nbg">FAQ</span>에서 빠르게 확인하실 수 있습니다.</li>
+				</ul>
+				<div class="btns" module="board_ButtonList_9">
+					<a href="/board/consult/write.html{$param_write}" class="CSSbuttonKoBlack">문의하기</a>
+				</div>
+			</div>
+			<!-- 우측 -->
+			<div class="rightInfoList">
+
+				<div class="ec-base-table typeList gBorder">
+					<table border="0" summary="">
+					<caption>1:1 맞춤상담 목록</caption>
+					<colgroup module="board_listheader_9">
+						<col style="width:60px;" />
+						<col style="width:90px;" class="{$config.is_category|display}" />
+						<col style="width:auto;" />
+						<col style="width:90px;" />
+						<col style="width:70px;" />
+					</colgroup>
+					<thead module="board_listheader_9">
+						<tr>
+							<th scope="col">NO.</th>
+							<th scope="col" class="{$config.is_category|display}">문의유형</th>
+							<th scope="col">제목</th>
+							<th scope="col" class="{$config.use_date|display}">날짜</th>
+							<th scope="col">답변</th>
+						</tr>
+					</thead>
+					<tbody module="board_list_9" class="center">
+						<!--
+							$login_page_url = /member/login.html
+						 -->
+						<tr style="{$list_bg_color} {$list_char_color}">
+							<td>{$no}</td>
+							<td class="{$category_display|display}">{$category_name}</td>
+							<td class="subject left txtBreak"><a href="/board/consult/read.html{$param_read}" style="{$link_color}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}</td>
+							<td class="{$date_display|display}"><span class="txtNum">{$write_date|date:Y.m.d}</span></td>
+							<td><span class="txtNum reText">{$consult}</span></td>
+						</tr>
+						<tr style="{$list_bg_color} {$list_char_color}">
+							<td>{$no}</td>
+							<td class="{$category_display|display}">{$category_name}</td>
+							<td class="subject left txtBreak"><a href="/board/consult/read.html{$param_read}" style="{$link_color}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}</td>
+							<td class="{$date_display|display}"><span class="txtNum">{$write_date|date:Y.m.d}</span></td>
+							<td><span class="txtNum reText">{$consult}</span></td>
+						</tr>
+					</tbody>
+					</table>
+					<p class="message {$empty_display|display}" module="board_empty_9">문의내역이 없습니다.</p>
+				</div>
+				<div module="board_paging_9" class="ec-base-paginate">
+					<a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
+					<ol>
+						<li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+						<li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+					</ol>
+					<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
+				</div>
+
+			</div><!--// 우측 -->
+
+		</div>
+	</div>
+
+</div>
+
+

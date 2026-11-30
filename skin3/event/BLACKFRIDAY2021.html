@@ -1,0 +1,174 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+
+<style>
+    
+    pre.eventPre{margin-top:50px;font-family:klavikame,'Nanum Barun Gothic',Arial,Dotum,AppleGothic,Helvetica,sans-serif!important;font-size:16px;white-space:pre-line!important}
+.titleArea h2{font-family:klavikame,'Nanum Barun Gothic',Arial,Dotum,AppleGothic,Helvetica,sans-serif}
+    
+    
+    .difficulty{font-size: 14px;text-align: center;  display: block;  margin-top: 10px;}
+    .winnerGift{text-align:center;font-size:14px;color:#000;line-height:1.4;padding-top: 20px;width:500px; margin:0 auto; text-align:left;word-break: keep-all;}
+.quizQaText span.qaImportText{font-size: 32px; margin-top: 40px; text-align:center;display:block; width:100%}
+.eventPre em{font-style:normal!important;font-weight:700}
+.eventPre .boardTitBg{display:inline;background:#FF8600;color:#000;padding:2px 4px!important;font-size:20px;font-weight:700}
+.eventPre div.boardTitBar{display:inline-block;font-size:16px;font-weight:700;color:#000}
+.eventPre .titBar{background-color:#acc0df;width:3px;display:inline-block}
+.eventPre .fontGray{color:#9a9a9a}
+.eventPre .fontRed{color:red}
+.eventPre .fontBlue{color:#00f}
+.eventPre .pointCol{color:#FF8600}
+.eventTopImg{padding-top:50px;background:#DEDFDA;}
+.eventTopImg img{width:100%}
+.eventPre a{color: #277EE3;}
+
+.quizEventSubject,.titleArea{margin-bottom:50px!important}
+#quizAnswer,.quizQaText,.quizTitle,.remainMyCp{font-weight:700}
+#container{width:1200px!important}
+.quizEventSubject{color:#353535;width:100%;line-height: 1.2 !important;font-size:60px;font-style:italic;line-height:60px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.loginChk{display:none}
+.quizTitle{text-align:center;font-size:52px;color:#000;padding:0 0 60px}
+.quizWrap{position:relative;background:#DEDFDA;text-align:center;padding:100px 0 200px;}
+.quizQaText{position:relative;padding:0 0 30px;color:#000;font-size:0;text-align:left}
+.quizQaText b{display:inline-block;vertical-align:top;font-size:48px;width:80px}
+.quizQaText span{display:inline-block;vertical-align:middle;font-size:24px;width:calc(100% - 80px)}
+#quizAnswer,#quizQusetion{display:block;height:60px;line-height:60px}
+#quizQusetion{color:#000;width:100%;font-size:18px;box-sizing:border-box;background:0;border:0;border-bottom:5px solid #000;margin-bottom:20px}
+#quizAnswer{color:#000;background:#FF8600;appearance:none;border-radius:0;-webkit-transition:all .3s ease;transition:all .3s ease;width:150px;width:100%;border:1px solid #FF8600;font-size:20px}
+#quizAnswer:hover{color:#FF8600;background:#fff;border:1px solid #FF8600}
+#quizQusetion::placeholder{color:#000;font-size:18px}
+.quizContentWrap{position:relative;width:500px;margin:0 auto}
+.quizBlockBtn01,.quizBlockBtn02{width:100%;position:absolute;left:0;display:block}
+.quizBlockBtn01{bottom:100px;height:50px}
+.quizBlockBtn02{bottom:0;height:60px}
+.eventPreventBlock,.eventPreventBlock .event-prevent-icon-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.eventPreventBlock{width:80%;height:80%;z-index:9999;background:rgba(255,255,255,.9)}
+.eventPreventBlock .event-prevent-icon-wrap{font-size:40px;font-weight:700}
+.event-prevent-icon{text-align:center;background:#000;background:-webkit-linear-gradient(315deg,#000 0,#000 100%);background:-o-linear-gradient(315deg,#000 0,#000 100%);background:linear-gradient(135deg,#000 0,#000 100%);width:10rem;height:10rem;margin:1rem auto;-webkit-animation:scale-in-center .2s cubic-bezier(.25,.46,.45,.94) both;animation:scale-in-center .2s cubic-bezier(.25,.46,.45,.94) both;-webkit-animation-delay:.3s;animation-delay:.3s;border-radius:50%}
+.event-prevent-icon i{color:#f6d1e4;font-size:5rem;line-height:10rem}
+@keyframes scale-in-center{0%{transform:scale(0);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+</style>
+<div class="contant_inner">
+    <div class="xans-element- xans-board xans-board-title-8 xans-board-title xans-board-8 "><div class="path displaynone">
+        <span>현재 위치</span>
+        <ol>
+            <li><a href="/">홈</a></li>
+            <li title="현재 위치"><strong>STORY</strong></li>
+        </ol>
+        </div>
+        <div class="titleArea">
+            <h2>EVENT</h2>
+
+        </div>
+    </div>
+</div>
+<div class="loginChk">
+    <div module="Layout_stateLogoff" class="state_logoff">비로그인</div>
+    <div module="Layout_stateLogon" class="state_logon">로그인</div>
+</div>
+<div>
+
+
+<div class="quizEventSubject">2021 BLACK FRIDAY QUIZ NIGHT🏆</div>
+	<div class="eventTopImg"><img src="/web/EVENT/2021BLACKFRIDAY/mb_pc_1400x432.jpg" class="fr-fic fr-dib"></div>
+    <div class="quizWrap">
+        <div class="quizTitle">2021 YG SELECT BLACK FRIDAY QUIZ</div>
+        
+        <div class="quizContentWrap">
+            <div class="quizQaText"><b>Q.</b> <span>YG SELECT에서 진행중인 블랙프라이데이 행사 중 하나로 매일 새로운 상품을 균일가로 소개하는 딜 이름은?</span>
+                <span class="qaImportText">[ ○○○ ]</span><em class="difficulty">난이도 [하]</em></div>
+            <input id='quizQusetion' placeholder="정답을 입력해주세요." type="text" onkeyup="enterkey()">
+            <button id="quizAnswer" onclick="printName()">퀴즈 문제풀기</button>
+          
+            <div module="Layout_stateLogoff" class="state_logoff">
+				<a class="cbtn quizBlockBtn01" onclick="evt_logout_chk();" href="#none"></a>    
+                <a class="cbtn quizBlockBtn02" onclick="evt_logout_chk();" href="#none"></a>    
+            </div>
+        </div>
+         <div class="winnerGift">정답자 혜택: 전상품 대상 2,000원 할인 쿠폰 (최종 결제금액 기준 5천원 이상 결제시 사용 가능, 쿠폰 중복적용 불가)</div>
+    </div>
+    
+    
+
+    <pre class="eventPre">
+    <strong>이벤트 기간: 2021-11-18 ~ 2021-11-30</strong>
+    
+    <div class="boardTitBg">1.QUIZ EVENT</div>
+
+    <strong><span class="pointCol">QUIZ EVENT | 매일 오후 3시 퀴즈 맞추고 추가 할인 받기</span></strong>
+
+퀴즈 정답을 맞추면 추가 혜택이 팡팡! 매일 새로 업데이트되는 퀴즈를 확인 해보세요.
+매일 오후 3시 EVENT 페이지에서 퀴즈를 맞추면 할인 쿠폰이 자동 발급됩니다.
+TIP. 퀴즈 힌트는 매일 오후 3시 YG SELECT 인스타그램 스토리에 공개됩니다. (@ygselect)
+
+    <strong><span><a href="https://www.instagram.com/ygselect/" target="_blank">[ YG SELECT 인스타그램 바로가기 ▷ ]</a></span></strong>
+
+
+ <div class="boardTitBg">2.TIME DEAL</div>
+
+    <strong><span class="pointCol">TIME DEAL | 한정수량 쇼킹 균일가 이벤트</span></strong>
+
+매일 오후 3시 업데이트되는 하루 특가! 특별한 상품을 균일가로 소개하는 타임딜을 놓치지 마세요.
+ACC / STATIONERY / LIVING / TECH / TOY / FASHION / ENCORE
+<span class="fontGray">* TIME DEAL 상품은 추가 쿠폰 할인 적용 불가</span>
+
+    <strong><span><a href="/product/list.html?cate_no=763">[ 오늘의 TIME DEAL 바로가기 ▷ ]</a></span></strong>
+
+
+<div class="boardTitBg">3.COUPON EVENT</div>
+
+    <strong><span class="pointCol">MEMBER ONLY | 3만원 이상 구매 시 추가 30% 할인</span></strong>
+
+전 회원 대상으로 지급되는 추가 할인 쿠폰을 사용하여 더 큰 혜택을 누리세요.
+지금 쿠폰함에서 ‘BLACK FRIDAY 상품 추가 30% 할인 쿠폰＇을 확인 해보세요!
+<span class="fontGray">
+* BLACK FRIDAY 상품 3만원 이상 구매 시 적용 가능합니다.
+* ID당 1회 사용 가능하며, 최대 할인 금액은 10만원입니다.
+</span>
+    <strong><span><a href="/myshop/coupon/coupon.html">[ MY PAGE 쿠폰함 바로가기 ▷ ]</a></span></strong>    
+    <span class="fontGray">
+    <strong>[쿠폰 유의사항]</strong>
+* 본 쿠폰 이벤트는 YG SELECT 회원 대상 이벤트입니다.
+* 할인쿠폰은 회원 당 1회 사용 가능하며, 쿠폰 별 혜택 및 적용가능 상품이 상이하니 확인 후 사용 바랍니다.
+* 할인쿠폰은 기획전 기간 동안에만 사용 가능하며, 유효기간 이후 자동 소멸되니 기한 내 사용하시기 바랍니다.</span>
+
+<div class="boardTitBg">4.GIFT EVENT</div>
+
+    <strong><span class="pointCol">SPECIAL RANDOM GIFT | 3만원 이상 구매 시 랜덤 사은품 증정 (재고 소진시까지)</span></strong>
+
+BLACK FRIDAY 상품을 포함 3만원 이상 구매 시 랜덤 사은품을 드립니다.
+결제 페이지에서 원하는 아티스트의 랜덤 사은품을 선택해주세요!
+
+<span class="fontGray">
+    <strong>[사은품 유의사항]</strong>
+* 네이버페이 주문 시 사은품 증정이 불가합니다.
+* 결제기준으로 사은품이 적용됩니다. 가상계좌로 주문 하신 경우, 입금 전에 사은품이 소진 될 수 있습니다.
+* 각 아티스트별 사은품 재고는 한정수량이며, 재고 소진시 결제 페이지에 해당 옵션이 노출되지 않는 점 참고부탁드립니다.
+* 사은품 불량으로 인한 교환/반품은 불가한 점 양해바랍니다. 
+* 반품 시 사은품도 함께 반품해 주셔야 반품이 가능하며, 소비자 부주의로 인한 구성품 분실 시 반품이 불가합니다.
+</span>
+
+<span class="fontGray">
+    <strong>[BLACK FRIDAY 주의사항]</strong>
+* 할인 기간 주문량 증가로 배송이 지연될 수 있는 점 참고바랍니다.
+* 할인 기간 실시간 재고수량 변동으로 인해 품절 상품이 발생할 수 있습니다.
+* 본 이벤트의 내용이나 일정은 주최측 사정에 의해 변경될 수 있습니다. 
+</span>
+
+            <a class="showPc" href="/product/list.html?cate_no=754"><img src="/web/EVENT/button/shopnow_pc.jpg" class="fr-fic fr-dib" result="success" name="storynow_pc.jpg" size="1200px/105px" filesize="9,69 kB" error=""></a>
+           
+            </pre>
+    
+    <!--
+    <div module="Layout_stateLogon"><a href="/myshop/coupon/coupon.html" class="remainMyCp">보유 쿠폰 확인하기</a></div>
+	-->
+
+<!-- 쿠폰 다운로드 -->
+
+<!--@import(/coupon/coupon_productdetail.html)-->
+
+
+
+<!--@js(/js/quizEvent.js)-->

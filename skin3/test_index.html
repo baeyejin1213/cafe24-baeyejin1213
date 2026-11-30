@@ -1,0 +1,40 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+<!--@js(/js/remove_slide.js)-->
+<!--@css(/layout/basic/css/main.css)-->
+<!--@js(/js/main.js)-->
+<!--@js(/js/slide_set.js)-->
+
+<script type="text/javascript" src="/js/jquery-1.11.3.js" charset="utf-8"></script>
+<script>
+  var j1113 = jQuery.noConflict(true);
+</script>
+<style>body{opacity:0;}.main_ran_line_banner li {display: none;}</style>
+<div id="contentWrapper"> 
+	<div id="contentWrap">
+		<div id="designId" class="displaynone"></div>
+		<div id="main">		
+		
+			<div class="loader"></div>
+
+			<div module="Layout_stateLogoff" class="state_logoff">
+			<!-- 비로그인 -->
+				<!--@import(/artist_index_text.html)-->
+			</div>
+			
+			<div module="Layout_stateLogon" class="state_logon">
+			<!-- 로그인 -->
+				<!--@import(/artist_index_text.html)-->
+			</div>
+
+			<!-- Recommend Artist -->
+			<!--@import(/main_recmdArtist.html)-->
+			<!-- //Recommend Artist -->
+
+		</div><!-- #main -->
+
+	</div><!-- #contentWrap -->
+</div><!-- #contentWrapper-->
+
+<!--@import(/timeDeal.html)-->
+<!--@define(cmc_log)-->
+              

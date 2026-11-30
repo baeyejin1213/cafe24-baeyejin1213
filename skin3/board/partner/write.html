@@ -1,0 +1,175 @@
+<!--@layout(/layout/basic/layout.html)-->
+<script>
+var yg_newTitle = "제휴제안";
+var titleElement = document.querySelector("title");
+titleElement.textContent = yg_newTitle;
+</script>
+<div class="offer-board partner">
+	<div module="board_writePackage_1002">
+		<!--@css(/css/module/board/writePackage.css)-->
+		<div module="board_title_1002">
+			<div class="path">
+				<span>현재 위치</span>
+				<ol>
+					<li><a href="/">홈</a></li>
+					<li title="현재 위치"><strong>{$board_name}</strong></li>
+				</ol>
+			</div>
+
+			<div class="titleArea">
+				<h2>BUSINIESS PARTNER</h2>
+			</div>
+			<h3>{$board_title}</h3>
+			<p class="dsc">다양한 파트너 분들을 기다리고 있습니다.</p>
+		</div>
+
+		<div module="board_write_1002">
+			<!--
+				$login_page_url = /member/login.html
+				$deny_access_url = /index.html
+			-->
+			<div class="ec-base-table typeWrite">
+			
+				<div class="leftInfoForm">
+					<table border="0" summary="">
+						<caption>글쓰기 폼</caption>
+						<colgroup>
+							<col style="width:95px;" />
+							<col style="width:auto;" />
+						</colgroup>
+						<tbody>
+							<tr module="Layout_stateLogon">
+								<th scope="row" class="tb-name" style="">이름</th>
+								<td class="tb-name"><div class="tb-left" style=""><div class="name">{$name}</div></div></td>
+							</tr>
+							<tr class="{$config.is_login|display}">
+								<th scope="row">작성자</th>
+								<td>{$form.writer}</td>
+							</tr>
+							<tr class="{$config.use_write_email|display}">
+								<th scope="row">이메일</th>
+								<td>{$form.email}</td>
+							</tr>
+							<tr>
+								<th scope="row">제목</th>
+								<td>{$form.subject}</td>
+							</tr>
+							<tr class="{$config.is_use_point|display}">
+								<th scope="row">평점</th>
+								<td>{$form.point}</td>
+							</tr>
+							<!--
+							<tr class="ucc">
+								<th scope="row">UCC URL</th>
+								<td>{$form.ucc}</td>
+							</tr>-->
+						</tbody>
+
+						<tbody>
+							<tr class="{$config.use_password|display}">
+								<th scope="row">비밀번호</th>
+								<td>{$form.password} <span class="{$password_rule_help_display|display}">(영문 대소문자/숫자/특수문자 중 2가지 이상 조합, 10자~16자)</span></td>
+							</tr>
+							<tr class="{$config.use_secret|display}">
+								<th scope="row">비밀글설정</th>
+								<td>{$form.secure}</td>
+							</tr>
+							<tr class="captcha {$config.use_captcha_write|display}">
+								<th scope="row">보안문자</th>
+								<td>
+									{$captcha_image} {$captcha_refresh}
+									<p class="gBlank5">{$form.captcha} <span class="ec-base-help txtInfo">영문, 숫자 조합을 공백없이 입력하세요(대소문자구분)</span></p>
+								</td>
+							</tr>
+							<tr class="agree {$config.is_login|display}">
+								<th scope="row">개인정보 수집 및 <br />이용 동의</th>
+								<td>
+									{$form.privacy_agreement}<br />
+									개인정보 수집 및 이용에 동의하십니까? {$form.privacy_agreement_radio}
+								</td>
+							</tr>
+						</tbody>
+
+						<tbody>
+							<tr>
+								<th scope="row">내용</th>
+								<td class="clear">
+									<dl class="artist-select">
+										<dt>사업분야</dt>
+										<dd>{$form.board_category}</dd>								
+									</dl>
+									{$form.content}
+								</td>
+							</tr>
+						</tbody>
+
+
+						<tbody class="{$config.use_attach|display} custom-file">
+							<tr>
+								<th scope="row">첨부파일1</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일2</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일3</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일4</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일5</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="rightInfoList">
+					<div class="infonotice">
+						<div><strong>제휴제안 요청</strong></div>
+						<div>YG SELECT 제휴 제안 이메일 <span style="text-decoration: underline; color:#f72f29;">creator@ygmail.net</span> 로 요청 메일을 발송합니다.</div>
+						<div>제휴제안 요청 메일에는 제안서와 함께 <span style="color:#000000;">회사 or 브랜드소개서, 대표상품 소개서</span> 등을 첨부해 주시기 바랍니다.</div>
+						<div>제휴제안서에서 제안자의 영업 비밀이나 기밀사항에 해당하지 않는 <span style="color:#000000;">공개가 가능한 내용만 서술</span>하여 주시기 바랍니다.</div>
+						<div style="color:#000000; font-size:12px; margin-bottom:14px;"><br><b>제휴제안 접수</b></div>
+						<div>YG SELECT에서 제휴제안 내용을 접수하고, 제안서를 확인합니다.</div>
+						<div>접수에 대한 별도 안내메일은 발송되지 않습니다.</div>
+						<div>제안서 및 자료 추가 요청 시에는 이메일 회신드립니다.</div>
+						<div style="color:#000000; font-size:12px; margin-bottom:14px;"><br><b>제휴제안 검토</b></div>
+						<div>YG SELECT의 담당자가 접수된 제안 내용을 검토합니다.</div>
+						<div>요청 제안 내용은 1개월 이내에 처리하는 것을 기본으로 하고 있습니다.</div>
+						<div>제안 내용 및 관련 자료는 제휴 검토 목적으로만 이용됩니다.</div>
+						<div style="color:#000000; font-size:12px; margin-bottom:14px;"><br><b>제휴제안 종료</b></div>
+						<div>제휴제안 내용의 검토 결과를 이메일로 회신 드립니다.</div>
+						<div>제휴 진행이 결정되면, 담당자가 제휴를 위한 별도 절차를 안내합니다.</div>
+					</div>
+					
+					<div>
+						<p class="agree-check"><input id="goods-proposition" type="checkbox"><label for="goods-proposition">파트너사 제휴 제안 이용 동의</label><em class="checkbox"></em></p>
+					</div>
+
+					<div class="btn-foot">
+						<a href="javascript:;" onclick="{$action_write}" class="CSSbuttonKoBlack">제안하기</a>
+						<a href="javascript:;" class="goods-check"></a>
+					</div>
+				</div>
+			</div>
+
+			<!--
+			<div class="ec-base-button">
+				<span class="gLeft">
+					<span class="{$config.is_admin|display}"><a href="#none" class="btnNormal sizeS" onclick="{$action_comment_admin}">관리자 답변보기</a></span>
+					<a href="/board/partner/list.html{$param_list}&search_date=all" class="btnNormalFix sizeS">목록</a>
+				</span>
+				<span class="gRight">
+					
+					<a href="/board/partner/list.html{$param_list}&search_date=all" class="btnBasicFix sizeS">취소</a>
+				</span>
+			</div>-->
+		</div>
+	</div>
+</div>

@@ -1,0 +1,123 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div class="consult-board">
+	<div module="board_writePackage_9">
+		<!--@css(/css/module/board/writePackage_9.css)-->
+		<div module="board_title_9">
+			<div class="path displaynone">
+				<span>현재 위치</span>
+				<ol>
+					<li><a href="/">홈</a></li>
+					<li><a href="/myshop/index.html">마이쇼핑</a></li>
+					<li title="현재 위치"><strong>{$board_name}</strong></li>
+				</ol>
+			</div>
+
+			<div class="titleArea">
+				<h2>MY PAGE</h2>
+			</div>
+			<h3>{$board_title}</h3>
+			<p class="dsc">궁금하신 부분을 남겨주시면 최대한 빠르게 답변 드리겠습니다.</p>
+		</div>		
+
+		<div module="board_write_9">
+			<!--
+				$write_success_url = /board/consult/list.html
+				$login_page_url = /member/login.html
+			-->
+			<div class="ec-base-table typeWrite" id="bbsData">
+
+				<div class="leftInfoForm">
+					<table border="0" summary="">
+						<caption>1:1 맞춤상담 글쓰기 폼</caption>
+						<colgroup>
+							<col style="width:80px;" />
+							<col style="width:auto;" />
+						</colgroup>
+						<tbody>
+							<tr module="Layout_stateLogon">
+								<th scope="row" class="tb-name" style="">이름</th>
+								<td class="tb-name"><div class="tb-left" style="">{$name}</div></td>
+							</tr>
+							<tr>
+								<th scope="row" style="">분류</th>
+								<td>{$form.board_category}</td>
+							</tr>
+							<tr>
+								<th scope="row">이메일</th>
+								<td><span module="Layout_stateLogon">{$email}</span><span class="email-anser">답변여부를 메일로 받으시겠습니까? {$form.cons_re}</span></td>
+							</tr>
+							<tr>
+								<th scope="row">제목</th>
+								<td>
+									<div class="tb-left">
+										<label>제목을 입력해주세요</label>
+										{$form.subject}
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">내용</th>
+								<td class="content">
+									{$form.content}
+								</td>
+							</tr>
+							<tr class="captcha {$config.use_captcha_write|display}">
+								<th scope="row">보안문자</th>
+								<td>
+									{$captcha_image} {$captcha_refresh}
+									<p class="gBlank5">{$form.captcha} <span class="ec-base-help txtInfo">영문, 숫자 조합을 공백없이 입력하세요(대소문자구분)</span></p>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="rightInfoList">
+
+					<table border="0" summary="">
+						<colgroup>
+							<col style="width:80px;" />
+							<col style="width:auto;" />
+						</colgroup>
+						<tbody class="{$config.use_attach|display} custom-file">
+							<tr>
+								<th scope="row">첨부파일1</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일2</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일3</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일4</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+							<tr>
+								<th scope="row">첨부파일5</th>
+								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class="btn-foot">
+						<a href="/board/consult/list.html{$param_list}" class="CSSbuttonKoBlack first" style="">취소</a>
+						<a href="#none" onclick="{$action_write}" class="CSSbuttonKoBlack">등록</a>
+					</div>
+				</div>
+			</div>
+			<!--
+			<div class="ec-base-button">
+				<span class="gLeft">
+					<span class="{$config.is_admin|display}"><a href="#none" class="btnNormal sizeS" onclick="{$action_comment_admin}">관리자 답변보기</a></span>
+					<a href="/board/consult/list.html{$param_list}" class="btnNormalFix sizeS">목록</a>
+				</span>
+			</div>-->
+		</div>
+	</div>
+</div>
+
+<!--@js(/js/boardIframeCustom.js)-->

@@ -1,0 +1,105 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+<link rel="stylesheet" href="https://campaigns.weverseshop.io/resources/css/slick.css" type="text/css">
+<link rel="stylesheet" href="https://campaigns.weverseshop.io/resources/css/swiper.min.css" type="text/css">
+<script src="https://campaigns.weverseshop.io/resources/js/slick.min.js"></script>
+<script src="https://campaigns.weverseshop.io/resources/js/swiper.min.js"></script>
+<script>
+  var j1113 = jQuery.noConflict(true);
+</script>
+<style>
+    
+	[class*='paragraph_form_'] { width: 100%; line-height: 1.85; background-color: #fff; }
+	[class*='paragraph_form_'] > .inner { width: 90%; max-width: 750px; margin: 0 auto; box-sizing: border-box; }
+
+	.paragraph_form_emtext {  }
+	.paragraph_form_emtext .text { font-size: 16px; color: #ababab; margin-left: 5px; position: relative; padding-left: 20px; font-weight: bold; border-left: 1px solid #333; }
+
+	.paragraph_form_text { font-size: 13px; }
+	.paragraph_form_text ul,
+	.paragraph_form_text ol { list-style: revert; padding: revert; }
+	.paragraph_form_text b { font-weight: bold; }
+	.paragraph_form_text a { color: #009f77; text-decoration: underline; text-underline-position: under; }
+
+	.paragraph_form_img > .inner { width: 100%; }
+	.paragraph_form_img ul { display: grid; grid-gap: 10px; }
+	.paragraph_form_img ul > li .img { width: 100%; background-color: #d5d5d5; overflow: hidden; }
+	.paragraph_form_img ul > li img { width: 100%; cursor: pointer;  }
+	.paragraph_form_img.col_1 ul { grid-template-columns: repeat(1,1fr); }
+	.paragraph_form_img.col_2 ul { grid-template-columns: repeat(2,1fr); }
+	.paragraph_form_img.col_2 > .inner { width: 90%; }
+	.paragraph_form_img .caption { font-size: 11px; color: #666; text-align: left; font-style: italic; width: 90%; margin: 0 auto; margin-top: 10px; }
+
+		
+	.paragraph_form_img .imgSlider { width: 100%; height: 100%; }
+	.paragraph_form_img .imgSlider .item {  }
+	.paragraph_form_img .imgSlider .item .img img { width: 100%; cursor: pointer; }
+	.paragraph_form_img .imgSlider .item .dec { padding: 15px 10px; line-height: 1.35; }
+	.paragraph_form_img .imgSlider .item .dec .tit { font-size: 15px; font-weight: bold; }
+	.paragraph_form_img .imgSlider .item .dec .txt { font-size: 13px; margin-top: 10px; }
+	.paragraph_form_img .imgSlider .swiper-button-prev,
+	.paragraph_form_img .imgSlider .swiper-button-next { width: 44px; height: 44px; outline: none; cursor: pointer; border-radius: 100%; }
+	.paragraph_form_img .imgSlider .swiper-button-prev:after,
+	.paragraph_form_img .imgSlider .swiper-button-next:after { display: none; }
+	.paragraph_form_img .imgSlider .swiper-button-disabled { display: none; }
+	.paragraph_form_img .imgSlider .swiper-button-prev { background: rgba(0,0,0,0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='qef1x33sja' width='287.5%25' height='433.3%25' x='-93.8%25' y='-166.7%25' filterUnits='objectBoundingBox'%3E%3CfeOffset in='SourceAlpha' result='shadowOffsetOuter1'/%3E%3CfeGaussianBlur in='shadowOffsetOuter1' result='shadowBlurOuter1' stdDeviation='5'/%3E%3CfeColorMatrix in='shadowBlurOuter1' result='shadowMatrixOuter1' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3CfeOffset in='SourceAlpha' result='shadowOffsetOuter2'/%3E%3CfeGaussianBlur in='shadowOffsetOuter2' result='shadowBlurOuter2' stdDeviation='1'/%3E%3CfeColorMatrix in='shadowBlurOuter2' result='shadowMatrixOuter2' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0'/%3E%3CfeMerge%3E%3CfeMergeNode in='shadowMatrixOuter1'/%3E%3CfeMergeNode in='shadowMatrixOuter2'/%3E%3C/feMerge%3E%3C/filter%3E%3Cpath id='m1x25c8fnb' d='M17.207 11.207l-5 5c-.196.195-.451.293-.707.293-.256 0-.512-.098-.707-.293l-7-7c-.39-.39-.39-1.024 0-1.414.39-.39 1.023-.39 1.414 0l6.293 6.292 6.293-6.292c.39-.39 1.023-.39 1.414 0 .39.39.39 1.023 0 1.414l-2 2z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd' opacity='.9' transform='matrix(0 -1 -1 0 23.5 23.5)'%3E%3Cuse fill='%23000' filter='url(%23qef1x33sja)' xlink:href='%23m1x25c8fnb'/%3E%3Cuse fill='%23FFF' xlink:href='%23m1x25c8fnb'/%3E%3C/g%3E%3C/svg%3E%0A") center no-repeat; }
+	.paragraph_form_img .imgSlider .swiper-button-next { background: rgba(0,0,0,0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='cppa5kg0ya' width='287.5%25' height='433.3%25' x='-93.8%25' y='-166.7%25' filterUnits='objectBoundingBox'%3E%3CfeOffset in='SourceAlpha' result='shadowOffsetOuter1'/%3E%3CfeGaussianBlur in='shadowOffsetOuter1' result='shadowBlurOuter1' stdDeviation='5'/%3E%3CfeColorMatrix in='shadowBlurOuter1' result='shadowMatrixOuter1' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3CfeOffset in='SourceAlpha' result='shadowOffsetOuter2'/%3E%3CfeGaussianBlur in='shadowOffsetOuter2' result='shadowBlurOuter2' stdDeviation='1'/%3E%3CfeColorMatrix in='shadowBlurOuter2' result='shadowMatrixOuter2' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0'/%3E%3CfeMerge%3E%3CfeMergeNode in='shadowMatrixOuter1'/%3E%3CfeMergeNode in='shadowMatrixOuter2'/%3E%3C/feMerge%3E%3C/filter%3E%3Cpath id='eh75qnn3qb' d='M18.207 11.207l-5 5c-.196.195-.451.293-.707.293-.256 0-.512-.098-.707-.293l-7-7c-.39-.39-.39-1.024 0-1.414.39-.39 1.023-.39 1.414 0l6.293 6.292 6.293-6.292c.39-.39 1.023-.39 1.414 0 .39.39.39 1.023 0 1.414l-2 2z'/%3E%3C/defs%3E%3Cg fill='none' fill-rule='evenodd' opacity='.9' transform='matrix(0 1 1 0 .5 -.5)'%3E%3Cuse fill='%23000' filter='url(%23cppa5kg0ya)' xlink:href='%23eh75qnn3qb'/%3E%3Cuse fill='%23FFF' xlink:href='%23eh75qnn3qb'/%3E%3C/g%3E%3C/svg%3E%0A") center no-repeat; }
+
+	
+	#imgViewer { position: fixed; top: 0; left: 0; z-index: 900; width: 100%; height: 100%; background-color: #000; display: none; }
+	#imgViewer.show { display: block; }
+	#imgViewer > .inner { width: 100%; height: 100%; position: relative; }
+	#imgViewer > .inner:before { content: ''; width: 100%; height: 70px; position: absolute; top: 0; left: 0; z-index: 1; background: linear-gradient(180deg,hsla(0,0%,100%,0) 0,rgba(0,0,0,.6) 0%,rgba(0,0,0,.06) 90%); }
+	#imgViewer .close { position: absolute; top: 20px; left: 20px; z-index: 6; width: 28px; height: 28px; font-size: 0; display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath fill='%23ffffff' fill-rule='evenodd' d='M21.354 20.646c.195.196.195.512 0 .707-.098.098-.226.147-.354.147-.128 0-.256-.049-.354-.146L14 14.707l-6.646 6.646c-.098.098-.226.147-.354.147-.128 0-.256-.049-.354-.146-.195-.196-.195-.512 0-.707L13.293 14 6.647 7.354c-.196-.196-.196-.512 0-.708.195-.195.511-.195.707 0L14 13.293l6.646-6.646c.196-.196.512-.196.707 0 .196.195.196.511 0 .707L14.707 14l6.646 6.646z'/%3E%3C/svg%3E"); }
+	#imgViewer .count { position: absolute; top: 20px; left: 0; z-index: 5; text-align: center; font-size: 14px; line-height: 28px; color: #fff; width: 100%; letter-spacing: 2px; }
+
+	#imgViewSlider .item { text-align: center; position: relative; }
+	#imgViewSlider .item:after { content: ''; width: 100%; height: 70px; position: absolute; bottom: 0; left: 0; z-index: 1; background: linear-gradient(180deg,hsla(0,0%,100%,0) 0,rgba(0,0,0,.06) 25%,rgba(0,0,0,.6) 90%); }
+	#imgViewSlider .item .img { width: 100%; height: 100vh; background-size: contain; background-position: center; background-repeat: no-repeat; }
+	#imgViewSlider .item .caption {position: absolute;left: 0;bottom: 0;color: #fff;font-size: 12px;width: 100%;box-sizing: border-box;padding: 20px;padding-bottom: 40px;text-align: left;z-index: 2;}
+
+	</style>
+
+	<section class="paragraph_form_img">
+		<div class="inner">
+			<div class="imgSlider swiper-container swiper-container-pointer-events">
+				<div class="swiper-wrapper" id="swiper-wrapper-81614104fe7bd3e33">
+
+					<div class="item swiper-slide">
+						<div class="img"><img src="/file_data/ygnext/gallery/2022/02/09/2af8ae53b73472c2e0b55eefa26f8ae3.jpg" alt="" title=""></div>
+					</div>
+
+					<div class="item swiper-slide">
+						<div class="img"><img src="/file_data/ygnext/gallery/2022/02/14/b338f4ba95ce17073a7a4c71b06ffc7f.jpg" alt="" title=""></div>
+					</div>
+
+					<div class="item swiper-slide">
+						<div class="img"><img src="/file_data/ygnext/gallery/2022/02/07/ade4b70c6d9a70612fc2ac394741497e.jpg" alt="" title=""></div>
+					</div>
+
+					<div class="item swiper-slide">
+						<div class="img"><img src="/file_data/ygnext/gallery/2022/02/09/83c033116b7974e6308ac43ffeef5aa7.png" alt="" title=""></div>
+					</div>
+
+					<div class="item swiper-slide">
+						<div class="img"><img src="/file_data/ygnext/gallery/2022/01/24/012a68ee5088e35dbf880f0175e64091.jpg" alt="" title=""></div>
+					</div>
+
+					<div class="item swiper-slide">
+						<div class="img"><img src="/file_data/ygnext/gallery/2022/02/05/5b33f338b9e95d96ba450b2aba2f8a5a.jpg" alt="" title=""></div>
+					</div>
+
+				</div>
+				<div class="swiper-button-next"></div>
+				<div class="swiper-button-prev"></div>
+
+			</div>
+		</div>
+	</section> 
+
+	
+
+
+
+
+
+<!--@js(/js/swiperPopSlide.js)-->

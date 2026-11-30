@@ -1,0 +1,487 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+<!--@js(/js/new_remove_slide.js)-->
+<!--@css(/css/2023_main.css)-->
+<style>
+.b-modal.__b-popup1__{z-index: 9999999 !important;}
+.main_popup{    z-index: 99999999999999999999 !important; top: 50% !important;   transform: translateY(-50%);}
+</style>
+<div class="cboth main_section01">
+    <div class="swiper-container swiper-main-img">
+        <div class="swiper-wrapper">
+			<!--@import(/banner/main_banner_app.html)-->
+        </div>
+    </div>
+    <div class="util auto">
+        <div class="swiper-scrollbar"><div class="progress"></div></div>
+        <div class="pagingInfo">
+            <span class="swiper-fraction-current"></span>/<span class="swiper-fraction-total"></span>
+        </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+</div>
+
+
+<!-- 23.06.26 Script Start -->
+<!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원이이 되실 수 있습니다.  -->
+<script>var d_u_m_a_i_n = "main";</script>
+<!-- 23.06.26 Script End -->
+
+
+<div class="cboth main_section02">
+    <div class="whatsHot" module="product_listmain_3">
+        <div class="tit">
+            <p><span>WHAT'S HOT</span></p>  
+        </div>
+        <div class="whatsHotList">
+            <div class="whatsHotSwiper">
+                <!--
+$count = 6
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+                <ul class="swiper-wrapper">
+                    <li id="anchorBoxId_{$product_no}" class="swiper-slide">
+                        <dl>
+                            <dt class="thumbnail"><div class="whatLabelWrap"  style="border-top: 34px solid {$custom_option20}"><div class="whatLabel">{$custom_option19}</div></div><a href="{$link_product_detail}" name="anchorBoxName_{$product_no}"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" class="thumb" /></a></dt>
+                            <dd class="t1">{$custom_option3}</dd>
+                            <dd class="t2">{$custom_option4}</dd>
+                        </dl>
+
+                         <!-- 23.06.26 Script Start -->
+                        <!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원인이 되실 수 있습니다.  -->
+                        <adb d-p="{$product_price}" d-s-p="{$product_custom}" d-n-o="{$product_no}" d-n-m="{$product_name_tag}"></adb>
+                        <!-- 23.06.26 Script End -->
+
+
+                    </li>
+                    <li id="anchorBoxId_{$product_no}" class="swiper-slide">
+                        <dl>
+                            <dt class="thumbnail"><div class="whatLabelWrap"  style="border-top: 34px solid {$custom_option20}"><div class="whatLabel">{$custom_option19}</div></div><a href="{$link_product_detail}" name="anchorBoxName_{$product_no}"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" class="thumb" /></a></dt>
+                            <dd class="t1">{$custom_option3}</dd>
+                            <dd class="t2">{$custom_option4}</dd>
+                        </dl>
+
+                        <!-- 23.06.26 Script Start -->
+                        <!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원이이 되실 수 있습니다.  -->
+                        <adb d-p="{$product_price}" d-s-p="{$product_custom}" d-n-o="{$product_no}" d-n-m="{$product_name_tag}"></adb>
+                        <!-- 23.06.26 Script End -->
+
+
+                    </li>
+                </ul>
+                <div class="util auto">
+                    <div class="swiper-scrollbar"><div class="progress"></div></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cboth main_section03">
+    <div class="titWrap">
+        <img src="/web/2023/SVG/YG%20select%20shop%20only.svg" class="main_circle">
+        <div class="tit01">나만의 커스텀 제품 만들기</div>
+        <div class="tit02">완성된 커스텀 제품을 지금 바로 만나보세요. 바로 구매할 수도, 추가 커스텀을 할 수도 있어요!</div>
+    </div>
+    <div class="customCont">
+        <div class="customContTop">
+            <a href="">HOME</a>
+            <a href="">MY CUSTOM</a>
+            <a href="">ARCHIVE</a>
+        </div>
+        <div class="customContBottom">
+            <div class="customProduct" module="product_listmain_242">
+                <!--
+$count = 3
+-->  
+                <ul>
+                    <li id="anchorBoxId_{$product_no}">
+                        <a href="{$custom_option15}" name="anchorBoxName_{$product_no}">
+                            <div class="thumbnail">
+                                <div class="prdImg"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" /><span class="ico f-klre"><span class="tx">{$custom_option1}</span></span></div>
+                            </div>
+                            <div class="description">
+                                <div class="prdInfo-over">
+                                    <div class="prdInfo">
+                                        <div class="product-name">{$custom_option17}</div>
+                                        <div class="product-price price">{$disp_product_price}</div>
+                                        <div class="product-sale {$prd_price_sale|display}">{$prd_price_sale}</div>
+                                        <div class="product-opt">CUSTOM BY <span style="font-weight:400 !important;">{$custom_option16}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- 23.06.26 Script Start -->
+                        <!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원이이 되실 수 있습니다.  -->
+                        <adb d-p="{$product_price}" d-s-p="{$product_custom}" d-n-o="{$product_no}" d-n-m="{$product_name_tag}"></adb>
+                        <!-- 23.06.26 Script End -->
+
+
+                    </li>
+                    <li id="anchorBoxId_{$product_no}">
+                        <a href="{$custom_option15}" name="anchorBoxName_{$product_no}">
+                            <div class="thumbnail">
+                                <div class="prdImg"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" /><span class="ico f-klre"><span class="tx">{$custom_option1}</span></span></div>
+                            </div>
+                            <div class="description">
+                                <div class="prdInfo-over">
+                                    <div class="prdInfo">
+                                        <div class="product-name">{$custom_option17}</div>
+                                        <div class="product-price price">{$disp_product_price}</div>
+                                        <div class="product-sale {$prd_price_sale|display}">{$prd_price_sale}</div>
+                                        <div class="product-opt">CUSTOM BY <span style="font-weight:400 !important;">{$custom_option16}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- 23.06.26 Script Start -->
+                        <!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원이이 되실 수 있습니다.  -->
+                        <adb d-p="{$product_price}" d-s-p="{$product_custom}" d-n-o="{$product_no}" d-n-m="{$product_name_tag}"></adb>
+                        <!-- 23.06.26 Script End -->
+
+
+                    </li>
+                    <li><a href='https://bit.ly/3HKOxPD'><img src='/web/2023/PC/custom_bn01.jpg'></a></li>
+                </ul>
+            </div>
+
+            <div class="customProduct" module="product_listmain_243">
+                <!--
+$count = 3
+-->  
+                <ul>
+                    <li><a href='https://bit.ly/40DcEZn'><img src='/web/2023/PC/custom_bn02_2.jpg'></a></li>
+                    <li id="anchorBoxId_{$product_no}">
+                        <a href="{$custom_option15}" name="anchorBoxName_{$product_no}">
+                            <div class="thumbnail">
+                                <div class="prdImg"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" /><span class="ico f-klre"><span class="tx">{$custom_option1}</span></span></div>
+                            </div>
+                            <div class="description">
+                                <div class="prdInfo-over">
+                                    <div class="prdInfo">
+                                        <div class="product-name">{$custom_option17}</div>
+                                        <div class="product-price price">{$disp_product_price}</div>
+                                        <div class="product-sale {$prd_price_sale|display}">{$prd_price_sale}</div>
+                                        <div class="product-opt">CUSTOM BY <span style="font-weight:400 !important;">{$custom_option16}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- 23.06.26 Script Start -->
+                        <!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원이이 되실 수 있습니다.  -->
+                        <adb d-p="{$product_price}" d-s-p="{$product_custom}" d-n-o="{$product_no}" d-n-m="{$product_name_tag}"></adb>
+                        <!-- 23.06.26 Script End -->
+
+
+                    </li>
+                    <li id="anchorBoxId_{$product_no}">
+                        <a href="{$custom_option15}" name="anchorBoxName_{$product_no}">
+                            <div class="thumbnail">
+                                <div class="prdImg"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" /><span class="ico f-klre"><span class="tx">{$custom_option1}</span></span></div>
+                            </div>
+                            <div class="description">
+                                <div class="prdInfo-over">
+                                    <div class="prdInfo">
+                                        <div class="product-name">{$custom_option17}</div>
+                                        <div class="product-price price">{$disp_product_price}</div>
+                                        <div class="product-sale {$prd_price_sale|display}">{$prd_price_sale}</div>
+                                        <div class="product-opt">CUSTOM BY <span style="font-weight:400 !important;">{$custom_option16}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- 23.06.26 Script Start -->
+                        <!-- ※코드를 절대 수정 하시면 안됩니다. 오류 발생 원이이 되실 수 있습니다.  -->
+                        <adb d-p="{$product_price}" d-s-p="{$product_custom}" d-n-o="{$product_no}" d-n-m="{$product_name_tag}"></adb>
+                        <!-- 23.06.26 Script End -->
+
+
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!--미드 배너-->
+<div class="cboth main_section04">
+    <a href="/product/list.html?cate_no=1425" startTime="2026/11/06 11:00:00" endTime="2027/12/31 23:59:59"><img src="/web/EVENT/20261106_BM_DESERVE_MD/mid_pc_1200x340.jpg"></a>
+    <a href="/product/list.html?cate_no=1424" startTime="2026/09/28 11:00:00" endTime="2026/11/06 10:59:59"><img src="/web/EVENT/260928_TREASURE BIRTEU-DAY/mid_pc_1200x340.png"></a>
+    <a href="/product/list.html?cate_no=1407" startTime="2026/08/25 16:00:00" endTime="2026/09/28 10:59:59"><img src="/web/EVENT/260825_JISOO_CLICK/mid_pc_1200x340.jpg"></a>
+    <a href="/product/list.html?cate_no=1418" startTime="2026/08/24 11:00:00" endTime="2026/08/25 15:59:59"><img src="/web/EVENT/260824_BIGBANG_MD/mid_pc_1200x340.jpg"></a>
+    <a href="/product/list.html?cate_no=1410" startTime="2026/08/13 11:00:00" endTime="2026/08/24 10:59:59"><img src="/web/EVENT/260813_TREASURE_BRICKTOY/mid_pc_1200x340.jpg.png"></a>
+    <a href="/product/list.html?cate_no=1413" startTime="2026/08/08 09:00:00" endTime="2026/08/13 10:59:59"><img src="/web/EVENT/260808_BP_Heritage/mid_pc_1200x340.jpg"></a>
+    <a href="/product/list.html?cate_no=1410" startTime="2026/08/03 11:00:00" endTime="2026/08/08 08:59:59"><img src="/web/EVENT/260803_TREASURE_6th_photobook/mid_pc_1200x340.jpg"></a>
+    <a href="/product/list.html?cate_no=1408" startTime="2026/07/24 10:00:00" endTime="2026/08/03 10:59:59"><img src="/web/EVENT/260724_TREASURE_TRAVELCOLLECTION_MD/Banner/mid_pc_1200x340(2).png"></a>
+    <a href="/product/list.html?cate_no=1406" startTime="2026/06/29 10:00:00" endTime="2026/07/24 09:59:59"><img src="/web/EVENT/260629_BM_CHOOMTOUR/Banner/mid_pc_1200x340.jpg"></a>
+    <a href="/board/event/read.html?no=648787&board_no=12" startTime="2026/06/22 10:00:00" endTime="2026/06/29 09:59:59"><img src="/web/EVENT/260622_TREASURE_MD/BANNER/mid_pc_1200x340.jpg"></a> 
+    <a href="/board/event/read.html?no=648686&board_no=12" startTime="2026/06/17 11:00:00" endTime="2026/06/22 09:59:59"><img src="/web/EVENT/260617_BABYMONSTER_SUGARHONEYICETEA_MD/mid_pc_1200x340.jpg"></a> 
+    <a href="/board/event/read.html?no=648356&board_no=12" startTime="2026/06/02 10:00:00" endTime="2026/06/17 10:59:59"><img src="/web/EVENT/260602_TREASURE_NEWWAV_MD/mid_pc_1200x340.jpg"></a> 
+    <a href="/board/event/read.html?no=647966&board_no=12" startTime="2026/05/13 11:00:00" endTime="2026/06/02 09:59:59"><img src="/web/EVENT/260513_BM_MD/BANNER/mid_pc_1200x340.jpg"></a> 
+    <a href="/board/event/read.html?no=558234&board_no=12" startTime="2026/05/07 11:00:00" endTime="2026/05/13 10:59:59"><img src="/web/EVENT/260507_TREASURE_NEWWAV/mid_pc_1200x340.jpg"></a> 
+    <a href="/product/list.html?cate_no=1387" startTime="2026/04/07 11:00:00" endTime="2026/05/07 10:59:59"><img src="/web/EVENT/260407_BP_KOREA/Banner/mid_pc_1200x340.jpg"></a>  
+    <a href="/board/event/read.html?no=549577&board_no=12" startTime="2026/04/03 11:00:00" endTime="2026/04/07 10:59:59"><img src="/web/EVENT/260403_BP_EVENT/mid_pc_1200x340.jpg"></a>  
+    <a href="/board/event/read.html?no=549242&board_no=12" startTime="2026/03/30 11:00:00" endTime="2026/04/03 10:59:59"><img src="/web/EVENT/260330_BM_3rd/mid_pc_1200x340.jpg"></a>
+   
+</div>
+
+
+<div class="cboth main_section05">
+    <div class="titWrap">
+        <div class="tit01">EVENT</div>
+        <a href="/board/event/list.html?board_no=12&category_no=1">MORE <img src="/web/2023/SVG/arrow_Gray.svg" style="height:20px;"></a>
+    </div>
+    <div class="mainEventCont">
+
+    </div>
+</div>
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_372">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#TREASURE_DIGITAL_SINGLE_SHOCK</p>
+        <p class="stit">TREASURE [SHOCK] OFFICIAL MERCH</p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_370">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#YOU_DESERVE_BETTER</p>
+        <p class="stit">BABYMONSTER [DESERVE] OFFICIAL MERCH</p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_368">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#TREASURE_BIRTEU-DAY</p>
+        <p class="stit">TREASURE_BIRTEU-DAY</p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_367">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#BIGBANG_IS_BACK</p>
+        <p class="stit">BIGBANG 2026-2027 WORLD TOUR &lt; XX : COSMOS &gt;</p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_366">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#BLACKPINK_HERITAGE_COLLECTION</p>
+        <p class="stit">A Tribute to 10 Years</p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_365">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#TREASURE_6th_ANNIVERSARY</p>
+        <p class="stit"></p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_364">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#TREASURE_TRAVEL_COLLECTION</p>
+        <p class="stit"></p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+</div>
+<style>
+    .section07Cont {top:100px;}
+    .main_section07.fstSlide .fst{display:inline}
+    .main_section07.fstSlide .etc{display:none}
+    .main_section07.etcSlide .fst{display:none}
+    .main_section07.etcSlide .etc{display:inline}
+</style>
+<div class="cboth main_section07 fstSlide">
+    <div class="section07Cont">
+        <img src="/web/MAIN/BANNER/01_L_video.jpg" style="width:464px;" class="etc">
+        <img src="/web/MAIN/01_L_video_1.jpg"  style="width:464px;" class="fst">
+        <!--img src="/web/2023/PC/01_L.jpg" style="width:464px;"-->
+        <!-- 유튜브 컨텐츠 2개 이상일 경우 자동 슬라이드 -->
+        <div class="swiper-container swiper-yt"  id="video-swiper" >
+            <div class="swiper-wrapper">
+                <!-- 유튜브 컨텐츠 시작-->
+                 <div class="swiper-slide">
+                    <div class="embed-container">
+                        <div class="yt-player" data-id="naoGk-Zjc1s"></div>
+                    </div>
+                </div>
+                <!-- 유튜브 컨텐츠 시작>
+                 <div class="swiper-slide">
+                    <div class="embed-container">
+                        <div class="yt-player" data-id="2GJfWMYCWY0"></div>
+                    </div>
+                </div>
+                <유튜브 컨텐츠 끝--> 
+                <!-- 유튜브 컨텐츠 시작>
+                 <div class="swiper-slide">
+                    <div class="embed-container">
+                        <div class="yt-player" data-id="wlHwjkYpSr0"></div>
+                    </div>
+                </div>
+                <유튜브 컨텐츠 끝--> 
+                <!-- 유튜브 컨텐츠 시작>
+                 <div class="swiper-slide">
+                    <div class="embed-container">
+                        <div class="yt-player" data-id="ZyDWmpw17iQ"></div>
+                    </div>
+                </div>
+                <유튜브 컨텐츠 끝-->   
+
+            </div>
+        </div>
+        <div class="util auto">
+            <div class="swiper-scrollbar"><div class="progress"></div></div>
+            <div class="pagingInfo">
+                <span class="swiper-fraction-current"></span>/<span class="swiper-fraction-total"></span>
+            </div>
+        </div>
+        
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <img src="/web/MAIN/01_L_video_1.jpg"  style="width:464px;" class="fst">
+        <img src="/web/MAIN/BANNER/02_R_video.jpg" style="width:464px;" class="etc">
+        <!--img src="/web/2023/PC/02_R.jpg" style="width:464px;"-->
+    </div>
+</div>
+
+<div class="mainProduct more-product-list more-product-list1" module="product_listmain_8">
+    <!--
+$count = 20
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+-->
+    <div class="mainTit">
+        <p class="tit">#ALL_ABOUT_NEW</p>
+        <p class="stit">NEW의 모든것</p>
+    </div>
+    <div class="mainList">
+        <ul>
+            <!--@import(/product/prd_main_item3.html)-->
+        </ul>
+    </div>
+    <div class="more">
+        <a href="/product/list.html?cate_no=24" class="btn_moreGray"><span class="more-title">+</span></a>
+    </div>
+</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+
+
+
+<!--추가이벤트 공지-->
+<div class="main_popup mainPopWrap">
+    <div class="swiper-container main_pop">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" startTime="2026/04/06 10:00:00" endTime="2026/05/31 23:59:59"><a href="/board/event/read.html?no=549594&board_no=12"><img src="/web/EVENT/260430_quiz/pop-up_595x595.png"></a></div> 
+        </div>
+        <div class="swiper-pagination swiper-pagination_main_pop"></div>
+    </div>
+    <div class="main_popup_bottom">
+        <span><label><input type="checkbox" id="main_popup_close_check">오늘 하루 보지 않기</label></span>
+        <span class="bClose"><img src="/web/popup/close2.png"></span>
+    </div>
+</div>
+
+
+<!--설 연휴 배송일정 팝업-->
+<div class="main_popup mainPopWrap">
+    <div class="swiper-container main_pop">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" startTime="2024/02/01 10:00:00" endTime="2024/02/12 23:59:59"><a href="/board/notice/read.html?no=490970&board_no=1"><img src="/web/popup/YGSELECT__20240201.png"></a></div> 
+        </div>
+        <div class="swiper-pagination swiper-pagination_main_pop"></div>
+    </div>
+    <!--div class="main_popup_bottom">
+        <span><label><input type="checkbox" id="main_popup_close_check">오늘 하루 보지 않기</label></span>
+        <span class="bClose"><img src="/web/popup/close2.png"></span>
+    </div-->
+</div>
+
+  
+    
+<!--@js(/js/2023_main.js)-->

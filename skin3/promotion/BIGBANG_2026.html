@@ -1,0 +1,819 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<!-- 페이지 CSS (Cafe24 FTP 업로드 후 경로 확인) -->
+ <!--@css(/promotion/css/bb-pickup.css)-->
+
+
+
+<!-- ── BODY CONTENT (layout.html 본문 삽입 위치에 추가) ─────────── -->
+<div class="bb_mobile-container" id="bmPickupWrap">
+
+  <!-- ══ SECTION 1. HERO ══ -->
+  <div class="bb-pickup-hero">
+    <img src="/web/EVENT/2608_bigbang/hero_image.jpg" alt="BIGBANG" />
+  </div>
+
+  <!-- ══ TAB SENTINEL & PLACEHOLDER ══ -->
+  <div id="bmTabSentinel"></div>
+  <div class="bb-pickup-tab-placeholder" id="bmTabPlaceholder"></div>
+
+  <!-- ══ SECTION 2. STICKY TAB MENU ══ -->
+  <div class="bb-pickup-tab-outer" id="bmTabOuter">
+    <div class="bb-pickup-tab-inner">
+      <button class="bm-pickup-tab-btn is-active" data-target="BBMD">MD 라인업</button>
+      <button class="bm-pickup-tab-btn" data-target="BBSTOCK">재고 안내</button>
+      <button class="bm-pickup-tab-btn" data-target="BBPICKUP">픽업 안내</button>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 3. INFORMATION ══ -->
+  <div class="bb-pickup-section bb-pickup-info">
+    
+    <h2 class="bb-pickup-section-title">결제는 미리,<Br>현장에서는 QR 한 번</h2>
+	<p class="bb-pickup-section-eyebrow">온라인으로 먼저 결제해두면<br>
+부스에서 QR 제시만으로 수령이 끝나요.<Br>아래 안내에 따라<Br><span class="Suisse">BIGBANG 2026-2027 <Br>WORLD TOUR &lt; XX : COSMOS &gt;</span><Br>MD를 만나보세요!</p>
+
+  </div>
+
+
+
+
+  <!-- ══ SECTION 5. OFFICIAL MD LINE-UP ══ -->
+  <div class="bb-pickup-section bb-pickup-lineup" id="BBMD">
+    
+    <h2 class="bb-pickup-section-title Suisse_b">OFFICIAL<Br>MD LINE-UP</h2>
+
+
+    <!-- Swiper -->
+    <div class="swiper bb-pickup-swiper" id="bmMdSwiper">
+      <div class="swiper-wrapper">
+
+        <!-- ── SLIDE 1 (상품 01–04) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">BIGBANG OFFICIAL LIGHT STICK 20TH ANNIVERSARY EDITION</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/OFFICIAL-LIGHT-STICK.png" alt="BIGBANG OFFICIAL LIGHT STICK VER.5" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-01"></p>
+              <p class="bb-pickup-product-price">52,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">BIGBANG OFFICIAL LIGHT STICK KEYRING 20TH ANNIVERSARY EDITION</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/OFFICIAL-LIGHT-STICK-KEYRING.png" alt="BIGBANG OFFICIAL LIGHT STICK VER.5 KEYRING" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-02"></p>
+              <p class="bb-pickup-product-price">25,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG LIGHT STICK HAND STRAP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/LIGHT-STICK-HAND-STRAP.png" alt="[COSMOS] BIGBANG LIGHT STICK HAND STRAP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-03"></p>
+              <p class="bb-pickup-product-price">22,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG LIGHT STICK CROSS STRAP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/LIGHT-STICK-CROSS-STRAP.png" alt="[COSMOS] BIGBANG LIGHT STICK CROSS STRAP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-04"></p>
+              <p class="bb-pickup-product-price">20,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 2 (상품 05–08) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG LIGHT STICK PIN BADGE</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/LIGHT-STICK-PIN-BADGE.png" alt="[COSMOS] BIGBANG LIGHT STICK PIN BADGE" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-05"></p>
+              <p class="bb-pickup-product-price">12,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG LIGHT STICK CLICKER KEYRING</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/LIGHT-STICK-CLICKER-KEYRING.png" alt="[COSMOS] BIGBANG LIGHT STICK CLICKER KEYRING" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-06"></p>
+              <p class="bb-pickup-product-price">22,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG STICKER PACK</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/STICKER-PACK.png" alt="[COSMOS] BIGBANG STICKER PACK" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-07"></p>
+              <p class="bb-pickup-product-price">8,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG KEYCAP KEYRING_1KEY</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/KEYCAP-KEYRING_1KEY.png" alt="[COSMOS] BIGBANG KEYCAP KEYRING_1KEY" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-08"></p>
+              <p class="bb-pickup-product-price">12,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 3 (상품 09–12) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG KEYCAP KEYRING_3KEYS</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/KEYCAP-KEYRING_3KEYS.png" alt="[COSMOS] BIGBANG KEYCAP KEYRING_3KEYS" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-09"></p>
+              <p class="bb-pickup-product-price">18,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG PLUSH KEYRING</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/PLUSH-KEYRING.png" alt="[COSMOS] BIGBANG PLUSH KEYRING" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-10"></p>
+              <p class="bb-pickup-product-price">28,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG MINI JACKET KEYRING</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/MINI-JACKET-KEYRING.png" alt="[COSMOS] BIGBANG MINI JACKET KEYRING" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-11"></p>
+              <p class="bb-pickup-product-price">32,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG RHINESTONE KEYRING</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/RHINESTONE-KEYRING.png" alt="[COSMOS] BIGBANG RHINESTONE KEYRING" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-12"></p>
+              <p class="bb-pickup-product-price">52,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 4 (상품 13–16) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG PHONE WRISTLET</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/PHONE-WRISTLET.png" alt="[COSMOS] BIGBANG PHONE WRISTLET" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-13"></p>
+              <p class="bb-pickup-product-price">22,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG FLIGHT SET</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/FLIGHT-SET.png" alt="[COSMOS] BIGBANG FLIGHT SET" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-14"></p>
+              <p class="bb-pickup-product-price">29,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TABLE CLOCK</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TABLE-CLOCK.png" alt="[COSMOS] BIGBANG TABLE CLOCK" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-15"></p>
+              <p class="bb-pickup-product-price">48,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG BIG TOWEL</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/BIG-TOWEL.png" alt="[COSMOS] BIGBANG BIG TOWEL" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-16"></p>
+              <p class="bb-pickup-product-price">48,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 5 (상품 17–20) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG OUTDOOR SLIPPERS</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/OUTDOOR-SLIPPERS.png" alt="[COSMOS] BIGBANG OUTDOOR SLIPPERS" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-17"></p>
+              <p class="bb-pickup-product-price">38,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG METAL CARABINER</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/METAL-CARABINER.png" alt="[COSMOS] BIGBANG METAL CARABINER" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-18"></p>
+              <p class="bb-pickup-product-price">20,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG NAIL STRIPS</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/NAIL-STRIPS.png" alt="[COSMOS] BIGBANG NAIL STRIPS" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-19"></p>
+              <p class="bb-pickup-product-price">16,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG BRACELET</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/BRACELET.png" alt="[COSMOS] BIGBANG BRACELET" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-20"></p>
+              <p class="bb-pickup-product-price">32,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 6 (상품 21–24) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG NECKLACE</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/NECKLACE.png" alt="[COSMOS] BIGBANG NECKLACE" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-21"></p>
+              <p class="bb-pickup-product-price">36,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG HAIR CLIP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/HAIR-CLIP.png" alt="[COSMOS] BIGBANG HAIR CLIP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-22"></p>
+              <p class="bb-pickup-product-price">36,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG CHARM BROOCH</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/CHARM-BROOCH.png" alt="[COSMOS] BIGBANG CHARM BROOCH" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-23"></p>
+              <p class="bb-pickup-product-price">32,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG SHOULDER BAG</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/SHOULDER-BAG.png" alt="[COSMOS] BIGBANG SHOULDER BAG" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-24"></p>
+              <p class="bb-pickup-product-price">52,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 7 (상품 25–28) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TRAVEL FOLDING BAG</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TRAVEL-FOLDING-BAG.png" alt="[COSMOS] BIGBANG TRAVEL FOLDING BAG" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-25"></p>
+              <p class="bb-pickup-product-price">58,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOTE BAG</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOTE-BAG.png" alt="[COSMOS] BIGBANG TOTE BAG" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-26"></p>
+              <p class="bb-pickup-product-price">88,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TWILLY SCARF</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TWILLY-SCARF.png" alt="[COSMOS] BIGBANG TWILLY SCARF" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-27"></p>
+              <p class="bb-pickup-product-price">32,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG BANDANA</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/BANDANA.png" alt="[COSMOS] BIGBANG BANDANA" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-28"></p>
+              <p class="bb-pickup-product-price">32,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 8 (상품 29–32) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG APPLIQUE BALLCAP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/APPLIQUE-BALLCAP.png" alt="[COSMOS] BIGBANG APPLIQUE BALLCAP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-29"></p>
+              <p class="bb-pickup-product-price">54,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG LOGO BALLCAP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/LOGO-BALLCAP.png" alt="[COSMOS] BIGBANG LOGO BALLCAP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-30"></p>
+              <p class="bb-pickup-product-price">52,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TWO-TONE BALLCAP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TWO-TONE-BALLCAP.png" alt="[COSMOS] BIGBANG TWO-TONE BALLCAP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-31"></p>
+              <p class="bb-pickup-product-price">52,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG SLEEVELESS TOP</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/SLEEVELESS-TOP.png" alt="[COSMOS] BIGBANG SLEEVELESS TOP" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-32"></p>
+              <p class="bb-pickup-product-price">49,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 9 (상품 33–36) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG T-SHIRT</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/T-SHIRT.png" alt="[COSMOS] BIGBANG T-SHIRT" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-33"></p>
+              <p class="bb-pickup-product-price">54,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG HOODIE</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/HOODIE.png" alt="[COSMOS] BIGBANG HOODIE" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-34"></p>
+              <p class="bb-pickup-product-price">159,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG WINDBREAKER</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/WINDBREAKER.png" alt="[COSMOS] BIGBANG WINDBREAKER" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-35"></p>
+              <p class="bb-pickup-product-price">165,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG UNIFORM</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/UNIFORM.png" alt="[COSMOS] BIGBANG UNIFORM" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-36"></p>
+              <p class="bb-pickup-product-price">119,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 10 (상품 37–40) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG JACKET</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/JACKET.png" alt="[COSMOS] BIGBANG JACKET" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-37"></p>
+              <p class="bb-pickup-product-price">220,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG IN-EAR EARPHONES</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/IN-EAR-EARPHONES.png" alt="[COSMOS] BIGBANG IN-EAR EARPHONES" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-38"></p>
+              <p class="bb-pickup-product-price">68,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG MAGNETIC GRIP BT SPEAKER</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/MAGNETIC-GRIP-BT-SPEAKER.png" alt="[COSMOS] BIGBANG MAGNETIC GRIP BT SPEAKER" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-39"></p>
+              <p class="bb-pickup-product-price">88,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOUR SLOGAN TOWEL</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOUR-SLOGAN-TOWEL.png" alt="[COSMOS] BIGBANG TOUR SLOGAN TOWEL" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-40"></p>
+              <p class="bb-pickup-product-price">18,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 11 (상품 41–44) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOUR BANDANA</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOUR-BANDANA.png" alt="[COSMOS] BIGBANG TOUR BANDANA" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-41"></p>
+              <p class="bb-pickup-product-price">35,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOUR T-SHIRT</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOUR-T-SHIRT.png" alt="[COSMOS] BIGBANG TOUR T-SHIRT" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-42"></p>
+              <p class="bb-pickup-product-price">58,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOUR HOODIE</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOUR-HOODIE.png" alt="[COSMOS] BIGBANG TOUR HOODIE" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-43"></p>
+              <p class="bb-pickup-product-price">169,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOUR REUSABLE BAG_M</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOUR-REUSABLE-BAG_M.png" alt="[COSMOS] BIGBANG TOUR REUSABLE BAG_M" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-44"></p>
+              <p class="bb-pickup-product-price">8,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLIDE 12 (상품 45–48) ── -->
+        <div class="swiper-slide">
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG TOUR REUSABLE BAG_L</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/TOUR-REUSABLE-BAG_L.png" alt="[COSMOS] BIGBANG TOUR REUSABLE BAG_L" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-45"></p>
+              <p class="bb-pickup-product-price">10,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG T-SHIRT_GOYANG EDITION</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/T-SHIRT_GOYANG_EDITION.png" alt="[COSMOS] BIGBANG T-SHIRT_GOYANG EDITION" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-46"></p>
+              <p class="bb-pickup-product-price">58,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG ZIP-UP HOODIE_GOYANG EDITION</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/ZIP-UP-HOODIE_GOYANG-EDITION.png" alt="[COSMOS] BIGBANG ZIP-UP HOODIE_GOYANG EDITION" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-47"></p>
+              <p class="bb-pickup-product-price">169,000 KRW</p>
+            </div>
+          </div>
+          <div class="bb-pickup-product">
+		     <p class="bb-pickup-product-name">[COSMOS] BIGBANG ECO BAG_GOYANG EDITION</p>
+            <div class="bb-pickup-product-thumb">
+              <img src="/web/EVENT/2608_bigbang/ECO-BAG_GOYANG_EDITION.png" alt="[COSMOS] BIGBANG ECO BAG_GOYANG EDITION" loading="lazy" />
+            </div>
+            <div class="bb-pickup-product-info">
+			  <p class="bb-pickup-product-sub product-sub-48"></p>
+              <p class="bb-pickup-product-price">28,000 KRW</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /swiper-wrapper -->
+    </div><!-- /swiper -->
+
+    <!-- 커스텀 페이지네이션 -->
+    <div class="bb-pickup-pagination" id="bmMdPagination"></div>
+
+	<div class="bb_logo"><img src="/web/EVENT/2608_bigbang/logo_b.png" alt="BIGBANG 로고" loading="lazy" /></div>
+
+	<div class="special">
+		<div>
+		<h3>SPECIAL GIFT</h3>
+		<p class="sub">MD 결제 금액 5만 원당,<br> 
+<b>빅뱅 공개 포토카드 2장 증정</b><Br>
+</p></div>
+		<div class="photocard"><img src="/web/EVENT/2608_bigbang/photocard1.png" alt="빅뱅" loading="lazy" /></div>
+		<ul class="info-box">
+		  <li>단체 1장 + 개인 포토카드 3종 중 랜덤 1장</li>
+		  <li>응원봉 및 응원봉 키링 구매 금액은 제외</li>
+		</ul>
+	</div>
+
+  </div><!-- /bb-pickup-lineup -->
+ 
+<!-- pay -->
+<div class="displaynone">
+	<div class="pay"><img src="/web/EVENT/2608_bigbang/pay.png" alt="BIGBANG" /></div>
+</div>
+
+<!--재고 -->
+ <div class="bb-pickup-section bb-stock-guide" id="BBSTOCK">
+	 <div><h2 class="bb-pickup-section-title">STOCK STATUS</h2>
+	 <p class="bb-pickup-section-eyebrow">온라인 재고가 품절이라면?<Br>
+현장에 남아있는 재고를 확인해보세요!</p></div>
+<div class="stock">
+	<p>- 상품별 재고 현황 예시 -</p>
+<div class="stock_img"><img src="/web/EVENT/2608_bigbang/detail_stock_1.png" alt="빅뱅" loading="lazy" /></div>
+</div>
+
+<div class="stock">
+	<p>- 전체 MD 재고 현황 예시 -</p>
+<div class="stock_img"><img src="/web/EVENT/2608_bigbang/stock.png" alt="빅뱅" loading="lazy" /></div>
+</div>
+
+<div class="btn_stock">
+	<a href="https://select.ygplus.com/concert_inventory.php?lang=ko" target="_blank">재고 확인하기</a>
+	<p>재고 현황은 운영 상황에 따라 주기적으로 갱신되며<Br>실제 재고와 차이가 있을 수 있습니다.</p>
+</div>
+
+</div>
+
+
+
+  <!-- ══ SECTION 4. PICK-UP QR GUIDE ══ -->
+  <div class="bb-pickup-section bb-pickup-guide" id="BBPICKUP">
+   
+    <h2 class="bb-pickup-section-title">PICK-UP QR GUIDE</h2>
+	 <p class="bb-pickup-section-eyebrow">구매하신 MD는 현장 픽업 부스에 방문하여 <Br>
+아래의 방법으로 즉시 수령 가능합니다.</p>
+    <div class="step_wrap">
+	<!-- STEP 01 -->
+    
+	<div class="bb-pickup-step">
+      <span class="bb-pickup-step-num">01</span>
+      <div class="bb-pickup-step-body">
+        <p class="bb-pickup-step-title">픽업 상품 결제</p>
+        <p class="bb-pickup-step-desc">
+          YG SELECT에 로그인 후, 원하는 MD 상품을 선택하여 결제해주세요.
+        </p>
+        
+      </div>
+    </div>
+<div class="line3"><img src="/web/EVENT/2608_bigbang/line.png" alt="BIGBANG" /></div>
+    <!-- STEP 02 -->
+    <div class="bb-pickup-step">
+      <span class="bb-pickup-step-num">02</span>
+      <div class="bb-pickup-step-body">
+        <p class="bb-pickup-step-title">마이페이지로 이동</p>
+        <p class="bb-pickup-step-desc">
+          상단 햄버거 메뉴(&nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="16" height="13" viewBox="0 0 16 13" fill="none">
+  <rect width="16" height="1.52381" fill="white"/>
+  <rect y="5.52344" width="16" height="1.52381" fill="white"/>
+  <rect y="11.0469" width="16" height="1.52381" fill="white"/>
+</svg>&nbsp;)의 내 이름 클릭 또는 
+하단 바의 사람 모양 아이콘(&nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="15" height="16" viewBox="0 0 15 16" fill="none">
+  <line x1="1" y1="15.8262" x2="1" y2="9.29382" stroke="white" stroke-width="2"/>
+  <line x1="13.4922" y1="15.8262" x2="13.4922" y2="9.29382" stroke="white" stroke-width="2"/>
+  <line x1="0.00390616" y1="10.2548" x2="14.4933" y2="10.2548" stroke="white" stroke-width="2"/>
+  <rect x="4.04894" y="4.26062" width="4.52539" height="4.52539" transform="rotate(-45 4.04894 4.26062)" stroke="white" stroke-width="1.5"/>
+</svg>&nbsp;)을 클릭하여 
+마이페이지로 이동해주세요.
+        </p>
+        <div class="bb-pickup-img-placeholder bb-pickup-img-placeholder--sm">
+          <img src="/web/EVENT/2608_bigbang/step01.png" alt="주문/결제 예시 화면" />
+        </div>
+      </div>
+    </div>
+<div class="line3"><img src="/web/EVENT/2608_bigbang/line.png" alt="BIGBANG" /></div>
+    <!-- STEP 03 -->
+    <div class="bb-pickup-step">
+      <span class="bb-pickup-step-num">03</span>
+      <div class="bb-pickup-step-body">
+        <p class="bb-pickup-step-title">QR 코드 준비</p>
+        <p class="bb-pickup-step-desc">
+          마이페이지 → 구매내역 상세 하단에서 QR 코드 버튼을 터치해주세요.
+        </p>
+        <div class="bb-pickup-img-placeholder bb-pickup-img-placeholder--sm">
+          <img src="/web/EVENT/2608_bigbang/step02.png" alt="주문상세화면 예시" />
+        </div>
+      </div>
+    </div>
+<div class="line3"><img src="/web/EVENT/2608_bigbang/line.png" alt="BIGBANG" /></div>
+    <!-- STEP 04 -->
+    <div class="bb-pickup-step">
+      <span class="bb-pickup-step-num">04</span>
+      <div class="bb-pickup-step-body">
+        <p class="bb-pickup-step-title">부스 방문 및 QR 제시</p>
+        <p class="bb-pickup-step-desc">
+         당일 현장 픽업 부스를 방문하여 스태프에게 QR코드를 제시하면 상품을 받을 수 있어요.
+        </p>
+        <div class="bb-pickup-img-placeholder bb-pickup-img-placeholder--sm">
+          <img src="/web/EVENT/2608_bigbang/step03.png" alt="주문상세화면 예시" />
+        </div>
+      </div>
+    </div>
+	</div>
+
+	<div class="pickup_time">
+		<h3>MD 구매 및 픽업 시간 안내</h3>
+		<div class="pickup_lr">
+			<div class="pickup_l_w">
+				<div class="pickup_l">
+					<h4>8/21</h4>
+					<p>FRI</p>
+				</div>
+			</div>
+			<div class="pickup_r">
+				<div class="sub_wrap">
+					<p class="sub1">구매</p>
+					<p class="sub2">8/20 (목) 10:00 ~ 8/21(금) 19:30</p>
+				</div>
+				<div class="line3"></div>
+				<div class="sub_wrap">
+					<p class="sub1">픽업</p>
+					<p class="sub2">10:00 ~ 19:30</p>
+				</div>
+			</div>
+		</div>
+		
+		<div class="pickup_lr">
+			<div class="pickup_l_w">
+				<div class="pickup_l">
+					<h4>8/22</h4>
+					<p>SAT</p>
+				</div>
+			</div>
+			<div class="pickup_r">
+				<div class="sub_wrap">
+					<p class="sub1">구매</p>
+					<p class="sub2">10:00 ~ 19:30</p>
+				</div>
+				<div class="line3"></div>
+				<div class="sub_wrap">
+					<p class="sub1">픽업</p>
+					<p class="sub2">10:00 ~ 19:30</p>
+				</div>
+			</div>
+		</div>
+		
+		<div class="pickup_lr">
+			<div class="pickup_l_w">
+				<div class="pickup_l">
+					<h4>8/23</h4>
+					<p>SUN</p>
+				</div>
+			</div>
+			<div class="pickup_r">
+				<div class="sub_wrap">
+					<p class="sub1">구매</p>
+					<p class="sub2">10:00 ~ 19:00</p>
+				</div>
+				<div class="line3"></div>
+				<div class="sub_wrap">
+					<p class="sub1">픽업</p>
+					<p class="sub2">10:00 ~ 19:00</p>
+				</div>
+			</div>
+		</div>
+		<div class="pick_noti">당일 미수령 주문은 자동 환불 처리됩니다.</div>
+	</div>
+
+<div class="pickup_time">
+<div>
+	<h3>픽업 부스 위치 안내</h3>
+	<p class="sub">온라인 결제가 완료되셨다면, <br>남측 광장에 위치한 YG SELECT PICK UP 부스에서<Br>
+QR 코드를 제시하고 상품을 수령해주세요.</p></div>
+<div> <img src="/web/EVENT/2608_bigbang/map.png" alt="맵" /></div>
+
+</div>
+
+
+  </div>
+
+  
+
+  <!-- ══ SECTION 6. NOTICE ══ -->
+  <div class="bb-pickup-notice" id="bmNoticeSection">
+    <p class="bb-pickup-notice-title">현장 픽업 유의사항</p>
+    <ul class="bb-pickup-notice-list">
+      <li>QR 코드는 본인 외 <strong>양도 불가</strong>합니다.</li>
+<li>공연장 입장 후에는 MD 수령 등을 목적으로 <strong>퇴장이 불가</strong>하오니 입장 전에 수령해 주세요.</li>
+<li>안전한 수령을 위해 현장 부스 도달 전까지는 <strong>QR 코드를 타인에게 노출하지 않도록 유의</strong>해 주시기 바랍니다.</li>
+<li>상품 수령 후 교환 및 반품은 현장에서만 즉시 처리 가능하며, 귀가 후에는 제한될 수 있습니다.</li>
+<li>구매 특전은 재고 소진 시 조기 종료되며, <strong>1회 주문 기준으로 제공</strong>됩니다.</li>
+<li>상품은 당일 판매분에 대해 한정된 수량만 준비되므로 조기에 품절될 수 있습니다.</li>
+<li>당일 미수령 주문은 <strong>자동 환불 처리</strong>됩니다. 수령 기간을 반드시 확인해 주세요.</li>
+<li>품목에 따라 인당 최대 구매 수량이 제한될 수 있습니다.</li>
+<li>환경부 정책에 따라 비닐봉투는 유상으로 판매됩니다. 필요시 결제 금액에 포함해 함께 주문해 주세요.</li>
+<li>구매하신 상품에 대한 별도의 보관 장소는 운영되지 않습니다.</li>
+<li>일부 해외 카드는 해외 결제사 상황에 따라 주문 승인이 불가할 수 있습니다.</li>
+
+    </ul>
+  </div>
+
+  <!-- ══ FIXED BOTTOM CTA ══ -->
+  <a href="/product/list.html?cate_no=1417" class="bb-pickup-fixed-cta" aria-label="MD 라인업으로 이동">
+    지금 구매하러 가기 →
+  </a>
+
+</div><!-- /bb_mobile-container -->
+
+
+
+
+
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- 페이지 스크립트 (상대경로) -->
+<!--@js(/promotion/js/bm-pickup.js)-->

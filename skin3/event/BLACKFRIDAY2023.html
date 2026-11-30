@@ -1,0 +1,291 @@
+<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+ center {
+    font-family: 'Pretendard',Arial,Dotum,AppleGothic,Helvetica,sans-serif !important;
+}
+    .eventPre span.fontGray{font-family: 'Pretendard',Arial,Dotum,AppleGothic,Helvetica,sans-serif !important;}
+    body .ec-base-product .prdList .description .name a{width:100%; text-align:center;}
+    body .ec-base-product .prdList .description{text-align:center !important;}
+    body .blackWrap .ec-base-product .prdList .description .spec {
+        float: none;
+        display: inline-block;
+    }
+    .ec-base-product .prdList .description .name a span {
+    display: block;
+    width: 100%;
+    max-height: 37px;
+    font-size: 14px;
+    line-height: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+    
+    .qaImportText,.quizTitle,.quizWrap,pre.eventPre{text-align:center}
+    .blackWrap{max-width:800px;margin:0 auto;background:#010101}
+    #ftWrap{background-color:#fff}
+    .contTopImg,pre.eventPre{background-color:#010101}
+    body .listWrap{font-size:0}
+    body .prdListArea.type_list{background-color:#010101;}
+    body .prdListArea.type_list .list{display:inline-block;width:50%;opacity: 1;}
+    body .prdListArea.type_list .listInfoWrap{display:block}
+    body .prdListArea.type_list .listInfoWrap .listInfo{padding:15px}
+    body .prdListArea.type_list .imgWrap{display:block;width:100%;height:auto}
+    body .prdListArea.type_list .listName span{margin-bottom:10px;color:#fff}
+    pre.eventPre{padding:30px 80px;font-size:16px;line-height:1.8;white-space:pre-line!important;color:#fff}
+    .eventPre em,.eventPre p{font-style:normal!important;color:#fffff}
+    .contTopImg{padding-top:20px}
+    .eventPre em{font-weight:700}
+    .eventPre .boardTitBg{background:#7EABFF;color:#fff;padding:2px 10px!important;font-size:20px;font-weight:700;margin-bottom:20px;display:inline-block}
+    .eventPre div.boardTitBar{display:inline-block;font-size:16px;font-weight:700;color:#fffff}
+    .eventPre .titBar{background-color:#fff;width:3px;display:inline-block}
+    .eventPre .fontGray{color:#9a9a9a}
+    .eventPre .fontRed{color:#7EABFF;display:block}
+    .eventPre .fontBlue{color:#00f}
+    .eventPre .pointCol,.eventPre a{color:#7EABFF}
+    .eventPre a{font-weight:700}
+    .eventTopImg img{width:100%}
+    .eventList{margin:10px 0 0;background-color:#010101;}
+    .eventList .infoWrap{display:block;padding:40px;text-align:center;font-size:28px;font-weight:700}
+    .eventPre .fontGray strong{color:#fff}
+    .titleArea{min-height:12px;color:#fffff}
+    .infoWrap em{color:#fff;}
+    .infoWrap {background-color:#010101;}
+    #quizAnswer,.quizQaText,.quizTitle,.remainMyCp{font-weight:700}
+    .loginChk{display:none}
+    .qaImportText{color:#fffff;font-size:7vw;margin:20px 0;display:block;width:100%}
+    .quizTitle{font-size:18px;line-height:1.6;padding:0 0 20px;color:#FFFFFF}
+    .quizWrap{position:relative;background:#010101;;color:#fffff;padding:30px 40px 100px}
+    .quizQaText{padding:0 0 20px;color:#fff;font-size:0;text-align:left}
+    .quizQaText b{display:inline-block;vertical-align:top;font-size:32px;width:17%}
+    .quizQaText span{display:inline-block;vertical-align:middle;font-size:18px;width:83%}
+    #quizAnswer,#quizQusetion{display:block;width:100%;font-size:18px}
+    #quizQusetion{height:60px;line-height:60px;color:#000;box-sizing:border-box;background:0;border:0;border-bottom:5px solid #000;margin-bottom:20px}
+    #quizAnswer{color:#000;background:#FF8600;appearance:none;border-radius:0;-webkit-transition:all .3s ease;transition:all .3s ease;height:50px;border:1px solid #FF8600;line-height:50px}
+    #quizAnswer:hover{color:#FF8600;background:#fff;border:1px solid #FF8600}
+    #quizQusetion::placeholder{color:#000;font-size:16px}
+    .difficulty,.winnerGift{font-size:14px;color:#000;text-align:center}
+    .quizContentWrap{position:relative;width:100%;margin:0 auto}
+    .quizBlockBtn01,.quizBlockBtn02{width:100%;position:absolute;left:0;display:block}
+    .quizBlockBtn01{bottom:43%;height:10%}
+    .quizBlockBtn02{bottom:30%;height:10%}
+    .difficulty{display:block;margin-top:10px}
+    .winnerGift{line-height:1.4;padding-top:40px;word-break:keep-all;min-height:116px;max-height:116px;box-sizing:border-box}
+    .eventPreventBlock,.eventPreventBlock .event-prevent-icon-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+    .eventPreventBlock{width:90%;height:93%;z-index:99;background:rgba(255,255,255,.9)}
+    .eventPreventBlock .event-prevent-icon-wrap{font-size:24px;font-weight:700}
+    .event-prevent-icon{text-align:center;background:#000;background:-webkit-linear-gradient(315deg,#000 0,#000 100%);background:-o-linear-gradient(315deg,#000 0,#000 100%);background:linear-gradient(135deg,#000 0,#000 100%);width:10rem;height:10rem;margin:1rem auto;-webkit-animation:scale-in-center .2s cubic-bezier(.25,.46,.45,.94) both;animation:scale-in-center .2s cubic-bezier(.25,.46,.45,.94) both;-webkit-animation-delay:.3s;animation-delay:.3s;border-radius:50%}
+    .event-prevent-icon i{color:#f6d1e4;font-size:5rem;line-height:10rem}
+    @keyframes scale-in-center{0%{transform:scale(0);opacity:0}
+        100%{transform:scale(1);opacity:1}
+    }
+    .remainMyCp{display:block;width:calc(100% - 40px);height:60px;line-height:60px;-webkit-transition:all .3s ease;transition:all .3s ease;background:#000;color:#fff;margin:50px auto;text-align:center;font-size:18px;border:1px solid #000}
+    .remainMyCp:hover{background:#fff;color:#000}
+    .showMb img{width:100%}
+    .product_perCent{background-color:#7EABFF;color:#fff;text-align:center;font-size:28px;font-weight:700;padding:20px 0}
+    .event_product{margin:0;padding-top:30px;background-color:#010101;}
+    .product_shopNow{color:#03bdff;text-align:center;font-size:18px;padding:10px}
+    body .ec-base-product .prdList .description .name a span{color:#fff!important;font-weight:700}
+    body .ec-base-product .prdList .description .spec{float:left;overflow:hidden}
+    body .ec-base-product .prdList .description .spec li[rel="판매가"]{float:right;}
+    body .ec-base-product .prdList .description .spec li[rel="할인판매가"]{float:right;margin-right:10px}
+    body .ec-base-product .prdList .description .spec li[rel="할인판매가"] span{color:#fff!important}
+    body .ec-base-product .prdList .description .spec li[rel="할인판매가"] span span{color:#7EABFF!important;font-weight:700}
+    .ec-base-product .prdList .description .name{margin-bottom:10px}
+    body .ec-base-product .prdList .description .spec li[rel="판매가"] span{    color: #fff !important;}
+    .ec-base-product .prdList{text-align:center}
+    .prdListArea.type_list {
+        padding: 0 40px 30px;
+        position: relative;
+    }
+     .blackWrap > div > div{padding:0 40px; box-sizing:border-box;}
+</style>
+<div class="contant_inner">
+    <div class="xans-element- xans-board xans-board-title-8 xans-board-title xans-board-8 "><div class="path displaynone">
+        <span>현재 위치</span>
+        <ol>
+            <li><a href="/">홈</a></li>
+            <li title="현재 위치"><strong>EVENT</strong></li>
+        </ol>
+        </div>
+        <div class="titleArea">
+            <h2>EVENT</h2>
+
+        </div>
+    </div>
+</div>
+<div class="loginChk">
+    <div module="Layout_stateLogoff" class="state_logoff">비로그인</div>
+    <div module="Layout_stateLogon" class="state_logon">로그인</div>
+</div>
+<div class="blackWrap">
+
+
+
+    <div style="background-color:#010101;color:#ffffff;">
+
+        <div>
+            <div class="eventTopImg"><img src="/web/EVENT/2023_BLACKFRIDAY/PAGE/MAIN_1.jpg" class="fr-fic fr-dib"></div>
+
+            <div class="eventList">
+                <span class="infoWrap">
+                    <em class="title ellipTxt">2023 YG SELECT BLACK FRIDAY</em>
+                    <br>
+                    <em class="title ellipTxt" style="color: rgb(255, 0, 0);">UP TO 80% OFF</em>
+                    <br>
+                    <br>
+                    <em class="title ellipTxt" style="color: rgb(255, 0, 0); font-size:14px;">*회원전용</em>
+                    <br>
+                    <em class="title ellipTxt" style="color: rgb(255, 0, 0); font-size:14px;">*MEMBERS ONLY</em>
+                </span>
+            </div>
+
+            <div class="quizTitle">
+                역대급 할인율로 돌아온 2023 YG SELECT BLACK FRIDAY!<br>올해도 YG SELECT에서 준비한 다양한 쇼핑 헤택과 함께하는 블랙프라이데이 할인전을 놓치지마세요😊
+                <br>
+                <br><span style="color: rgb(255, 0, 0);">※ 회원 전용 할인전 | 로그인 후 회원한정 할인가격을 확인해 보세요!
+                <br>※ 할인 기간 실시간 재고수량 변동으로 인해 품절상품이 발생할 수 있는 점 양해 부탁드립니다.</span></div>
+        </div>
+        
+        <pre class="eventPre">
+<center><strong>💌 행사 기간<br>2023.11.28(화) 오전 11시 ~ 2023.12.11(월)</strong></center>
+<center>
+    <div class="boardTitBg">🔔 BENEFIT 1.</div>
+    <strong><span class="pointCol">YG 아티스트 음반 및 MD 최대 80% 할인</span></strong>
+- YG SELECT 회원분들께 제공하는 특별한 연말 혜택! 매력적인 할인율과 함께 신나는 쇼핑을 즐겨보세요.
+
+<div class="boardTitBg">🔔 BENEFIT 2.</div>
+    <strong><span class="pointCol">(1) 5만원 이상 구매시 추가 5,000원 할인<br>(2) 10만원 이상 구매시 추가 10,000원 할인</span></strong>
+- 전 회원 대상 블랙프라이데이 할인상품 5만원/10만원 이상 구매시 사용 가능한 할인쿠폰을 지급해드립니다.
+- 신규가입시에도 쿠폰이 발급되니 지금 바로 가입 후 마이페이지 > 쿠폰함을 확인해보세요.
+
+<div class="boardTitBg">🔔 BENEFIT 3.</div>
+<strong><span class="pointCol">모든 구매고객분들께 선착순 랜덤 사은품 지급</span></strong>
+- 랜덤 사은품 세트는 각 아티스트별 공식 스티커 혹은 엽서, 포토카드 등 다양한 사은품으로 구성되어 있습니다.
+- 사은품은 주문당 1개씩 지급됩니다.
+- 사은품 지급 대상에게는 상품 결제페이지에서 사은품이 자동으로 노출됩니다. 
+<span style="color: rgb(255, 0, 0);">※ 상품 결제시 사은품을 꼭 선택해주세요. (사은품 미선택시 미지급)</span>
+
+</div>
+</center>
+        </pre>   
+
+    <div class="product_perCent">80% OFF</div>   
+    <div class="event_product">
+
+        <!--@css(/css/module/product/listnormal.css)-->
+
+        <div module="product_listnormal" class="ec-base-product prdListArea type_list">
+            <!--
+$count = 4
+$cate_no = 1091
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+$basket_result = /product/add_basket.html
+$basket_option = /product/basket_option.html
+-->
+            <ul class="prdList grid3">
+                <!--@import(/product/prd_item.html)-->
+            </ul>
+            <div class="more product-more">
+                <a href="javascript:;" class="btn_moreGray"><span class="more-title">+</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product_perCent">60% OFF</div>   
+    <div class="event_product">
+
+        <!--상품분류-->
+
+        <!--@css(/css/module/product/listnormal.css)-->
+
+        <div module="product_listnormal" class="ec-base-product prdListArea type_list">
+            <!--
+$count = 4
+$cate_no = 1089
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+$basket_result = /product/add_basket.html
+$basket_option = /product/basket_option.html
+-->
+            <ul class="prdList grid3">
+                <!--@import(/product/prd_item.html)-->
+            </ul>
+            <div class="more product-more">
+                <a href="javascript:;" class="btn_moreGray"><span class="more-title">+</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="product_perCent">40% OFF</div>   
+    <div class="event_product">
+
+        <!--상품분류-->
+
+        <!--@css(/css/module/product/listnormal.css)-->
+
+        <div module="product_listnormal" class="ec-base-product prdListArea type_list">
+            <!--
+$count = 4
+$cate_no = 1087
+※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+$basket_result = /product/add_basket.html
+$basket_option = /product/basket_option.html
+-->
+            <ul class="prdList grid3">
+                <!--@import(/product/prd_item.html)-->
+            </ul>
+            <div class="more product-more">
+                <a href="javascript:;" class="btn_moreGray"><span class="more-title">+</span></a>
+            </div>
+        </div>
+    </div>
+
+<pre class="eventPre">
+<span class="fontGray">
+ <strong>[사은품 유의사항]</strong>
+* 사은품은 한정 수량으로 결제완료기준 선착순 증정되며 별도의 공지 없이 조기 소진될 수 있습니다.
+* 사은품은 랜덤 증정으로, 미세한 스크래치나 구김이 있을 수 있으며 이로인한 사은품 교환은 불가합니다. 
+* 반품시 사은품도 함께 반품해 주셔야 반품이 가능하며, 소비자 부주의로 인한 사은품 및 구성품 분실시 반품이 불가합니다.
+* 상품 결제시 사은품을 꼭 선택해주세요. (사은품 미선택시 미지급)
+ </span>
+
+<span class="fontGray">  
+<strong>[할인쿠폰 유의사항]</strong>
+* 본 쿠폰 이벤트는 YG SELECT 회원 대상 이벤트입니다.
+* 본 쿠폰은 이벤트 기간 중 회원당 1회 사용 가능합니다.
+<span style="color: rgb(255, 0, 0);">* 본 할인쿠폰은 CATEGORY > BLACK FRIDAY 카테고리 상품 대상으로 사용 가능합니다.</span> 
+* 할인쿠폰은 유효기간 이후 자동소멸 되니 기한 내 사용하시기 바랍니다.
+</span>
+
+<span class="fontGray">  
+<strong>[기획전 유의사항]</strong>
+* 할인 기간 주문량 증가로 배송이 지연될 수 있는 점 참고바랍니다.
+<span style="color: rgb(255, 0, 0);">* 할인 기간 실시간 재고수량 변동으로 인해 품절 상품이 발생할 수 있습니다.</span> 
+* 본 이벤트의 내용이나 일정은 주최측 사정에 의해 변경될 수 있습니다.
+ </span>
+  
+<a class="showMb" href="/product/list.html?cate_no=1084"><img src="/web/EVENT/button/shopnow_mobile.jpg" class="fr-fic fr-dib" result="success" name="storynow_mobile.jpg" size="800px/118px" filesize="10,14 kB" error=""></a>       
+
+</pre>
+</div>     
+
+
+
+
+
+
+
+
+<!-- 쿠폰 다운로드 -->
+
+<!--@import(/coupon/coupon_productdetail.html)-->
+

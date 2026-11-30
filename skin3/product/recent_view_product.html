@@ -1,0 +1,19 @@
+<!--@layout(/layout/basic/layout.html)-->
+<script>
+var yg_newTitle = "최근 본 상품";
+var titleElement = document.querySelector("title");
+titleElement.textContent = yg_newTitle;
+</script>
+<div class="path">
+    <span>현재 위치</span>
+    <ol>
+        <li><a href="/">홈</a></li>
+        <li title="현재 위치"><strong>최근 본 상품</strong></li>
+    </ol>
+</div>
+
+<div class="titleArea">
+    <h2>최근 본 상품</h2>
+</div>
+
+<!--@import(/product/recent_view_item.html)-->

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIGBANG 2026 WORLD TOUR · OPENING SOON</title>
+<script>
+  (function () {
+    var target = new Date("2026-08-20T10:00:00+09:00");
+
+    var redirectUrl = "https://ygselect.com/promotion/BIGBANG_2026_gate.html";
+    var diff = target.getTime() - new Date().getTime();
+
+    if (diff <= 0) {
+      location.replace(redirectUrl);
+    } else {
+      setTimeout(function () {
+        location.replace(redirectUrl);
+      }, diff);
+    }
+  })();
+  </script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+  }
+
+  /* 이미지를 화면 세로(높이) 기준에 맞추고, 잘리지 않게 중앙 정렬 */
+  .opening-wrap {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+  }
+
+  .opening-wrap img {
+    display: block;
+    max-height: 100vh;   /* 세로를 화면 높이에 맞춤 → PC에서 잘리지 않음 */
+    max-width: 100%;     /* 가로가 화면보다 넓어지지 않도록 (좁은 화면 대응) */
+    width: auto;
+    height: auto;        /* 원본 비율 유지 */
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+  <div class="opening-wrap">
+    <img src="/web/EVENT/2608_bb_opening/260804_01_opening.jpg"
+         alt="BIGBANG 2026-2027 WORLD TOUR XX : COSMOS 현장 픽업 오픈 예정 안내">
+  </div>
+</body>
+</html>

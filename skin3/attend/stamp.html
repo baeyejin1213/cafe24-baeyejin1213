@@ -1,0 +1,143 @@
+<!--@layout(/layout/basic/layout.html)-->
+<div class="path displaynone">
+    <span>현재 위치</span>
+    <ol>
+        <li><a href="/">홈</a></li>
+        <li title="현재 위치"><strong>출석 체크</strong></li>
+    </ol>
+</div>
+
+<!--@import(/myshop/mypage_header.html)-->
+
+<div id="myAttendance" class="myshop">
+	<div class="page-body">
+		<!-- 좌측 -->
+		<div class="leftInfoForm" module="attend_calendarhead">
+
+			<div class="tit">
+				<p class="f-nbg"><span module="Layout_stateLogon">{$name}</span>님<br><span class="fc-red">{$month}월 총 <em>0</em>회</span><br>출석하였습니다.</p>
+			</div>
+			<ul>
+				<li><span style="font-size: 14px;"><strong><span style="background-color: rgb(201, 224, 240);">&nbsp;🙂YG SELECT 출석체크 이벤트🙂&nbsp;</b></strong></span>
+                    <br>30일 연속 출석체크시 3,000원 할인쿠폰 지급!
+                    <br><br>STEP 1✔️ PC / MOBILE로 YG SELECT 접속 후 로그인 하기
+                    <br>STEP 2✔️ MY PAGE - 출석체크 페이지에 접속하여 출석 CHECK (보안문자 입력 필요)
+                    <br>STEP 3✔️ 연속 30일 출석체크 완료시 자동으로 할인쿠폰 발급!
+                <br><br><font color="#aaaaaa">※유의사항
+                    <br>- 발급된 할인쿠폰은 쿠폰함에서 확인 가능합니다.
+                    <br>- 할인쿠폰 유효기간은 발급일 기준 7일이며, 기간 경과시 자동 소멸됩니다.</font></li>
+				<li></li>
+			</ul>
+		</div>
+
+		<!-- 우측 -->
+		<div class="rightInfoList">
+
+			<div module="Attend_calendarPackage">
+				<!--@css(/css/module/attend/calendarPackage.css)-->
+				<div module="attend_calendarhead">
+					<!--
+						$login_page = /member/login.html
+					-->
+					<div class="date">
+						<a href="{$prev_month}"><img src="//img.echosting.cafe24.com/skin/base/calendar/btn_date_prev.gif" alt="이전 달" /></a>
+						<span class="day">{$year}.<span>{$month}</span></span>
+						<a href="{$next_month}"><img src="//img.echosting.cafe24.com/skin/base/calendar/btn_date_next.gif" alt="다음 달" /></a>
+					</div>
+				</div>
+
+				<table module="attend_calendar" border="0" summary="">
+					<!--
+						$login_page = /member/login.html
+					-->
+					<caption>출석체크 달력</caption>
+					<colgroup>
+						<col style="width:15%;" />
+						<col style="width:14%;" />
+						<col style="width:14%;" />
+						<col style="width:14%;" />
+						<col style="width:14%;" />
+						<col style="width:14%;" />
+						<col style="width:15%;" />
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="col" class="sun">SUN</th>
+							<th scope="col">MON</th>
+							<th scope="col">TUE</th>
+							<th scope="col">WED</th>
+							<th scope="col">THU</th>
+							<th scope="col">FRI</th>
+							<th scope="col" class="sat">SAT</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><p>{$sun}</p></td>
+							<td><p>{$mon}</p></td>
+							<td><p>{$the}</p></td>
+							<td><p>{$wed}</p></td>
+							<td><p>{$thu}</p></td>
+							<td><p>{$fri}</p></td>
+							<td><p>{$sat}</p></td>
+						</tr>
+						<tr>
+							<td><p>{$sun}</p></td>
+							<td><p>{$mon}</p></td>
+							<td><p>{$the}</p></td>
+							<td><p>{$wed}</p></td>
+							<td><p>{$thu}</p></td>
+							<td><p>{$fri}</p></td>
+							<td><p>{$sat}</p></td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="attendInfo">
+					<ul>
+						<li>
+							<span class="ico ico_check"></span>
+							<span class="txt f-klre" style="">CHECK</span>
+						</li>
+					</ul>
+				</div>
+				<div class="ec-base-box center gBlank20" module="attend_message">
+					<p>{$attend_message}</p>
+				</div>
+
+				<div module="attend_button">
+					<!--
+						$login_page = /member/login.html
+					-->
+					<div class="ec-base-button">
+						<span class="gRight">
+							<a href="#none" class="btnStemp" onclick="{$action_attend}">출석체크</a>
+						</span>
+					</div>
+
+					<div class="{$attendSecurityLayer}" style="display:none; left:300px; top:700px; text-align:left;">
+						<h3>스팸방지 보안문자 입력</h3>
+						<div class="content">
+							<fieldset>
+								<legend>보안문자 입력</legend>
+								<p class="form">
+									<img src="{$secure_img}" alt="보안문자" />
+									{$form.secure_text}
+								</p>
+								<p class="ec-base-help txt11">보안문자를 공백없이 입력해주세요.(대소문자구분)</p>
+							</fieldset>
+						</div>
+						<div class="btnArea">
+							<a href="#none" class="btnSubmitFix sizeS" onclick="{$action_capcha_do}">확인</a>
+							<a href="#none" class="btnNormalFix sizeS" onclick="{$action_capcha_undo}">취소</a>
+						</div>
+						<div class="close"><a href="#none" onclick="$('.attendSecurityLayer').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a></div>
+					</div>
+				</div>
+			</div>
+
+
+		</div><!--// 우측 -->
+
+	</div>
+</div>

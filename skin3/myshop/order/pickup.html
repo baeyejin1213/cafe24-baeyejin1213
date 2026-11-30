@@ -1,0 +1,343 @@
+<!--@css(/css/qrbanner.css)-->
+<style>
+  .qrcode-content { margin:10px; text-align:center !important; }
+  /* QR 규격상 필요한 여백(quiet zone) 확보 */
+  #qrcode { display:inline-block; padding:12px; background:#fff; border-radius:8px; }
+  #qrcode img, #qrcode canvas { display:block; margin:0 auto; max-width:100%; height:auto !important; }
+  .qr-status { margin-top:12px; font-size:13px; line-height:1.5; color:#555; }
+  #qr-error { color:#c9252d; }
+  #qr-retry-btn { display:block; margin:10px auto 0; padding:8px 20px; border:1px solid #333; background:#fff; color:#333; border-radius:4px; font-size:13px; cursor:pointer; }
+  .qr-spinner { display:inline-block; width:14px; height:14px; margin-right:6px; vertical-align:-2px; border:2px solid #e0e0e0; border-top-color:#333; border-radius:50%; animation:qrSpin 0.8s linear infinite; }
+  @keyframes qrSpin { to { transform:rotate(360deg); } }
+  .lng_en_content,.lng_jp_content,.lng_cn_content, .lng_cn_t_content { display:none; }
+  .pickuo_wrap {padding-right:6px;}
+  .pickuo_wrap.bnnr_bx {
+      width: 100% !important;
+      border: 1px solid #ccc; /* 회색 테두리 */
+      box-sizing: border-box; /* padding과 border를 포함한 전체 크기 */
+  }
+
+  #qr-button {
+      width: 100% !important;
+      box-sizing: border-box;
+      max-width: none !important;
+      display: block !important;
+      box-sizing: border-box;
+  }
+  </style>
+
+  <!-- <div class="ec-base-button gBottom">
+    <span class="gRight">
+      <a href="#" id="qr-button" class="btnSubmitFix sizeM">현장픽업 안내사항 확인</a>
+    </span>
+  </div> -->
+  <!-- 현장픽업 관련 qr암호화 -->
+  <script src="https://select.ygplus.com/js/phone_crypto.js?d=2"></script>
+  <!-- 현장픽업 관련 qr암호화 end -->
+    <!-- Modal structure -->
+    <div class="modal-overlay pick-up-list" style="display:none;">
+      <div class="modal">
+          <!--  번역 버튼 -->
+         <div class="langSel">
+              <div class="langBox">
+                  <p class="defalutLang lng_ko lng"><span class="ico"></span><span class="txt">KOR</span></p>
+                  <p class="lng_en lng" style="display: none;"><span class="ico"></span><span class="txt">ENG</span></p>
+                  <p class="lng_jp lng" style="display: none;"><span class="ico"></span><span class="txt">JPN</span></p>
+                  <p class="lng_cn lng" style="display: none;"><span class="ico"></span><span class="txt">CHI(S)</span></p>
+                  <p class="lng_cn_t lng" style="display: none;"><span class="ico"></span><span class="txt">CHI(T)</span></p>
+              </div>
+          </div>
+          <div class="modal_title">
+              <h2>PICK-UP QR</h2>
+              <h3 class="order-number"></h3> <!-- 주문번호 -->
+              <!-- <input type="hidden" id="qr_order_id" value="{$order.order_id}"> -->
+          </div>
+  
+        <!-- QR code -->
+        <div class="lng_ko_content lng_content"><h4 class="qr_h4">현장 픽업 부스에서 아래 QR을 제시해주세요.</h4></div>
+        <div class="lng_en_content lng_content"><h4 class="qr_h4">Present the QR below at the on-site pickup booth.</h4></div>
+        <div class="lng_jp_content lng_content"><h4 class="qr_h4">会場受取ブースで以下のQRコードを提示してください。</h4></div>
+        <div class="lng_cn_content lng_content"><h4 class="qr_h4">请在现场取货柜台出示以下二维码。</h4></div>
+        <div class="lng_cn_t_content lng_content"><h4 class="qr_h4">請於現場取貨攤位出示下方 QR Code。</h4></div>
+        <!-- <img src="/web/image/qrcode.png" alt="QR Code" class="qr-code" width="180" height="180"> -->
+        <div class="qrcode-content">
+          <div id="qrcode"></div>
+          <div id="qr-loading" class="qr-status" style="display:none;">
+            <span class="qr-spinner"></span>
+            <span class="lng_ko_content lng_content">주문 정보를 불러오는 중입니다.</span>
+            <span class="lng_en_content lng_content">Loading your order information.</span>
+            <span class="lng_jp_content lng_content">ご注文情報を読み込んでいます。</span>
+            <span class="lng_cn_content lng_content">正在加载订单信息。</span>
+            <span class="lng_cn_t_content lng_content">正在載入訂單資訊。</span>
+          </div>
+          <div id="qr-error" class="qr-status" style="display:none;">
+            <span class="lng_ko_content lng_content">주문자 정보를 불러오지 못했습니다. 주문 내역에서 개인정보를 확인한 뒤 다시 시도해 주세요.</span>
+            <span class="lng_en_content lng_content">Could not load your order information. Please check your order details, then try again.</span>
+            <span class="lng_jp_content lng_content">ご注文者情報を読み込めませんでした。ご注文内容をご確認のうえ、再度お試しください。</span>
+            <span class="lng_cn_content lng_content">未能加载订购人信息。请在订单详情中确认后重试。</span>
+            <span class="lng_cn_t_content lng_content">無法載入訂購人資訊。請於訂單明細確認後再試一次。</span>
+            <button type="button" id="qr-retry-btn">
+              <span class="lng_ko_content lng_content">다시 시도</span>
+              <span class="lng_en_content lng_content">Try again</span>
+              <span class="lng_jp_content lng_content">再試行</span>
+              <span class="lng_cn_content lng_content">重试</span>
+              <span class="lng_cn_t_content lng_content">重試</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Pick-up location section -->
+        <div class="notice location_wrap">
+          <h3>PICK-UP OPTION</h3>
+          <p class="qrcode_view"></p>
+          <p class="store_receive_addr"></p>
+        </div>
+  
+        <!-- Notice section with scroll -->
+        <div class="notice lng_ko_content lng_content">
+          <h4>NOTICE</h4>
+          <ol>
+            <li>현장에서 상단의 QR코드를 제시해 주시기 바랍니다.</li>
+            <li>대리 수령은 불가하며, 본인 확인 후에만 수령이 가능합니다.</li>
+            <li>QR코드가 타인에게 노출되지 않도록 주의해 주세요.</li>
+            <li>상품 수령 직후, 구매 카운터에서 불량 여부를 반드시 확인해 주세요.</li>
+            <!-- <li>행사 기간 내에 수령되지 않은 주문은 행사 종료 후 자동 취소 및 환불 처리됩니다.</li> -->
+            <li>상품 및 행사별 현장 수령 정책이 다를 수 있으므로, 자세한 내용은 구매하신 상품 하단의 유의사항을 반드시 확인해 주세요.</li>
+          </ol>
+        </div>
+  
+        <div class="notice lng_en_content lng_content">
+          <h4>NOTICE</h4>
+          <ol>
+            <li>Please present the QR code shown at the top when collecting your order on-site.</li>
+            <li>Pickup by a representative is not allowed; only the purchaser can collect the item after identity verification.</li>
+            <li>Please make sure your QR code is not shared or exposed to others.</li>
+            <li>After receiving your item, please check for any defects at the purchase counter immediately.</li>
+            <!-- <li>Orders not collected during the event period will be automatically canceled and refunded after the event ends.</li> -->
+            <li>On-site pickup policies may vary depending on the product or event. Please check the Notice section at the bottom of the product page for detailed information.</li>
+          </ol>
+        </div>
+  
+        <div class="notice lng_jp_content lng_content">
+          <h4>NOTICE</h4>
+          <ol>
+            <li>現場で上部に表示されているQRコードをご提示ください。</li>
+            <li>代理でのお受け取りはできません。ご本人確認のうえ、お渡しいたします。</li>
+            <li>QRコードが他人に見られたり共有されたりしないようご注意ください。</li>
+            <li>商品をお受け取り後は、必ず購入カウンターにて不良の有無をご確認ください。</li>
+            <!-- <li>イベント期間内にお受け取りいただけなかったご注文は、イベント終了後に自動でキャンセル・返金処理となります。</li> -->
+            <li>商品およびイベントによって現場受け取りの規定が異なる場合がございます。詳細はご購入商品ページ下部の注意事項を必ずご確認ください。</li>
+          </ol>
+        </div>
+  
+        <div class="notice lng_cn_content lng_content">
+          <h4>NOTICE</h4>
+          <ol>
+            <li>请在现场出示页面上方的二维码。</li>
+            <li>不可代领，仅限本人核实身份后领取。</li>
+            <li>请注意避免二维码被他人查看或泄露。</li>
+            <li>领取商品后，请立即在购买柜台确认商品是否有瑕疵。</li>
+            <!-- <li>在活动期间未领取的订单，将于活动结束后自动取消并退款处理。</li> -->
+            <li>各商品及活动的现场领取政策可能有所不同，请务必查看所购商品页面底部的注意事项以了解详细信息。</li>
+          </ol>
+        </div>
+
+        <div class="notice lng_cn_t_content lng_content">
+          <h4>NOTICE</h4>
+          <ol>
+            <li>請於現場出示上方 QR Code。</li>
+            <li>不可代領，僅限本人確認身份後取貨。</li>
+            <li>請注意不要將 QR Code 洩露給他人。</li>
+            <li>取貨後請務必立即於購買櫃檯確認商品是否有瑕疵。</li>
+            <!-- <li>活動期間內未領取之訂單，將於活動結束後自動取消並進行退款。</li> -->
+            <li>各商品及活動之現場取貨政策可能有所不同，詳情請務必確認所購商品下方之注意事項。</li>
+          </ol>
+        </div>
+  
+        <!-- Close button -->
+        <div class="qr-close-btn lng_ko_content lng_content">닫기</div>
+        <div class="qr-close-btn lng_en_content lng_content">close</div>
+        <div class="qr-close-btn lng_jp_content lng_content">close</div>
+        <div class="qr-close-btn lng_cn_content lng_content">close</div>
+        <div class="qr-close-btn lng_cn_t_content lng_content">關閉</div>
+      </div>
+    </div>
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  
+  // 'defalutLang' 클릭 시 모든 언어 선택지를 보이게 함
+  $('.pick-up-list .defalutLang').on('click', function() {
+      // defalutLang을 제외한 나머지를 보이게 함
+      $('.pick-up-list .langBox p').each(function() {
+          if (!$(this).hasClass('defalutLang')) {
+              $(this).show(); // defalutLang을 제외한 나머지 보여줌
+          }
+      });
+  });
+  
+  // 각 언어 클릭 시 defalutLang 교체
+  $('.pick-up-list .langBox p').on('click', function(event) {
+      var clickedLang = $(event.target).closest('.lng');
+  
+      // 클릭된 요소가 defalutLang이면 모든 언어를 보여줌
+      if (clickedLang.hasClass('defalutLang')) {
+          $('.pick-up-list .langBox p').show(); // 모든 언어를 보이게 설정
+      } else {
+          // 기존 defalutLang에서 클래스 제거하고 숨김
+          var currentDefaultLang = $('.pick-up-list .defalutLang');
+          currentDefaultLang.removeClass('defalutLang').hide();
+  
+          // 새로 선택된 언어에 defalutLang 클래스 추가하고 나머지 숨김
+          clickedLang.addClass('defalutLang').show();
+          $('.pick-up-list .langBox p').not('.pick-up-list .defalutLang').hide();
+  
+          // 언어에 맞는 콘텐츠 보여주기
+          $(".pick-up-list .lng_content").hide();
+          if (clickedLang.hasClass('lng_ko')) {
+              $('.pick-up-list .lng_ko_content').show();
+          } else if (clickedLang.hasClass('lng_en')) {
+              $('.pick-up-list .lng_en_content').show();
+          } else if (clickedLang.hasClass('lng_jp')) {
+              $('.pick-up-list .lng_jp_content').show();
+          } else if (clickedLang.hasClass('lng_cn')) {
+              $('.pick-up-list .lng_cn_content').show();
+          } else if (clickedLang.hasClass('lng_cn_t')) {
+              $('.pick-up-list .lng_cn_t_content').show();
+          }
+      }
+  });
+  
+  
+  // QR Code 버튼 클릭 시 모달 띄우
+  $(".qr-close-btn").on("click", function() {
+      $(".modal-overlay").fadeOut();
+  });
+  
+  $(document).on("click", "#qr-retry-btn", function() {
+      generateQRCode();
+  });
+
+  $("#qr-button").on("click", function() {
+      generateQRCode();
+      $(".order-number").text($("#qr_order_id").val());
+      $(".qrcode_view").text($("#qrcode_view").val());
+      $(".store_receive_addr").text($("#store_receive_addr").val());
+      $(".modal-overlay").fadeIn();
+      $(".pick-up-list .modal").show();
+  });
+  
+  $(".modal-overlay").on("click", function(event) {
+      // 이벤트가 발생한 요소가 모달 내부가 아닌 경우에만 모달 닫기
+      if ($(event.target).is(".modal-overlay")) {
+          $(".modal-overlay").fadeOut();
+      }
+  });
+  
+  // document.addEventListener('DOMContentLoaded', function () {
+
+  // Cafe24 가 개인정보를 채우기 전에는 ***-****-**** 처럼 마스킹된 값이 들어있다.
+  function isMaskedPhone(value) {
+      return (value || '').indexOf('*') !== -1;
+  }
+
+  // 마스킹된 값은 버리고 주문 목록 셀에서 실제 번호를 다시 읽는다.
+  function readPickupPhone() {
+      var current = ($('#qrcode_check').val() || '').trim();
+      if (current && !isMaskedPhone(current)) {
+          return current;
+      }
+      if (isMaskedPhone(current)) {
+          $('#qrcode_check').val('');
+      }
+      var fromList = ($('td.pickup_phone').first().text() || '').trim();
+      if (fromList && !isMaskedPhone(fromList)) {
+          $('#qrcode_check').val(fromList);
+          return fromList;
+      }
+      return '';
+  }
+
+  // 카페24가 마스킹을 언제 푸는지 알 수 없어 상한을 두고 계속 다시 읽는다.
+  // 번호가 채워지면 바로 빠져나오므로 상한은 포기 시점일 뿐 고정 대기 시간이 아니다.
+  var PHONE_WAIT_MS = 10000;
+  var PHONE_POLL_MS = 150;
+
+  function resolvePickupPhone(callback, deadline) {
+      var phone = readPickupPhone();
+      deadline = deadline || (Date.now() + PHONE_WAIT_MS);
+      if (phone || Date.now() >= deadline) {
+          callback(phone);
+          return;
+      }
+      setTimeout(function () {
+          resolvePickupPhone(callback, deadline);
+      }, PHONE_POLL_MS);
+  }
+
+  // 언어별 문구는 modal 안의 lng_*_content 가 처리하므로 여기서는 표시만 바꾼다.
+  function setQrStatus(state) {
+      $('#qr-loading').toggle(state === 'loading');
+      $('#qr-error').toggle(state === 'error');
+  }
+
+  // 늦게 끝난 이전 클릭의 QR 이 화면을 덮어쓰지 않게 하는 순번
+  var qrRenderSeq = 0;
+
+  // 화면 폭에 맞춘 QR 표시 크기. 클수록 셀 하나가 커져 카메라 인식률이 올라간다.
+  function qrDisplaySize() {
+      return Math.min(300, Math.max(200, window.innerWidth - 60));
+  }
+
+  function generateQRCode() {
+
+      var qrcodeContainer = document.getElementById('qrcode');
+      var orderId = document.getElementById('qr_order_id').value;
+      var seq = ++qrRenderSeq;
+      qrcodeContainer.innerHTML = "";
+      qrcodeContainer.style.display = 'none';
+      setQrStatus('loading');
+      function render(qrUrl) {
+          if (seq !== qrRenderSeq) {
+              return;
+          }
+          setQrStatus('');
+          qrcodeContainer.style.display = '';
+          new QRCode(qrcodeContainer, {
+              text: qrUrl,
+              width: qrDisplaySize(),
+              height: qrDisplaySize(),
+              colorDark: "#000000",
+              colorLight: "#ffffff",
+              display: "inline",
+              correctLevel: QRCode.CorrectLevel.L
+          });
+          var qrImg = qrcodeContainer.querySelector('img');
+          if (qrImg) {
+              qrImg.style.display = '';
+          }
+      }
+      var baseUrl = "https://select.ygplus.com/?o=" + encodeURIComponent(orderId);
+      // 번호 없는 QR 은 현장 본인확인을 통과하지 못한다. 그릴 바에는 안내를 띄운다.
+      function fail() {
+          if (seq !== qrRenderSeq) {
+              return;
+          }
+          setQrStatus('error');
+      }
+      resolvePickupPhone(function (phone) {
+          if (!phone || !window.PhoneCrypto) {
+              fail();
+              return;
+          }
+          PhoneCrypto.encrypt(phone).then(function (enc) {
+              if (!enc) {
+                  fail();
+                  return;
+              }
+              render(baseUrl + "&qc=" + encodeURIComponent(enc));
+          }).catch(fail);
+      });
+    }
+    
+  </script>

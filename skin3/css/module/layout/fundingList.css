@@ -1,0 +1,32 @@
+.ec-base-product .fundingList { padding: 0 14px; }
+.ec-base-product .fundingList .thumbnail { position: relative; }
+.ec-base-product .fundingList .thumbnail a { display: block; }
+.ec-base-product .fundingList .thumbnail .fundingImg img { display: block; max-width: 100%; width: 100%; }
+.ec-base-product .fundingList .thumbnail .message { position: absolute; left: 0; right: 0; bottom: 0; top: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; background-color: rgba(0, 0, 0, 0.3); }
+.ec-base-product .fundingList .thumbnail .message.success { background-color: rgba(48, 127, 187, 0.6); }
+.ec-base-product .fundingList .thumbnail .message.end { background-color: rgba(0, 0, 0, 0.4); }
+.ec-base-product .fundingList .thumbnail .message .iconClock { display: inline-block; background-image: url(//img.echosting.cafe24.com/skin/base/layout/sfix_icon_funding.png); width: 32px; height: 32px; background-position: -34px 0; }
+.ec-base-product .fundingList .thumbnail .message .iconGift { display: inline-block; background-image: url(//img.echosting.cafe24.com/skin/base/layout/sfix_icon_funding.png); width: 32px; height: 32px; background-position: 0 0; }
+.ec-base-product .fundingList .thumbnail .message .iconEnd { display: inline-block; background-image: url(//img.echosting.cafe24.com/skin/base/layout/sfix_icon_funding.png);  width: 32px; height: 32px; background-position: -68px 0; }
+.ec-base-product .fundingList .thumbnail .message p { margin-top: 6px; font-weight: bold; font-size: 12px; color: #fff; line-height: 18px; text-align: center; }
+.ec-base-product .fundingList .thumbnail .message p em { font-size: 22px; display: block; font-weight: bold; font-style: normal; line-height: 28px; }
+.ec-base-product .fundingList .thumbnail .likeButton { position: absolute; right: 10px; bottom: 10px; z-index: 10; }
+.ec-base-product .fundingList .thumbnail .likeButton button { border: 1px solid #fff; border-radius: 2px; background: none; padding: 2px 9px; height: 24px; }
+.ec-base-product .fundingList .thumbnail .likeButton button img{vertical-align: top;}
+.ec-base-product .fundingList .thumbnail .likeButton button strong { display: inline-block; margin: 0 0 0 5px; font-size: 12px; line-height: 18px; color: #fff; font-weight: bold; font-size: 12px; vertical-align:top; }
+.ec-base-product .fundingList .thumbnail .likeButton button strong span { display: inline-block; vertical-align: top; font-size: 12px; line-height: 18px; }
+.ec-base-product .fundingList .thumbnail .likeButton.selected button{background-color: #fff;}
+.ec-base-product .fundingList .thumbnail .likeButton.selected img{vertical-align: top;}
+.ec-base-product .fundingList .thumbnail .likeButton.selected button strong span{color: #000;}
+.ec-base-product .fundingList .description { margin-top: 13px; padding-bottom: 40px; text-align: left;}
+.ec-base-product .fundingList .description .title { display: flex; flex-direction: column-reverse; margin-bottom:12px;}
+.ec-base-product .fundingList .description .title .name { display: block; font-size: 14px; font-weight: bold; line-height: 20px;color: #000; }
+.ec-base-product .fundingList .description .title .prdState { display: flex; justify-content: space-between;font-weight: bold; color: #777777; font-size: 13px;margin:0 0 6px;  }
+.ec-base-product .fundingList .description .title .prdState .state {color: #1b87d4; font-weight: bold; }
+.ec-base-product .fundingList .description .title .prdState .money {color: #bababa; font-weight: bold; }
+.ec-base-product .fundingList .description .summary { font-size: 12px; line-height: 18px; color: #000; text-align: left; }
+.ec-base-product .fundingList .description .fundingStatus { margin-top: 15px; position: relative; padding-bottom: 8px; display: flex; justify-content: space-between; }
+.ec-base-product .fundingList .description .fundingStatus .perNumber { font-size: 14px; line-height: 19px; color: #1b87d4; font-weight: bold;flex:none; text-align: left; }
+.ec-base-product .fundingList .description .fundingStatus .monenyNum { font-size: 14px; line-height: 19px; color: #000; font-weight: bold; flex:1; text-align: right;}
+.ec-base-product .fundingList .description .fundingStatus .graphBar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background-color: #efefef; }
+.ec-base-product .fundingList .description .fundingStatus .graphBar span { display: inline-block; position: absolute; left: 0; top: 0; bottom: 0; background-color: #479bdb; }

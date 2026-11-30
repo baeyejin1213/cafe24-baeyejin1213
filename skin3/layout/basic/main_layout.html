@@ -1,0 +1,21 @@
+
+    <!--@css(/layout/basic/css/common.css)--><!-- 해당 CSS는 쇼핑몰 전체 페이지에 영향을 줍니다. 삭제와 수정에 주의해주세요. -->
+	<!--@css(/layout/basic/css/fonts.css)-->
+	<!--@css(/layout/basic/css/style.css)-->
+	<!--@css(/layout/basic/css/main.css)-->
+
+
+	<script src="/js/jquery.js"></script>
+	<script src="/js/jquery.cycle2.js"></script>
+	<script src="/js/jquery.cycle2.carousel.js"></script>
+	<script>$.fn.cycle.defaults.autoSelector = '.cycle-slideshow';</script>
+
+	<script>
+	window.onload = function() {
+		var height = $("#mainArtist").height();
+		window.parent.postMessage({ childData : height }, '*');
+		//console.log(height);
+	};
+	</script>
+
+    <!--@contents-->

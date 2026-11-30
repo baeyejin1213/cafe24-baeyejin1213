@@ -1,0 +1,146 @@
+<!--@layout(/layout/basic/layout.html)-->
+<style>
+
+    .xans-board-list{opacity:0}
+    .titleArea h2{color:#fff;}
+    .xans-board-listpackage-8 .xans-board-list-8 li .imgLink img{margin:0; display:inline; border-radius:15px;}
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li .thumb{font-size:0;}
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li{display:inline-block; width: calc((100% - 60px) / 4); margin-right:20px }
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li.disabled{opacity:0.4;}
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li.disabled *{ }
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li,.xans-board-listpackage-8 .xans-board-list-8 ul{margin-top:0 !important; padding:0 !important;}
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li .thumb{height:auto !important;}
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li .info{padding:0 !important;}
+    #wrap{background:#000}
+    .swiperTIt{font-size:24px; font-weight:600; color:#fff; margin-bottom:20px }
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li .info .imgLink,#board-category .menu li.now a{color:#fff;}
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li .info .imgLink{font-size:16px; margin-top:10px; font-style:normal; font-weight:500;}
+    #board-category .menu li.now{border-top:1px solid #fff;}
+
+
+    .xans-board-8{position:relative; overflow:visible !important;}
+
+
+    .event-board .xans-board-listpackage-8 .xans-board-list-8 li .thumb .badge{left:0; bottom:0;}
+
+    .xans-board-8 .pagingInfo{display: inline-block;      font-weight: 400; color:#e9e9e9; font-size: 19px;
+        margin-top: 2px;
+        vertical-align: middle;
+    }
+
+    .xans-board-8 .util::after{display:none}
+
+    .xans-board-8 .util{
+        position: absolute;
+        left: 50%;
+        width: 576px;
+
+        z-index: 9;
+        text-align: center;
+        transform: translateX(-50%);
+    }
+    .xans-board-8 .util::after{display:none}
+    .xans-board-8 .util .swiper-scrollbar{width:350px;margin-right:10px; height:2px;  vertical-align:middle;  background:#555; top:0;display: inline-block;}
+    .xans-board-8 .util .swiper-scrollbar .progress{    transition: all .3s ease;
+        background: #fff;
+        height: 2px;
+        bottom: 0;
+        position: relative;
+        z-index: 99;}
+
+    .xans-board-8 .swiper-fraction-current{font-weight:400; font-size:19px;}
+    .xans-board-8 .swiper-fraction-total{font-weight:400;font-size:19px;}
+
+    .xans-board-8 .swiper-button-next,.xans-board-8 .swiper-container-rtl .swiper-button-prev{background:url(/web/2023/PC/main_arrow_White_right_65px.png) no-repeat !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+
+        background-position: center !important;
+        width:40px; height:30px;    background-size: 40px auto !important;
+
+
+
+        position:static !important; display:inline-block; vertical-align:top; margin:0 !important;
+    }
+    .xans-board-8 .swiper-button-prev, .xans-board-8 .swiper-container-rtl .swiper-button-next{ background:url(/web/2023/PC/main_arrow_White_left_65px.png) no-repeat !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+
+        background-position: center !important;
+        width:40px; height:30px;    background-size: 40px auto !important;
+
+
+
+        position:static !important; display:inline-block; vertical-align:top; margin:0 !important;
+    }
+    .swiperTIt{overflow:hidden;}
+    .arrowWrap{float:right;}
+
+
+
+</style>
+<!--@css(/css/module/board/listPackage_gallary.css)-->
+<div class="event-board">
+
+    <div class="xans-element- xans-board xans-board-listpackage-8 xans-board-listpackage xans-board-8 "><div class="xans-element- xans-board xans-board-title-8 xans-board-title xans-board-8 "><div class="path displaynone">
+        <span>현재 위치</span>
+        <ol>
+            <li><a href="/">홈</a></li>
+            <li title="현재 위치"><strong>SELECT+</strong></li>
+        </ol>
+        </div>
+        <div class="titleArea">
+            <h2>SELECT+</h2>
+        </div>
+        </div>
+        <div id="board-category">
+            <ul class="menu event-menu">
+                <li class="cate1 now"><a href="/video/select.html">SELECT+</a></li>
+                <li class="cate2"><a href="/video/treasure/treasure_reboot_list.html">MY SELECT+</a></li>
+            </ul>
+        </div>
+        <div class="xans-element- xans-board xans-board-list-8 xans-board-list xans-board-8 video01">
+
+            <div class="swiperTIt">
+                <span>공통 영상</span>
+                <div class="arrowWrap">
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+
+                </div>
+            </div>
+            <div class="swiper-container videoSwipe01" id="swiper1">
+
+                <ul class="swiper-wrapper videoWrap">
+
+
+                    <li class="swiper-slide xans-record-">
+                        <a href="/video/select_video.html" class="imgLink thumb">
+                            <img src="https://imgur.com/LLtfm97.jpg" alt="">
+                            <p class="badge wait"><em class="tx">셀렉트 비디오</em></p>
+                        </a>
+                        <div class="info">
+                            <a href="/video/treasure/treasure_reboot_jeongwoo.html" class="imgLink alink">공통 영상</a>
+                        </div>
+                    </li>
+                  
+
+
+                </ul>
+
+            </div>
+            <div class="util auto">
+                <div class="swiper-scrollbar"><div class="progress"></div></div>
+                <div class="pagingInfo">
+                    <span class="swiper-fraction-current"></span>/<span class="swiper-fraction-total"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!--@js(/js/common_video.js)-->

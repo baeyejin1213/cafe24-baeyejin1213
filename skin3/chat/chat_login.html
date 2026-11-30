@@ -1,0 +1,154 @@
+<head>
+    <title>CHATBOT LOGIN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, minimum-scale=1.0, user-scalable=yes, target-densitydpi=device-dpi">
+</head>
+
+<style>
+    @charset "utf-8";
+    @font-face{font-family:'Pretendard';src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff) format("woff");font-weight:400;font-style:normal}
+    @font-face{font-family:'Pretendard';src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Medium.woff) format("woff");font-weight:500;font-style:normal}
+    @font-face{font-family:'Pretendard';src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-SemiBold.woff) format("woff");font-weight:600;font-style:normal}
+    @font-face{font-family:'Pretendard';src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Bold.woff) format("woff");font-weight:700;font-style:normal}
+    html,body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,fieldset,legend,input,textarea,button,p,blockquote,th,td{margin:0;padding:0;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+    .chatBtnArea{margin:10px auto;text-align:center;font-size:0;line-height:0;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box;vertical-align:top}
+    .chatBtnArea:after{content:"";display:block;clear:both}
+    .chatBtnArea > a:first-child,.chatBtnArea > button:first-child{margin-left:0}
+    .chatBtnArea > a,.chatBtnArea > span,.chatBtnArea > button{position:relative;display:inline-block;letter-spacing:0;text-align:center;cursor:pointer;font-family:'Pretendard',"맑은 고딕",Malgun Gothic,"돋움",Dotum;font-weight:700;border-radius:2px;-moz-box-sizing:border-box;box-sizing:border-box}
+    .btnIcon{max-width:12px;max-height:12px;background-size:100% 100%}
+    .chatBtnArea .chatBtnSubmit{height:48px;line-height:46px;color:#fff;border:0 !important;background:#000;position:relative;border-radius:6px!important;word-wrap:break-word;word-break:keep-all;text-align:center;display:inline-block;width:100%;font-size:15px;box-sizing:border-box;box-shadow:rgba(0,0,0,0.1) 0 0 5px 0px,rgba(0,0,0,0.1) 0 0 1px 0}
+    .chatBtnArea.typeFull{max-width:100%;padding:0 6px}
+    .chatLoginWrap .xans-member-login .loginWrap{background:#fff;height:100%;padding-top:0;box-sizing:border-box;height:300px}
+    .chatLoginWrap .loginWrap fieldset{border:0!important;}
+    .chatLoginWrap.xans-member-login .formBox{position:relative!important;margin:0 20px!important;font-size:11px!important;padding-bottom: 25px !important;}
+    .chatLoginWrap.xans-member-login .formBox:after{content:""!important;display:block!important;cler:both!important}
+    .chatLoginWrap.xans-member-login .formBox .form{margin:0!important}
+    .chatLoginWrap.xans-member-login .formBox .form input[type="text"],.chatLoginWrap.xans-member-login .formBox .form input[type="password"]{width:100%!important;height:43px!important}
+    .chatLoginWrap.xans-member-login .formBox .chatBtnArea.type1{margin:15px auto 0!important;padding:0!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea.type1{width:100%!important;margin:10px auto 0!important;padding:0 14px!important;text-align:center!important;font-size:13px!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea.typeLogin{height:43px!important;margin:0 auto!important;font-size:13px!important;text-align:center!important;line-height:43px!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea.typeLogin .chatBtnLogin{text-decoration:none!important;position:relative!important;display:inline-block!important;padding:0 14px 0 15px !important;color:#858585!important;font-weight:400!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea.typeLogin .chatBtnLogin:before{display:block!important;content:""!important;position:absolute!important;top:16px!important;left:0!important;width:1px!important;height:13px!important;background:#848484!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea.typeLogin .chatBtnLogin:first-child:before{display:none!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea.typeLogin .chatBtnLogin .icon{display:inline-block!important;width:5px!important;padding:0 7px 0 6px !important}
+    .chatLoginWrap.xans-member-login .chatBtnArea .btnNaver{display:block!important;margin:10px 0 0!important;border:0!important;font-size:13px!important;color:#fff!important;text-align:center!important;height:34px!important;line-height:33px!important;padding:0 0 0 45px !important;background:#26c826 url(http://img.echosting.cafe24.com/skin/mobile_ko_KR/member/ico_btn_naver.png) no-repeat 13px 0!important;background-size:33px 33px!important;-moz-box-sizing:border-box!important;box-sizing:border-box!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea .btnFacebook{display:block!important;margin:10px 0 0!important;border:0!important;font-size:13px!important;color:#fff!important;text-align:center!important;height:34px!important;line-height:33px!important;padding:0 0 0 45px !important;background:#3b5998 url(http://img.echosting.cafe24.com/skin/mobile_ko_KR/member/ico_btn_facebook.png) no-repeat 13px 0!important;background-size:32px 33px!important;-moz-box-sizing:border-box!important;box-sizing:border-box!important}
+    .chatLoginWrap.xans-member-login .chatBtnArea .btnGoogle{display:block!important;margin:10px 0 0!important;border:0!important;font-size:13px!important;color:#fff!important;text-align:center!important;height:34px!important;line-height:33px!important;padding:0 0 0 45px !important;background:#df4a32 url(http://img.echosting.cafe24.com/skin/mobile_ko_KR/member/ico_btn_google.png) no-repeat 12px 1px!important;background-size:33px 33px!important;-moz-box-sizing:border-box!important;box-sizing:border-box!important}
+    .chatLoginWrap.xans-member-login #member_id,.xans-member-login #member_passwd{font-size:15px!important;padding:0 0 0 15px !important;border:1px solid #efefef!important}
+    .chatLoginWrap .formList{font-size:0!important;margin-bottom:10px!important}
+    .chatLoginWrap .formList span{display:inline-block!important;vertical-align:middle!important;width:30px!important;font-size:14px!important;line-height:.8!important;font-weight:500!important;margin-right:10px!important}
+    .chatLoginWrap .formList input{display:inline-block!important;width:calc(100% - 40px)!important;vertical-align:middle!important;box-sizing:border-box!important;margin:0!important}
+    .chatLoginWrap.xans-member-login .formBox .chatBtnArea.snsWrap{font-size:0!important;margin-top:15px!important}
+    .chatLoginWrap.xans-member-login .formBox .chatBtnArea.snsWrap li{display:inline-block;width:calc((100% - 40px) / 6)!important;margin-left:8px!important}
+    .chatLoginWrap.xans-member-login .formBox .chatBtnArea.snsWrap li:first-child{margin-left:0!important}
+    .chatLoginWrap.xans-member-login .formBox .chatBtnArea.snsWrap li img{width:100%!important}
+</style>
+<div module="Layout_stateLogoff"></div>
+<div module="member_login" id="{$member_login_module_id}" class="chatLoginWrap">
+
+    <!--@js(/js/module/member/login.js)-->
+    <!--
+$defaultReturnUrl = /chat/chat_login.html
+-->
+    <!--주문조회-->
+    <div class="loginWrap">
+        <div  module="Layout_LogoTop" class="chat-header-container" style="padding: 25px 20px 22px; background:#fff; font-weight:600; font-family: 'Pretendard';">
+            CS BOT LOGIN
+        </div>
+        <fieldset>
+            <div class="formBox">
+                <div class="form">
+                    <div class="formList">{$form.member_id}</div>
+                    <div class="formList">{$form.member_passwd}</div>
+                </div>
+                <div class="chatBtnArea type1">
+                    <button type="button" id="chatBtnSubmit" class="chatBtnSubmit" onclick="{$action_func_login}">LOGIN</button>
+                </div>
+              
+                <ul class="chatBtnArea type1 snsWrap">
+                    <li class="{$display_naver|display}">
+                        <a href="#none" onclick="{$naver_func_login}"><img src="https://stage.coginsight.net/secure/service/storage/fbb2d9fa-1eaa-4f25-af32-7bf1823b9e89" alt="" /></a>
+                    </li>
+                    <li class="{$display_facebook|display}">
+                        <a href="#none" onclick="{$facebook_func_login}"><img src="https://stage.coginsight.net/secure/service/storage/563c8505-8e1c-409e-8826-2f69835aa2f8" alt="" /></a>
+                    </li>
+                    <li class="{$display_yahoojp|display}">
+                        <a href="#none" onclick="{$yahoojp_func_login}"><img src="https://stage.coginsight.net/secure/service/storage/9c1e6d6c-1156-47a7-a63a-d6b45e9f8ad2" alt="" /></a>
+                    </li>
+                    <li class="{$display_google|display}">
+                        <a href="#none" onclick="{$google_func_login}"><img src="https://stage.coginsight.net/secure/service/storage/cdb26e22-5868-4075-9d5a-078151e2b625" alt="" /></a>
+                    </li>
+                    <li class="{$display_line|display}">
+                        <a href="#none" onclick="{$line_func_login}"><img src="https://stage.coginsight.net/secure/service/storage/fd60562f-c970-4ce1-b02d-394f8ff79bcc" alt="" /></a>
+                    </li>
+                    <li class="{$display_apple|display}">
+                        <a href="#none" onclick="{$apple_func_login}"><img src="https://stage.coginsight.net/secure/service/storage/d78242ef-b21b-41da-93d7-53d418679919" alt="" /></a>
+                    </li>
+
+                </ul>
+            </div>
+        </fieldset>
+    </div>
+    <!--//주문조회-->
+</div>
+
+
+
+<script>
+
+
+    (function(CAFE24API) {
+        // CAFE24API 객체를 통해 SDK 메소드를 사용할 수 있습니다.
+
+    })(CAFE24API.init({
+        client_id : 'FlnnSrqCExaueUaVVgQWvA',  // 사용할 앱의 App Key를 설정해 주세요.
+        version : '2022-12-01'   // 적용할 버전을 설정해 주세요.
+    }));
+
+
+
+
+    // 샵넘버 가져오기
+    var shop_no  = CAFE24API.SHOP_NO;
+
+
+
+    // 몰아이디 가져오기
+    var mall_id  = CAFE24API.MALL_ID;
+    var theme_color;
+    var xhr = new XMLHttpRequest();
+
+    // API URL 설정
+    var apiURL = "https://mi-chatbot-app.cafe24.com/cogi/chatbot/get_projectID?mall_id="+mall_id+"&shop_no="+shop_no; 
+    // 요청 설정
+    xhr.open("GET", apiURL, false);  // 마지막 파라미터는 비동기 여부 (true: 비동기, false: 동기)
+
+    // 응답 처리
+    xhr.onreadystatechange = function () {
+
+        if (xhr.status === 200) {
+            // API 응답이 성공한 경우
+            var response = JSON.parse(xhr.responseText);  // 응답 데이터 파싱
+            // 응답 데이터를 사용하여 원하는 작업 수행
+            // 실제 응답 데이터를 가져올 필요에 따라 수정
+            theme_color = response.theme_color;
+            var chatBtnSubmit2 = document.getElementById("chatBtnSubmit");
+            if(theme_color == "themeA") {
+                chatBtnSubmit2.style.backgroundColor  = "#000";
+            }else if (theme_color == "themeB") {
+                chatBtnSubmit2.style.backgroundColor  = "#f3544f";
+            }else if (theme_color == "themeC") {
+                chatBtnSubmit2.style.backgroundColor  = "#0381bc";
+            }
+            setTimeout(function() {
+                document.getElementById('member_id').placeholder = 'ID';
+                document.getElementById('member_passwd').placeholder = 'PASSWORD';
+            }, 300);
+        } else {
+            // API 요청이 실패한 경우
+            console.error("API error:", xhr.status, xhr.statusText);
+        }
+    };
+
+    // 요청 보내기
+    xhr.send();
+</script>

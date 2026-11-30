@@ -1,0 +1,149 @@
+<!--@layout(/layout/basic/layout.html)-->
+<style>.faq-board .xans-board-listpackage .ec-base-table tbody td *{font-family: 'klavikame','Nanum Barun Gothic',Arial,Dotum,AppleGothic,Helvetica,sans-serif !important; font-size:12px !important;}
+</style>
+<div class="faq-board">
+	<div module="Board_ListPackage_1002">
+		<!--@css(/css/module/board/listPackage.css)-->
+		<div module="board_title_1002">
+			<div class="path">
+				<span>현재 위치</span>
+				<ol>
+					<li><a href="/">홈</a></li>
+					<li title="현재 위치"><strong>{$board_name}</strong></li>
+				</ol>
+			</div>
+
+			<div class="titleArea">
+				<h2>{$board_title} {$board_adult_icon}</h2>
+				<span>{$board_info}</span>
+			</div>
+			<p class="imgArea">{$board_top_image}</p>
+		</div>
+
+		<!--
+		<div class="boardSort">
+			<span module="board_category_1002">{$form.board_category}</span>
+			<span module="board_ReplySort_1002">{$reply_sort}</span>
+		</div>-->
+		
+		<!-- 검색 -->
+		<div module="board_search_1002" class="board-search faqSearch">
+			<!--@css(/css/module/board/search.css)-->
+			<fieldset class="boardSearch on">
+				<legend>게시물 검색</legend>
+				<p>{$form.search_date} {$form.search_key} {$form.search} <a href="#none" class="btnEmFix" onclick="{$action_search}">검색</a></p>
+			</fieldset>
+		</div>
+
+		<div id="board-category">
+			<ul class="menu faq-menu">
+				<li class="now"><a href="/board/faq/list.html?board_no=3&search_date=all">전체보기</a></li>
+				<li class="cate1"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=1">회원</a></li>
+				<li class="cate3"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=3">주문/배송</a></li>
+				<li class="cate4"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=4">교환/반품/환불</a></li>
+                <li class="cate8"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=8">TEU-LIGHT GUIDE</a></li>
+				<!--li class="cate6"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=6">선물하기</a></li-->
+                <li class="cate7"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=7">etc.</a></li>
+                <!--li class="cate9"><a href="/board/faq/list.html?board_no=3&search_date=all&category_no=9">CUSTOM</a></li-->
+			</ul>
+		</div>
+
+		<div class="btn1v1"><a href="/board/consult/list.html?board_no=9">1:1문의하기</a></div>
+		<div class="ec-base-table typeList gBorder">
+			<table border="0" summary="">
+				<caption>게시판 목록</caption>
+				<colgroup module="board_listheader_1002">
+					<col style="width:70px;" />
+					<col style="width:168px;" class="{$config.is_category|display}" />
+					<col style="width:auto;" />
+				</colgroup>
+				<thead module="board_listheader_1002">
+					<tr style="{$list_bg_color} {$list_char_color}">
+						<th scope="col">{$checkbox} 번호</th>
+						<th scope="col" class="{$config.is_category|display}">구분</th>
+						<th scope="col" class="left">제목</th>
+					</tr>
+				</thead>
+				<tbody module="board_list_1002" class="center faq-list">
+					<!--
+						$login_page_url = /member/login.html
+						$deny_access_url = /index.html
+					-->
+					<tr style="{$list_bg_color} {$list_char_color}">
+						<td>{$checkbox} {$no}</td>
+						<td class="{$category_display|display} qu">{$category_name}</td>
+						<td class="subject left txtBreak">					
+							<div class="faq-cont">
+								<dl>
+									<dt class="qu"><div>{$subject}</div></dt>
+									<dd class="cont"><div>
+										<table>
+											<tr>
+												<td><span class="fc-red">A. </span></td>
+												<td>{$content}</td>
+											</tr>
+										</table>									
+									</div></dd>
+								</dl>				
+							</div>
+						</td>
+					</tr>
+					<tr style="{$list_bg_color} {$list_char_color}">
+						<td>{$checkbox} {$no}</td>
+						<td class="{$category_display|display} qu">{$category_name}</td>
+						<td class="subject left txtBreak">					
+							<div class="faq-cont">
+								<dl>
+									<dt class="qu"><div>{$subject}</div></dt>
+									<dd class="cont"><div>
+										<table>
+											<tr>
+												<td><span class="fc-red">A. </span></td>
+												<td>{$content}</td>
+											</tr>
+										</table>									
+									</div></dd>
+								</dl>				
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<p class="message {$empty_display|display}" module="board_empty_1002">{$empty_message}</p>
+		</div>
+		<div module="board_ButtonList_1002" class="ec-base-button typeBG {$write_display|display}">
+			<span class="gRight">
+				<a href="/board/faq/write.html{$param_write}" class="btnSubmitFix sizeS {$write_display|display}">글쓰기</a>
+			</span>
+		</div>
+	</div>
+
+	<div module="board_paging_1002" class="ec-base-paginate">
+		<a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
+		<ol>
+			<li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+			<li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+		</ol>
+		<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
+	</div>
+
+</div>
+<!-- 관리자 전용 메뉴 -->
+<div module="board_catemove_1002">
+    <!--@css(/css/module/board/catemove.css)-->
+    <p>
+        {$board_catemove_selectbox}
+        <a href="#none" class="btnNormal" onclick="{$action_category_move}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_move.gif" alt="" /> {$category_move}</a>
+    </p>
+</div>
+
+<div module="board_function_1002">
+    <!--@css(/css/module/board/function.css)-->
+    <p>
+        {$board_function_selectbox}
+        <a href="#none" class="btnNormal" onclick="{$action_article_move}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_move.gif" alt="" /> {$article_move}</a>
+        <a href="#none" class="btnNormal" onclick="{$action_article_copy}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_copy.gif" alt="" /> {$article_copy}</a>
+        {$board_function_help}
+    </p>
+</div>
+<!-- // 관리자 전용 메뉴 -->

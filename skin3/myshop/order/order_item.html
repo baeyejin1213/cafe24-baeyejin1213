@@ -1,0 +1,122 @@
+<style>.reviewArea .reviewLayer{}.reviewArea #ec-board-review-write .dimmed{z-index:999 !important;}</style>
+<div module="Myshop_OrderHistoryListitem" class="ec-base-table typeList">
+				<!--@css(/css/module/myshop/orderHistoryListItem.css)-->
+
+				<div class="title">
+					<h3>{$list_title}</h3>
+				</div>
+
+				<table border="0" summary="">
+					<caption>{$list_title}</caption>
+					<colgroup>
+						<col style="width:120px;" />
+						<col style="width:150px;" />
+						<col style="width:auto;" />
+						<col style="width:75px;" />
+						<col style="width:110px;" />
+						<col style="width:100px;" />
+						<col style="width:100px;" />
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="col">주문일자<br />[주문번호]</th>
+							<th scope="col" style="text-align:center;">이미지</th>
+							<th scope="col">상품정보</th>
+							<th scope="col">수량</th>
+							<th scope="col">상품구매금액</th>
+							<th scope="col">주문상태</th>
+							<th scope="col">취소/교환/반품</th>
+						</tr>
+					</thead>
+					<tbody class="center {$list_display|display} orderThumb">
+						<tr>
+							<td {$rowspan} class="number orderListBtnWrap {$display_column|display}">
+								<p>{$order_icon}</p>
+								{$order_date}
+								<p><a href="/myshop/order/detail.html{$param_detail}" class="line">[{$order_id}]</a></p>
+								<a href="#none" class="btnNormal {$direct_cancel_display|display}" onclick="{$action_direct_cancel}">주문취소</a>
+								<a href="cancel.html{$param_apply}" class="btnNormal {$apply_cancel_display|display}">취소신청</a>
+								<a href="exchange.html{$param_apply}" class="btnNormal {$apply_exchange_display|display}">교환신청</a>
+								<a href="return.html{$param_apply}" class="btnNormal {$apply_return_display|display}">반품신청</a>
+							</td>
+							<td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
+							<td class="product left top">
+								<strong class="name">{$product_name_link}</strong>
+                               <p class="option {$option_str_display|display}">{$option_str}</p>
+								<ul class="option" module="Myshop_optionSet">
+									<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+									<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+								</ul>
+								<p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
+								
+								<p class="review-order-button"></p>
+							</td>
+							<td>{$quantity}</td>
+							<td class="right"><strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong><div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div></td>
+							<td class="state">
+                                <p class="txtEm">{$status}</p>
+								<p class="{$shipping_company_display|display}"><a href="{$shipping_company_link}" target="{$shipping_company_target}">{$shipping_company}</a></p>
+								<p class="{$invoice_no_display|display}"><a href="#none" class="line" onclick="{$shipping_trace_popup}">[{$invoice_no}]</a></p>
+								<a href="#none" class="btnNormal {$withdraw_cancel_display|display}" onclick="{$action_withdraw_cancel}">취소철회</a>
+								<a href="#none" class="btnNormal {$withdraw_exchange_display|display}" onclick="{$action_withdraw_exchange}">교환철회</a>
+								<a href="#none" class="btnNormal {$withdraw_return_display|display}" onclick="{$action_withdraw_return}">반품철회</a>
+							</td>
+							<td>
+								<p class="{$detail_info_display|display}"><a href="#none" class="btnNormal" onclick="{$detail_info}">상세정보</a></p>
+								<p class="{$hyphen_display|display}">-</p>
+							</td>
+						</tr>
+						<tr>
+							<td {$rowspan} class="number orderListBtnWrap {$display_column|display}">
+								<p>{$order_icon}</p>
+								{$order_date}
+								<p><a href="/myshop/order/detail.html{$param_detail}" class="line">[{$order_id}]</a></p>
+								<a href="#none" class="btnNormal {$direct_cancel_display|display}" onclick="{$action_direct_cancel}">주문취소</a>
+								<a href="cancel.html{$param_apply}" class="btnNormal {$apply_cancel_display|display}">취소신청</a>
+								<a href="exchange.html{$param_apply}" class="btnNormal {$apply_exchange_display|display}">교환신청</a>
+								<a href="return.html{$param_apply}" class="btnNormal {$apply_return_display|display}">반품신청</a>
+							</td>
+							<td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
+							<td class="product left top">
+								<strong class="name">{$product_name_link}</strong>
+                                <p class="option {$option_str_display|display}">{$option_str}</p>
+								<ul class="option" module="Myshop_optionSet">
+									<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+									<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+								</ul>
+								<p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
+								
+								<p class="review-order-button"></p>
+							</td>
+							<td>{$quantity}</td>
+							<td class="right"><strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong><div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div></td>
+							<td class="state">
+                                <p class="txtEm">{$status}</p>
+								<p class="{$shipping_company_display|display}"><a href="{$shipping_company_link}" target="{$shipping_company_target}">{$shipping_company}</a></p>
+								<p class="{$invoice_no_display|display}"><a href="#none" class="line" onclick="{$shipping_trace_popup}">[{$invoice_no}]</a></p>
+								<a href="#none" class="btnNormal {$withdraw_cancel_display|display}" onclick="{$action_withdraw_cancel}">취소철회</a>
+								<a href="#none" class="btnNormal {$withdraw_exchange_display|display}" onclick="{$action_withdraw_exchange}">교환철회</a>
+								<a href="#none" class="btnNormal {$withdraw_return_display|display}" onclick="{$action_withdraw_return}">반품철회</a>
+							</td>
+							<td>
+								<p class="{$detail_info_display|display}"><a href="#none" class="btnNormal" onclick="{$detail_info}">상세정보</a></p>
+								<p class="{$hyphen_display|display}">-</p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<p class="message {$empty_display|display}">주문 내역이 없습니다.</p>
+			</div>
+
+
+
+			<div module="Myshop_OrderHistoryPaging" class="ec-base-paginate">
+				<a href="{$param_first}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif" alt="첫 페이지" /></a>
+				<a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
+				<ol>
+					<li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
+					<li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
+				</ol>
+				<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
+				<a href="{$param_last}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif" alt="마지막 페이지" /></a>
+			</div>

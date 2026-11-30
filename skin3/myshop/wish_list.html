@@ -1,0 +1,278 @@
+<!--@layout(/layout/basic/layout.html)-->
+<script>
+var yg_newTitle = "HEART";
+var titleElement = document.querySelector("title");
+titleElement.textContent = yg_newTitle;
+</script>
+<style>
+    .wishList .prd-list .prd-cont .prd-item .thumb.active .bdactive{width:100% !important; height:100% !important;}
+    .wishList .prd-list .prd-cont .prd-item dd .prd-name a{
+        display: block;
+        width: 100%;
+        max-height: 37px;
+        font-size: 14px;
+        line-height: 20px;
+        -webkit-line-clamp: 1;
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #000;
+        letter-spacing: -0.015em;
+        font-weight: 600;
+    }
+    .wishList .prd-list .prd-cont .prd-item dd .prd-price .sell_price{    font-size: 19px;
+        color: #000;
+        letter-spacing: -0.015em;
+        font-weight: 600;}
+    .wishList .prd-list .prd-cont .prd-item dd.check-Box{display:none}
+   .wishList .prd-list .prd-cont .prd-item dd .prd-name a{
+        word-break: break-all;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+       height: 37px;
+    }
+</style>
+<style>
+    
+.onlyGiftPrd .prd-opt{display:none !important;}
+</style>
+<div class="path displaynone">
+    <span>현재 위치</span>
+    <ol>
+        <li><a href="/">홈</a></li>
+        <li><a href="/myshop/index.html">마이쇼핑</a></li>
+        <li title="현재 위치"><strong>관심상품</strong></li>
+    </ol>
+</div>
+<!--@import(/myshop/mypage_header.html)-->
+
+
+<div class="wishList" style="margin-top:50px;">
+
+	<div class="titleArea" module="myshop_main">
+		<h2>HEART<span class="count">{$wish_count}</span></h2>
+	</div>
+
+	<div module="myshop_wishlist" class="ec-base-table typeList prd-list">
+		<!--@css(/css/module/myshop/wishlist.css)-->
+		<!--
+			$login_page = /member/login.html
+			$count = 9
+		-->
+		<div class="prd-cont" module="myshop_wishlistitem">
+		<div class="wishlistbutton">
+			<div module="Myshop_WishlistButton">
+				<a href="#none" class="multibtn" onclick="{$action_delete}">삭제</a>
+			</div>
+			<span class="chkWishlist"><input type="checkbox" onclick="{$chk_wishlist}" /><em>선택해제</em><em class="chkAll">모두선택</em></span>
+		</div>
+		
+			<dl class="prd-item">
+				<dd class="check-Box">
+					<div><span class="base-chk">{$checkbox}<em class="checkbox"></em></span></div>
+				</dd>
+				<dt class="thumb">
+					<div><a href="{$link_product_detail}"><img src="{$image_tiny}" alt="" /></a></div>
+					<span class="bdactive"></span>
+				</dt>
+				<dd>
+					<ul>
+						<li class="prd-name">{$product_name_link}</li>
+						<li class="prd-price"><div class="sell_price"><span class="{$discount}">{$product_price}<br />{$product_tax_type_text}</span><p class="discount_price {$product_sale_price_display|display}">{$product_sale_price}</p></div></li>
+						<li class="prd-opt" style="min-height:39px;">
+							<ul class="option" module="Myshop_optionAll">
+								<li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span><br /><a href="#none" onclick="{$action_option_change}" class="btnNormal btnOpt gBlank5 {$option_change_display|display}">옵션변경</a>
+									<div class="optionModify ec-base-layer" id="{$option_modify_layer_id}">
+										<div class="header">
+											<h3>옵션변경</h3>
+										</div>
+										<div class="content">
+											<ul class="prdInfo">
+												<li>{$product_name}</li>
+												<li class="option">{$layer_option_str}</li>
+											</ul>
+											<div class="prdModify">
+												<h4>상품옵션</h4>
+												<ul module="Myshop_optionList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+												<ul module="Myshop_optionAddList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+											</div>
+										</div>
+										<div class="ec-base-button">
+											<a href="#none" class="btnSubmitFix sizeS {$option_add_display|display}" onclick="{$action_option_add}">추가</a>
+											<a href="#none" class="btnNormalFix sizeS" onclick="{$action_option_modify}">변경</a>
+										</div>
+										<a href="#none" class="close" onclick="$('.optionModify').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
+									</div>
+								</li>
+								<li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span><br /><a href="#none" onclick="{$action_option_change}" class="btnNormal gBlank5 {$option_change_display|display}">옵션변경</a>
+									<div class="optionModify ec-base-layer" id="{$option_modify_layer_id}">
+										<div class="header">
+											<h3>옵션변경</h3>
+										</div>
+										<div class="content">
+											<ul class="prdInfo">
+												<li>{$product_name}</li>
+												<li class="option">{$layer_option_str}</li>
+											</ul>
+											<div class="prdModify">
+												<h4>상품옵션</h4>
+												<ul module="Myshop_optionList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+												<ul module="Myshop_optionAddList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+											</div>
+										</div>
+										<div class="ec-base-button">
+											<a href="#none" class="btnSubmitFix sizeS {$option_add_display|display}" onclick="{$action_option_add}">추가</a>
+											<a href="#none" class="btnNormalFix sizeS" onclick="{$action_option_modify}">변경</a>
+										</div>
+										<a href="#none" class="close" onclick="$('.optionModify').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
+									</div>
+
+								</li>
+							</ul>
+							<div class="prd-order"><a href="#none" onclick="{$act_order}" class="btnSubmit {$disp_order|display}">주문하기</a></div>
+						</li>
+						<li class="prd-num"></li>
+					</ul>
+					<div class="left">
+					</div>
+				</dd>
+			</dl>
+			<dl class="prd-item">
+				<dd class="check-Box">
+					<div><span class="base-chk">{$checkbox}<em class="checkbox"></em></span></div>
+				</dd>
+				<dt class="thumb">
+					<div><a href="{$link_product_detail}"><img src="{$image_tiny}" alt="" /></a></div>
+					<span class="bdactive"></span>
+				</dt>
+				<dd>
+					<ul>
+						<li class="prd-name">{$product_name_link}</li>
+						<li class="prd-price"><div class="sell_price"><span class="{$discount}">{$product_price}<br />{$product_tax_type_text}</span><p class="discount_price {$product_sale_price_display|display}">{$product_sale_price}</p></div></li>
+						<li class="prd-opt">
+							<ul class="option" module="Myshop_optionAll">
+								<li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span><br /><a href="#none" onclick="{$action_option_change}" class="btnNormal btnOpt gBlank5 {$option_change_display|display}">옵션변경</a>
+									<div class="optionModify ec-base-layer" id="{$option_modify_layer_id}">
+										<div class="header">
+											<h3>옵션변경</h3>
+										</div>
+										<div class="content">
+											<ul class="prdInfo">
+												<li>{$product_name}</li>
+												<li class="option">{$layer_option_str}</li>
+											</ul>
+											<div class="prdModify">
+												<h4>상품옵션</h4>
+												<ul module="Myshop_optionList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+												<ul module="Myshop_optionAddList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+											</div>
+										</div>
+										<div class="ec-base-button">
+											<a href="#none" class="btnSubmitFix sizeS {$option_add_display|display}" onclick="{$action_option_add}">추가</a>
+											<a href="#none" class="btnNormalFix sizeS" onclick="{$action_option_modify}">변경</a>
+										</div>
+										<a href="#none" class="close" onclick="$('.optionModify').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
+									</div>
+
+								</li>
+								<li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span><br /><a href="#none" onclick="{$action_option_change}" class="btnNormal gBlank5 {$option_change_display|display}">옵션변경</a>
+									<div class="optionModify ec-base-layer" id="{$option_modify_layer_id}">
+										<div class="header">
+											<h3>옵션변경</h3>
+										</div>
+										<div class="content">
+											<ul class="prdInfo">
+												<li>{$product_name}</li>
+												<li class="option">{$layer_option_str}</li>
+											</ul>
+											<div class="prdModify">
+												<h4>상품옵션</h4>
+												<ul module="Myshop_optionList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+												<ul module="Myshop_optionAddList">
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+													<li><span>{$option_name}</span> {$form.option_value}</li>
+												</ul>
+											</div>
+										</div>
+										<div class="ec-base-button">
+											<a href="#none" class="btnSubmitFix sizeS {$option_add_display|display}" onclick="{$action_option_add}">추가</a>
+											<a href="#none" class="btnNormalFix sizeS" onclick="{$action_option_modify}">변경</a>
+										</div>
+										<a href="#none" class="close" onclick="$('.optionModify').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
+									</div>
+
+								</li>
+							</ul>
+							<div class="prd-order"><a href="#none" onclick="{$act_order}" class="btnSubmit {$disp_order|display}">주문하기</a></div>
+						</li>	
+						
+						<li class="prd-num"></li>
+					</ul>
+					<div class="left">
+					</div>
+				</dd>
+			</dl>
+		</div>
+
+		<div class="message {$empty_display|display}">
+			<div class="no-data">
+				<p>좋아하는 상품이 없습니다.<br>구경하러 가볼까요?<br><span class="fc-red f-nbg">:-)</span></p>
+				<a href="/index.html" class="CSSbuttonBlack">GO SHOPPING</a>
+			</div>		
+		</div>
+	</div>
+
+	<div module="myshop_wishlistpaging" class="ec-base-paginate">
+		<a href="{$param_first}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif" alt="첫 페이지" /></a>
+		<a href="{$param_before}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
+		<ol>
+			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+		</ol>
+		<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
+		<a href="{$param_last}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif" alt="마지막 페이지" /></a>
+	</div>
+
+	<div module="Myshop_WishlistButton" class="ec-base-button prd-btm">
+		<p class="nowSelect f-nbg">총 <span class="fc-red nowCount">0</span><span class="fc-red">개</span>의 상품을 선택하셨습니다.</p>
+		<div class="btns">
+			<a href="#none" class="CSSbuttonRed" onclick="{$action_basket}">SHOPPING BAG</a>
+			<a href="#none" class="CSSbuttonBlack" onclick="{$action_order_all}">BUY ALL</a>
+		</div>
+		<span class="gRight">
+			<!--			
+			<a href="#none" class="btnEmFix sizeM" onclick="{$action_delete_all}">관심상품 비우기</a>-->
+		</span>
+	</div>
+
+</div>
+
+
+<!--@js(/js/wishGift.js)-->
+

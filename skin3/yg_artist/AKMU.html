@@ -1,0 +1,296 @@
+<!--@layout(/layout/basic/main_layout.html)-->
+
+<!-- AKMU -->
+
+<!-- class="class명" : 중복되지 않게 지정 
+===================================-->
+<div class="akmu" id="mainArtist">
+
+	<!-- TOP SPOT -->
+	<div class="main-slide">
+
+		<!-- 
+		data-cycle-pager=".class명  .main-slide .cycle-pager"
+		data-cycle-prev=".class명 .main-slide .cycle-prev"
+		data-cycle-next=".class명 .main-slide .cycle-next"
+		====================================================-->
+		<div class="cycle-slideshow"	
+		  data-cycle-fx="scrollHorz"
+		  data-cycle-timeout="10000"
+		  data-cycle-speed="600"
+		  data-cycle-slides="> div"
+		  data-cycle-pager=".akmu .main-slide .cycle-pager"
+		  data-cycle-prev=".akmu .main-slide .cycle-prev"
+		  data-cycle-next=".akmu .main-slide .cycle-next"
+		  data-cycle-auto-height="calc">
+            
+            <!-- 1 -->
+            	<div>
+				<div class="spotImg"><img src="/web/MAIN/BANNER/mb_pc_1400x432.jpg" alt=""/></div>
+				<div class="spotInfo">
+					<p class="moreTxt"><a href="/product/list.html?cate_no=616" style="border-top:30px solid #f7b6c9; color:#000000"><span class="tx">지금 보러가기</span></a></p>
+					<div class="txt">
+						<p class="t1" module="Layout_stateLogon">{$name}님</p>
+						<p class="t1">수현이의 깨발랄 ALiEN 공식 굿즈 출시!</p>
+						<p class="t2">귀엽고 노래도 잘하고 춤까지 잘 추면 어떡해요 👽</p>
+					</div>
+				</div>
+			</div>
+            <!-- 2 -->
+			<div>
+				<div class="spotImg"><img src="/web/MAIN/BANNER/6%20AKMU/akmu_britz.jpg" alt=""/></span></div>
+				<div class="spotInfo">
+					<p class="moreTxt"><a href="/board/story/read.html?no=418996&board_no=8" style="border-top:30px solid #9bb9c2; color:#ffffff"><span class="tx">STORY 보러가기</span></a></p>
+					<div class="txt">
+						<p class="t1" module="Layout_stateLogon">{$name}님</p>
+						<p class="t1">아직 끝나지 않은 AKMU의 항해</p>
+						<p class="t2">우리 함께 항해할까요?</p>
+					</div>
+				</div>
+			</div>
+        
+          <!-- 3 -->
+			<div>
+				<div class="spotImg"><img src="/web/MAIN/BANNER/6%20AKMU/akmu2.jpg" alt=""/></span></div>
+				<div class="spotInfo">
+					<p class="moreTxt"><a href="/product/search.html?&keyword=Britz" style="border-top:30px solid #000; color:#ffffff"><span class="tx">상품 구매하러 가기</span></a></p>
+					<div class="txt">
+						<p class="t1" module="Layout_stateLogon">{$name}님</p>
+						<p class="t1">AKMU BLUETOOTH SPEAKER & EARPHONE</p>
+						<p class="t2">음악을 사랑하는 당신을 위한 브리츠 악뮤 에디션</p>
+					</div>
+				</div>
+			</div>
+    
+           <!-- 4 -->
+           <!--
+			<div>
+				<div class="spotImg"><img src="/web/MAIN/BANNER/6%20AKMU/bnr3.jpg" alt=""/></span></div>
+				<div class="spotInfo">
+					<p class="moreTxt"><a href="#none" style="border-top:30px solid #002fe0; color:#ffffff"><span class="tx">상품 구매하러 가기</span></a></p>
+					<div class="txt">
+						<p class="t1" module="Layout_stateLogon">{$name}님</p>
+						<p class="t1">더 성숙한 음악으로 돌아올 그들의 이야기.</p>
+						<p class="t2">2019.09.25. 항해</p>
+					</div>
+				</div>
+			</div>
+            -->
+
+		</div>
+		<div class="cycle-control">
+			<span class="cycle-prev"><img src="/web/MAIN/BANNER/pc/main_slide_prev.png" alt="이전"/></span>
+			<span class="cycle-next"><img src="/web/MAIN/BANNER/pc/main_slide_next.png" alt="다음"/></span>
+		</div>
+		<div class="cycle-pager"></div>
+	</div>
+	<!-- //TOP SPOT --> 
+
+
+	<!-- WHAT'S HOT : PRODUCT 1 -->
+	<div class="whatsHot" module="product_listmain_39">
+		<div class="tit">
+			<p><span>WHAT'S</span><br /><span>HOT</span></p>  
+		</div>
+		<div class="whatsHotList">
+			<div class="box">
+				<!--
+					$count = 6
+						※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+						※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+				-->
+
+				<!-- 
+				data-cycle-prev=".class명 .whatsHotList .cycle-prev"
+				data-cycle-next=".class명 .whatsHotList .cycle-next"
+				====================================================-->
+				<ul class="hotList prdList cycle-slideshow"
+				  data-cycle-fx="carousel"
+				  data-cycle-carousel-visible="3"
+				  data-cycle-carousel-fluid="true"
+				  data-cycle-timeout="3000"
+				  data-cycle-slides="> li"
+				  data-cycle-prev=".akmu .whatsHotList .cycle-prev"
+				  data-cycle-next=".akmu .whatsHotList .cycle-next"
+				  data-cycle-auto-height="calc">
+					<!--@import(/product/prd_main_item1.html)-->
+				</ul>
+				<div class="cycle-control">
+					<span class="cycle-prev"><img src="/web/MAIN/BANNER/pc/main_prd_prev.png" alt="이전"/></span>
+					<span class="cycle-next"><img src="/web/MAIN/BANNER/pc/main_prd_next.png" alt="다음"/></span>
+				</div>
+			</div>
+		</div>
+	</div><!-- //WHAT'S HOT : PRODUCT 1 -->
+
+
+	<!-- BANNER 1 -->
+	<div class="mainBannerArea">
+		
+		<div class="wideBn2 wideBnB">
+			<div class="main-inner">
+				<ul>
+					<li>
+                        <a href="/product/search.html?banner_action=&keyword=britz"><img src="/web/MAIN/MID_BANNER/AKMU/pc_eng_2.jpg" alt="main_bn1" /></a></li>
+					<li class="right">
+						<a href="/product/list.html?cate_no=616"><img src="/web/MAIN/MID_BANNER/AKMU/pc_eng.jpg" alt="main_bn1" /></a>
+					</li>
+				</ul>
+			</div>
+			<!--span class="wideBn2-span"></span-->
+		</div>
+        
+        <div class="wideBn wideBnA">
+			<div class="main-inner">
+				<span><a href="/board/story/read.html?no=418996&board_no=8"><img src="/web/MAIN/BANNER/6%20AKMU/mid_pc_1200x340.jpg" alt="main_line_bn" /></a></span>
+			</div>
+		</div>
+        
+	</div>
+
+
+	<!-- YOUTUBE -->
+	<div class="mainMovArea" style="display:none;">
+		<div class="main-inner">
+			<ul>
+				<li><iframe width="600" height="338" src="https://www.youtube.com/embed/uOAvau97ymQ?controls=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></li>
+				<li class="">
+					<div>
+						<a href="https://www.youtube.com/channel/UCBTiJkU51Q2O4ydwZM5p0pQ" target="_blank">
+							<p class="txt1"><strong>YG SELECT</strong> YOUTUBE</p>
+							<p>ARTIST와 관련된 더 많은 영상을 찾아보세요</p>
+							<span><img src="/web/MAIN/BANNER/pc/main_mov_arr.png" alt=""/></span>
+						</a>
+					</div>
+				</li>
+			</ul>
+		</div>	
+	</div>
+
+	<!-- PRODUCT 1 -->
+	<div class="mainProduct" module="product_listmain_75">
+		<!--
+			$count = 10
+		-->                  
+		<div class="mainTit">
+			<p class="tit">#<span>SUHYUN_ALiEN</span></p>
+			<p class="stit">깊고 아득한 어둠 속 비밀처럼 태어난 ALiEN</p>
+		</div>
+		<div class="mainList">                    
+			<ul>
+				<!--@import(/product/prd_main_item3.html)-->
+			</ul>
+		</div>
+	</div><!-- //PRODUCT 1 -->
+
+	<!-- PRODUCT 2 -->
+	<div class="mainProduct" module="product_listmain_40">
+		<!--
+			$count = 10
+		-->                  
+		<div class="mainTit">
+			<p class="tit">#<span>SAILING</span></p>
+			<p class="stit">악뮤와 함께하는 항해</p>
+		</div>
+		<div class="mainList">                    
+			<ul>
+				<!--@import(/product/prd_main_item3.html)-->
+			</ul>
+		</div>
+	</div><!-- //PRODUCT 2 -->
+
+
+	<!-- PRODUCT 3 -->
+	<div class="mainProduct" module="product_listmain_41">
+		<!--
+			$count = 10
+		-->                  
+		<div class="mainTit">
+			<p class="tit">#<span>AKMU SUMMER FLASH SALE</span></p>
+			<p class="stit">무더위와 장마를 날려버릴 시원한 할인전!</p>
+		</div>
+		<div class="mainList">
+			<ul>
+				<!--@import(/product/prd_main_item.html)-->
+			</ul>
+		</div>
+	</div><!-- //PRODUCT 3 -->
+
+
+	<!-- PRODUCT 4 -->
+	<div class="mainProduct" module="product_listmain_42">
+		<!--
+			$count = 10
+		-->  
+		<div class="mainTit">
+			<p class="tit">#<span>사춘기_상</span></p>
+			<p class="stit">생각에 봄이 깃든 다양한 기록</p>
+		</div>
+		<div class="mainList">
+			<ul>
+				<!--@import(/product/prd_main_item3.html)-->
+			</ul>
+		</div>
+	</div><!-- //PRODUCT 4 -->
+
+
+	<!-- PRODUCT 5 -->
+	<div class="mainProduct" module="product_listmain_43">
+		<!--
+			$count = 10
+		-->  
+		<div class="mainTit">
+			<p class="tit">#<span>제목</span></p>
+			<p class="stit">설명</p>
+		</div>
+		<div class="mainList">
+			<ul>
+				<!--@import(/product/prd_main_item3.html)-->
+			</ul>
+		</div>
+	</div><!-- //PRODUCT 5 -->
+
+
+	<!-- ALL ABOUT : PRODUCT 6 -->
+	<div class="mainProduct more-product-list" module="product_listmain_44">
+		<!--
+			$count = 20
+				※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
+				※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
+		-->
+		<div class="mainTit">
+			<p class="tit">#ALL_ABOUT_<span>AKMU</span></p>
+			<p class="stit"><span>AKMU</span>의 모든것</p>
+		</div>
+		<div class="mainList">
+			<ul>
+				<!--@import(/product/prd_main_item3.html)-->
+			</ul>
+		</div>
+		<div class="more">
+			<a href="/product/list.html?cate_no=45" class="btn_moreGray"><span class="more-title">+</span></a>
+		</div>
+	</div><!-- //ALL ABOUT : PRODUCT 6 -->
+
+
+	<!-- BANNER 2 -->
+	<div class="mainBannerArea" style="display:none;">
+		<!-- 2단 배너 -->
+		<div class="wideBn3">
+			<div class="main-inner">
+				<ul>
+					<li style="background-color:#ddd;"><!-- 좌측 배경 색 -->
+						<a href="#none"><img src="/web/MAIN/BANNER/pc/main_bn3.png" alt=""/></a>
+					</li>
+					<li class="right" style="background-color:#222;"><!-- 우측 배경 색 -->
+						<a href="#none">
+							<span class="wideTxt1" style="color:#e81010;">G-DRAGON Act III : motte3</span>
+							<span class="wideTxt2" style="color:#fff;">MD RELEASE</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+</div>
