@@ -428,71 +428,120 @@ function getCookieM(name) {
 
 
 /* 상단 · 하단 공통 */
+
+/* 배너관리자 링크 정리 : 빈 링크·위험한 주소는 링크를 없애고, 새 창은 opener 차단 */
+function mSafeLinks(root) {
+    var SAFE_URL = /^(https?:\/\/[^\s\\]|\/(?![\/\\])|\.{1,2}\/|\?|#.)/i;
+    jQuery(root || document).find('a[href]').each(function () {
+        var href = jQuery.trim(this.getAttribute('href') || '');
+        if (!href || href === '#' || href.indexOf('{#') === 0 || href.indexOf('%7B#') === 0 || !SAFE_URL.test(href)) {
+            this.removeAttribute('href');
+            this.removeAttribute('target');
+            return;
+        }
+        var target = this.getAttribute('target');
+        if (target === '_blank') this.setAttribute('rel', 'noopener noreferrer');
+        else if (target !== '_self' && target !== '_parent') this.removeAttribute('target');
+    });
+}
+document.addEventListener('after-morenvy-banner-area', function (e) {
+    if (e && e.elem) mSafeLinks(e.elem);
+});
+
+/* 하단 고정 메뉴 : 지금 페이지·열린 레이어 표시 */
+function mSetNav() {
+    var $nav = jQuery('.f_nav');
+    if (!$nav.length) return;
+    var path = location.pathname;
+    var key = '';
+    if (jQuery('body').hasClass('sideOn')) key = 'nav_cate';
+    else if (jQuery('body').hasClass('searchOn')) key = 'nav_search';
+    else if (path === '/' || path === '/index.html') key = 'nav_home';
+    else if (path.indexOf('/myshop/wish_list') === 0) key = 'nav_wish';
+    else if (path.indexOf('/myshop/') === 0) key = 'nav_my';
+    $nav.find('li').each(function () {
+        jQuery(this).toggleClass('on', !!key && jQuery(this).hasClass(key));
+    });
+}
+
 jQuery(function ($) {
 
     var $body = $('body');
-    var $header = $('#header.h_type01');
+    var $header = $('#header.h_type02');
     if (!$header.length) return;
-
-    /* 메인 여부 */
-    if ($('#contents .main_wrap').length) $body.addClass('is_main');
+    var MO = window.matchMedia('(max-width: 1024px)');
 
 
-    /* 스크롤 */
-    function setWhite() {
-        $header.toggleClass('h_white', window.pageYOffset > 10);
+    /* 띠배너 */
+    var banSwiper = null;
+    function initBan() {
+        var $area = $('.txt_ban2 .morenvy-banner-area');
+        if (banSwiper || !$area.hasClass('init') || !window.Swiper) return;
+        var total = $area.find('.swiper-slide').length;
+        if (!total) return;
+        $area.addClass('swiper-wrapper');
+        banSwiper = new Swiper($('.txt_ban2')[0], {
+            loop: total > 1,
+            speed: 600,
+            autoplay: total > 1 ? {delay: 4000, disableOnInteraction: false} : false,
+            allowTouchMove: total > 1
+        });
     }
-    $(window).on('scroll', setWhite);
-    setWhite();
+
+    function afterBanner() {
+        mSafeLinks(document);
+        initBan();
+    }
+    document.addEventListener('after-morenvy-banner', afterBanner);
+    $(window).on('load', function () { setTimeout(afterBanner, 300); });
 
 
-
-    /* 검색 패널 */
-    var recentSwiper = null;
-    function searchOpen() {
-        $('#searchBarForm').addClass('active');
-        $body.addClass('searchOn');
-        var $recent = $('.sch_recent .swiper');
-        if (!recentSwiper && $recent.length && window.Swiper) {
-            recentSwiper = new Swiper($recent[0], {slidesPerView: 'auto', spaceBetween: 12, grabCursor: true, observer: true, observeParents: true});
+    /* 검색 : PC는 헤더 바로 아래에 붙이고, 열려 있는 동안 화면 스크롤을 막음 */
+    function searchPlace() {
+        var form = document.getElementById('searchBarForm');
+        if (!form) return;
+        if (MO.matches) { form.style.top = ''; form.style.maxHeight = ''; return; }
+        var bottom = Math.max(0, Math.round($header[0].getBoundingClientRect().bottom));
+        form.style.top = bottom + 'px';
+        form.style.maxHeight = 'calc(100% - ' + bottom + 'px)';
+    }
+    function searchToggle(open) {
+        if (open) {
+            $body.removeClass('sideOn');
+            searchPlace();
         }
-        setTimeout(function () { $('#searchBarForm #keyword').trigger('focus'); }, 400);
+        $('#searchBarForm').toggleClass('active', open);
+        $body.toggleClass('searchOn', open);
+        $header.find('.h_util .search').toggleClass('on', open);
+        mSetNav();
+        if (open && !MO.matches) setTimeout(function () { $('#searchBarForm #keyword').trigger('focus'); }, 300);
     }
-    function searchClose() {
-        $('#searchBarForm').removeClass('active');
-        $body.removeClass('searchOn');
-    }
-    $header.on('click', '.h_util .search a', function (e) { e.preventDefault(); searchOpen(); });
-    $(document).on('click', '.search_box.type01 .sch_close', searchClose);
-    $(document).on('click', '.h_dim', searchClose);
-    $(document).on('keydown', function (e) { if (e.key === 'Escape') searchClose(); });
+    window.mSearchToggle = searchToggle;
+    $header.on('click', '.h_util .search a', function (e) { e.preventDefault(); searchToggle(!$body.hasClass('searchOn')); });
+    $(document).on('click', '.f_nav .search_open', function () { searchToggle(!$body.hasClass('searchOn')); });
+    $(document).on('click', '.search_box .sch_close, .search_box .sch_close_btn, .h_dim', function () { searchToggle(false); });
+    $(document).on('keydown', function (e) { if (e.key === 'Escape') searchToggle(false); });
+    $(window).on('resize', function () { if ($body.hasClass('searchOn')) searchPlace(); });
 
 
-    /* 푸터 : 사업자 정보 접기 */
-    $(document).on('click', '#footer .f_biz_btn', function () {
-        var $wrap = $(this).closest('.f_info_wrap');
-        $wrap.toggleClass('close').find('.f_info').stop().slideToggle(300);
+    /* 해외몰 */
+    $(document).on('click', '.lang .lang_btn', function (e) {
+        e.preventDefault();
+        var $lang = $(this).closest('.lang');
+        $('.lang.open').not($lang).removeClass('open');
+        $lang.toggleClass('open');
+    });
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest('.lang').length) $('.lang.open').removeClass('open');
     });
 
 
-    /* 퀵 메뉴(PC) : 조금 내리면 표시, 맨 위로 / 모바일 하단바 : 내릴 때 숨김 */
-    $(document).on('click', '#quick .upBtn', function (e) { e.preventDefault(); $('html, body').animate({scrollTop: 0}, 600); });
-    var lastY = window.pageYOffset;
-    $(window).on('scroll', function () {
-        var y = window.pageYOffset;
-        var atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        $('.f_nav, #quick').toggleClass('down', y > lastY && y > 56 && !atBottom);
-        $('#quick').toggleClass('on', y > 200);
-        /* 퀵 버튼 : 푸터에 닿으면 푸터 위에 멈춤 */
-        var $q = $('#quick'), ft = $('#footer')[0];
-        if ($q.length && ft) {
-            var stop = ft.getBoundingClientRect().top <= window.innerHeight;
-            if (stop && !$q.hasClass('stop')) $q.data('base', parseFloat($q.css('bottom')));
-            if (stop) $q.css('top', ft.offsetTop - $q.data('base') - $q.outerHeight());
-            $q.toggleClass('stop', stop);
-            if (!stop) $q.css('top', '');
-        }
-        lastY = y;
+    /* 푸터 : 모바일 메뉴 접기 */
+    $(document).on('click', '#footer .f_col h3 button', function () {
+        if (!MO.matches) return;
+        $(this).closest('.f_col').toggleClass('on');
     });
-    $(window).on('resize', function () { $('#quick').removeClass('stop').css('top', ''); $(window).trigger('scroll'); });
+
+
+    mSetNav();
 });

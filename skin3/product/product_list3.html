@@ -1,0 +1,30 @@
+<!-- ※ 메인 상품진열 리스트 (NEW · MY PICK) -->
+<li id="anchorBoxId_{$product_no}" class="prd_item">
+	<div class="thumb">
+		<a href="{$link_product_detail}" name="anchorBoxName_{$product_no}"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" loading="lazy" /><span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span></a>
+		<span class="soldout {$soldout_icon|display}">SOLD OUT</span>
+	</div>
+	<div class="info">
+		<ul module="product_ListItem" class="spec">
+			<li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+			<li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+		</ul>
+		<p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
+		<div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
+	</div>
+</li>
+
+<li id="anchorBoxId_{$product_no}" class="prd_item">
+	<div class="thumb">
+		<a href="{$link_product_detail}" name="anchorBoxName_{$product_no}"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" loading="lazy" /><span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span></a>
+		<span class="soldout {$soldout_icon|display}">SOLD OUT</span>
+	</div>
+	<div class="info">
+		<ul module="product_ListItem" class="spec">
+			<li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+			<li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+		</ul>
+		<p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
+		<div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
+	</div>
+</li>

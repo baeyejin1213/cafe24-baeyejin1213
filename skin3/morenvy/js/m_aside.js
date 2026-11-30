@@ -2,49 +2,55 @@
 jQuery(function ($) {
 
     var $body = $('body');
-    var $header = $('#header.h_type01');
-
-    /* 사이드 메뉴 카테고리 */
     var $side = $('#aside');
-    function sideSelect($li) {
-        $li.addClass('on').siblings().removeClass('on');
-        $side.find('.d1 > ul > li').not($li).removeClass('on');
+    if (!$side.length) return;
+
+    function sideToggle(open) {
+        if (open && window.mSearchToggle) window.mSearchToggle(false);
+        $body.toggleClass('sideOn', open);
+        $side.attr('aria-hidden', open ? 'false' : 'true');
+        if (window.mSetNav) mSetNav();
     }
-    $side.on('click', '.d1 > ul > li > a.cate', function (e) {
-        var $li = $(this).parent();
-        if (!$li.children('.depth2').length || $li.hasClass('on')) return;
-        e.preventDefault();
-        sideSelect($li);
-    });
-    $side.on('click', '.depth2 > ul > li > a.cate', function (e) {
-        var $li = $(this).parent();
-        if (!$li.children('.depth3').length || $li.hasClass('active')) return;
-        e.preventDefault();
-        $li.toggleClass('active').children('.depth3').stop().slideToggle(300);
-        $li.siblings('.active').removeClass('active').children('.depth3').stop().slideUp(300);
-    });
 
-    $side.on('click', '.depth3 > ul > li > a.cate', function (e) {
+    $(document).on('click', '.f_nav .side_open', function () { sideToggle(!$body.hasClass('sideOn')); });
+    $side.on('click', '.side_close', function () { sideToggle(false); });
+    $(document).on('keydown', function (e) { if (e.key === 'Escape') sideToggle(false); });
+
+    /* ARTIST · OTHER : 하위 분류가 있으면 펼치기 */
+    $side.on('click', '.side_artist > a.cate, .side_artist .depth2 > ul > li:not(.noChild) > a.cate', function (e) {
         var $li = $(this).parent();
-        if (!$li.children('.depth4').length || $li.hasClass('active')) return;
+        if (!$li.children('.depth2, .depth3').length) return;
         e.preventDefault();
-        $li.toggleClass('active').children('.depth4').stop().slideToggle(300);
-        $li.siblings('.active').removeClass('active').children('.depth4').stop().slideUp(300);
+        $li.toggleClass('on');
     });
 
-    /* 다국어 선택 */
-    $side.find('.side_lang .code').text(function (i, t) { return $.trim(t).split(/[_-]/).pop().toUpperCase(); });
-    $side.on('click', '.side_lang .toggle', function () { $(this).parent().toggleClass('open'); });
-    $(document).on('click', function (e) { if (!$(e.target).closest('.side_lang').length) $('.side_lang').removeClass('open'); });
-
-    function sideOpen() {
-        $body.addClass('sideOn');
-        if (!$side.find('.d1 li.on').length) sideSelect($side.find('.d1 > ul > li').has('.depth2').first());
+    /* 아티스트 사진 : 배너관리자 타이틀과 분류 이름이 같으면 사진을 붙임 */
+    function norm(t) { return $.trim(String(t || '')).replace(/\s+/g, ' ').toUpperCase(); }
+    function setImages() {
+        var imgs = {};
+        $side.find('.side_artist_img .morenvy-banner').each(function () {
+            var $img = $(this).find('img').first();
+            var name = norm($(this).attr('data-name'));
+            var src = $.trim($img.attr('src') || '');
+            if (name && /^(https?:)?\/\/|^\/(?!\/)/.test(src) && !imgs[name]) imgs[name] = src;
+        });
+        $side.find('.side_artist .depth2 > ul > li > a.cate').each(function () {
+            var $a = $(this);
+            if ($a.children('.img').length) return;
+            var src = imgs[norm($a.clone().children().remove().end().text())];
+            var $box = $('<span class="img"></span>');
+            if (src) $('<img alt="">').attr('src', src).appendTo($box);
+            else $box.addClass('logo_img');
+            $a.prepend($box);
+        });
     }
-    function sideClose() { $body.removeClass('sideOn'); }
-    $header.on('click', '.h_util .menu a', function (e) { e.preventDefault(); sideOpen(); });
-    $(document).on('click', '.f_nav .side_open', sideOpen);
-    $(document).on('click', '#aside .side_close', sideClose);
-    $(document).on('click', '.h_dim', sideClose);
-    $(document).on('keydown', function (e) { if (e.key === 'Escape') sideClose(); });
+    var tries = 0;
+    (function wait() {
+        if ($side.find('.side_artist .depth2').length) { setImages(); return; }
+        if (tries++ < 30) setTimeout(wait, 200);
+    })();
+    document.addEventListener('after-morenvy-banner', function () {
+        $side.find('.side_artist .depth2 .img').remove();
+        setImages();
+    });
 });

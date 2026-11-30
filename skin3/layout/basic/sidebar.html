@@ -20,28 +20,15 @@
 	<!-- 사이드 메뉴 : 카테고리 -->
 	<div class="side_cate">
 		<ul class="side_menu">
-			<li class="side_artist on">
-				<button type="button" class="side_toggle">ARTIST</button>
-				<div class="side_sub">
-					<!-- 앱스토어 - 배너관리자 - [상단 : 아티스트 메뉴] 에서 수정가능합니다 -->
-					<ul class="morenvy-banner-area" area_id="NEW2">
-						<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span>{#title}</a></li>
-						<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span>{#title}</a></li>
-					</ul>
-					<div class="h_other">
-						<button type="button" class="other_btn"><span class="img logo_img"></span>OTHER</button>
-						<div class="side_sub">
-							<!-- 앱스토어 - 배너관리자 - [상단 : OTHER 아티스트] 에서 수정가능합니다 -->
-							<ul class="morenvy-banner-area" area_id="NEW3">
-								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
-								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</li>
+			<li class="side_artist on"><a href="/product/list.html?cate_no=24" class="cate" cate="?cate_no=24">ARTIST</a></li>
 			<!-- 사이드 메뉴 : 수동 카테고리 -->
 			<!--@import(/section/h_add_menu.html)-->
 		</ul>
 	</div>
+
+	<!-- 사이드 메뉴 : 아티스트 사진 -->
+	<!-- 앱스토어 - 배너관리자 - [사이드 메뉴 : 아티스트 사진] 에서 수정가능합니다 -->
+	<ul class="side_artist_img morenvy-banner-area" area_id="NEW2" hidden>
+		<li class="morenvy-banner" data-name="{#title}">{#imgTag_1}</li>
+	</ul>
 </aside>

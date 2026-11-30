@@ -1,8 +1,9 @@
 <!-- 상단 : 텍스트 띠배너 -->
 <!-- 앱스토어 - 배너관리자 - [상단 : 텍스트 띠배너] 에서 수정가능합니다 -->
-<div class="txt_ban2 morenvy-banner-area" area_id="NEW1">
-	<div class="morenvy-banner inner"><a href="{#link_1}" target="{#target_1}"><span>{#title}</span></a></div>
-	<div class="morenvy-banner inner"><a href="{#link_1}" target="{#target_1}"><span>{#title}</span></a></div>
+<div class="txt_ban2 swiper">
+	<div class="swiper-wrapper morenvy-banner-area" area_id="b14d">
+		<div class="swiper-slide morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span>{#title}</span></a></div>
+	</div>
 </div>
 
 
@@ -14,27 +15,11 @@
 
 			<!-- 상단 : 메뉴 -->
 			<nav class="h_gnb">
-				<ul>
-					<li class="h_artist">
-						<a href="#none">ARTIST</a>
-						<div class="h_depth">
-							<!-- 앱스토어 - 배너관리자 - [상단 : 아티스트 메뉴] 에서 수정가능합니다 -->
-							<ul class="morenvy-banner-area" area_id="NEW2">
-								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
-								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
-							</ul>
-							<div class="h_other">
-								<button type="button" class="other_btn">OTHER</button>
-								<div class="h_depth">
-									<!-- 앱스토어 - 배너관리자 - [상단 : OTHER 아티스트] 에서 수정가능합니다 -->
-									<ul class="morenvy-banner-area" area_id="NEW3">
-										<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
-										<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
-									</ul>
-								</div>
-							</div>
-						</div>
-					</li>
+				<!-- 상단 : ARTIST 대분류 -->
+				<ul class="h_category">
+					<li class="h_artist"><a href="/product/list.html?cate_no=24" class="cate" cate="?cate_no=24">ARTIST</a></li>
+				</ul>
+				<ul class="h_add">
 					<!-- 상단 : 추가 메뉴 -->
 					<!--@import(/section/h_add_menu.html)-->
 				</ul>

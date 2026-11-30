@@ -62,8 +62,10 @@ $(document).ready(function(){
                 aHtml.push('<div class="slideSubMenu depth2"><ul>');
                 $(methods.aSubCategory[iCateNo]).each(function() {
                     var sNextParentNo = this.cate_no;
+                    /* 중분류 중 OTHER 만 소분류까지 표시 */
+                    var aChild = /^other$/i.test($.trim(String(this.name).replace(/<[^>]*>/g, ''))) ? methods.aSubCategory[sNextParentNo] : undefined;
                     var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
-                    if (methods.aSubCategory[sNextParentNo] == undefined) {
+                    if (aChild == undefined) {
                         aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
                         var sHref = ''
                     } else {
@@ -72,32 +74,12 @@ $(document).ready(function(){
                     }
                     aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'<span class="open"></span></a>'); // 중분류
 
-                    if (methods.aSubCategory[sNextParentNo] != undefined) {
+                    if (aChild != undefined) {
                         aHtml.push('<div class="depth3"><ul>');
-                        $(methods.aSubCategory[sNextParentNo]).each(function() {
-                            var sNextParentNo2 = this.cate_no;
+                        $(aChild).each(function() {
                             var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
-                            if (methods.aSubCategory[sNextParentNo2] == undefined) {
-                                aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
-                                var sHref = ''
-                            } else {
-                                aHtml.push('<li id="cate'+this.cate_no+'">');
-                                var sHref = '#none';
-                            }
+                            aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">'); /* 상세분류는 표시 안 함 */
                             aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'<span class="open"></span></a>'); // 소분류
-
-
-                            if (methods.aSubCategory[sNextParentNo2] != undefined) {
-                                aHtml.push('<div class="depth4"><ul>');
-
-                                $(methods.aSubCategory[sNextParentNo2]).each(function() {
-                                    aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
-                                    var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
-                                    aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'<span class="open"></span></a>'); // 하위분류
-                                    aHtml.push('</li>');
-                                });
-                                aHtml.push('</ul></div>');
-                            }
                             aHtml.push('</li>');
                         });
                         aHtml.push('</ul></div>');

@@ -1,153 +1,240 @@
 <!--@layout(/layout/basic/layout.html)-->
 <!--@css(/morenvy/css/main.css)-->
-<!--@css(/morenvy/css/mpopup.css)-->
-<!--@js(/morenvy/js/jquery.bpopup.min.js)-->
-<!--@js(/morenvy/js/main_pop.js)-->
 <!--@js(/morenvy/js/main.js)-->
-<!--@js(/morenvy/js/product_hover.js)-->
-
-<!-- 메인 : 팝업 -->
-<!-- 앱스토어 - 배너관리자 - [메인 : 팝업] 에서 수정가능합니다 -->
-<div class="main_popup">
-	<div class="popup">
-		<div class="swiper popup_swiper morenvy-banner-area" area_id="bb12">
-			<div class="swiper-wrapper">
-				<div class="swiper-slide morenvy-banner">
-					<a href="{#link_1}" target="{#target_1}">
-						<span class="img">{#imgTag_1}</span>
-						<span class="txt" style="color: {#text_2};">
-							<strong>{#title}</strong>
-							<em>{#text_1}</em>
-						</span>
-					</a>
-				</div>
-			</div>
-			<div class="pop_count"><span class="cur">1</span><i>/</i><span class="total">1</span></div>
-		</div>
-		<div class="pop_btn">
-			<a href="#none" class="notToday">오늘 하루 보지 않기</a>
-			<button type="button" class="btn_close">닫기</button>
-		</div>
-	</div>
-</div>
-<!-- //main_popup -->
-
 
 <div class="main_wrap">
 
 	<!-- 메인 01 : 키비주얼 -->
 	<!-- 앱스토어 - 배너관리자 - [메인 : 키비주얼] 에서 수정가능합니다 -->
 	<section class="m_sec01">
-		<div class="swiper kv_swiper morenvy-banner-area" area_id="c185">
-			<div class="swiper-wrapper">
-				<div class="swiper-slide morenvy-banner">
-					<a href="{#link_1}" target="{#target_1}">
-						<picture class="bg">
-							<source srcset="{#imgSrc_2}" media="(max-width: 1024px)">
-							{#imgTag_1}
-						</picture>
-						<div class="txt" style="color: {#text_2};">
-							<h2>{#title}</h2>
-							<p>{#text_1}</p>
-						</div>
-					</a>
-				</div>
+		<div class="kv_stage">
+			<div class="morenvy-banner-area" area_id="ed2b">
+				<div class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#imgTag_1_or_video_1}</a></div>
 			</div>
 		</div>
-		<div class="count_box kv_count"><span class="cur">01</span><i></i><span class="total">01</span></div>
-		<button type="button" class="kv_btn prev" title="이전"><!--@import(/morenvyimg/kv_arr.svg)--></button>
-		<button type="button" class="kv_btn next" title="다음"><!--@import(/morenvyimg/kv_arr.svg)--></button>
+		<div class="kv_navi">
+			<button type="button" class="kv_play" title="재생"></button>
+			<div class="kv_dots"></div>
+			<button type="button" class="kv_pause on" title="일시정지"></button>
+		</div>
 	</section>
 	<!-- //m_sec01 -->
 
 
-	<!-- 메인 02 : 카테고리 아이콘 -->
-	<!-- 앱스토어 - 배너관리자 - [메인 : 카테고리 아이콘] 에서 수정가능합니다 -->
-	<section class="m_sec02">
-		<div class="swiper cate_list morenvy-banner-area" area_id="b12b">
-			<div class="swiper-wrapper">
-				<div class="swiper-slide morenvy-banner">
-					<a href="{#link_1}" target="{#target_1}">
-						<span class="ico">{#imgTag_1}</span>
-						<span class="name">{#title}</span>
-					</a>
+	<!-- 메인 02 : MY PICK -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : MY PICK 01] ~ [메인 : MY PICK 06] 에서 수정가능합니다 -->
+	<section class="m_sec m_sec02" data-field="add1">
+		<div class="m_inner">
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="NEW51">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_911">
+					<!--
+						$count = 6
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
 				</div>
 			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="NEW52">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_912">
+					<!--
+						$count = 6
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="NEW53">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_913">
+					<!--
+						$count = 6
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="NEW54">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_914">
+					<!--
+						$count = 6
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="NEW55">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_915">
+					<!--
+						$count = 6
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="NEW56">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_916">
+					<!--
+						$count = 6
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<p class="member_name" module="Layout_statelogon" hidden><span class="xans-member-var-name"></span></p>
 		</div>
 	</section>
 	<!-- //m_sec02 -->
 
 
-	<!-- 메인 03 : Weekly Best (탭 상품) -->
-	<section class="m_sec m_sec03">
-		<div class="m_title">
-			<!-- 메인 03 : 타이틀 · 탭 이름 -->
-			<!--@import(/section/m_sec03_title.html)-->
-		</div>
-		<div class="tab_cont">
-			<div class="tab_panel on">
-				<div module="product_listmain_1" class="prd_slide swiper">
-					<!--
-						$count = 10
-
-						$basket_result = /product/add_basket.html
-						$basket_option = /product/basket_option.html
-					-->
-					<ul class="prdList swiper-wrapper">
-						<!--@import(/product/product_list2.html)-->
-					</ul>
-				</div>
+	<!-- 메인 03 : NOW TRENDING -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : NOW TRENDING] 에서 수정가능합니다 -->
+	<section class="m_sec m_sec03 bg_photo">
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 03 : 타이틀 -->
+				<!--@import(/section/m_sec03_title.html)-->
+				<div class="m_arrows"><button type="button" class="prev" title="이전"></button><button type="button" class="next" title="다음"></button></div>
 			</div>
-			<div class="tab_panel">
-				<div module="product_listmain_2" class="prd_slide swiper">
-					<!--
-						$count = 10
-
-						$basket_result = /product/add_basket.html
-						$basket_option = /product/basket_option.html
-					-->
-					<ul class="prdList swiper-wrapper">
-						<!--@import(/product/product_list2.html)-->
-					</ul>
-				</div>
-			</div>
-			<div class="tab_panel">
-				<div module="product_listmain_3" class="prd_slide swiper">
-					<!--
-						$count = 10
-
-						$basket_result = /product/add_basket.html
-						$basket_option = /product/basket_option.html
-					-->
-					<ul class="prdList swiper-wrapper">
-						<!--@import(/product/product_list2.html)-->
-					</ul>
-				</div>
-			</div>
-			<div class="tab_panel">
-				<div module="product_listmain_4" class="prd_slide swiper">
-					<!--
-						$count = 10
-
-						$basket_result = /product/add_basket.html
-						$basket_option = /product/basket_option.html
-					-->
-					<ul class="prdList swiper-wrapper">
-						<!--@import(/product/product_list2.html)-->
-					</ul>
-				</div>
-			</div>
-			<div class="tab_panel">
-				<div module="product_listmain_5" class="prd_slide swiper">
-					<!--
-						$count = 10
-
-						$basket_result = /product/add_basket.html
-						$basket_option = /product/basket_option.html
-					-->
-					<ul class="prdList swiper-wrapper">
-						<!--@import(/product/product_list2.html)-->
-					</ul>
+			<div class="swiper trend_slide">
+				<div class="swiper-wrapper morenvy-banner-area" area_id="e872">
+					<div class="swiper-slide morenvy-banner">
+						<a href="{#link_1}" target="{#target_1}">
+							<span class="img">{#imgTag_1}<em class="artist_badge" data-color="{#text_3}">{#text_1}</em></span>
+							<strong class="tit">{#title}</strong>
+							<span class="desc">{#text_2}</span>
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -155,181 +242,117 @@
 	<!-- //m_sec03 -->
 
 
-	<!-- 메인 04 : 배너 + 상품 (위 01 · 아래 02) -->
-	<!-- 앱스토어 - 배너관리자 - [메인 : 배너 상품 01] / [메인 : 배너 상품 02] 에서 수정가능합니다 -->
-	<section class="m_sec m_sec04">
-		<div class="col col01">
-			<div class="bn morenvy-banner-area" area_id="a878">
-				<div class="morenvy-banner">
-					<a href="{#link_1}" target="{#target_1}" class="img">
-						<picture>
-							<source srcset="{#imgSrc_2}" media="(max-width: 1024px)">
-							{#imgTag_1}
-						</picture>
-					</a>
-					<div class="txt">
-						<h2>{#title}</h2>
-						<p>{#text_1}</p>
-						<a href="{#link_1}" target="{#target_1}" class="more_btn">More Detail<em>+</em></a>
-					</div>
+	<!-- 메인 04 : NEW -->
+	<section class="m_sec m_sec04 bg_photo">
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 04 : 타이틀 -->
+				<!--@import(/section/m_sec04_title.html)-->
+			</div>
+			<!-- 앱스토어 - 배너관리자 - [메인 : NEW 탭] 에서 수정가능합니다 -->
+			<div class="new_tabs morenvy-banner-area" area_id="1460">
+				<div class="morenvy-banner"><button type="button" class="m_tab"><span class="img">{#imgTag_1}</span>{#title}</button></div>
+			</div>
+
+			<!-- 메인 04 : 상품진열 (탭 순서대로) -->
+			<div class="new_lists">
+				<div class="prd_display on" module="product_listmain_8">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_901">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_902">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_903">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_904">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_905">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_906">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
 				</div>
 			</div>
-			<div module="product_listmain_6" class="prd_slide swiper">
-				<!--
-					$count = 10
-
-					$basket_result = /product/add_basket.html
-					$basket_option = /product/basket_option.html
-				-->
-				<ul class="prdList swiper-wrapper">
-					<!--@import(/product/product_list2.html)-->
-				</ul>
-			</div>
-		</div>
-		<div class="col col02">
-			<div class="bn morenvy-banner-area" area_id="ad3c">
-				<div class="morenvy-banner">
-					<a href="{#link_1}" target="{#target_1}" class="img">
-						<picture>
-							<source srcset="{#imgSrc_2}" media="(max-width: 1024px)">
-							{#imgTag_1}
-						</picture>
-					</a>
-					<div class="txt">
-						<h2>{#title}</h2>
-						<p>{#text_1}</p>
-						<a href="{#link_1}" target="{#target_1}" class="more_btn">More Detail<em>+</em></a>
-					</div>
-				</div>
-			</div>
-			<div module="product_listmain_7" class="prd_slide swiper">
-				<!--
-					$count = 10
-
-					$basket_result = /product/add_basket.html
-					$basket_option = /product/basket_option.html
-				-->
-				<ul class="prdList swiper-wrapper">
-					<!--@import(/product/product_list2.html)-->
-				</ul>
-			</div>
+			<button type="button" class="m_btn more_btn" hidden>MORE VIEW</button>
 		</div>
 	</section>
 	<!-- //m_sec04 -->
 
 
-	<!-- 메인 05 : 롱배너 -->
-	<!-- 앱스토어 - 배너관리자 - [메인 : 컬렉션 배너] 에서 수정가능합니다 -->
+	<!-- 메인 05 : FIND YOUR ARTIST -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : FIND] 에서 수정가능합니다 -->
 	<section class="m_sec m_sec05">
-		<div class="morenvy-banner-area" area_id="dc60">
-			<div class="morenvy-banner">
-				<a href="{#link_1}" target="{#target_1}">
-					<picture class="bg">
-						<source srcset="{#imgSrc_2}" media="(max-width: 1024px)">
-						{#imgTag_1}
-					</picture>
-					<div class="txt" style="color: {#text_2};">
-						<h2>{#title}</h2>
-						<p>{#text_1}</p>
-						<span class="more_btn">More Detail<em>+</em></span>
-					</div>
-				</a>
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 05 : 타이틀 -->
+				<!--@import(/section/m_sec05_title.html)-->
+			</div>
+			<div class="swiper artist_slide">
+				<div class="swiper-wrapper morenvy-banner-area" area_id="24e2">
+					<div class="swiper-slide morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span><span class="name">{#title}</span></a></div>
+				</div>
 			</div>
 		</div>
 	</section>
 	<!-- //m_sec05 -->
 
 
-	<!-- 메인 06 : Hot Deal -->
+	<!-- 메인 06 : EVENT & NEWS -->
 	<section class="m_sec m_sec06">
-		<div class="m_title">
-			<!-- 메인 06 : Hot Deal 타이틀 -->
-			<!--@import(/section/m_sec06_title.html)-->
-			<p class="deal_timer">00:00:00</p>
-		</div>
-		<!-- 앱스토어 - 배너관리자 - [메인 : 핫딜 종료 시간] 에서 수정가능합니다 -->
-		<div class="deal_end morenvy-banner-area" area_id="6e55" hidden>
-			<div class="morenvy-banner"><span class="end">{#title}</span></div>
-		</div>
-		<div module="product_listmain_8" class="prd_slide swiper">
-			<!--
-				$count = 10
-
-				$basket_result = /product/add_basket.html
-				$basket_option = /product/basket_option.html
-			-->
-			<ul class="prdList swiper-wrapper">
-				<!--@import(/product/product_list2.html)-->
-			</ul>
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 06 : 타이틀 -->
+				<!--@import(/section/m_sec06_title.html)-->
+				<div class="m_arrows"><button type="button" class="prev" title="이전"></button><button type="button" class="next" title="다음"></button></div>
+			</div>
+			<!-- 메인 06 : 탭 이름 · 게시판 주소 -->
+			<!--@import(/section/m_sec06_tab.html)-->
+			<div class="swiper board_slide">
+				<ul class="swiper-wrapper"></ul>
+			</div>
+			<p class="board_empty" hidden>등록된 게시글이 없습니다.</p>
 		</div>
 	</section>
 	<!-- //m_sec06 -->
 
-
-	<!-- 메인 07 : 2단 배너 -->
-	<section class="m_sec m_sec07">
-		<!-- 왼쪽 : 배너관리자 [메인 : 카테고리 배너 02] 에서 수정가능합니다 -->
-		<div class="left morenvy-banner-area" area_id="c8f5">
-			<div class="morenvy-banner">
-				<a href="{#link_1}" target="{#target_1}">
-					<picture class="bg">
-						<source srcset="{#imgSrc_2}" media="(max-width: 1024px)">
-						{#imgTag_1}
-					</picture>
-					<div class="txt" style="color: {#text_2};">
-						<h2>{#title}</h2>
-						<p>{#text_1}</p>
-						<span class="more_btn">More Detail<em>+</em></span>
-					</div>
-				</a>
-			</div>
-		</div>
-		<!-- 오른쪽 슬라이드 : 배너관리자 [메인 : 카테고리 배너 01] 에서 수정가능합니다 -->
-		<div class="right">
-			<div class="blur"></div>
-			<div class="swiper two_swiper morenvy-banner-area" area_id="b217">
-				<div class="swiper-wrapper">
-					<div class="swiper-slide morenvy-banner">
-						<a href="{#link_1}" target="{#target_1}">
-							<span class="img">{#imgTag_1}</span>
-							<span class="txt" style="color: {#text_2};">
-								<strong>{#title}</strong>
-								<em>{#text_1}</em>
-							</span>
-						</a>
-					</div>
-				</div>
-			</div>
-			<div class="count_box two_count"><span class="cur">01</span><i></i><span class="total">01</span></div>
-		</div>
-	</section>
-	<!-- //m_sec07 -->
-
-
-	<!-- 메인 08 : Promotion -->
-	<!-- 앱스토어 - 배너관리자 - [메인 : 프로모션 배너] 에서 수정가능합니다 -->
-	<section class="m_sec m_sec08">
-		<div class="m_title">
-			<!-- 메인 08 : Promotion 타이틀 -->
-			<!--@import(/section/m_sec08_title.html)-->
-		</div>
-		<div class="swiper promo_list morenvy-banner-area" area_id="430b">
-			<div class="swiper-wrapper">
-				<div class="swiper-slide morenvy-banner">
-					<a href="{#link_1}" target="{#target_1}">
-						<span class="img">{#imgTag_1}</span>
-						<span class="txt" style="color: {#text_2};">
-							<strong>{#title}</strong>
-							<em>{#text_1}</em>
-							<span class="more_btn">More Detail<em>+</em></span>
-						</span>
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- //m_sec08 -->
-
 </div>
-
-<!--@define(cmc_log)-->

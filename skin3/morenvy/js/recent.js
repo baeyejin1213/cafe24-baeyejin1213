@@ -1,98 +1,61 @@
-jQuery(document).ready(function() {
-	/* 최근검색어 */
-	var isVal = jQuery('.xans-product-searchdata .searchInput .keyword').attr('value'); // 현재 검색 키워드
-	let recent = [];  // 검색 키워드 배열 생성
+/* 최근 검색어 : 이 기기에만 저장, 화면에는 글자로만 그림 */
+jQuery(function ($) {
+    var KEY = 'recent_list';
+    var MAX = 10;
 
-	if ( localStorage.getItem('recent_list') != undefined) {  //검색 내역이 있을경우 내역 가져옴
-		recent.push.apply(recent,localStorage.getItem('recent_list').split(',')) // 배열에 최근 검색어 쿠키를 저장
-	};
-
-	if ( typeof isVal != "undefined" && isVal != "" && isVal != null ){ // 현재 검색 키워드가 있을 경우(= 검색페이지일 경우)
-		isVal = isVal.trim();
-		
-		if ( localStorage.getItem('recent_list') == undefined) { // 검색 내역이 없을 경우
-			// 배열에 현재 키워드를 추가 후, 쿠키에 저장
-			recent.push(isVal)
-			localStorage.setItem("recent_list", isVal, 1);
-		} else { // 검색 내역이 있을 경우
-			if( !localStorage.getItem('recent_list').includes(isVal) ){ // 최근 검색어에 현재 키워드가 없을 경우
-				if( recent.length == 10 ){ // 최근검색어가 10개 이상이면 가장 오래된 1개 제거
-					recent = recent.slice(1)
-				}
-
-				// 배열에 현재 키워드를 추가 후, 쿠키에 저장
-				recent.push(isVal)
-				localStorage.setItem("recent_list", recent, 1);
-			}
-		}
-	};
-
-	if( recent.length != 0 ){
-		for( let r = 0; r < recent.length; r++  ){ // 배열 갯수만큼 최근 검색어 출력
-			jQuery('.search_box .recent_keyword > ul').append(`
-				<li><a href="/product/search.html?keyword=${recent[r]}">${recent[r]}</a><span class="del" onclick="del_recent(this);"><img src='/morenvyimg/grey_close.svg' /></span></li>
-			`);
-		};
-	} else {
-		jQuery('.search_box .recent_keyword > ul').html('<p class="blank">최근 검색어가 없습니다.</p>');
-	}
-	
-	jQuery('.search_box .recent_keyword h3 span').click(function(){
-		localStorage.removeItem('recent_list');
-		jQuery('.search_box .recent_keyword > ul').html('<p class="blank">최근 검색어가 없습니다.</p>');
-	});
-});
-
-// 최근검색어 삭제
-function del_recent(recent_item) {
-    var recent_list = [];
-
-    var cookieValue = localStorage.getItem('recent_list');
-    if (cookieValue) {
-        recent_list = cookieValue.split(',');
+    function read() {
+        var raw = null;
+        try { raw = localStorage.getItem(KEY); } catch (e) { return []; }
+        if (!raw) return [];
+        var list;
+        try { list = raw.charAt(0) === '[' ? JSON.parse(raw) : raw.split(','); } catch (e) { list = []; }
+        if (!$.isArray(list)) return [];
+        return $.grep(list, function (v) { return typeof v === 'string' && $.trim(v) && v.length <= 50; }).slice(0, MAX);
+    }
+    function write(list) {
+        try {
+            if (list.length) localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX)));
+            else localStorage.removeItem(KEY);
+        } catch (e) {}
     }
 
-    // 삭제할 키워드 추출
-    var keyword = jQuery(recent_item).prev('a').text();
-
-    // 해당 li 제거
-    jQuery(recent_item).parent('li').remove();
-
-    // 쿠키 배열에서 해당 키워드 제거
-    recent_list = recent_list.filter(function (element) {
-        return element !== keyword;
-    });
-
-    // 쿠키와 화면 업데이트
-    if (recent_list.length === 0) {
-        localStorage.removeItem('recent_list');
-        jQuery('.search_box .recent_keyword ul').html('<p class="blank">최근 검색어가 없습니다.</p>');
-    } else {
-        localStorage.setItem("recent_list", recent_list, 1);
-
-        // 기존 ul 비우고 다시 채움 (iOS 대응 위해)
-        var $ul = jQuery('.search_box .recent_keyword ul');
-        $ul.empty();
-
-        recent_list.forEach(function (word) {
-            var $li = jQuery('<li></li>');
-            var $a = jQuery('<a></a>')
-                .attr('href', '/product/search.html?keyword=' + encodeURIComponent(word))
-                .text(word);
-            var $del = jQuery('<span class="del"><img src="/morenvyimg/grey_close.svg"></span>');
-            $del.on('click', function () {
-                del_recent(this);
-            });
-
-            $li.append($a).append($del);
+    function render() {
+        var $ul = $('.search_box .recent_keyword > ul').empty();
+        var list = read();
+        if (!list.length) {
+            $ul.append($('<p class="blank"></p>').text('최근 검색어가 없습니다.'));
+            return;
+        }
+        $.each(list, function (i, word) {
+            var $li = $('<li></li>');
+            $('<a></a>').attr('href', '/product/search.html?keyword=' + encodeURIComponent(word)).text(word).appendTo($li);
+            $('<button type="button" class="del"></button>').attr('data-word', word).text('삭제').appendTo($li);
             $ul.append($li);
         });
     }
-}
 
+    /* 검색 결과 페이지에서 지금 검색어 저장 */
+    var now = $('.xans-product-searchdata .searchInput input[name="keyword"]').val() || '';
+    if (!now && /\/product\/search\.html$/.test(location.pathname) && window.URLSearchParams) now = new URLSearchParams(location.search).get('keyword') || '';
+    now = $.trim(now).replace(/\s+/g, ' ').slice(0, 50);
+    if (now) {
+        var list = $.grep(read(), function (v) { return v !== now; });
+        list.unshift(now);
+        write(list);
+    }
 
+    $(document).on('click', '.search_box .recent_keyword .del', function () {
+        var word = $(this).attr('data-word');
+        write($.grep(read(), function (v) { return v !== word; }));
+        render();
+    });
+    $(document).on('click', '.search_box .recent_keyword h3 span', function () {
+        write([]);
+        render();
+    });
 
-
+    render();
+});
 /* 쿠키 스크립트 */
 function setCookieCpa(cookie_name, cookie_value, expire_date) {
     var today = new Date();
