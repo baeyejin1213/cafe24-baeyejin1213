@@ -292,7 +292,6 @@
 
 
     /* 메인 03 : NOW TRENDING */
-    var HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
     var trendDone = false;
     function initTrend() {
         var sec = $('.m_sec03');
@@ -300,15 +299,6 @@
         if (trendDone || !areaReady(area)) return;
         trendDone = true;
         sec.classList.remove('is_empty');
-
-        /* 뱃지 색 : "#배경색,#글자색" 만 받음 */
-        $$('.artist_badge[data-color]', area).forEach(function (el) {
-            var parts = (el.getAttribute('data-color') || '').split(',');
-            var bg = (parts[0] || '').trim(), fg = (parts[1] || '').trim();
-            if (HEX.test(bg)) el.style.backgroundColor = bg;
-            if (HEX.test(fg)) el.style.color = fg;
-            el.removeAttribute('data-color');
-        });
 
         var n = $$('.swiper-slide', area).length;
         if (n <= 3) $('.m_arrows', sec).classList.add('hide');
@@ -374,8 +364,7 @@
         var area = getArea(sec);
         if (news.tabsDone || !areaReady(area)) return;
         news.tabsDone = true;
-        var count = newDisplays().length;
-        $$('.morenvy-banner', area).forEach(function (b, i) { if (i >= count) b.parentNode.removeChild(b); });
+        /* 탭은 배너 수만큼 다 둠 : 짝이 되는 진열이 없으면(번호가 틀리면 카페24가 진열을 지움) "등록된 상품이 없습니다" */
         showDisplay(0);
     }
 
@@ -499,6 +488,7 @@
                 slidesPerView: 'auto',
                 spaceBetween: 12,
                 watchOverflow: true,
+                grabCursor: true,
                 navigation: {prevEl: $('.m_arrows .prev', sec), nextEl: $('.m_arrows .next', sec)},
                 breakpoints: {1025: {spaceBetween: 24}}
             });
@@ -539,6 +529,10 @@
 
     function init() {
         if (!$('.main_wrap')) return;
+        /* 슬라이드 안 링크·이미지를 브라우저가 파일처럼 끌어가면 Swiper 드래그가 끊김 */
+        $('.main_wrap').addEventListener('dragstart', function (e) {
+            if (closest(e.target, '.swiper')) e.preventDefault();
+        });
         initNew();
         initBoard();
         runBanners();

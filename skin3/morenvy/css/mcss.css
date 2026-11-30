@@ -565,8 +565,9 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
 #header.h_type02 .slideSubMenu li:hover > a,
 #header.h_type02 .slideSubMenu li:focus-within > a {color: #fff;}
 #header.h_type02 .slideSubMenu .open_arr {display: none;}
-#header.h_type02 .slideSubMenu li:not(.noChild) > .open_arr {display: block; flex: none; width: 1.2rem; height: 1.2rem; margin-right: .8rem; background: url(/morenvyimg/ico_arrow_r12.svg) no-repeat center / 100% 100%; opacity: 0; transition: opacity .2s;}
-#header.h_type02 .slideSubMenu li:hover > .open_arr {opacity: 1;}
+#header.h_type02 .slideSubMenu li:not(.noChild) > .open_arr {display: block; flex: none; width: 1.2rem; height: 1.2rem; margin-right: .8rem; background: url(/morenvyimg/ico_arrow_r12.svg) no-repeat center / 100% 100%; opacity: .4; transition: opacity .2s;}
+#header.h_type02 .slideSubMenu li:hover > .open_arr,
+#header.h_type02 .slideSubMenu li:focus-within > .open_arr {opacity: 1;}
 #header.h_type02 .slideSubMenu .depth3 {top: -.9rem; left: calc(100% + 1.2rem);}
 #header.h_type02 .slideSubMenu .depth3::before {top: 0; bottom: 0; left: auto; right: 100%; width: 1.4rem; height: auto;}
 

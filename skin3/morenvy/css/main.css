@@ -156,8 +156,6 @@ body.is_main #wrap {background-color: #000;}
 .m_sec03 .swiper-slide a {display: flex; flex-direction: column;}
 .m_sec03 .img {position: relative; display: block; height: 22.9rem; overflow: hidden; border-radius: 1.6rem; background-color: var(--gray-2e);}
 .m_sec03 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s;}
-.m_sec03 .artist_badge {position: absolute; top: 1.6rem; left: 1.6rem; padding: .4rem .8rem; border-radius: .4rem; background-color: #202020; font-family: var(--font-en); font-size: 1rem; line-height: 1.4rem; font-weight: 600; font-style: normal; letter-spacing: -.04rem; text-transform: uppercase; color: #fff;}
-.m_sec03 .artist_badge:empty {display: none;}
 .m_sec03 .tit {display: block; margin-top: 2.4rem; overflow: hidden; font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 700; letter-spacing: -.072rem; white-space: nowrap; text-overflow: ellipsis;}
 .m_sec03 .desc {display: -webkit-box; margin-top: 1.2rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.064rem; white-space: pre-line; opacity: .8;}
 .m_sec03 .desc:empty {display: none;}
