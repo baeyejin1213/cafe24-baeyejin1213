@@ -494,6 +494,7 @@ CAC_VIEW = {
       slotEventOverlap: false,
       firstDay: this.computedStartWeek(),
       dayMaxEvents: this.computedDisplayLimit(), // "more" 표시 전 최대 이벤트 갯수. true - 셀 높이에 따라 결정
+      eventMaxStack: this.computedDisplayLimit(),
       scrollTime:
         (this.computedInitialView() === 'timeGridDay' || this.computedInitialView() === 'timeGridWeek') &&
         moment().subtract(8, 'hover').format('HH:mm:ss'),
@@ -790,6 +791,7 @@ CAC_VIEW = {
       selectable: false, //
       nowIndicator: true, //
       dayMaxEvents: this.computedDisplayLimit(),
+      eventMaxStack: this.computedDisplayLimit(),
       eventDisplay: 'block',
       showNonCurrentDates: true, // 이전, 다음 달 날짜 표시
       fixedWeekCount: false,
@@ -1126,6 +1128,10 @@ CAC_VIEW = {
 
       if (!searchVal) return;
       CAC_VIEW.debounceSearch(searchVal);
+
+      if (CAC_UTIL.isMobile()) {
+        CAC_VIEW.setSearchView(true);
+      }
     });
 
     let calendarFilter = CAC$('.calendar_filter', CAC.getRoot());
@@ -1164,6 +1170,55 @@ CAC_VIEW = {
     //this.pcSearchBtn();
 
     this.mobileSearchEvent();
+
+    // 모바일에서 popstate 이벤트 리스너 초기화
+    if (CAC_UTIL.isMobile()) {
+      this.initPopStateListener();
+    }
+  },
+
+  /**
+   * popstate 이벤트 리스너 초기화
+   */
+  initPopStateListener: function () {
+    window.addEventListener('popstate', function (event) {
+      // 상세 페이지에서 뒤로가기 버튼을 눌렀을 때
+      if (CAC$('#calendar_header', CAC.getRoot()).css('display') === 'block') {
+        // 이전 상태가 검색 상태인지 확인
+        const fromSearch = event.state && event.state.fromSearch;
+
+        if (fromSearch) {
+          // 검색 화면으로 돌아가기 위한 상태 설정
+          CAC$('#mobile_search_calendar_head', CAC.getRoot()).css('display', 'block');
+          CAC$('#calSearchMobile', CAC.getRoot()).css('display', 'block');
+          CAC$('.calendar_view', CAC.getRoot()).addClass('search');
+          CAC$('.calendar_view .calendar_search', CAC.getRoot()).css('display', 'none');
+          CAC$('.calendar_view .calendar_filter', CAC.getRoot()).css('display', 'none');
+
+          // 검색어가 있으면 다시 설정
+          if (event.state && event.state.searchKeyword) {
+            CAC$('#calSearchMobile .inputbox', CAC.getRoot()).val(event.state.searchKeyword);
+          }
+        }
+
+        CAC_VIEW.backToCalendar();
+        return;
+      }
+
+      // 검색 페이지에서 뒤로가기 버튼을 눌렀을 때
+      if (CAC$('#calSearchMobile', CAC.getRoot()).css('display') === 'block') {
+        CAC_VIEW.closeMobileSearch();
+        return;
+      }
+
+      // URL에서 해시 제거
+      if (
+        window.location.hash &&
+        (window.location.hash.startsWith('#event-') || window.location.hash.startsWith('#search-'))
+      ) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
   },
 
   searchInputByKeyup: function () {
@@ -1231,6 +1286,12 @@ CAC_VIEW = {
       CAC_VIEW.searchEvent(searchValue);
     } else {
       this.calendarList = this.searchedEventList;
+
+      // 모바일 검색 시 history 상태 저장
+      if (!window.location.hash.startsWith('#search-')) {
+        history.pushState({ type: 'search', keyword: searchValue }, '', `#search-${Date.now()}`);
+      }
+
       this.renderSearchCalendar();
     }
   },
@@ -1396,6 +1457,27 @@ CAC_VIEW = {
       (item) => item._id === parseInt(eventId) || item._id === eventId,
     );
 
+    // history API를 사용하여 상태 저장
+    if (CAC_UTIL.isMobile()) {
+      // 현재 검색 상태인지 확인
+      const isFromSearch = CAC$('#calSearchMobile', CAC.getRoot()).css('display') === 'block';
+      const searchKeyword = isFromSearch ? CAC$('#calSearchMobile .inputbox', CAC.getRoot()).val() : '';
+
+      console.log('showDetail isFromSearch:', isFromSearch, 'searchKeyword:', searchKeyword);
+
+      history.pushState(
+        {
+          type: 'detail',
+          eventId,
+          currentDate,
+          fromSearch: isFromSearch,
+          searchKeyword: searchKeyword,
+        },
+        '',
+        `#event-${eventId}`,
+      );
+    }
+
     CAC$('.calendar_view', CAC.getRoot()).css('display', 'none');
     CAC$('#layerAllEvent', CAC.getRoot()).css('display', 'none');
     CAC$('#mobile_search_calendar_head', CAC.getRoot()).css('display', 'none');
@@ -1523,18 +1605,79 @@ CAC_VIEW = {
    */
   backToCalendar: function () {
     CAC_VIEW.removeDimed();
-
+    CAC$('#calendar_header', CAC.getRoot()).css('display', 'none');
     CAC$('.calendar_view', CAC.getRoot()).css('display', 'block');
-    if (CAC_UTIL.isMobile()) {
-      if (CAC$('#calSearchMobile', CAC.getRoot()).css('display') === 'block') {
-        CAC$('.calendar_head', CAC.getRoot()).css('display', 'block');
-        CAC_VIEW.renderSearchCalendar();
-      } else {
-        CAC$('.calendar_head', CAC.getRoot()).css('display', 'none');
-        CAC_VIEW.renderCalendarMobile();
+
+    // 상세 페이지에서 뒤로가기 버튼을 통해 호출된 것이 아니라면 history에서 이전 상태로 돌아감
+    if (history.state) {
+      if (history.state.type === 'detail') {
+        // 검색 페이지에서 왔는지 확인
+        if (history.state.fromSearch) {
+          // 검색 화면으로 돌아가기
+          if (CAC_UTIL.isMobile()) {
+            CAC$('#mobile_search_calendar_head', CAC.getRoot()).css('display', 'block');
+            CAC$('#calSearchMobile', CAC.getRoot()).css('display', 'block');
+            CAC$('.calendar_view', CAC.getRoot()).addClass('search');
+            CAC$('.calendar_view .calendar_search', CAC.getRoot()).css('display', 'none');
+            CAC$('.calendar_view .calendar_filter', CAC.getRoot()).css('display', 'none');
+
+            // 검색어가 있으면 다시 설정
+            if (history.state.searchKeyword) {
+              CAC$('#calSearchMobile .inputbox', CAC.getRoot()).val(history.state.searchKeyword);
+
+              // 검색 결과 다시 로드
+              if (this.searchedEventList && this.searchedEventList.length > 0) {
+                this.calendarList = this.searchedEventList;
+                this.renderSearchCalendar();
+              } else if (history.state.searchKeyword) {
+                // 검색어가 있지만 결과가 없는 경우 검색 실행
+                this.debounceSearch(history.state.searchKeyword);
+              }
+            } else {
+              this.renderSearchCalendar();
+            }
+          }
+        }
+        // 브라우저 히스토리 조작
+        // history.back();
+        return;
+      } else if (history.state.type === 'search') {
+        // 검색 화면으로 돌아가기
+        if (CAC_UTIL.isMobile()) {
+          CAC$('#mobile_search_calendar_head', CAC.getRoot()).css('display', 'block');
+          CAC$('#calSearchMobile', CAC.getRoot()).css('display', 'block');
+          CAC$('.calendar_view', CAC.getRoot()).addClass('search');
+          CAC$('.calendar_view .calendar_search', CAC.getRoot()).css('display', 'none');
+          CAC$('.calendar_view .calendar_filter', CAC.getRoot()).css('display', 'none');
+
+          // 검색어가 있으면 다시 설정
+          if (history.state.keyword) {
+            CAC$('#calSearchMobile .inputbox', CAC.getRoot()).val(history.state.keyword);
+
+            // 검색 결과 다시 로드
+            if (this.searchedEventList && this.searchedEventList.length > 0) {
+              this.calendarList = this.searchedEventList;
+              this.renderSearchCalendar();
+            } else if (history.state.keyword) {
+              // 검색어가 있지만 결과가 없는 경우 검색 실행
+              this.debounceSearch(history.state.keyword);
+            }
+          } else {
+            this.renderSearchCalendar();
+          }
+        }
+        return;
       }
     }
-    CAC$('#calendar_header', CAC.getRoot()).css('display', 'none');
+
+    // 일반 캘린더 화면으로 돌아가기
+    if (CAC_UTIL.isMobile()) {
+      CAC$('.calendar_head', CAC.getRoot()).css('display', 'none');
+      CAC$('.calendar_view', CAC.getRoot()).removeClass('search');
+      CAC$('.calendar_view .calendar_search', CAC.getRoot()).css('display', 'block');
+      CAC$('.calendar_view .calendar_filter', CAC.getRoot()).css('display', 'block');
+      this.renderCalendarMobile();
+    }
   },
 
   /**
@@ -1547,6 +1690,15 @@ CAC_VIEW = {
 
       // 검색했을시
       if (isSearchView) {
+        // history API를 사용하여 상태 저장
+        if (!window.location.hash.startsWith('#search-')) {
+          history.pushState(
+            { type: 'search', keyword: CAC$('#calSearchMobile .inputbox', shadowRoot).val() },
+            '',
+            `#search-${Date.now()}`,
+          );
+        }
+
         CAC$('#calendar_wrap #mobile_search_calendar_head', shadowRoot).css('display', 'block');
         CAC$('#calSearchMobile', shadowRoot).css('display', 'block');
 
@@ -1598,6 +1750,13 @@ CAC_VIEW = {
   closeMobileSearch: async function () {
     // 취소시 이벤트 초기화
     CAC$('#calSearchMobile .inputbox', CAC.getRoot()).val('');
+
+    // 브라우저 뒤로가기 버튼을 통해 호출된 것이 아니라면 history에서 이전 상태로 돌아감
+    if (history.state && history.state.type === 'search') {
+      history.back();
+      return;
+    }
+
     CAC_VIEW.setSearchView(false);
   },
 
@@ -1815,7 +1974,7 @@ CAC_UTIL = {
       // 현재 location.href가 /shop${shop_no}/로 시작하면, 현재 url 변수 앞에 /shop${shop_no}를 붙여준다.
       const path = location.href.replace(location.origin, '');
       if (CAFE24API.SHOP_NO != 1) {
-        if (path.startsWith(`/shop${CAFE24API.SHOP_NO}/`)) {
+        if (path.includes(`shop${CAFE24API.SHOP_NO}`)) {
           url = `/shop${CAFE24API.SHOP_NO}${url}`;
         }
       }

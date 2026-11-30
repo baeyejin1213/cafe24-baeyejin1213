@@ -1,6 +1,7 @@
 /**
  * 카테고리 마우스 오버 이미지
- * 카테고리 서브 메뉴 출력
+ * 카테고리 대,중,소,하위분류까지 출력 - 세로형
+ * 210827 서정환 수정
  */
 
 $(document).ready(function(){
@@ -49,33 +50,66 @@ $(document).ready(function(){
         },
 
         getParamSeo: function(sUrl) {
-            var aUrl         = sUrl.split('/');
+            var aUrl = EC_ROUTE.getCleanUrl(sUrl).split('/');
             return aUrl[3] ? aUrl[3] : null;
         },
 
         show: function(overNode, iCateNo) {
-
-            if (methods.aSubCategory[iCateNo].length == 0) {
-                return;
-            }
-
+             var oParentNode = overNode;
             var aHtml = [];
-            aHtml.push('<ul>');
-            $(methods.aSubCategory[iCateNo]).each(function() {
-                aHtml.push('<li><a href="'+this.design_page_url+this.param+'">'+this.name+'</a></li>');
-            });
-            aHtml.push('</ul>');
+            var sMyCateList = localStorage.getItem("myCateList");
+            if (methods.aSubCategory[iCateNo] != undefined) {
+                aHtml.push('<ul class="sub-category">');
+                $(methods.aSubCategory[iCateNo]).each(function() {
+                    var sNextParentNo = this.cate_no;
+                    var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
+                    if (methods.aSubCategory[sNextParentNo] == undefined) {
+                        aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
+                        var sHref = '/product/list.html'+this.param;
+                    } else {
+                        aHtml.push('<li id="cate'+this.cate_no+'">');
+                        var sHref = '#none';
+                    }
+                    aHtml.push('<a href="/product/list.html'+this.param+'" class="view" cate="'+this.param+'" data-i18n="LIST.PRD_CATE_NO_'+this.cate_no+'" onmouseover="subMenuon(this);" data-i18n-new>'+this.name+'</a>');
 
+                    if (methods.aSubCategory[sNextParentNo] != undefined) {
+                        aHtml.push('<ul class="sub-category-middle">');
+                        $(methods.aSubCategory[sNextParentNo]).each(function() {
+                            var sNextParentNo2 = this.cate_no;
+                            var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
+                            if (methods.aSubCategory[sNextParentNo2] == undefined) {
+                                aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
+                                var sHref = '/product/list.html'+this.param;
+                            } else {
+                                aHtml.push('<li id="cate'+this.cate_no+'">');
+                                var sHref = '#none';
+                            }
+                            aHtml.push('<a href="/product/list.html'+this.param+'" class="view" cate="'+this.param+'" data-i18n="LIST.PRD_CATE_NO_'+this.cate_no+'" onmouseover="subMenuon(this);" data-i18n-new>'+this.name+'</a>');
 
-            var offset = $(overNode).offset();
-            $('<div class="sub-category"></div>')
-                .appendTo(overNode)
-                .html(aHtml.join(''))
-                .find('li').mouseover(function(e) {
-                    $(this).addClass('over');
-                }).mouseout(function(e) {
-                    $(this).removeClass('over');
+                            if (methods.aSubCategory[sNextParentNo2] != undefined) {
+                                aHtml.push('<ul class="sub-category-child">');
+
+                                $(methods.aSubCategory[sNextParentNo2]).each(function() {
+                                    aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
+                                    var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
+                                    aHtml.push('<a href="/product/list.html'+this.param+'" class="view" cate="'+this.param+'" onmouseover="subMenuon(this);" data-i18n="LIST.PRD_CATE_NO_'+this.cate_no+'" data-i18n-new>'+this.name+'</a>');
+                                    aHtml.push('</li>');
+                                });
+                                aHtml.push('</ul>');
+                            }
+
+                            aHtml.push('</li>');
+                        });
+                        aHtml.push('</ul>');
+                    }
+                    aHtml.push('</li>');
                 });
+                aHtml.push('</ul>');
+            }
+            $(oParentNode).append(aHtml.join(''));
+            if (window.i18nextCafe24) {
+            	i18nextCafe24.translate('data-i18n-new');
+            }
         },
 
         close: function() {
@@ -85,8 +119,7 @@ $(document).ready(function(){
 
     methods.get();
 
-
-    $('.xans-layout-category li').mouseenter(function(e) {
+    $('#header .xans-layout-category li').mouseenter(function(e) {
         var $this = $(this).addClass('on'),
         iCateNo = Number(methods.getParam($this.find('a').attr('href'), 'cate_no'));
 
@@ -105,3 +138,9 @@ $(document).ready(function(){
           methods.close();
      });
 });
+
+function subMenuon(obj) {
+	$(obj).parent().find('li').removeClass('on');
+	$(obj).parent().addClass('on');
+	$(obj).parent().siblings().removeClass("on");
+}

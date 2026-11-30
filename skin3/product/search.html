@@ -1,183 +1,72 @@
 <!--@layout(/layout/basic/layout.html)-->
-<style>
-#header .headerGnb .inner .rightMenu ul li a.ico_search { cursor: default; }
-</style>
-<style id="whjGuard">.search-wrap{opacity:0 !important;}</style>
-<div class="path displaynone">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>상품검색</strong></li>
-    </ol>
+<!--@js(/morenvy/js/search.js)-->
+<!--@js(/morenvy/js/product_hover.js)-->
+
+<div class="list_wrap list_search">
+
+    <div class="list_title">
+        <div class="title_wrap">
+            <div module="Layout_MobileAction">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/list_back.svg)--><span>뒤로가기</span></a>
+            </div>
+            <h2>Search</h2>
+        </div>
+    </div>
+
+    <!--@import(/product/shoppQ/searchForm_typeTop.html)-->
+
+    <div class="list_prd">
+        <div module="Search_Result" class="ec-base-product">
+            <!--
+                $count = 20
+
+                $basket_result = /product/add_basket.html
+                $basket_option = /product/basket_option.html
+            -->
+            <ul class="prdList prdList_normal">
+                <!--@import(/product/search_list.html)-->
+            </ul>
+        </div>
+
+        <div module="search_paging" class="ec-base-paginate list_paging">
+            <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
+            <a href="{$param_before}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
+            <ol>
+                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+            </ol>
+            <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
+            <a href="{$param_last}" class="last"><!--@import(/morenvyimg/list_page2.svg)--><span>마지막 페이지</span></a>
+        </div>
+    </div>
+
 </div>
-<!--
-<div class="titleArea">
-    <h2>SEARCH</h2>
-</div>-->
 
-<div class="search-wrap">
 
-	<!-- 쇼핑큐레이션 -->
-	<!--@import(/product/shoppQ/searchForm.html)-->
-
-	<div module="Search_Result" class="ec-base-product xans-product-listnormal">
-		<!--
-			$count = 15
-		-->
-		<ul class="prdList grid3">
-			<li id="anchorBoxId_{$product_no}">
-				<div class="thumbnail">
-					<div class="prdImg">
-						<a href="{$link_product_detail}"><img src="{$image_tiny}" id="{$image_medium_id}" alt="" /><span class="ico f-klre"><span class="tx">{$custom_option1}</span></span></a>
-						<span class="wish">{$list_wish_icon}</span>
-					</div>
-                    <div class="prd-icon"></div>
-				</div>
-				<div class="description">
-					<strong class="name"><a href="{$link_product_detail}" class="{$product_name_display|display}"><span class="title {$product_name_title_display|display}">{$product_name_title} :</span> {$product_name}</a></strong>
-					<ul module="search_ListItem" class="spec">
-						<li class="{$item_display|display}" rel="{$item_title|striptag}"><strong class="title {$item_title_display|display}">{$item_title} :</strong> {$item_content}</li>
-						<li class="{$item_display|display}" rel="{$item_title|striptag}"><strong class="title {$item_title_display|display}">{$item_title} :</strong> {$item_content}</li>
-					</ul>
-					<div class="icon">
-						<div class="promotion">{$soldout_icon} {$stock_icon} {$product_icons} {$recommend_icon} {$new_icon} {$pickup_icon}</div>
-						<div class="button">
-						   <div class="likeButton {$disp_likeprd_class}"><button type="button">{$disp_likeprd_icon} <strong>{$disp_likeprd_count}</strong></button></div>
-						   <div class="option">{$option_preview_icon}</div> {$basket_icon}
-					   </div>
-					</div>
-				</div>
-			</li>
-			<li id="anchorBoxId_{$product_no}">
-				<div class="thumbnail">
-					<div class="prdImg">
-						<a href="{$link_product_detail}"><img src="{$image_tiny}" id="{$image_medium_id}" alt="" /><span class="ico f-klre"><span class="tx">{$custom_option1}</span></span></a>
-						<span class="wish">{$list_wish_icon}</span>
-					</div>
-                    <div class="prd-icon"></div>
-				</div>
-				<div class="description">
-					<strong class="name"><a href="{$link_product_detail}" class="{$product_name_display|display}"><span class="title {$product_name_title_display|display}">{$product_name_title} :</span> {$product_name}</a></strong>
-					<ul module="search_ListItem" class="spec">
-						<li class="{$item_display|display}" rel="{$item_title|striptag}"><strong class="title {$item_title_display|display}">{$item_title} :</strong> {$item_content}</li>
-						<li class="{$item_display|display}" rel="{$item_title|striptag}"><strong class="title {$item_title_display|display}">{$item_title} :</strong> {$item_content}</li>
-					</ul>
-					<div class="icon">
-						<div class="promotion">{$soldout_icon} {$stock_icon} {$product_icons} {$recommend_icon} {$new_icon} {$pickup_icon}</div>
-						<div class="button">
-						   <div class="likeButton {$disp_likeprd_class}"><button type="button">{$disp_likeprd_icon} <strong>{$disp_likeprd_count}</strong></button></div>
-						   <div class="option">{$option_preview_icon}</div> {$basket_icon}
-					   </div>
-					</div>
-				</div>
-			</li>
-		</ul>
-	</div>
-
-	<div module="search_paging" class="ec-base-paginate">
-		<a href="{$param_first}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif" alt="첫 페이지" /></a>
-		<a href="{$param_before}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
-		<ol>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-			<li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-		</ol>
-		<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
-		<a href="{$param_last}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif" alt="마지막 페이지" /></a>
-	</div>
-</div>
 <script>
-(function(){
-    window.__whjLog = [];
-    var selfWrite = false;
-    var guardOff = false;
-    var callCnt = 0;
-    var css = document.createElement('style');
-    css.textContent = '.whj-hide{display:none !important;}';
-    (document.head || document.documentElement).appendChild(css);
+    (function () {
+        function changeOrderText() {
+            var orderSelect = document.querySelector('.searchOrder select#order_by');
 
-    function releaseGuard(){
-        if(!guardOff){
-            guardOff = true;
-            var g = document.getElementById('whjGuard');
-            if(g && g.parentNode) g.parentNode.removeChild(g);
-            var sw = document.querySelector('.search-wrap');
-            if(sw) sw.style.opacity = '1';
+            if (!orderSelect) return;
+
+            var firstOption = orderSelect.querySelector('option[value=""]');
+
+            if (firstOption) {
+                firstOption.textContent = '기본 정렬';
+            }
         }
-    }
-    setTimeout(releaseGuard, 3000);
 
-    function applyHide(tag){
-        if(++callCnt > 500) return;
-        selfWrite = true;
-        var done = false;
-        try {
-            var lis = document.querySelectorAll('.prdList > li');
-            var total = lis.length, hidden = 0, changed = 0;
-            for(var i = 0; i < lis.length; i++){
-                var spec = lis[i].querySelector('.spec li[rel="검색미노출"]');
-                if(spec){
-                    var clone = spec.cloneNode(true);
-                    var st = clone.querySelector('strong');
-                    if(st) st.parentNode.removeChild(st);
-                    var val = (clone.textContent || '').replace(/\s+/g,'').replace(/^:/,'');
-                    if(/^Y$/i.test(val)){
-                        hidden++;
-                        if(!lis[i].classList.contains('whj-hide')){
-                            lis[i].classList.add('whj-hide');
-                            changed++;
-                        }
-                    }
-                }
-            }
-            if(window.__whjLog.length < 30){
-                window.__whjLog.push(tag + ':li' + total + '/숨김' + hidden + '/변경' + changed + '@' + Math.round(performance.now()) + 'ms');
-            }
-            if(total > 0){
-                done = true;
-                if(total === hidden){
-                    var rec = document.querySelector('.record strong');
-                    if(rec && rec.textContent !== '0') rec.textContent = '0';
-                    var noData = document.querySelector('.noData');
-                    if(noData && noData.classList.contains('displaynone')) noData.classList.remove('displaynone');
-                    var els = document.querySelectorAll('.searchArea, .searchResult, .xans-search-paging, .basePaginate');
-                    for(var j = 0; j < els.length; j++){
-                        if(!els[j].classList.contains('displaynone')) els[j].classList.add('displaynone');
-                    }
-                }
-            }
-        } catch(e) { window.__whjLog.push(tag + ':오류=' + e.message); done = true; }
-        if(done) releaseGuard();
-        setTimeout(function(){ selfWrite = false; }, 0);
-    }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', changeOrderText);
+        } else {
+            changeOrderText();
+        }
 
-    if(document.readyState === 'loading'){
-        document.addEventListener('DOMContentLoaded', function(){ applyHide('ready'); });
-    } else {
-        applyHide('immediate');
-    }
-
-    var n = 0;
-    var iv = setInterval(function(){
-        applyHide('tick' + n);
-        if(++n >= 16) clearInterval(iv);
-    }, 300);
-
-    if(window.MutationObserver){
-        var target = document.querySelector('.search-wrap') || document.body;
-        var mo = new MutationObserver(function(){
-            if(selfWrite) return;
-            applyHide('mut');
-        });
-        mo.observe(target, {childList:true, subtree:true, attributes:true, attributeFilter:['style','class']});
-        setTimeout(function(){ mo.disconnect(); window.__whjLog.push('감시종료@30s'); }, 30000);
-    }
-})();
+        setTimeout(changeOrderText, 300);
+        setTimeout(changeOrderText, 1000);
+    })();
 </script>

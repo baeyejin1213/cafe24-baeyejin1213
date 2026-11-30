@@ -1,11 +1,9 @@
 /**
  * 조건별 검색 기능 스크립트
  */
-$(document).ready(function()
-{
+$(function() {
     var sParentElement = 'select.SecondSelect';
-    $('select.FirstSelect').change(function()
-    {
+    $('select.FirstSelect').on('change', function() {
         var iGroupNo = $(this).find('option:selected').val();
         if (iGroupNo > 0) {
             $.ajax({
@@ -31,7 +29,7 @@ $(document).ready(function()
             });
         }
     });
-    $('a.SelectSearch').click(function()
+    $('a.SelectSearch').on('click', function()
     {
         var sGroup = $('select.FirstSelect').val();
         var sItem = $('select.SecondSelect').val();

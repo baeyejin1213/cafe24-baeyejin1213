@@ -1,0 +1,81 @@
+<div class="footer-wrap">
+	<footer id="footer" class="f_type02" module="Layout_footer">
+		<div class="f_inner">
+			<div class="f_top">
+				<div class="f_left">
+					<div class="f_cs">
+						<a href="/index.html" class="f_logo" title="YG SELECT"><!--@import(/morenvyimg/logo.svg)--></a>
+						<div class="f_lines">
+							<!-- 하단 : 고객센터 -->
+							<!--@import(/section/f_cs.html)-->
+						</div>
+					</div>
+					<div class="f_btns">
+						<div class="lang">
+							<button type="button" class="lang_btn">Kr<!--@import(/morenvyimg/ico_arrow_d12.svg)--></button>
+							<!-- 하단 : 해외몰 -->
+							<!--@import(/section/h_lang.html)-->
+						</div>
+						<ul class="f_sns">
+							<!-- 하단 : sns -->
+							<!--@import(/section/f_sns.html)-->
+						</ul>
+					</div>
+				</div>
+
+				<div class="f_menu">
+					<!-- 하단 : 메뉴 -->
+					<!--@import(/section/f_menu.html)-->
+					<div class="f_col">
+						<h3><button type="button">LEGAL NOTICE</button></h3>
+						<ul>
+							<!-- 하단 : 이용약관 -->
+							<!--@import(/section/f_terms.html)-->
+						</ul>
+					</div>
+					<div class="f_col f_company on">
+						<h3><button type="button">COMPANY INFO</button></h3>
+						<div class="f_lines">
+							<p class="white">{$company_name}</p>
+							<p>대표 : {$president_name}</p>
+							<p>주소 : {$mall_zipcode} {$mall_addr1} {$mall_addr2}</p>
+							<p>사업자등록번호 : {$company_regno}<span class="com_regno_btn">{$biz_no_link}</span></p>
+							<p>통신판매업신고번호 : {$network_regno}</p>
+							<p>개인정보처리책임자 : {$cpo_name}<span>이메일 : {$cpo_email}</span></p>
+							<p class="copy">COPYRIGHT {$company_name}. ALL RIGHTS RESERVED.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="f_bottom">
+				<div class="f_company_pc">
+					<div class="f_lines">
+						<p class="white">{$company_name}</p>
+						<p><span>대표 : {$president_name}</span><i></i><span>주소 : {$mall_zipcode} {$mall_addr1} {$mall_addr2}</span><i></i><span>사업자등록번호 : {$company_regno}</span><span class="com_regno_btn">{$biz_no_link}</span><i></i><span>통신판매업신고번호 : {$network_regno}</span></p>
+						<p><span>개인정보처리책임자 : {$cpo_name}</span><span>이메일 : {$cpo_email}</span></p>
+					</div>
+					<p class="copy">COPYRIGHT {$company_name}. ALL RIGHTS RESERVED.</p>
+				</div>
+				<div class="f_escrow">
+					<!-- 하단 : 구매안전서비스 -->
+					<!--@import(/section/f_escrow.html)-->
+				</div>
+			</div>
+		</div>
+	</footer>
+</div>
+
+
+<!-- 앱스토어 - 배너관리자 - 스킨별 설치코드 -->
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var buttons = document.querySelectorAll('.com_regno_btn a');
+
+        buttons.forEach(function (btn) {
+            btn.textContent = btn.textContent.replace(/\[|\]/g, '');
+        });
+    });
+</script>

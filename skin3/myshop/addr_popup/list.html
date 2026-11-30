@@ -21,7 +21,7 @@
         </div>
 
         <div class="ec-base-table typeList">
-            <table border="1" summary="">
+            <table border="1" >
                 <caption>배송 주소록 목록</caption>
                 <colgroup>
                     <col style="width:27px" />
@@ -47,7 +47,7 @@
                 </tbody>
             </table>
             <div class="scroll">
-                <table border="1" summary="">
+                <table border="1" >
                     <caption>배송 주소록 목록</caption>
                     <colgroup>
                         <col style="width:27px" />
@@ -62,28 +62,28 @@
                     <tbody class="{$list_display|display} center">
                         <tr>
                             <td>{$checkbox}</td>
-                            <td><a href="{$fix_url}" class="btnNormal {$notfix_display|display}">해제</a><a href="{$fix_url}" class="btnEm {$fix_display|display}">고정</a><span class="{$default_img_display|display}">-</span></td>
+                            <td><a href="{$fix_url}" class="btnNormal sizeS {$notfix_display|display}">해제</a><a href="{$fix_url}" class="btnEm sizeS {$fix_display|display}">고정</a><span class="{$default_img_display|display}">-</span></td>
                             <td><img src="//img.echosting.cafe24.com/skin/base_ko_KR/myshop/ico_addr_default.gif" class="{$default_img_display|display}" alt="기본" /> {$ma_rcv_title}</td>
                             <td>{$ma_rcv_name}</td>
                             <td>{$ma_rcv_phone}</td>
                             <td>{$ma_rcv_mobile_no}</td>
                             <td class="left">({$ma_rcv_zipcode}){$ma_rcv_addr1} {$ma_rcv_addr2}</td>
                             <td>
-                                <a href="#none" class="btnSubmit" onclick="{$action_order}">적용</a>
-                                <span class="gBlank10"><a href="modify.html?ma_idx={$ma_idx}" class="btnNormal">수정</a></span>
+                                <a href="#none" class="btnSubmit sizeS" onclick="{$action_order}">적용</a>
+                                <span class="gBlank10"><a href="modify.html?ma_idx={$ma_idx}" class="btnNormal sizeS">수정</a></span>
                             </td>
                         </tr>
                         <tr>
                             <td>{$checkbox}</td>
-                            <td><a href="{$fix_url}" class="btnNormal {$notfix_display|display}">해제</a><a href="{$fix_url}" class="btnEm {$fix_display|display}">고정</a><span class="{$default_img_display|display}">-</span></td>
+                            <td><a href="{$fix_url}" class="btnNormal sizeS {$notfix_display|display}">해제</a><a href="{$fix_url}" class="btnEm sizeS {$fix_display|display}">고정</a><span class="{$default_img_display|display}">-</span></td>
                             <td><img src="//img.echosting.cafe24.com/skin/base_ko_KR/myshop/ico_addr_default.gif" class="{$default_img_display|display}" alt="기본" /> {$ma_rcv_title}</td>
                             <td>{$ma_rcv_name}</td>
                             <td>{$ma_rcv_phone}</td>
                             <td>{$ma_rcv_mobile_no}</td>
                             <td class="left">({$ma_rcv_zipcode}){$ma_rcv_addr1} {$ma_rcv_addr2}</td>
                             <td>
-                                <a href="#none" class="btnSubmit" onclick="{$action_order}">적용</a>
-                                <span class="gBlank10"><a href="modify.html?ma_idx={$ma_idx}" class="btnNormal">수정</a></span>
+                                <a href="#none" class="btnSubmit sizeS" onclick="{$action_order}">적용</a>
+                                <span class="gBlank10"><a href="modify.html?ma_idx={$ma_idx}" class="btnNormal sizeS">수정</a></span>
                             </td>
                         </tr>
                     </tbody>
@@ -98,7 +98,7 @@
     </div>
 
     <div class="ec-base-button">
-        <a href="#none" onclick="{$action_delete}; return false;" class="btnNormal sizeS {$delete_display|display}">선택 주소록 삭제</a>
-        <a href="register.html" class="btnSubmitFix sizeS">배송지 등록</a>
+        <a href="#none" onclick="{$action_delete}; return false;" class="btnNormalFix sizeM {$delete_display|display}">선택 주소록 삭제</a>
+        <a href="register.html" class="btnSubmitFix sizeM">배송지 등록</a>
     </div>
 </div>

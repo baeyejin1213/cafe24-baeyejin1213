@@ -6,19 +6,35 @@
         <li title="현재 위치"><strong>비밀번호 찾기</strong></li>
     </ol>
 </div>
-<div class="titleArea">
+<div class="titleArea login_title">
     <h2>비밀번호 찾기</h2>
+	<div module="Layout_MobileAction">
+		<a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+	</div>
 </div>
-<div module="member_passwordverification" class="ec-base-box typeThin">
+<div module="member_passwordverification" class="memberArea">
     <!--@css(/css/module/member/user_verification.css)-->
-    <div class="inner">
-        <h3 class="boxTitle">본인확인 인증</h3>
-        <fieldset>
+    <div class="ec-base-box typeMember">
+        <fieldset class="content">
             <legend>비밀번호 찾기 본인확인 인증</legend>
-            <ul class="ec-base-desc">
-                <li><strong class="term">본인확인 인증</strong><span class="desc">{$form.user_verification_method_type}</span></li>
-                <li id="{$user_verification_email_info}"><strong class="term">이메일</strong><span class="desc"><strong class="txtEm">{$user_verification_email}</strong> <a href="#none" class="btnNormal" onclick="{$action_func_user_verification}">인증번호 받기</a></span></li>
-                <li id="{$user_verification_mobile_info}"><strong class="term">휴대폰 번호</strong><span class="desc"><strong class="txtEm number">{$user_verification_mobile}</strong> <a href="#none" class="btnNormal" onclick="{$action_func_user_verification}">인증번호 받기</a></span></li>
+            <ul class="ec-base-desc gVer">
+                <li>
+                    <strong class="term">본인확인 인증</strong>
+                    <div class="desc">{$form.user_verification_method_type}</div>
+                </li>
+                <li id="{$user_verification_email_info}">
+                    <strong class="term">이메일</strong>
+                    <div class="desc">
+                        <strong class="txtEm">{$user_verification_email}</strong><br />
+                        <a href="#none" class="btnNormal sizeS gBlank10" onclick="{$action_func_user_verification}">인증번호 받기</a>
+                    </div>
+                </li>
+                <li id="{$user_verification_mobile_info}"><strong class="term">휴대폰 번호</strong>
+                    <div class="desc">
+                        <strong class="txtEm">{$user_verification_mobile}</strong><br />
+                        <a href="#none" class="btnNormal sizeS gBlank10" onclick="{$action_func_user_verification}">인증번호 받기</a>
+                    </div>
+                </li>
                 <li>
                     <strong class="term">인증번호</strong>
                     <div class="desc">{$form.verification_code}
@@ -29,10 +45,10 @@
                     </div>
                 </li>
             </ul>
-            <div class="ec-base-button gColumn">
-                <a href="#none" class="btnSubmit sizeM" onclick="{$action_func_user_verification_submit}">확인</a>
-                <a href="#none" class="btnNormal sizeM" onclick="{$action_func_user_verification_cancel}">취소</a>
-            </div>
         </fieldset>
+    </div>
+    <div class="ec-base-button gBottom">
+        <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_func_user_verification_submit}">확인</a>
+        <a href="#none" class="btnNormalFix sizeM" onclick="{$action_func_user_verification_cancel}">취소</a>
     </div>
 </div>

@@ -1,243 +1,165 @@
-<!--@layout(/layout/basic/layout_GoogleAnalytics.html)-->
-<style>
-body #mypageHeader .leftMH .info .possession dl dt{float:none;display:inline-block;vertical-align:middle;}
-body #mypageHeader .leftMH .info .possession dl dd{float:none;display:inline-block;vertical-align:middle;margin-top:2px;}
-</style>
-<script>
-var yg_newTitle = "마이페이지";
-var titleElement = document.querySelector("title");
-titleElement.textContent = yg_newTitle;
-</script>
-<div class="path displaynone">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치">마이 쇼핑</li>
-    </ol>
-</div>
+<!--@layout(/layout/basic/layout.html)-->
 
-<div module="layout_logincheck">
-    <!--
-$url = /member/login.html
--->
-</div>
-
-<div class="myshop-index">
-
-  
-
-    
-    
-    <!--@import(/myshop/mypage_header.html)-->
-
-    <div class="myshop myshopMain">
-        <style>.reviewArea .reviewLayer{}.reviewArea #ec-board-review-write .dimmed{z-index:999 !important;}</style>
-        <div module="Myshop_OrderHistoryListitem" class="ec-base-table typeList">
-            <!--@css(/css/module/myshop/orderHistoryListItem.css)-->
-
-            <div class="title">
-                <h3>{$list_title}</h3>
-            </div>
-
-            <table border="0" summary="">
-                <caption>{$list_title}</caption>
-                <colgroup>
-                    <col style="width:200px;" />
-                    <col style="width:150px;" />
-                    <col style="width:auto;" />
-                    <col style="width:140px;" />
-                    <col style="width:140px;" />
-                    <col style="width:140px;" />
-                    <col style="width:160px;" />
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th scope="col" class="center">주문일자 [주문번호]</th>
-                        <th scope="col" class="left">이미지</th>
-                        <th scope="col" class="left" style="text-align:left !important;">상품정보</th>
-                        <th scope="col" class="center">수량</th>
-                        <th scope="col" class="left">상품구매금액</th>
-                        <th scope="col" class="left">주문상태</th>
-                        <th scope="col" class="left">취소/교환/반품</th>
-                    </tr>
-                </thead>
-                <tbody class="center {$list_display|display} orderThumb">
-                    <tr>
-                        <td {$rowspan} class="number orderListBtnWrap {$display_column|display}">
-                            <p>{$order_icon}</p>
-                            {$order_date}
-                            <p><a href="/myshop/order/detail.html{$param_detail}" class="line">[{$order_id}]</a></p>
-                            <a href="#none" class="btnNormal {$direct_cancel_display|display}" onclick="{$action_direct_cancel}">주문취소</a>
-                            <a href="cancel.html{$param_apply}" class="btnNormal {$apply_cancel_display|display}">취소신청</a>
-                            <a href="exchange.html{$param_apply}" class="btnNormal {$apply_exchange_display|display}">교환신청</a>
-                            <a href="return.html{$param_apply}" class="btnNormal {$apply_return_display|display}">반품신청</a>
-                        </td>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="product left top">
-                            <strong class="name">{$product_name_link}</strong>
-                            <p class="option {$option_str_display|display}">{$option_str}</p>
-                            <ul class="option" module="Myshop_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                            
-                            <p class="review-order-button"></p>
-                        </td>
-                        <td>{$quantity}</td>
-                        <td class="right"><strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong><div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div></td>
-                        <td class="state">
-                            <p class="txtEm">{$status}</p>
-                            <p class="{$shipping_company_display|display}"><a href="{$shipping_company_link}" target="{$shipping_company_target}">{$shipping_company}</a></p>
-                            <p class="{$invoice_no_display|display}"><a href="#none" class="line" onclick="{$shipping_trace_popup}">[{$invoice_no}]</a></p>
-                            <a href="#none" class="btnNormal {$withdraw_cancel_display|display}" onclick="{$action_withdraw_cancel}">취소철회</a>
-                            <a href="#none" class="btnNormal {$withdraw_exchange_display|display}" onclick="{$action_withdraw_exchange}">교환철회</a>
-                            <a href="#none" class="btnNormal {$withdraw_return_display|display}" onclick="{$action_withdraw_return}">반품철회</a>
-                        </td>
-                        <td>
-                            <p class="{$detail_info_display|display}"><a href="#none" class="btnNormal" onclick="{$detail_info}">상세정보</a></p>
-                            <p class="{$hyphen_display|display}">-</p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td {$rowspan} class="number orderListBtnWrap {$display_column|display}">
-                            <p>{$order_icon}</p>
-                            {$order_date}
-                            <p><a href="/myshop/order/detail.html{$param_detail}" class="line">[{$order_id}]</a></p>
-                            <a href="#none" class="btnNormal {$direct_cancel_display|display}" onclick="{$action_direct_cancel}">주문취소</a>
-                            <a href="cancel.html{$param_apply}" class="btnNormal {$apply_cancel_display|display}">취소신청</a>
-                            <a href="exchange.html{$param_apply}" class="btnNormal {$apply_exchange_display|display}">교환신청</a>
-                            <a href="return.html{$param_apply}" class="btnNormal {$apply_return_display|display}">반품신청</a>
-                        </td>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="product left top">
-                            <strong class="name">{$product_name_link}</strong>
-                            <p class="option {$option_str_display|display}">{$option_str}</p>
-                            <ul class="option" module="Myshop_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                            
-                            <p class="review-order-button"></p>
-                        </td>
-                        <td>{$quantity}</td>
-                        <td class="right"><strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong><div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div></td>
-                        <td class="state">
-                            <p class="txtEm">{$status}</p>
-                            <p class="{$shipping_company_display|display}"><a href="{$shipping_company_link}" target="{$shipping_company_target}">{$shipping_company}</a></p>
-                            <p class="{$invoice_no_display|display}"><a href="#none" class="line" onclick="{$shipping_trace_popup}">[{$invoice_no}]</a></p>
-                            <a href="#none" class="btnNormal {$withdraw_cancel_display|display}" onclick="{$action_withdraw_cancel}">취소철회</a>
-                            <a href="#none" class="btnNormal {$withdraw_exchange_display|display}" onclick="{$action_withdraw_exchange}">교환철회</a>
-                            <a href="#none" class="btnNormal {$withdraw_return_display|display}" onclick="{$action_withdraw_return}">반품철회</a>
-                        </td>
-                        <td>
-                            <p class="{$detail_info_display|display}"><a href="#none" class="btnNormal" onclick="{$detail_info}">상세정보</a></p>
-                            <p class="{$hyphen_display|display}">-</p>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="message {$empty_display|display}">주문 내역이 없습니다.</p>
-        </div>
-
-
-
-
+<div class="layout1280">
+    <div class="path">
+        <span>현재 위치</span>
+        <ol>
+            <li><a href="/">홈</a></li>
+            <li title="현재 위치">마이페이지</li>
+        </ol>
     </div>
 
 
-    <div class="wishList">
-
-        <div class="titleArea" module="myshop_main">
-            <h2>HEART</h2>
-            <a href="/myshop/wish_list.html">MORE <img src="/web/2023/SVG/arrow_Gray.svg" style="height:20px;"></a>
-        </div>
-
-        <div module="myshop_wishlist" class="ec-base-table typeList prd-list">
-            <!--@css(/css/module/myshop/wishlist.css)-->
-            <!--
-$login_page = /member/login.html
-$count = 5
--->
-            <div class="prd-cont" module="myshop_wishlistitem">
-
-
-                <dl class="prd-item">
-
-                    <dt class="thumb">
-                        <div><a href="{$link_product_detail}"><img src="{$image_tiny}" alt="" /></a></div>
-                        <span class="bdactive"></span>
-                    </dt>
-                    <dd>
-                        <ul>
-                            <li class="prd-name">{$product_name_link}</li>
-                            <li class="prd-price"><div class="sell_price"><span class="{$discount}">{$product_price}<br />{$product_tax_type_text}</span><p class="discount_price {$product_sale_price_display|display}">{$product_sale_price}</p></div></li>
-                            <li class="prd-opt">
-                                <ul class="option" module="Myshop_optionAll">
-                                    <li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
-
-                                    </li>
-                                    <li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
-
-
-                                    </li>
-                                </ul>
-
-                            </li>
-                            <li class="prd-num"></li>
-                        </ul>
-                        <div class="left">
-                        </div>
-                    </dd>
-                </dl>
-                <dl class="prd-item">
-
-                    <dt class="thumb">
-                        <div><a href="{$link_product_detail}"><img src="{$image_tiny}" alt="" /></a></div>
-                        <span class="bdactive"></span>
-                    </dt>
-                    <dd>
-                        <ul>
-                            <li class="prd-name">{$product_name_link}</li>
-                            <li class="prd-price"><div class="sell_price"><span class="{$discount}">{$product_price}<br />{$product_tax_type_text}</span><p class="discount_price {$product_sale_price_display|display}">{$product_sale_price}</p></div></li>
-                            <li class="prd-opt">
-                                <ul class="option" module="Myshop_optionAll">
-                                    <li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
-
-
-                                    </li>
-                                    <li><span class="{$product_name_display|display}">{$product_name}</span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
-
-                                    </li>
-                                </ul>
-
-                            </li>	
-
-                            <li class="prd-num"></li>
-                        </ul>
-                        <div class="left">
-                        </div>
-                    </dd>
-                </dl>
-            </div>
-
-            <div class="message {$empty_display|display}">
-                <div class="no-data">
-                    <p>좋아하는 상품이 없습니다.</p>
-               
-                </div>		
-            </div>
-        </div>
-
-        <!--@import(/two_line_bn.html)-->
-
-
-
-
+    <div module="layout_logincheck">
+        <!--
+            $url = /member/login.html
+        -->
     </div>
 
 
+    <div class="titleArea">
+        <h2>마이페이지</h2>
+        <div module="Layout_MobileAction">
+            <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+        </div>
+    </div>
+
+
+    <div module="myshop_asyncbenefit">
+        <!--@css(/css/module/myshop/benefit.css)-->
+        <div class="ec-base-box typeMember gMessage {$display_benefit|display}">
+            <div class="information">
+                <p class="thumbnail"><img src="{$group_image}" alt="" onerror="this.src='//img.echosting.cafe24.com/skin/base/member/img_member_default.gif';" class="{$group_image_tag_class}" /></p>
+                <div class="description">
+                    <span>저희 쇼핑몰을 이용해 주셔서 감사합니다. <br><strong class="txtEm">{$member_name}</strong> 님은 <strong>[<span class="{$displayGroupIcon|display}"><img src="{$group_icon}" alt="" class="{$group_icon_tag_class}" /></span>{$group_name}]</strong> 등급입니다.</span>
+                    <p class="{$display_no_benefit|display} {$display_no_benefit_class}"><strong class="txtEm">{$dc_pay} {$dc_min_price}</strong> 구매시 <strong class="txtEm">{$dc_price}{$dc_type}</strong>을 {$use_dc} 받으실 수 있습니다. {$dc_max_percent}</p>
+                    <p class="{$display_with_all|display} {$display_with_all_class}"><strong class="txtEm">{$dc_pay} {$dc_min_price_mileage}</strong> 구매시 <strong class="txtEm">{$dc_price_mileage}{$dc_type_mileage}</strong>을 {$use_dc_mileage} 받으실 수 있습니다. {$dc_max_mileage_percent}</p>
+                    <p class="{$display_member_group_dc_limit|display} {$display_member_group_dc_limit_class}"><strong class="txtEm">{$dc_limit_end_date}</strong>까지 남은 할인 혜택은 <strong class="txtEm">{$dc_limit_remain}</strong>입니다.</p>
+                    <div class="{$bGradeAutoDisplay|display}" id="{$sGradeAutoDisplayId}">
+                        <p class="{$bChangeTypePrice|display} {$sAutoGradeDisplay}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 까지 남은 구매금액은 <strong>{$sGradeIncreasePrice}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매금액 : {$sPeriodOrderPrice})</p>
+                        <p class="{$bChangeTypeCount|display} {$sAutoGradeDisplay}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 까지 남은 구매건수는 <strong>{$sGradeIncreaseCount}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매건수 : {$sPeriodOrderCount})</p>
+                        <p class="{$bChangeTypePriceAndCount|display} {$sAutoGradeDisplay}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 까지 남은 구매금액은 <strong>{$sGradeIncreasePrice}</strong>, 남은 구매건수는 <strong>{$sGradeIncreaseCount}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매금액 : {$sPeriodOrderPrice}｜구매건수 : {$sPeriodOrderCount})</p>
+                        <p class="{$bChangeTypePriceOrCount|display} {$sAutoGradeDisplay}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 까지 남은 구매금액은 <strong>{$sGradeIncreasePrice}</strong>, 또는 남은 구매건수 <strong>{$sGradeIncreaseCount}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매금액 : {$sPeriodOrderPrice}｜구매건수 : {$sPeriodOrderCount})</p>
+                        <p class="{$bChangeMaxTypePrice|display}" id="{$sChangeMaxTypePriceId}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 등급을 유지하기 위해 남은 구매금액은 <strong>{$sGradeIncreasePrice}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매금액 : {$sPeriodOrderPrice})</p>
+                        <p class="{$bChangeMaxTypeCount|display}" id="{$sChangeMaxTypeCountId}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 등급을 유지하기 위해 남은 구매건수는 <strong>{$sGradeIncreaseCount}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매건수 : {$sPeriodOrderCount})</p>
+                        <p class="{$bChangeMaxTypePriceAndCount|display}" id="{$sChangeMaxTypePriceAndCountId}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 등급을 유지하기 위해 남은 구매금액은 <strong>{$sGradeIncreasePrice}</strong>, 남은 구매건수는 <strong>{$sGradeIncreaseCount}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매금액 : {$sPeriodOrderPrice}｜구매건수 : {$sPeriodOrderCount})</p>
+                        <p class="{$bChangeMaxTypePriceOrCount|display}" id="{$sChangeMaxTypePriceOrCountId}"><strong>[<span class="{$bDisplayNextGroupIcon|display} {$sNextGroupIconClass}"><img src="{$group_icon}" alt="" class="{$next_group_icon_tag_class}" /></span>{$sNextGrade}]</strong> 등급을 유지하기 위해 남은 구매금액은 <strong>{$sGradeIncreasePrice}</strong>, 또는 남은 구매건수 <strong>{$sGradeIncreaseCount}</strong> 입니다. ({$sApplyPeriod} {$sGradePeriod} 구매금액 : {$sPeriodOrderPrice}｜구매건수 : {$sPeriodOrderCount})</p>
+                        <p class="txtInfo txt11">승급 기준에 따른 예상 금액이므로 총주문 금액과 다를 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="invite ec-base-box typeThinBg gMerge {$display_reco|display}">
+            <strong class="txtEm">주소를 복사하여 친구를 쇼핑몰에 초대해보세요.</strong>
+            <p class="copy">
+                <input type="text" id="{$reco_url}" value="//{$shop_domain}/?reco_id={$member_id}" readonly="readonly" />
+                <a href="#none" onclick="{$copy_func}" class="btnSubmit">주소복사</a>
+            </p>
+            <ul>
+                <li>- 친구에게는 가입즉시 {$reco_mileage2}의 {$mileage_name}이 지급됩니다.</li>
+                <li>- {$reco_mileage}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div module="myshop_asyncbankbook" class="ec-base-box gHalf">
+        <!--@css(/css/module/myshop/bankbook.css)-->
+        <ul>
+            <li class="{$display_mileage|display}">
+                <strong class="title">사용가능 {$mileage_name}</strong>
+                <strong class="data use">&nbsp;{$avail_mileage}</strong>
+                <a href="/myshop/mileage/historyList.html" class="btnNormal">조회</a>
+            </li>
+            <li>
+                <strong class="title">총{$mileage_name}</strong>
+                <strong class="data">{$total_mileage}</strong>
+            </li>
+            <li>
+                <strong class="title">사용{$mileage_name}</strong>
+                <strong class="data">{$used_mileage}</strong>
+            </li>
+            <li class="{$display_deposit|display}">
+                <strong class="title">{$deposit_name}</strong>
+                <strong class="data use">&nbsp;{$total_deposit}</strong>
+                <a href="/myshop/deposits/historyList.html" class="btnNormal">조회</a>
+            </li>
+            <li>
+                <strong class="title">총주문</strong>
+                <strong class="data">{$total_order_price}({$total_order_count}회)</strong>
+            </li>
+            <li class="{$display_coupon|display}">
+                <strong class="title">쿠폰</strong>
+                <strong class="data">{$coupon_cnt}<span>개</span></strong>
+                <a href="/myshop/coupon/coupon.html" class="btnNormal">조회</a>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="myshopArea myshopMain">
+        <div class="wrap_order">
+            <div class="titleArea titleArea--middle">
+                <h3>나의 주문처리 현황 <span class="desc">(최근 3개월 기준)</span></h3>
+            </div>
+            <div module="myshop_orderstate">
+                <!--@css(/css/module/myshop/orderState.css)-->
+                <div class="state">
+                    <ul class="state__order">
+                        <li>
+                            <a href="{$shppiedBeforeUrl}" class="count">
+                                {$shppiedBeforeCount}
+                                <span class="label">입금전</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{$shppiedStandbyUrl}" class="count">
+                                {$shppiedStandbyCount}
+                                <span class="label">배송준비중</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{$shppiedBeginUrl}" class="count">
+                                {$shppiedBeginCount}
+                                <span class="label">배송중</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{$shppiedComplateUrl}" class="count">
+                                {$shppiedComplateCount}
+                                <span class="label">배송완료</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="state__cs">
+                        <li>
+                            <a href="{$orderCancelUrl}" class="count">
+                                <strong>취소 :</strong>
+                                {$orderCancelCount}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{$orderExchangeUrl}" class="count">
+                                <strong>교환 :</strong>
+                                {$orderExchangeCount}
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{$orderReturnUrl}" class="count">
+                                <strong>반품 :</strong>
+                                {$orderReturnCount}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="RW">
+                <div class="titleArea titleArea--middle">
+                    <h3>주문내역 조회</h3>
+                </div>
+                <!--@import(/myshop/order/history_list_item.html)-->
+            </div>
+        </div>
+        <!--@import(/myshop/myshop_main.html)-->
+
+    </div>
 </div>
-<style>#wrap{opacity:0}</style>
-<!--@js(/js/order_thumb.js)-->

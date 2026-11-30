@@ -1,784 +1,931 @@
-<!--@layout(/layout/basic/layout_result_googleAnalytics.html)-->
-<div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>주문완료</strong></li>
-    </ol>
-</div>
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes">
+    <title>주문완료</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    <!--@css(/css/module/order/ec_orderform/form_onetouch.css)-->
+    <!--@css(/css/module/order/ec_orderform/form_onetouch_v2.css)-->
+	<!--@css(/layout/basic/css/common.css)-->
+	<!--@css(/morenvy/css/mcss.css)-->
+	<!--@css(/morenvy/css/morenvy_slide.css)-->
+	<!--@css(/morenvy/css/morder.css)-->
+	<!--@js(/morenvy/js/mcommon.js)-->
+	<!--@js(/morenvy/js/m_aside.js)-->
 
-<div class="titleArea">
-    <h2>주문완료</h2>
-</div>
+    <!--@js(/layout/basic/js/common.js)-->
+	<!--@js(/layout/basic/js/layout.js)-->
+    <!--@js(/js/module/order/ec_orderform/orders.js)-->
+    <!--@js(/js/module/order/ec_orderform/orders_v2.js)-->
+    <!--@js(/morenvy/js/opencate.js)-->
+    <!--@js(/morenvy/js/opencate2.js)-->
+    <!--@js(/morenvy/js/recent.js)-->
+</head>
 
-<div module="Order_result" unroll="1">
-    <!-- 현장픽업 관련 jquery 추가 -->
-    <script src="/js/jquery-3.6.0.min.js"></script>
-    <!-- 현장픽업 관련 jquery end -->
-    <!--@css(/css/module/order/result.css)-->
-    <!--@css(/layout/basic/css/ec-base-layer.css)-->
+<body id="userStyle" class="orderResult v2">
+<div id="wrap">
+<!--@import(/mheader.html)-->
+<span class="mh_empty"></span>
+<!--@import(/layout/basic/sidebar.html)-->
 
-    <!-- 현장픽업 관련 css  -->
-    <style>
-        .pickup-qr-btn {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            margin: 20px 0 0;
-            padding: 16px 12px;
-            background-color: #4e5361;
-            color: #fff;
-            font-family: 'Noto Sans KR', sans-serif;
-            font-size: 16px;
-            font-weight: 400;
-            text-align: center;
-            line-height: 1.4;
-            cursor: pointer;
-            border-radius: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .pickup-qr-btn:active { background-color: #3d4150; }
-    </style>
-      <!-- 현장픽업 관련 css end  -->
-    <p class="orderStep"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/order/img_order_step4.gif" alt="04 주문완료" /></p>
+<div id="mCafe24Order" class="typeHeader" module="Order_result" unroll="1">
+    <!-- 이값은 지우면 안되는 값입니다.
+        $product_weight_display=F
+    -->
 
-    <div module="Order_DcInfo" class="ec-base-box typeMember displaynone {$dc_info_display|display}">
-        <!--@css(/css/module/order/dcInfo.css)-->
-        <div class="information">
-            <h3 class="title">혜택정보</h3>
-            <div class="description">
-                <div class="member {$display_benefit|display}">
-                    <p><strong>{$user_name}</strong> 님은, [{$group_name}] 회원이십니다.</p>
-                    <ul class="{$dc_summary_display|display}">
-                        <li class="{$dc_display|display}"><span class="{$dc_min_display|display}">{$dc_min_value}</span> 이상 <span class="{$dc_paymethod_display|display}">{$dc_paymethod}</span> 구매시 <span>{$dc_value}</span>을 추가할인 받으실 수 있습니다. <span class="{$dc_max_display|display}">(최대 {$dc_max_value})</span></li>
-                        <li class="{$dc_mileage_display|display}"><span class="{$dc_mileage_min_display|display}">{$dc_mileage_min_value}</span> 이상 <span class="{$dc_mileage_paymethod_display|display}">{$dc_mileage_paymethod}</span> 구매시 <span>{$dc_mileage_value}</span>을 추가적립 받으실 수 있습니다. <span class="{$dc_mileage_max_display|display}">(최대 {$dc_mileage_max_value})</span></li>
-                    </ul>
+    <!-- [주문완료정보] -->
+    <div class="resultArea">
+        <p class="message"><strong>고객님의 주문이<br>정상적으로 완료되었습니다.</strong></p>
+        <div class="resultInfo">
+            <em class="orderNumber">주문번호 : {$order_id}</em>
+            <p class="totalPrice">
+                <span class="txtEm">총 결제 금액 :
+                {$result_order_price_front_head}{$result_order_price_front}{$result_order_price_front_tail}
+                <span class="refer {$result_order_ref_display|display}">({$result_order_price_back_head}{$result_order_price_back}{$result_order_price_back_tail})</span>
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <!-- [구매상품] -->
+    <div class="ec-base-fold eToggle selected">
+        <div class="title">
+            <h2>구매상품</h2>
+        </div>
+        <div class="contents">
+            <!-- 국내배송상품 주문내역 -->
+            <div class="orderArea">
+
+                <div class="{$normal_display|display}" nspace="normal">
+                    <div module="Order_normalresultlist">
+
+                        <div class="ec-base-prdInfo">
+                            <div class="prdBox">
+                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                <div class="description">
+                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                    <ul class="info">
+                                        <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                        <li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+                                        <li title="옵션">
+                                            <div class="optionWrap">
+                                                <div class="optionItem">
+                                                    <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                    <ul class="option" module="Order_optionSet">
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="optionItem">{$product_quantity}개</div>
+                                            </div>
+                                        </li>
+                                        <li id="{$product_discount_price_div_id}" class="{$product_discount_price_display|display}">
+                                            <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+                                            <span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+                                        </li>
+                                        <li class="displaynone" title="배송">기본배송 <span class="{$oversea_able_display|display}">(해외배송가능)</span></li>
+                                        <li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+                                    </ul>
+                                    <div class="proPrice">
+                                        <span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+                                        <span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ec-base-prdInfo">
+                            <div class="prdBox">
+                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                <div class="description">
+                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                    <ul class="info">
+                                        <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                        <li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+                                        <li title="옵션">
+                                            <div class="optionWrap">
+                                                <div class="optionItem">
+                                                    <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                    <ul class="option" module="Order_optionSet">
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="optionItem">{$product_quantity}개</div>
+                                            </div>
+                                        </li>
+                                        <li id="{$product_discount_price_div_id}" class="{$product_discount_price_display|display}">
+                                            <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+                                            <span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+                                        </li>
+                                        <li class="displaynone" title="배송">기본배송 <span class="{$oversea_able_display|display}">(해외배송가능)</span></li>
+                                        <li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+                                    </ul>
+                                    <div class="proPrice">
+                                        <span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+                                        <span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="totalPrice">
+                        <div class="title">
+                            <h3>배송비</h3>
+                            <span class="deliveryFee">{$normal_total_price_front_head}{$normal_total_delv_price}{$normal_total_price_front_tail}</span>
+                        </div>
+                    </div>
                 </div>
-                <ul class="mileage">
-                    <li><a href="/myshop/mileage/historyList.html">가용{$mileage_name} : <strong>{$avail_mileage}</strong></a></li>
-                    <li class="{$deposit_display|display}"><a href="/myshop/deposits/historyList.html">{$deposit_name} : <strong>{$total_deposit}{$deposit_unit}</strong></a></li>
-                    <li><a href="/myshop/coupon/coupon.html">쿠폰 : <strong>{$coupon_cnt}개</strong></a></li>
-                </ul>
+
+
+                <div class="{$individual_display|display}" nspace="individual">
+                    <div module="Order_individualresultlist">
+
+                        <div class="ec-base-prdInfo">
+                            <div class="prdBox">
+                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                <div class="description">
+                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                    <ul class="info">
+                                        <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                        <li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+                                        <li title="옵션">
+                                            <div class="optionWrap">
+                                                <div class="optionItem">
+                                                    <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                    <ul class="option" module="Order_optionSet">
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="optionItem">{$product_quantity}개</div>
+                                            </div>
+                                        </li>
+                                        <li id="{$product_discount_price_div_id}" class="{$product_discount_price_display|display}">
+                                            <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+                                            <span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+                                        </li>
+                                        <li class="displaynone" title="배송">개별배송 <span class="{$oversea_able_display|display}">(해외배송가능)</span></li>
+                                        <li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+                                    </ul>
+                                    <div class="proPrice">
+                                        <span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+                                        <span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ec-base-prdInfo">
+                            <div class="prdBox">
+                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                <div class="description">
+                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                    <ul class="info">
+                                        <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                        <li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+                                        <li title="옵션">
+                                            <div class="optionWrap">
+                                                <div class="optionItem">
+                                                    <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                    <ul class="option" module="Order_optionSet">
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <strong>{$product_name}</strong>
+                                                            <div class="optionWrap">
+                                                                <div class="optionItem">{$option_str}</div>
+                                                                <div class="optionItem">{$qty}개</div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="optionItem">{$product_quantity}개</div>
+                                            </div>
+                                        </li>
+                                        <li id="{$product_discount_price_div_id}" class="{$product_discount_price_display|display}">
+                                            <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+                                            <span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+                                        </li>
+                                        <li class="displaynone" title="배송">개별배송 <span class="{$oversea_able_display|display}">(해외배송가능)</span></li>
+                                        <li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+                                    </ul>
+                                    <div class="proPrice">
+                                        <span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+                                        <span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="totalPrice {$individual_total_delv_price_display|display}">
+                        <div class="title">
+                            <h3>배송비</h3>
+                            <span class="deliveryFee">{$individual_total_price_front_head}{$individual_total_delv_price}{$individual_total_price_front_tail}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 해외배송상품 주문내역 -->
+            <div class="orderArea {$oversea_display|display}" nspace="oversea">
+                <div module="Order_oversearesultlist">
+
+                    <div class="ec-base-prdInfo">
+                        <div class="prdBox">
+                            <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                            <div class="description">
+                                <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                <ul class="info">
+                                    <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                    <li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+                                    <li title="옵션">
+                                        <div class="optionWrap">
+                                            <div class="optionItem">
+                                                <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                <ul class="option" module="Order_optionSet">
+                                                    <li>
+                                                        <strong>{$product_name}</strong>
+                                                        <div class="optionWrap">
+                                                            <div class="optionItem">{$option_str}</div>
+                                                            <div class="optionItem">{$qty}개</div>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <strong>{$product_name}</strong>
+                                                        <div class="optionWrap">
+                                                            <div class="optionItem">{$option_str}</div>
+                                                            <div class="optionItem">{$qty}개</div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="optionItem">{$product_quantity}개</div>
+                                        </div>
+                                    </li>
+                                    <li id="{$product_discount_price_div_id}" class="{$product_discount_price_display|display}">
+                                        <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+                                        <span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+                                    </li>
+                                    <li title="배송" class="{$shipping_info_show_display|display} displaynone">해외배송</li>
+                                    <li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+                                </ul>
+                                <div class="proPrice">
+                                    <span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+                                    <span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ec-base-prdInfo">
+                        <div class="prdBox">
+                            <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                            <div class="description">
+                                <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                <ul class="info">
+                                    <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                    <li title="유효기간" class="{$expiration_date_display|display}">{$expiration_date} 내 사용</li>
+                                    <li title="옵션">
+                                        <div class="optionWrap">
+                                            <div class="optionItem">
+                                                <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                <ul class="option" module="Order_optionSet">
+                                                    <li>
+                                                        <strong>{$product_name}</strong>
+                                                        <div class="optionWrap">
+                                                            <div class="optionItem">{$option_str}</div>
+                                                            <div class="optionItem">{$qty}개</div>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <strong>{$product_name}</strong>
+                                                        <div class="optionWrap">
+                                                            <div class="optionItem">{$option_str}</div>
+                                                            <div class="optionItem">{$qty}개</div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="optionItem">{$product_quantity}개</div>
+                                        </div>
+                                    </li>
+                                    <li id="{$product_discount_price_div_id}" class="{$product_discount_price_display|display}">
+                                        <span class="txtWarn">-{$product_discount_price_front_head}<span id="{$product_discount_price_front_id}">{$product_discount_price_front}</span>{$product_sale_price_front_tail} </span>
+                                        <span class="txtWarn {$product_discount_price_ref_display|display}">({$product_discount_price_back_head}{$product_discount_price_back}{$product_discount_price_back_tail})</span></span>
+                                    </li>
+                                    <li title="배송" class="{$shipping_info_show_display|display} displaynone">해외배송</li>
+                                    <li class="{$product_weight_display|display}">상품중량 : {$product_weight}kg * {$product_quantity}개 = {$total_product_weight}kg</li>
+                                </ul>
+                                <div class="proPrice">
+                                    <span id="{$product_purchase_price_div_id}">{$product_purchase_price_front_head}{$product_purchase_price_front}{$product_purchase_price_front_tail} </span>
+                                    <span class="{$product_purchase_ref_display|display}">({$product_purchase_price_back_head}{$product_purchase_price_back}{$product_purchase_price_back_tail})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="totalPrice {$shipping_info_show_display|display}">
+                    <div class="title">
+                        <h3>배송비</h3>
+                        <span class="deliveryFee">{$price_unit_head}{$oversea_total_ship_fee}{$price_unit_tail}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="totalWeight {$total_weight_display|display}">전체 상품중량 : <span>{$total_weight}kg</span></div>
+        </div>
+    </div>
+
+    <!-- [사은품] -->
+    <div class="ec-base-fold eToggle selected {$gift_display|display}" nspace="gift">
+        <div class="title">
+            <h2>사은품</h2>
+        </div>
+        <div class="contents">
+            <div class="orderArea">
+                <div module="Order_giftresultlist">
+
+                    <div class="ec-base-prdInfo">
+                        <div class="prdBox">
+                            <div class="thumbnail"><img src="{$product_image}" alt="" width="90" height="90"></div>
+                            <div class="description">
+                                <strong class="prdName" title="상품명"><span class="{$gift_icon_display|display}"><img src="{$gift_icon}" /></span> {$product_name}</strong>
+                                <ul class="info">
+                                    <li title="옵션">
+                                        <p class="option {$option_display|display}">{$option_str}</p>
+                                    </li>
+                                    <li class="price">
+                                        <span title="수량" class="quantity">{$product_quantity}개</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="prdFoot" title="합계">
+                            <span class="gLeft">합계</span>
+                            <span class="txtStrong gRight">
+                                    {$price_unit_head}{$product_total_price}{$price_unit_tail}
+                                </span>
+                        </div>
+                    </div>
+
+                    <div class="ec-base-prdInfo">
+                        <div class="prdBox">
+                            <div class="thumbnail"><img src="{$product_image}" alt="" width="90" height="90"></div>
+                            <div class="description">
+                                <strong class="prdName" title="상품명"><span class="{$gift_icon_display|display}"><img src="{$gift_icon}" /></span> {$product_name}</strong>
+                                <ul class="info">
+                                    <li title="옵션">
+                                        <p class="option {$option_display|display}">{$option_str}</p>
+                                    </li>
+                                    <li class="price">
+                                        <span title="수량" class="quantity">{$product_quantity}개</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="prdFoot" title="합계">
+                            <span class="gLeft">합계</span>
+                            <span class="txtStrong gRight">
+                                    {$price_unit_head}{$product_total_price}{$price_unit_tail}
+                                </span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="complete-box">
-        <!-- 현장픽업 관련 주문번호 추가 -->
-        <input type="hidden" id="qr_order_id" value="{$order_id}">
-        <!--  현장픽업 관련 주문번호 end -->
-		<dl>
-			<dt>{$rname} 님,</dt><!--원래는{$user_name}	변수 사용-->
-			<dd>주문이 완료되었습니다.</dd>
-			<dd><span class="fc-red f-nbg">:-)</span></dd>
-		</dl>
-        <ul class="order-id">
-            <li>주문번호 |  <strong>{$order_id}</strong></li>
-            <li>주문일자 |  <span>{$order_date}</span></li>
-        </ul> 
-        <!--  현장픽업 관련 주문 QR 보이기 -->
-        <div module="Order_deliverylist" style="width:100% !important;">
-            <div class="deliveryInfo" id="qrcode_view_div" style="width:100% !important;display:none;">
-                <input type="hidden" id="qrcode_view" value="{$sc_name}">
-                <input type="hidden" id="store_receive_addr" value="{$store_receive_addr}">
-                <input type="hidden" id="qrcode_check" value="{$rphone_2}">
-                <script>
-                    var qrCodeView = document.getElementById('qrcode_view').value;
-                    var qrCodeViewDiv = document.getElementById('qrcode_view_div');
-                    if (qrCodeView.includes('현장수령')) {
-                        qrCodeViewDiv.style.display = 'inline-block';
-                    } else {
-                        qrCodeViewDiv.style.display = 'none';
-                    }
-               </script>
-                <div id="qr-button" class="btnSubmitFix sizeM pickup-qr-btn" style="width:90% !important">픽업 QR코드</div>
-                <!--@import(/myshop/order/pickup.html)--> 
+    <!-- [배송지정보] -->
+    <div class="ec-base-fold eToggle selected">
+        <div module="Order_deliverylist">
+            <div class="deliveryInfo">
+                <div class="title">
+                    <h2>배송지{$delivery_idx}</h2>
+                </div>
+                <div class="contents">
+                    <div class="ec-base-table typeView">
+                        <table>
+                            <caption>배송지정보</caption>
+                            <tbody>
+                            <tr>
+                                <th scope="row">받는사람</th>
+                                <td>{$rname}<span class="{$email_display|display}">({$o_email})</span></td>
+                            </tr>
+                            <tr class="{$address_display|display}">
+                                <th scope="row">주소</th>
+                                <td>
+                                    {$rzipcode} {$raddr}
+                                    <div class="{$receive_info_display|display}">
+                                        {$store_name}에서 수령예정
+                                        <span class="gBlank5">{$store_receive_addr}</span>
+                                        <p class="ec-base-help typeDot {$store_receive_period_display|display}"><span class="txtNormal">({$store_receive_period})</span></p>
+                                        <span class="gBlank5"><button type="button" onclick="{$action_open_store}" class="btnNormal mini">수령지 안내</button></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="{$country_name_display|display}">
+                                <th scope="row">국가</th>
+                                <td>{$country_name}</td>
+                            </tr>
+                            <tr class="{$si_gun_do_display|display}">
+                                <th scope="row">도시</th>
+                                <td>{$si_gun_do}</td>
+                            </tr>
+                            <tr class="{$ju_do_display|display}">
+                                <th scope="row">주/지방</th>
+                                <td>{$ju_do}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">연락처</th>
+                                <td>{$rphone_1} <span class="ec-shop-delimiter {$r_phone_delimiter_display|display}"> / </span> {$rphone_2}</td>
+                            </tr>
+                            <tr class="{$shipping_hope_display|display}">
+                                <th scope="row">배송요청</th>
+                                <td>
+                                    {$sc_name}
+                                    <span class="gBlank5">{$hope_date}</span>
+                                    <span class="gBlank5">{$hope_time}</span>
+                                    <span class="gBlank5">{$rmessage}</span>
+                                </td>
+                            </tr>
+                            <tr class="{$shipping_method_display|display}">
+                                <th scope="row">배송 방법</th>
+                                <td>
+                                    <span class="gBlank5">{$shipping_method_name}</span>
+                                </td>
+                            </tr>
+                            <tr class="{$deliverybinding_display|display}">
+                                <th scope="row">주문상품</th>
+                                <td>
+                                    <!-- 상품 반복 -->
+                                    <div module="Order_deliverybindinglist">
+                                        <div class="ec-base-prdInfo">
+                                            <div class="prdBox">
+                                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                                <div class="description">
+                                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                                    <ul class="info">
+                                                        <li title="옵션">
+                                                            <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                            <ul class="option" module="Order_optionSet">
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="quantity">수량: {$product_quantity}개</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div><!-- //참고 -->
+                                        <!-- 상품 반복 -->
+                                        <div class="ec-base-prdInfo">
+                                            <div class="prdBox">
+                                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                                <div class="description">
+                                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                                    <ul class="info">
+                                                        <li title="옵션">
+                                                            <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                            <ul class="option" module="Order_optionSet">
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="quantity">수량: {$product_quantity}개</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div><!-- //참고 -->
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="deliveryInfo">
+                <div class="title">
+                    <h2>배송지{$delivery_idx}</h2>
+                </div>
+                <div class="contents">
+                    <div class="ec-base-table typeView">
+                        <table>
+                            <caption>배송지정보</caption>
+                            <tbody>
+                            <tr>
+                                <th scope="row">받는사람</th>
+                                <td>{$rname}<span class="{$email_display|display}">({$o_email})</span></td>
+                            </tr>
+                            <tr class="{$address_display|display}">
+                                <th scope="row">주소</th>
+                                <td>
+                                    {$rzipcode} {$raddr}
+                                    <div class="{$receive_info_display|display}">
+                                        {$store_name}에서 수령예정
+                                        <span class="gBlank5">{$store_receive_addr}</span>
+                                        <p class="ec-base-help typeDot {$store_receive_period_display|display}"><span class="txtNormal">({$store_receive_period})</span></p>
+                                        <span class="gBlank5"><button type="button" onclick="{$action_open_store}" class="btnNormal mini">수령지 안내</button></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="{$country_name_display|display}">
+                                <th scope="row">국가</th>
+                                <td>{$country_name}</td>
+                            </tr>
+                            <tr class="{$si_gun_do_display|display}">
+                                <th scope="row">도시</th>
+                                <td>{$si_gun_do}</td>
+                            </tr>
+                            <tr class="{$ju_do_display|display}">
+                                <th scope="row">주/지방</th>
+                                <td>{$ju_do}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">연락처</th>
+                                <td>{$rphone_1} <span class="ec-shop-delimiter {$r_phone_delimiter_display|display}"> / </span> {$rphone_2}</td>
+                            </tr>
+                            <tr class="{$shipping_hope_display|display}">
+                                <th scope="row">배송요청</th>
+                                <td>
+                                    {$sc_name}
+                                    <span class="gBlank5">{$hope_date}</span>
+                                    <span class="gBlank5">{$hope_time}</span>
+                                    <span class="gBlank5">{$rmessage}</span>
+                                </td>
+                            </tr>
+                            <tr class="{$shipping_method_display|display}">
+                                <th scope="row">배송 방법</th>
+                                <td>
+                                    <span class="gBlank5">{$shipping_method_name}</span>
+                                </td>
+                            </tr>
+                            <tr class="{$deliverybinding_display|display}">
+                                <th scope="row">주문상품</th>
+                                <td>
+                                    <!-- 상품 반복 -->
+                                    <div module="Order_deliverybindinglist">
+                                        <div class="ec-base-prdInfo">
+                                            <div class="prdBox">
+                                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                                <div class="description">
+                                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                                    <ul class="info">
+                                                        <li title="옵션">
+                                                            <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                            <ul class="option" module="Order_optionSet">
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="quantity">수량: {$product_quantity}개</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div><!-- //참고 -->
+                                        <!-- 상품 반복 -->
+                                        <div class="ec-base-prdInfo">
+                                            <div class="prdBox">
+                                                <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" alt="" width="90" height="90"></a></div>
+                                                <div class="description">
+                                                    <strong class="prdName" title="상품명">{$set_product_icon} {$product_name_link}</strong>
+                                                    <ul class="info">
+                                                        <li title="옵션">
+                                                            <p class="option {$option_str_display|display}">{$option_str}</p>
+                                                            <ul class="option" module="Order_optionSet">
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="quantity">수량: {$product_quantity}개</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div><!-- //참고 -->
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
-        <!-- 현장픽업 관련 주문 QR 보이기 end -->
     </div>
 
-    <div class="orderArea">
+    <!-- [추가정보입력] -->
+    <div class="ec-base-fold eToggle selected {$ordadd.display|display}">
         <div class="title">
-            <h3>결제정보</h3>
+            <h2>추가입력</h2>
         </div>
-
-        <div class="ec-base-table">
-            <table border="1" summary="">
-            <caption>결제정보</caption>
-            <colgroup>
-                <col style="width:140px;" />
-                <col style="width:auto;" />
-            </colgroup>
-            <tbody>
-                <tr>
-                    <th scope="row">최종결제금액</th>
-                    <td>
-                        <strong class="txtEm txt18">{$result_order_price_front_head}{$result_order_price_front}</strong><strong class="txtEm">{$result_order_price_front_tail}</strong> <span class="txtEm {$result_order_ref_display|display}">{$result_order_price_back_head}{$result_order_price_back}{$result_order_price_back_tail}</span>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">결제수단</th>
-                    <td>
-                        <strong>{$paymethod_name}</strong>
-                        <p>
-                            {$paymethod_detail}
-                            <span class="{$bank_go_display|display}"><a href="#none" id="{$btn_bank_go_id}" class="btnNormal">인터넷뱅킹 바로가기</a></span>
-                            <span class="{$paymenturl_display|display}"><a href="{$pay_extra_url}" id="{$btn_payment_link_id}" class="btnNormal">결제사이트 바로가기</a></span>
-                        </p>
-                        <p class="{$cashreceipt_display|display}">
-                            현금영수증 발행 :
-                            <strong class="{$cashreceipt_type_complete_display|display}">신청 <span class="txtNormal">({$cashreceipt_identy_type}) {$cashreceipt_identification}</span></strong>
-                            <strong class="{$cashreceipt_type_notapply_display|display}">신청안함</strong>
-                            <strong class="{$cashreceipt_type_fail_display|display}">신청실패<br /><span class="txtInfo txt11">하단의 주문확인하기를 클릭하고 주문상세조회에서 다시 신청하시거나 관리자에게 문의하시기 바랍니다.</span></strong>
-                        </p>
-                    </td>
-                </tr>
-                <tr class="{$eguarantee_display|display}">
-                    <th scope="row">전자보증보험<br/>서비스정보</th>
-                    <td>{$eguarantee_detail}</td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="orderListArea">
-        <div class="title">
-            <h3>주문 상품 정보</h3>
-        </div>
-
-
-        <div class="ec-base-table typeList {$normal_display|display}" nspace="normal">
-            <table border="1" summary="">
-                <caption>기본배송</caption>
-                <colgroup>
-                    <col style="width:92px" />
-                    <col style="width:auto" />
-                    <col style="width:98px" />
-                    <col style="width:75px" />
-                    <col style="width:98px" />
-                    <col style="width:98px" />
-                    <col style="width:98px" />
-                </colgroup>
-                <thead>
+        <div class="contents">
+            <div class="ec-base-table typeView">
+                <table>
+                    <caption>추가입력</caption>
+                    <tbody module="Order_ordadd">
                     <tr>
-                        <th scope="col">이미지</th>
-                        <th scope="col">상품정보</th>
-                        <th scope="col">판매가</th>
-                        <th scope="col">수량</th>
-                        <th scope="col">{$mileage_name}</th>
-                        <th scope="col">배송구분</th>
-                        <th scope="col">합계</th>
-                    </tr>
-                </thead>
-                <tfoot class="right">
-                    <tr>
-                        <td colspan="7"><span class="gLeft">[기본배송]</span> 상품구매금액 <strong>{$normal_total_product_price}<span class="{$normal_total_option_price_display|display}"> ({$normal_total_option_price})</span></strong><span class="{$total_vat_display|display}"> + 부가세 {$normal_total_vat_price}</span> + 배송비 {$normal_total_delv_price} + 지역별배송비 {$normal_total_special_delv_price}<span class="{$normal_total_product_benefit_price_display|display}"> - 상품할인금액 {$normal_total_product_benefit_price}</span> = 합계 : <strong class="txtEm gIndent10">{$normal_total_price_front_head}<span class="txt18">{$normal_total_price_front}</span>{$normal_total_price_front_tail}</strong> <span class="{$normal_total_price_ref_display|display}">{$normal_total_price_back_head}{$normal_total_price_back}{$normal_total_price_back_tail}</span></td>
-                    </tr>
-                </tfoot>
-                <tbody module="Order_normalresultlist" class="center">
-                    <tr>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="left">
-                            <strong class="name">{$product_name_link}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                            <ul class="option" module="Order_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                        </td>
-                        <td class="right">
-                            <div class="{$discount}">
-                                <strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong>
-                                <div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div>
-                            </div>
-                            <div class="{$product_sale_price_display|display}">
-                                <strong>{$product_sale_price_front_head}{$product_sale_price_front}{$product_sale_price_front_tail}</strong>
-                                <div class="{$product_sale_price_ref_display|display}">{$product_sale_price_back_head}{$product_sale_price_back}{$product_sale_price_back_tail}</div>
-                            </div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td><span class="txtInfo">{$product_mileage}</span></td>
-                        <td><div class="txtInfo">기본배송<div class="{$oversea_able_display|display}">(해외배송가능)</div></div></td>
-                        <td class="right"><strong>{$product_total_price_front_head}{$product_total_price_front}{$product_total_price_front_tail}</strong><div class="{$product_total_price_ref_display|display}">{$product_total_price_back_head}{$product_total_price_back}{$product_total_price_back_tail}</div></td>
+                        <th scope="row">{$title}</th>
+                        <td>{$content}</td>
                     </tr>
                     <tr>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="left">
-                            <strong class="name">{$product_name_link}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                            <ul class="option" module="Order_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                        </td>
-                        <td class="right">
-                            <div class="{$discount}">
-                                <strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong>
-                                <div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div>
-                            </div>
-                            <div class="{$product_sale_price_display|display}">
-                                <strong>{$product_sale_price_front_head}{$product_sale_price_front}{$product_sale_price_front_tail}</strong>
-                                <div class="{$product_sale_price_ref_display|display}">{$product_sale_price_back_head}{$product_sale_price_back}{$product_sale_price_back_tail}</div>
-                            </div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td><span class="txtInfo">{$product_mileage}</span></td>
-                        <td><div class="txtInfo">기본배송<div class="{$oversea_able_display|display}">(해외배송가능)</div></div></td>
-                        <td class="right"><strong>{$product_total_price_front_head}{$product_total_price_front}{$product_total_price_front_tail}</strong><div class="{$product_total_price_ref_display|display}">{$product_total_price_back_head}{$product_total_price_back}{$product_total_price_back_tail}</div></td>
+                        <th scope="row">{$title}</th>
+                        <td>{$content}</td>
                     </tr>
-                </tbody>
-            </table>
-        </div>
-
-
-        <div class="ec-base-table typeList {$individual_display|display}" nspace="individual">
-            <table border="1" summary="">
-                <caption>개별배송</caption>
-                <colgroup>
-                    <col style="width:92px" />
-                    <col style="width:auto" />
-                    <col style="width:98px" />
-                    <col style="width:75px" />
-                    <col style="width:98px" />
-                    <col style="width:98px" />
-                    <col style="width:98px" />
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th scope="col">이미지</th>
-                        <th scope="col">상품정보</th>
-                        <th scope="col">판매가</th>
-                        <th scope="col">수량</th>
-                        <th scope="col">{$mileage_name}</th>
-                        <th scope="col">배송구분</th>
-                        <th scope="col">합계</th>
-                    </tr>
-                </thead>
-                <tfoot class="right">
-                    <tr>
-                        <td colspan="7"><span class="gLeft">[개별배송]</span> 상품구매금액 <strong>{$individual_total_product_price}<span class="{$individual_total_option_price_display|display}"> ({$individual_total_option_price})</span></strong><span class="{$total_vat_display|display}"> + 부가세 {$individual_total_vat_price}</span> + 배송비 {$individual_total_delv_price} + 지역별배송비 {$individual_total_special_delv_price}<span class="{$individual_total_product_benefit_price_display|display}"> - 상품할인금액 {$individual_total_product_benefit_price}</span> = 합계 : <strong class="txtEm gIndent10">{$individual_total_price_front_head}<span class="txt18">{$individual_total_price_front}</span>{$individual_total_price_front_tail}</strong> <span class="{$individual_total_price_ref_display|display}">{$individual_total_price_back_head}{$individual_total_price_back}{$individual_total_price_back_tail}</span></td>
-                    </tr>
-                </tfoot>
-                <tbody module="Order_individualresultlist" class="center">
-                    <tr>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="left">
-                            <strong class="name">{$product_name_link}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                            <ul class="option" module="Order_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                        </td>
-                        <td class="right">
-                            <div class="{$discount}">
-                                <strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong>
-                                <div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div>
-                            </div>
-                            <div class="{$product_sale_price_display|display}">
-                                <strong>{$product_sale_price_front_head}{$product_sale_price_front}{$product_sale_price_front_tail}</strong>
-                                <div class="{$product_sale_price_ref_display|display}">{$product_sale_price_back_head}{$product_sale_price_back}{$product_sale_price_back_tail}</div>
-                            </div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td><span class="txtInfo">{$product_mileage}</span></td>
-                        <td><div class="txtInfo">개별배송<div class="{$oversea_able_display|display}">(해외배송가능)</div></div></td>
-                        <td class="right"><strong>{$product_total_price_front_head}{$product_total_price_front}{$product_total_price_front_tail}</strong><div class="{$product_total_price_ref_display|display}">{$product_total_price_back_head}{$product_total_price_back}{$product_total_price_back_tail}</div></td>
-                    </tr>
-                    <tr>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="left">
-                            <strong class="name">{$product_name_link}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                            <ul class="option" module="Order_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                        </td>
-                        <td class="right">
-                            <div class="{$discount}">
-                                <strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong>
-                                <div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div>
-                            </div>
-                            <div class="{$product_sale_price_display|display}">
-                                <strong>{$product_sale_price_front_head}{$product_sale_price_front}{$product_sale_price_front_tail}</strong>
-                                <div class="{$product_sale_price_ref_display|display}">{$product_sale_price_back_head}{$product_sale_price_back}{$product_sale_price_back_tail}</div>
-                            </div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td><span class="txtInfo">{$product_mileage}</span></td>
-                        <td><div class="txtInfo">개별배송<div class="{$oversea_able_display|display}">(해외배송가능)</div></div></td>
-                        <td class="right"><strong>{$product_total_price_front_head}{$product_total_price_front}{$product_total_price_front_tail}</strong><div class="{$product_total_price_ref_display|display}">{$product_total_price_back_head}{$product_total_price_back}{$product_total_price_back_tail}</div></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-
-        <div class="ec-base-table typeList {$oversea_display|display}" nspace="oversea">
-            <table border="1" summary="">
-                <caption>해외배송</caption>
-                <colgroup>
-                    <col style="width:92px" />
-                    <col style="width:auto" />
-                    <col style="width:98px" />
-                    <col style="width:75px" />
-                    <col style="width:98px" />
-                    <col style="width:98px" />
-                    <col style="width:98px" />
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th scope="col">이미지</th>
-                        <th scope="col">상품정보</th>
-                        <th scope="col">판매가</th>
-                        <th scope="col">수량</th>
-                        <th scope="col">{$mileage_name}</th>
-                        <th scope="col">배송구분</th>
-                        <th scope="col">합계</th>
-                    </tr>
-                </thead>
-                <tfoot class="right">
-                    <tr>
-                        <td colspan="7"><span class="gLeft">[해외배송]</span> 상품구매금액 <strong>{$oversea_total_product_price}<span class="{$oversea_total_option_price_display|display}"> ({$oversea_total_option_price})</span></strong><span class="{$total_vat_display|display}"> + 부가세 {$oversea_total_vat_price}</span> + 배송비 {$oversea_total_ship_fee}<span class="{$oversea_total_product_benefit_price_display|display}"> - 상품할인금액 {$oversea_total_product_benefit_price}</span> = 합계 : <strong class="txtEm gIndent10">{$oversea_total_price_front_head}<span class="txt18">{$oversea_total_price_front}</span>{$oversea_total_price_front_tail}</strong> <span class="{$normal_total_price_ref_display|display}">{$oversea_total_price_back_head}{$oversea_total_price_back}{$oversea_total_price_back_tail}</span></td>
-                    </tr>
-                </tfoot>
-                <tbody module="Order_oversearesultlist" class="center">
-                    <tr>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="left">
-                            <strong class="name">{$product_name_link}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                            <ul class="option" module="Order_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                        </td>
-                        <td class="right">
-                            <div class="{$discount}">
-                                <strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong>
-                                <div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div>
-                            </div>
-                            <div class="{$product_sale_price_display|display}">
-                                <strong>{$product_sale_price_front_head}{$product_sale_price_front}{$product_sale_price_front_tail}</strong>
-                                <div class="{$product_sale_price_ref_display|display}">{$product_sale_price_back_head}{$product_sale_price_back}{$product_sale_price_back_tail}</div>
-                            </div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td><span class="txtInfo">{$product_mileage}</span></td>
-                        <td><div class="txtInfo">해외배송</div></td>
-                        <td class="right"><strong>{$product_total_price_front_head}{$product_total_price_front}{$product_total_price_front_tail}</strong><div class="{$product_total_price_ref_display|display}">{$product_total_price_back_head}{$product_total_price_back}{$product_total_price_back_tail}</div></td>
-                    </tr>
-                    <tr>
-                        <td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-                        <td class="left">
-                            <strong class="name">{$product_name_link}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                            <ul class="option" module="Order_optionSet">
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                                <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            </ul>
-                            <p class="gBlank5 {$card_installment_display|display}">무이자할부 상품</p>
-                        </td>
-                        <td class="right">
-                            <div class="{$discount}">
-                                <strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong>
-                                <div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div>
-                            </div>
-                            <div class="{$product_sale_price_display|display}">
-                                <strong>{$product_sale_price_front_head}{$product_sale_price_front}{$product_sale_price_front_tail}</strong>
-                                <div class="{$product_sale_price_ref_display|display}">{$product_sale_price_back_head}{$product_sale_price_back}{$product_sale_price_back_tail}</div>
-                            </div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td><span class="txtInfo">{$product_mileage}</span></td>
-                        <td><div class="txtInfo">해외배송</div></td>
-                        <td class="right"><strong>{$product_total_price_front_head}{$product_total_price_front}{$product_total_price_front_tail}</strong><div class="{$product_total_price_ref_display|display}">{$product_total_price_back_head}{$product_total_price_back}{$product_total_price_back_tail}</div></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="orderArea {$gift_display|display}">
-        <div class="title">
-            <h3>사은품</h3>
-        </div>
-        <div class="ec-base-table typeList" nspace="gift">
-            <table border="1" summary="">
-                <caption>사은품</caption>
-                <colgroup>
-                    <col style="width:92px" />
-                    <col style="width:auto" />
-                    <col style="width:75px" />
-                    <col style="width:110px" />
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th scope="col">이미지</th>
-                        <th scope="col">상품정보</th>
-                        <th scope="col">수량</th>
-                        <th scope="col">사은품 구분</th>
-                    </tr>
-                </thead>
-                <tbody module="Order_giftresultlist" class="center">
-                    <tr>
-                        <td class="thumb"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></td>
-                        <td class="left">
-                            <span class="{$gift_icon_display|display}"><img src="{$gift_icon}" /></span> <strong>{$product_name}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td>{$gift_type_text}</td>
-                    </tr>
-                    <tr>
-                        <td class="thumb"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></td>
-                        <td class="left">
-                            <span class="{$gift_icon_display|display}"><img src="{$gift_icon}" /></span> <strong>{$product_name}</strong>
-                            <div class="option {$option_display|display}">{$option_str}</div>
-                        </td>
-                        <td>{$product_quantity}</td>
-                        <td>{$gift_type_text}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="totalArea">
-        <div class="ec-base-table typeList gBorder total">
-            <table border="1" summary="">
-            <caption>결제금액</caption>
-            <colgroup>
-                <col style="width:33.33%" />
-                <col style="width:33.33%" class="{$total_sale_display|display}" />
-                <col style="width:33.33%" />
-            </colgroup>
-            <thead>
-                <tr>
-                    <th scope="col"><strong>총 주문 금액</strong> <a href="#none" onclick="{$total_order_layer_on}" class="btnNormal">내역보기</a></th>
-                    <th scope="col" class="{$total_sale_display|display}"><strong>총 </strong><strong class="{$total_addsale_text_display|display}">할인</strong><strong class="{$plus_mark_display|display}"> + </strong><strong class="{$total_addpay_text_display|display}">부가결제</strong><strong> 금액</strong></th>
-                    <th scope="col"><strong>총 결제금액</strong></th>
-                </tr>
-            </thead>
-            <tbody class="center">
-                <tr>
-                    <td class="{$total_sale_css}"><div class="box txt16"><strong>{$total_product_ship_price_front_head}<span class="txt23">{$total_product_ship_price_front}</span>{$total_product_ship_price_front_tail}</strong><span class="{$total_product_ship_price_ref_display|display}">{$total_product_ship_price_back_head}{$total_product_ship_price_back}{$total_product_ship_price_back_tail}</span></div></td>
-                    <td class="{$total_sale_display|display}"><div class="box txt16"><strong>- {$total_sale_price_front_head}<span class="txt23">{$total_sale_price_front}</span>{$total_sale_price_front_tail}</strong><span class="{$total_sale_price_ref_display|display}">{$total_sale_price_back_head}{$total_sale_price_back}{$total_sale_price_back_tail}</span></div></td>
-                    <td><div class="box txtEm txt16"><strong>{$payed_order_price_front_head}<span class="txt23">{$payed_order_price_front}</span>{$payed_order_price_front_tail}</strong><span class="{$payed_order_ref_display|display}">{$payed_order_price_back_head}{$payed_order_price_back}{$payed_order_price_back_tail}</span></div></td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-        <div class="detail">
-            <div class="ec-base-table gMerge {$total_addsale_summary_display|display}">
-                <table border="1" summary="">
-                <caption>할인 내역</caption>
-                <colgroup>
-                    <col style="width:140px" />
-                    <col style="width:auto" />
-                </colgroup>
-                <tbody>
-                    <tr class="sum txt13">
-                        <th scope="row"><strong>총 할인금액</strong></th>
-                        <td>{$price_unit_head}<strong class="txt14">{$total_addsale_price}</strong>{$price_unit_tail}</td>
-                    </tr>
-                    <tr class="{$coupon_display|display}">
-                        <th scope="row">쿠폰할인</th>
-                        <td>
-                            <span class="gSpace20">{$price_unit_head}{$coupon_discount}{$price_unit_tail}</span>
-                            <a href="#none" class="btnNormal eUsedCouponDetail">내역보기</a>
-                        </td>
-                    </tr>
-                    <tr class="{$total_benefit_display|display}">
-                        <th scope="row">추가할인금액</th>
-                        <td>
-                            <span class="gSpace20">{$price_unit_head}{$total_benefit_price}{$price_unit_tail}</span>
-                            <a href="#none" onclick="{$total_benefit_layer_on}" class="btnNormal">내역보기</a>
-                        </td>
-                    </tr>
-                </tbody>
+                    </tbody>
                 </table>
             </div>
-            <div class="ec-base-table gMerge {$total_addpay_summary_display|display}">
-                <table border="1" summary="">
-                <caption>부가결제 내역</caption>
-                <colgroup>
-                    <col style="width:140px" />
-                    <col style="width:auto" />
-                </colgroup>
-                <tbody>
-                    <tr class="sum txt13">
-                        <th scope="row"><strong>총 부가결제금액</strong></th>
-                        <td>{$price_unit_head}<strong class="txt14">{$total_addpay_price}</strong>{$price_unit_tail}</td>
+        </div>
+    </div>
+
+    <!-- [결제수단] -->
+    <div class="ec-base-fold eToggle selected">
+        <div class="title">
+            <h2>결제수단</h2>
+        </div>
+        <div class="contents">
+            <div class="ec-base-table typeView">
+                <table>
+                    <caption>결제수단</caption>
+                    <tbody>
+                    <tr>
+                        <th scope="row">결제수단</th>
+                        <td>{$paymethod_name}</td>
                     </tr>
-                    <tr class="{$mileage_display|display}">
-                        <th scope="row">{$mileage_name}</th>
-                        <td>{$mileage_unit_head}{$mileage_used_amount}{$mileage_unit_tail}</td>
+                    {$paymethod_detail_v2}
+                    <tr>
+                        <td rowspan="2" class="gridSet gFull">
+                            <div class="methodButton">
+                                <a href="#none" onclick="{$action_issue_cash}" class="btnNormal mini {$issue_cash_display|display}">현금영수증 신청</a>
+                                <a href="#none" onclick="{$action_issue_tax}" class="btnNormal mini {$issue_tax_display|display}">세금계산서 신청</a>
+                            </div>
+                        </td>
                     </tr>
-                    <tr class="{$naver_mileage_display|display}">
-                        <th scope="row">네이버 마일리지/캐쉬</th>
-                        <td>{$price_unit_head}{$naver_mileage_used_amount}{$price_unit_tail} {$naver_mileage_used_detail}</td>
+                    <tr class="{$eguarantee_display|display}">
+                        <th scope="row">전자보증보험</th>
+                        <td>{$eguarantee_detail}</td>
                     </tr>
-                    <tr class="{$deposit_display|display}">
-                        <th scope="row">{$deposit_name}</th>
-                        <td>{$price_unit_head}{$deposit_used_amount}{$deposit_unit}</td>
-                    </tr>
-                </tbody>
+                    </tbody>
                 </table>
             </div>
-            <div class="ec-base-table gMerge {$total_mileage_summary_display|display}">
-                <table border="1" summary="">
-                <caption>적립예정 내역</caption>
-                <colgroup>
-                    <col style="width:140px" />
-                    <col style="width:auto" />
-                </colgroup>
-                <tbody>
-                    <tr class="sum txt13">
-                        <th scope="row"><strong>총 적립예정금액</strong></th>
-                        <td>{$mileage_unit_head}<strong class="txt14">{$total_mileage_price}</strong>{$mileage_unit_tail}</td>
+        </div>
+    </div>
+
+    <!-- [결제정보] -->
+    <div class="ec-base-fold eToggle selected">
+        <div class="title">
+            <h2>결제정보</h2>
+        </div>
+        <div class="contents">
+            <div class="ec-base-table gCellNarrow">
+                <table>
+                    <caption>결제정보 상세</caption>
+                    <tbody>
+                    <tr>
+                        <th scope="row">주문번호</th>
+                        <td class="right">{$order_id}</td>
                     </tr>
+                    <tr>
+                        <th scope="row">주문상품</th>
+                        <td class="right">{$price_unit_head}{$total_product_base_price}{$price_unit_tail}</td>
+                    </tr>
+                    <tr class="{$total_vat_display|display}">
+                        <th scope="row">부가세</th>
+                        <td class="right">{$price_unit_head}{$total_vat_price}{$price_unit_tail}</td>
+                    </tr>
+                    <tr class="{$total_basic_ship_fee_display|display}">
+                        <th scope="row">배송비</th>
+                        <td class="right">{$price_unit_head}{$total_basic_ship_fee}{$price_unit_tail}</td>
+                    </tr>
+                    <tr class="{$total_local_ship_fee_display|display}">
+                        <th scope="row">지역별 배송비</th>
+                        <td class="right">{$price_unit_head}{$total_local_ship_fee}{$price_unit_tail}</td>
+                    </tr>
+                    <tr class="ec-order-expandwrap {$total_sale_display|display}">
+                        <th scope="row"><strong class="ec-order-expand">할인/부가결제</strong></th>
+                        <td class="right">-{$price_unit_head}{$total_sale_price_front}{$price_unit_tail}</td>
+                    </tr>
+                    <tr class="discountArea">
+                        <td colspan="2">
+                            <div class="ec-base-box {$total_benefit_display|display}">
+                                <strong class="heading">자동 할인</strong>
+                                <div class="ec-base-table gCellNarrow">
+                                    <table border="1">
+                                        <caption>상세내역</caption>
+                                        <colgroup>
+                                            <col style="width:122px">
+                                            <col style="width:auto">
+                                        </colgroup>
+                                        <tbody>
+                                        <tr class="{$total_mobilesale_price_display|display}">
+                                            <th>모바일할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_mobilesale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_periodsale_price_display|display}">
+                                            <th>기간할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_periodsale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_membersale_price_display|display}">
+                                            <th>회원할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_membersale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_rebuysale_price_display|display}">
+                                            <th>{$rebuysale_head}재구매할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_rebuysale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_bulksale_price_display|display}">
+                                            <th>대량구매할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_bulksale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_livelinkonsale_price_display|display}">
+                                            <th>바로가기(링콘)할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_livelinkonsale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_newproductsale_price|display}">
+                                            <th>신규상품할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_newproductsale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_setproductsale_price|display}">
+                                            <th>세트할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_setproductsale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_shipfeesale_price_display|display}">
+                                            <th>배송비할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_shipfeesale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$total_membergroupsale_price_display|display}">
+                                            <th>회원등급할인</th>
+                                            <td class="right">-{$price_unit_head}{$total_membergroupsale_price}{$price_unit_tail}</td>
+                                        </tr>
+                                        <tr class="{$discountcode_display|display}">
+                                            <th>할인코드 적용</th>
+                                            <td class="right">-{$price_unit_head}{$discountcode_price_view}{$price_unit_tail}</td>
+                                        </tr>
+                                        </tbody>
+                                        <tbody class="right {$total_appproductsale_price_display|display}">
+                                        {$total_appproductsale_price_detail}
+                                        </tbody>
+                                        <tbody class="right {$total_appordersale_price_display|display}">
+                                        {$total_appordersale_price_detail}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="ec-base-box {$coupon_display|display}">
+                                <strong class="heading">쿠폰 할인</strong>
+                                <div class="ec-base-table gCellNarrow">
+                                    <table border="1">
+                                        <caption>상세내역</caption>
+                                        <colgroup>
+                                            <col style="width:122px">
+                                            <col style="width:auto">
+                                        </colgroup>
+                                        <tbody>
+                                        <tr>
+                                            <th>쿠폰할인</th>
+                                            <td class="right">-{$price_unit_head}{$coupon_discount}{$price_unit_tail}</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="ec-base-box {$total_addpay_summary_display|display}">
+                                <strong class="heading">부가결제</strong>
+                                <div class="ec-base-table gCellNarrow">
+                                    <table border="1">
+                                        <caption>상세내역</caption>
+                                        <colgroup>
+                                            <col style="width:122px">
+                                            <col style="width:auto">
+                                        </colgroup>
+                                        <tbody>
+                                        <tr class="{$mileage_display|display}">
+                                            <th scope="row">{$mileage_name}</th>
+                                            <td class="right">-{$price_unit_head}{$mileage_used_amount}{$mileage_unit}</td>
+                                        </tr>
+                                        <tr class="{$deposit_display|display}">
+                                            <th scope="row">{$deposit_name}</th>
+                                            <td class="right">-{$price_unit_head}{$deposit_used_amount}{$deposit_unit}</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="{$total_tax_display|display}">
+                        <th scope="row">{$total_tax_name}</th>
+                        <td class="right"><span>{$price_unit_head}{$total_tax}{$price_unit_tail}</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="totalPay gBlank10">
+                <h3 class="heading">결제금액</h3>
+                <strong class="txtStrong">
+                    {$result_order_price_front_head}{$result_order_price_front}{$result_order_price_front_tail}
+                    <span class="refer {$result_order_ref_display|display}">({$result_order_price_back_head}{$result_order_price_back}{$result_order_price_back_tail})</span>
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- [적립 혜택] -->
+    <div class="ec-base-fold eToggle selected {$total_mileage_summary_display|display}">
+        <div class="title">
+            <h2>적립 혜택</h2>
+        </div>
+        <div class="contents">
+            <div class="ec-base-table gCellNarrow">
+                <table border="1">
+                    <caption>적립 혜택 상세</caption>
+                    <colgroup>
+                        <col style="width:160px">
+                        <col style="width:auto">
+                    </colgroup>
+                    <tbody>
                     <tr class="{$total_product_mileage_display|display}">
                         <th scope="row">상품별 {$mileage_name}</th>
-                        <td>{$mileage_unit_head}{$total_product_mileage_price}{$mileage_unit_tail}</td>
+                        <td class="right">{$mileage_unit_head}{$total_product_mileage_price}{$mileage_unit_tail}</td>
                     </tr>
                     <tr class="{$total_member_mileage_display|display}">
                         <th scope="row">회원 {$mileage_name}</th>
-                        <td>{$mileage_unit_head}{$total_member_mileage_price}{$mileage_unit_tail}</td>
+                        <td class="right">{$mileage_unit_head}{$total_member_mileage_price}{$mileage_unit_tail}</td>
                     </tr>
                     <tr class="{$total_coupon_mileage_display|display}">
                         <th scope="row">쿠폰 {$mileage_name}</th>
-                        <td>
-                            <span class="gSpace20">{$mileage_unit_head}{$total_coupon_mileage_price}{$mileage_unit_tail}</span>
-                            <a href="#none" class="btnNormal eUsedCouponDetail">내역보기</a>
-                        </td>
+                        <td class="right">{$mileage_unit_head}{$total_coupon_mileage_price}{$mileage_unit_tail}</td>
                     </tr>
-                </tbody>
+                    <tr class="{$total_plusapp_mileage_display|display}">
+                        <th scope="row">플러스앱주문 {$mileage_name}</th>
+                        <td class="right">{$mileage_unit_head}{$total_plusapp_mileage_price}{$mileage_unit_tail}</td>
+                    </tr>
+                    </tbody>
                 </table>
+            </div>
+            <div class="totalPay">
+                <h3 class="heading">적립 예정금액</h3>
+                <strong class="txtEm">{$mileage_unit_head}{$total_mileage_price}{$mileage_unit_tail}</strong>
             </div>
         </div>
     </div>
 
-    <div class="orderArea">
-        <div class="title">
-            <h3>배송지정보</h3>
-        </div>
-        <div class="ec-base-table">
-            <table border="1" summary="">
-            <caption>배송지 정보</caption>
-            <colgroup>
-                <col style="width:140px;" />
-                <col style="width:auto;" />
-            </colgroup>
-            <tbody>
-                <tr class="{$receive_info_display|display}">
-                    <th scope="row">수령지</th>
-                    <td>
-                        <strong>{$store_name}</strong>
-                        <ul class="gBlank10">
-                            <li>- 주소 : {$store_receive_addr}</li>
-                            <li>- 전화번호 : {$store_main_phone}</li>
-                            <li style="display:none;">- 영업시간 : {$store_office_hour}</li>
-                            <li style="display:none;">- 수령 가능일 : {$store_receive_period}</li>
-                            <li style="display:none;">- 수령지 안내 : {$store_receive_info}</li>
-                        </ul>
-                        <div class="map {$store_receive_map_display|display}">
-                            <p>* 약도</p>
-                            {$store_receive_map}
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">받으시는분</th>
-                    <td>{$rname}</td>
-                </tr>
-                <tr class="{$english_name_display|display}">
-                    <th scope="row">영문이름</th>
-                    <td>{$english_name}</td>
-                </tr>
-                <tr class="{$pron_name_display|display}">
-                    <th scope="row">이름(발음기호)</th>
-                    <td>{$pron_name}</td>
-                </tr>
-                <tr class="{$country_name_display|display}">
-                    <th scope="row">국가</th>
-                    <td>{$country_name}</td>
-                </tr>
-                <tr class="{$rzipcode_display|display}">
-                    <th scope="row">우편번호</th>
-                    <td>{$rzipcode}</td>
-                </tr>
-                <tr class="{$raddr_display|display}">
-                    <th scope="row">주소</th>
-                    <td>{$raddr}</td>
-                </tr>
-                <tr class="{$si_gun_do_display|display}">
-                    <th scope="row">도시</th>
-                    <td>{$si_gun_do}</td>
-                </tr>
-                <tr class="{$ju_do_display|display}">
-                    <th scope="row">주/지방</th>
-                    <td>{$ju_do}</td>
-                </tr>
-                <tr>
-                    <th scope="row">일반전화</th>
-                    <td>{$rphone_1}</td>
-                </tr>
-                <tr>
-                    <th scope="row">휴대전화</th>
-                    <td>{$rphone_2}</td>
-                </tr>
-                <tr>
-                    <th scope="row">배송메시지</th>
-                    <td>{$rmessage}</td>
-                </tr>
-                <tr class="{$hope_date_display|display}">
-                    <th scope="row">희망배송일</th>
-                    <td><strong>{$hope_date}</strong></td>
-                </tr>
-                <tr class="{$hope_time_display|display}">
-                    <th scope="row">희망배송시간</th>
-                    <td><strong>{$hope_time}</strong></td>
-                </tr>
-                <tr class="{$sc_display|display}">
-                    <th scope="row">희망배송업체/방식</th>
-                    <td>{$sc_name}</td>
-                </tr>
-                <tr class="{$store_receive_period_display|display}">
-                    <th scope="row">수령가능일</th>
-                    <td>{$store_receive_period}</td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="orderArea {$ordadd.display|display}">
-        <div class="title">
-            <h3>추가정보</h3>
-        </div>
-
-        <div class="ec-base-table">
-            <table border="1" summary="">
-            <caption>추가정보</caption>
-            <colgroup>
-                <col style="width:140px;" />
-                <col style="width:auto;" />
-            </colgroup>
-            <tbody module="Order_ordadd">
-                <tr>
-                    <th scope="row">{$title}</th>
-                    <td>{$content}</td>
-                </tr>
-                <tr>
-                    <th scope="row">{$title}</th>
-                    <td>{$content}</td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="ec-base-button">
-        <span class="gLeft">
-            <a href="#none" onclick="{$action_issue_cash}" class="btnNormal {$issue_cash_display|display}">현금영수증 신청</a>
-            <a href="#none" onclick="{$action_issue_tax}" class="btnNormal {$issue_tax_display|display}">세금계산서 신청</a>
-            <a href="#none" onclick="{$action_print_spec}" class="btnNormal {$print_spec_display|display}">거래명세서 인쇄</a>
-            <a href="#none" onclick="{$action_print_pg_card}" class="btnNormal {$print_pg_card_display|display}">카드매출전표 인쇄</a>
-            <a href="#none" onclick="{$action_print_store}" class="btnNormal {$print_store_display|display}">수령지정보 인쇄</a>
-        </span>
-        <span class="gRight">
-            <a href="/" class="btnNormalFix sizeL">쇼핑계속하기</a>
-            <a href="/myshop/order/list.html" class="btnSubmitFix sizeL">주문확인하기</a>
-        </span>
-    </div>
-
-    <div class="ec-base-help">
-        <h3>이용안내</h3>
-        <div class="inner">
-            <ol>
-                <li class="item1">비회원 주문의 경우, 주문번호를 꼭 기억하세요. 주문번호로 주문조회가 가능합니다.</li>
-                <li class="item2">배송은 결제완료 후 지역에 따라 {$shipping_period1}일 ~ {$shipping_period2}일 가량이 소요됩니다. </li>
-                <li class="item3">상품별 자세한 배송과정은 주문조회를 통하여 조회하실 수 있습니다.</li>
-                <li class="item4">주문의 취소 및 환불, 교환에 관한 사항은 이용안내의 내용을 참고하십시오.</li>
-            </ol>
-            <h4>세금계산서 발행 안내</h4>
-            <ol>
-                <li class="item1">부가가치세법 제 54조에 의거하여 세금계산서는 배송완료일로부터 다음달 10일까지만 요청하실 수 있습니다.</li>
-                <li class="item2">세금계산서는 사업자만 신청하실 수 있습니다.</li>
-                <li class="item3">배송이 완료된 주문에 한하여 세금계산서 발행신청이 가능합니다.</li>
-                <li class="item4">[세금계산서 신청]버튼을 눌러 세금계산서 신청양식을 작성한 후 팩스로 사업자등록증사본을 보내셔야 세금계산서 발생이 가능합니다.</li>
-                <li class="item5">[세금계산서 인쇄]버튼을 누르면 발행된 세금계산서를 인쇄하실 수 있습니다.</li>
-            </ol>
-            <h4>부가가치세법 변경에 따른 신용카드매출전표 및 세금계산서 변경안내</h4>
-            <ol>
-                <li class="item1">변경된 부가가치세법에 의거, 2004.7.1 이후 신용카드로 결제하신 주문에 대해서는 세금계산서 발행이 불가하며</li>
-                <li class="item2">신용카드매출전표로 부가가치세 신고를 하셔야 합니다.(부가가치세법 시행령 57조)</li>
-                <li class="item3">상기 부가가치세법 변경내용에 따라 신용카드 이외의 결제건에 대해서만 세금계산서 발행이 가능함을 양지하여 주시기 바랍니다.</li>
-            </ol>
-            <h4>현금영수증 이용안내</h4>
-            <ol>
-                <li class="item1">현금영수증은 1원 이상의 현금성거래(무통장입금, 실시간계좌이체, 에스크로, 예치금)에 대해 발행이 됩니다.</li>
-                <li class="item2">현금영수증 발행 금액에는 배송비는 포함되고, 적립금사용액은 포함되지 않습니다.</li>
-                <li class="item3">발행신청 기간제한 현금영수증은 입금확인일로 부터 48시간안에 발행을 해야 합니다.</li>
-                <li class="item4">현금영수증 발행 취소의 경우는 시간 제한이 없습니다. (국세청의 정책에 따라 변경 될 수 있습니다.)</li>
-                <li class="item5">현금영수증이나 세금계산서 중 하나만 발행 가능 합니다.</li>
-            </ol>
-        </div>
-    </div>
-
-
-    <div id="{$total_order_layer}" class="totalDetail ec-base-layer">
-        <div class="header">
-            <h3>총 주문금액 상세내역</h3>
-        </div>
-        <div class="content">
-            <p>{$price_unit_head}{$total_product_ship_price}{$price_unit_tail}</p>
-            <ul class="ec-base-desc typeDot gLarge rightDD">
-                <li><strong class="term">상품금액</strong><span class="desc">{$price_unit_head}{$total_product_base_price}{$price_unit_tail}</span></li>
-                <li class="{$total_vat_display|display}"><strong class="term">부가세</strong><span class="desc">{$price_unit_head}{$total_vat_price}{$price_unit_tail}</span></li>
-                <li><strong class="term">배송비</strong><span class="desc">{$price_unit_head}{$total_basic_ship_fee}{$price_unit_tail}</span></li>
-                <li><strong class="term">지역별 배송비</strong><span class="desc">{$price_unit_head}{$total_local_ship_fee}{$price_unit_tail}</span></li>
-            </ul>
-        </div>
-        <a href="#none" class="close" onclick="{$total_order_layer_off}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
-    </div>
-
-
-    <div id="{$total_benefit_layer}" class="totalDetail ec-base-layer">
-        <div class="header">
-            <h3>추가할인금액 내역보기</h3>
-        </div>
-        <div class="content">
-            <p>{$price_unit_head}{$total_benefit_price}{$price_unit_tail}</p>
-            <ul class="ec-base-desc typeDot gLarge rightDD">
-                <li class="{$total_periodsale_price_display|display}"><strong class="term">기간할인</strong><span class="desc">{$price_unit_head}{$total_periodsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_membersale_price_display|display}"><strong class="term">회원할인</strong><span class="desc">{$price_unit_head}{$total_membersale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_rebuysale_price_display|display}"><strong class="term">{$rebuysale_head}재구매할인</strong><span class="desc">{$price_unit_head}{$total_rebuysale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_bulksale_price_display|display}"><strong class="term">대량구매할인</strong><span class="desc">{$price_unit_head}{$total_bulksale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_livelinkonsale_price_display|display}"><strong class="term">바로가기(링콘)할인</strong><span class="desc">{$price_unit_head}{$total_livelinkonsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_pbpsale_price_display|display}"><strong class="term">어바웃pbp할인</strong><span class="desc">{$price_unit_head}{$total_pbpsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_newproductsale_price|display}"><strong class="term">신규상품할인</strong><span class="desc">{$price_unit_head}{$total_newproductsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_setproductsale_price|display}"><strong class="term">세트할인</strong><span class="desc">{$price_unit_head}{$total_setproductsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_paymethodsale_price_display|display}"><strong class="term">결제수단할인</strong><span class="desc">{$price_unit_head}{$total_paymethodsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_membergroupsale_price_display|display}"><strong class="term">회원등급할인</strong><span class="desc">{$price_unit_head}{$total_membergroupsale_price}{$price_unit_tail}</span></li>
-                <li class="{$total_shipfeesale_price_display|display}"><strong class="term">배송비할인</strong><span class="desc">{$price_unit_head}{$total_shipfeesale_price}{$price_unit_tail}</span></li>
-            </ul>
-            <ul class="ec-base-desc typeDot gLarge rightDD {$total_appproductsale_price_display|display}">
-                {$total_appproductsale_price_detail}
-            </ul>
-            <ul class="ec-base-desc typeDot gLarge rightDD {$total_appordersale_price_display|display}">
-                {$total_appordersale_price_detail}
-            </ul>
-        </div>
-        <a href="#none" class="close" onclick="{$total_benefit_layer_off}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
+    <div class="ec-base-button gColumn">
+        <a href="/myshop/order/list.html" class="btnEm">주문 확인하기</a>
+        <a href="/" class="btnSubmit">쇼핑 계속하기</a>
     </div>
 </div>
+<div id="mDimmed02" class="mDimmed02"></div>
+<div id="mDimmed" class="mDimmed"></div>
+<div id="layoutDimmed" class="dimmed"></div>
+<!--@import(/mfooter.html)-->
+</div>
+</body>
+</html>

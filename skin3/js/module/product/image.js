@@ -1,7 +1,7 @@
 /**
  *  zoom
  */
-$(document).ready(function(){
+$(function(){
     $.fn.prdZoom = function(param){      
         var ul     = param.target.find('.xans-product-addimage > ul'),
             detail = param.target.find('a#prdDetailImg'),
@@ -11,7 +11,7 @@ $(document).ready(function(){
         var zoom = {
             init : function(){
                 function structMobile(){
-                    swipe.unbind().bind('click', function(){
+                    swipe.off().on('click', function(){
                         var sZoomUrl = '/product/image_zoom.html' + $(this).data('param') + '&order=' + $(this).index();
                         zoom.showZoom(sZoomUrl);
                     });
@@ -21,7 +21,7 @@ $(document).ready(function(){
                         } catch (e) { }
                         detail.data('order', $(this).index());
                     });
-                    detail.unbind().bind('click', function(){     
+                    detail.off().on('click', function(){
                         var iOrder =  $(this).data('order') || 0,
                             sZoomUrl = '/product/image_zoom.html' + $(this).data('param') + '&order=' + iOrder;
                         zoom.showZoom(sZoomUrl);

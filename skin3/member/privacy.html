@@ -1,34 +1,30 @@
 <!--@layout(/layout/basic/layout.html)-->
-<script>
-var yg_newTitle = "개인정보 처리방침";
-var titleElement = document.querySelector("title");
-titleElement.textContent = yg_newTitle;
-</script>
 <div class="path">
     <span>현재 위치</span>
     <ol>
         <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>개인정보처리방침</strong></li>
+        <li title="현재 위치"><strong>Privacy Policy</strong></li>
     </ol>
 </div>
 
-<div class="tit_wrap">
-	<div class="tit_t">
-		<h1>PRIVACY POLICY</h1>
+<div class="titleArea">
+    <h2>개인정보처리방침</h2>
+	<div module="Layout_MobileAction">
+		<a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
 	</div>
-	<h2 class="tit_s">개인정보 처리방침</h2>
 </div>
-<div module="mall_privacy">
+
+<div module="mall_privacy" class="gInnerMargin">
     <!--@css(/css/module/mall/privacy.css)-->
-    <div class="ec-base-box">
-        <strong class="date {$displayEnforce|display}">{$enforce_date}</strong>
+    <p class="date {$displayEnforce|display}">{$enforce_date}</p>
+    <div class="ec-base-box typeThin">
         <div class="agree">
             {$privacy_agreement}
         </div>
     </div>
     <div class="ec-base-button {$displayBeforeEnforce|display}">
-        <span class="gRight">
-        	<a href="{$before_enforce_link}" class="btnLink" target="_blank">{$before_enforce_date}</a>
+        <span class="gLeft">
+        	<a href="{$before_enforce_link}" class="btnDate" target="_blank">{$before_enforce_date}</a>
         </span>
     </div>
 </div>

@@ -9,10 +9,10 @@
 
     <div class="content">
         <div class="ec-base-table typeWrite">
-            <table border="1" summary="">
+            <table border="1" >
                 <caption>현금영수증 신청양식</caption>
                 <colgroup>
-                    <col style="width:120px" />
+                    <col style="width:160px" />
                     <col style="width:auto" />
                 </colgroup>
                 <tbody>
@@ -24,7 +24,7 @@
                 <tbody id="{$personal_info_id}">
                     <tr>
                         <th scope="row">{$form.mobile_identity} {$form_label.mobile}</th>
-                        <td>{$form.mobile}</td>
+                        <td class="formGroup code">{$form.mobile}</td>
                     </tr>
                 </tbody>
                 <tbody id="{$company_info_id}" class="{$company_info_display|display}">
@@ -38,6 +38,6 @@
     </div>
 
     <div class="ec-base-button">
-        <button type="submit" class="btnSubmit sizeS">현금영수증 신청</button>
+        <button type="submit" class="btnSubmit sizeM">현금영수증 신청</button>
     </div>
 </div>

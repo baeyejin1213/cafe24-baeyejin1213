@@ -1,19 +1,48 @@
+$(function() {
+    setTimeout(function() {
+        setResizePopup();
+    });
+});
+
 /**
- * 팝업창에 리사이즈 관련
+ * Resizing Popup
  */
-
 function setResizePopup() {
-    var iWrapWidth    = $('#popup').width();
-    var iWrapHeight   = $('#popup').height();
+    var ePopup = document.querySelector('#popup');
 
-    var iWindowWidth  = $(window).width();
-    var iWindowHeight = $(window).height();
+    var iWrapWidth = ePopup.offsetWidth;
+    var iWrapHeight = ePopup.offsetHeight;
+
+    var iWindowWidth = window.innerWidth;
+    var iWindowHeight = window.innerHeight;
 
     window.resizeBy(iWrapWidth - iWindowWidth, iWrapHeight - iWindowHeight);
-}
-setResizePopup();
 
-// 팝업 페이지 로드가 완료된 후에 리사이징 함수를 다시 호출
-$( window ).load(function() {
-    setResizePopup();
-});
+    // Mobile Device
+    var isMobile = detectMobileDevice(window.navigator.userAgent);
+    if (isMobile) {
+      var popup = document.querySelector('#popup');
+      popup.style.width = '100%';
+    }
+}
+
+/**
+ * Detech Mobile Device
+ */
+function detectMobileDevice(agent) {
+  var mobileRegex = [
+    /Android/i,
+    /iPhone/i,
+    /iPad/i,
+    /iPod/i,
+    /BlackBerry/i,
+    /Windows Phone/i
+  ]
+
+  for (var i=0; i < mobileRegex.length; i++) {
+      if (mobileRegex[i].test(agent)){
+          return true;
+      }
+  }
+  return false;
+}

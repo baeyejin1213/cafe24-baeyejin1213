@@ -1,15 +1,15 @@
 /**
  * 상품상세 섬네일 롤링
  */
-$(document).ready(function(){
+$(function(){
     $.fn.prdImg = function(parm){
         var index = 0;
         var target = parm.target;
         var view = parm.view;
-        var listWrap = target.find('.xans-product-addimage');
+        var listWrap = target.find('.xans-product-addimage .inner');
         var limit = listWrap.find('> ul > li').length;
-        var ul = target.find('.xans-product-addimage > ul');
-        var liFirst = target.find('.xans-product-addimage > ul > li:first-child');
+        var ul = target.find('.xans-product-addimage .inner > ul');
+        var liFirst = target.find('.xans-product-addimage .inner > ul > li:first-child');
         var liWidth = parseInt(liFirst.width());
         var liHeight = parseInt(liFirst.height());
         var blockWidth = liWidth + parseInt(liFirst.css('marginRight')) + parseInt(liFirst.css('marginLeft'));
@@ -20,8 +20,8 @@ $(document).ready(function(){
             init : function(){
                 function struct(){
                     var ulWidth = limit * parseInt(blockWidth);
-                    listWrap.append('<button type="button" class="prev">이전</button>');
-                    listWrap.append('<button type="button" class="next">다음</button>');
+                    listWrap.append('<button type="button" class="prev"><i aria-hidden="true" class="icon icoArrowLeft"></i>이전</button>');
+                    listWrap.append('<button type="button" class="next"><i aria-hidden="true" class="icon icoArrowRight"></i>다음</button>');
                     ul.css({'position':'absolute', 'left':0, 'top':0, 'width':ulWidth});
                     listWrap.find('> ul > li').each(function(){
                         $(this).css({'float':'left'});
@@ -31,13 +31,13 @@ $(document).ready(function(){
                     var prev = listWrap.find('.prev');
                     var next = listWrap.find('.next');
 
-                    prev.click(function(){
+                    prev.on('click', function(){
                         if(index > 0){
                             index --;
                         }
                         roll.slide(index);
                     });
-                    next.click(function(){
+                    next.on('click', function(){
                         if(index < (colum-1) ){
                             index ++;
                         }

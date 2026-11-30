@@ -1,15 +1,15 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path">
+<div class="section path">
     <span>현재 위치</span>
     <ol>
         <li><a href="/">홈</a></li>
         <li title="현재 위치"><strong>사은품</strong></li>
     </ol>
 </div>
-<div class="titleArea">
+<div class="section titleArea">
     <h2>사은품</h2>
 </div>
-<div module="gift_list">
+<div module="gift_list" class="section">
     <!--@css(/css/module/order/gift_list.css)-->
     <div module="gift_second">
         <div class="title">
@@ -46,6 +46,6 @@
         </div>
     </div>
 </div>
-<div module="gift_listempty">
-    <p class="empty"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/order/txt_gift.gif" alt="현재 진행 중인 사은품 증정 이벤트가 없습니다." /></p>
+<div module="gift_listempty" class="section">
+    <p class="ec-base-prdEmpty">현재 진행 중인 사은품 증정 이벤트가 없습니다.</p>
 </div>

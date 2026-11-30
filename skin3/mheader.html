@@ -1,0 +1,98 @@
+<!-- 상단 : 텍스트 띠배너 -->
+<!-- 앱스토어 - 배너관리자 - [상단 : 텍스트 띠배너] 에서 수정가능합니다 -->
+<div class="txt_ban2 morenvy-banner-area" area_id="NEW1">
+	<div class="morenvy-banner inner"><a href="{#link_1}" target="{#target_1}"><span>{#title}</span></a></div>
+	<div class="morenvy-banner inner"><a href="{#link_1}" target="{#target_1}"><span>{#title}</span></a></div>
+</div>
+
+
+<header id="header" class="h_type02">
+	<div class="h_inner">
+		<div class="h_left">
+			<!-- 상단 : 로고 -->
+			<h1 class="h_logo"><a href="/index.html" title="YG SELECT"><!--@import(/morenvyimg/logo.svg)--></a></h1>
+
+			<!-- 상단 : 메뉴 -->
+			<nav class="h_gnb">
+				<ul>
+					<li class="h_artist">
+						<a href="#none">ARTIST</a>
+						<div class="h_depth">
+							<!-- 앱스토어 - 배너관리자 - [상단 : 아티스트 메뉴] 에서 수정가능합니다 -->
+							<ul class="morenvy-banner-area" area_id="NEW2">
+								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
+								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
+							</ul>
+							<div class="h_other">
+								<button type="button" class="other_btn">OTHER</button>
+								<div class="h_depth">
+									<!-- 앱스토어 - 배너관리자 - [상단 : OTHER 아티스트] 에서 수정가능합니다 -->
+									<ul class="morenvy-banner-area" area_id="NEW3">
+										<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
+										<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</li>
+					<!-- 상단 : 추가 메뉴 -->
+					<!--@import(/section/h_add_menu.html)-->
+				</ul>
+			</nav>
+		</div>
+
+		<!-- 상단 : 아이콘 -->
+		<ul class="h_util">
+			<li class="search"><a href="#none" title="검색"><!--@import(/morenvyimg/ico_search.svg)--></a></li>
+			<li class="wish"><a href="/myshop/wish_list.html" title="좋아요"><!--@import(/morenvyimg/ico_heart.svg)--></a></li>
+			<li class="user"><a href="/myshop/index.html" title="마이페이지"><!--@import(/morenvyimg/ico_my.svg)--></a></li>
+			<li class="cart" module="Layout_orderBasketcount"><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--><span class="count {$basket_count_display|display}">{$basket_count}</span></a></li>
+			<li class="lang">
+				<a href="#none" class="lang_btn" title="언어 선택"><!--@import(/morenvyimg/ico_globe.svg)--></a>
+				<!-- 상단 : 해외몰 -->
+				<!--@import(/section/h_lang.html)-->
+			</li>
+		</ul>
+	</div>
+</header>
+
+
+<!-- 상단 : 검색 -->
+<div class="search_box type02" module="Layout_SearchHeader">
+	<!--
+		$product_page=/product/detail.html
+		$category_page=/product/list.html
+	-->
+	<div class="sch_head">
+		<h2><button type="button" class="sch_close" title="닫기"><!--@import(/morenvyimg/ico_back.svg)--></button>SEARCH</h2>
+		<ul class="sch_util">
+			<li><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--></a></li>
+			<li><a href="https://en.ygselect.com/" target="_blank" rel="noopener noreferrer" title="ENGLISH"><!--@import(/morenvyimg/ico_globe.svg)--></a></li>
+		</ul>
+	</div>
+	<div class="sch_body">
+		<!-- 검색창 : 문구 수정 -->
+		<!--@import(/section/h_search.html)-->
+			<legend>SEARCH</legend>
+			{$form.keyword}
+			<a href="#none" class="btn_sch" onclick="{$action_search_submit}" title="검색"><!--@import(/morenvyimg/ico_search32.svg)--></a>
+		</fieldset>
+
+		<div class="sch_keyword">
+			<div class="hot_keyword">
+				<h3>인기 검색어</h3>
+				<ul module="search_hotkeyword">
+					<li><a href="{$hot_keyword_url}">{$hot_keyword_name}</a></li>
+					<li><a href="{$hot_keyword_url}">{$hot_keyword_name}</a></li>
+				</ul>
+			</div>
+			<div class="recent_keyword">
+				<h3>최근 검색어<span>전체삭제</span></h3>
+				<ul></ul>
+			</div>
+		</div>
+		<button type="button" class="sch_close_btn">CLOSE<!--@import(/morenvyimg/ico_x_btn.svg)--></button>
+	</div>
+</div>
+
+<div class="h_dim"></div>

@@ -9,9 +9,14 @@
             <strong>{$delivery.mall_name}({$delivery.mall_domain}) 에서 스토어픽업을 선택해 주문하신 내역입니다.</strong><br />하단의 수령 정보를 참고하셔서 수령지에 방문해주세요.
         </p>
 
-        <h3>주문 정보</h3>
+        <div class="titleArea titleArea--middle">
+        	<h3>주문 정보</h3>
+			<div module="Layout_MobileAction">
+				<a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+			</div>
+        </div>
         <div class="ec-base-table">
-            <table border="1" summary="">
+            <table border="1" >
                 <caption>주문 정보</caption>
                 <colgroup>
                     <col style="width:140px;" />
@@ -34,9 +39,11 @@
             </table>
         </div>
 
-        <h3>상품 정보</h3>
+        <div class="titleArea titleArea--middle">
+        	<h3>상품 정보</h3>
+        </div>
         <div class="ec-base-table typeList">
-            <table border="1" summary="">
+            <table border="1" >
                 <caption>상품 정보</caption>
                 <colgroup>
                     <col style="width:auto;" />
@@ -63,9 +70,11 @@
             </table>
         </div>
 
-        <h3>수령자 정보</h3>
+        <div class="titleArea titleArea--middle">
+        	<h3>수령자 정보</h3>
+        </div>
         <div class="ec-base-table">
-            <table border="1" summary="">
+            <table border="1" >
                 <caption>수령자 정보</caption>
                 <colgroup>
                     <col style="width:120px;" />
@@ -92,9 +101,11 @@
             </table>
         </div>
 
-        <h3>수령지 정보</h3>
+        <div class="titleArea titleArea--middle">
+        	<h3>수령지 정보</h3>
+        </div>
         <div class="ec-base-table">
-            <table border="1" summary="">
+            <table border="1" >
                 <caption>수령지 정보</caption>
                 <colgroup>
                     <col style="width:120px;" />

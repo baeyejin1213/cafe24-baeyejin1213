@@ -2,10 +2,9 @@
     <h3>상품 추가정보</h3>
     <div module="product_detaildesign" class="content">
         <!--
-            출력 갯수 지정 변수, 없으면 설정된 전체가 나옵니다.
             count = 10
         -->
-        <table border="1" summary="">
+        <table border="1" >
             <caption>{$name} 기본 정보</caption>
             <tbody>
                 <tr class="{$item_display|display}">
@@ -26,6 +25,6 @@
             </tbody>
         </table>
     </div>
-    <button type="button" class="btnClose eLayerCloseButton" id="CloseButton_{$product_no}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_option_close.gif" alt="닫기" /></button>
+    <button type="button" class="btnClose eLayerCloseButton" id="CloseButton_{$product_no}">닫기</button>
     <span class="edge"></span>
 </div>

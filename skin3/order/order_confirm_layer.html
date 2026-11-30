@@ -15,7 +15,7 @@
                 </div>
                 <!-- 국내배송상품 주문내역 -->
                 <div class="orderListArea ec-base-table typeList gBorder {$default_display|display}">
-                    <table border="1" summary="" class="{$normal_display|display}" nspace="normal">
+                    <table border="1"  class="{$normal_display|display}" nspace="normal">
                         <caption>기본배송</caption>
                         <colgroup>
                             <col style="width:92px" />
@@ -91,7 +91,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <table border="1" summary="" class="{$supplier_display|display}" nspace="supplier">
+                    <table border="1"  class="{$supplier_display|display}" nspace="supplier">
                         <caption>업체기본배송</caption>
                         <colgroup>
                             <col style="width:92px" />
@@ -167,7 +167,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <table border="1" summary="" class="{$individual_display|display}" nspace="individual">
+                    <table border="1"  class="{$individual_display|display}" nspace="individual">
                         <caption>개별배송</caption>
                         <colgroup>
                             <col style="width:92px" />
@@ -246,7 +246,7 @@
                 </div>
                 <!-- 해외배송상품 주문내역 -->
                 <div class="orderListArea ec-base-table typeList gBorder {$oversea_display|display}">
-                    <table border="1" summary="" nspace="oversea">
+                    <table border="1"  nspace="oversea">
                         <caption>해외배송</caption>
                         <colgroup>
                             <col style="width:92px" />
@@ -325,7 +325,7 @@
                         <h4>주문 정보</h4>
                     </div>
                     <div class="ec-base-table">
-                        <table border="1" summary="">
+                        <table border="1" >
                             <caption>주문 정보</caption>
                             <colgroup>
                                 <col style="width:139px;" />
@@ -409,7 +409,7 @@
                         <h4>배송 정보</h4>
                     </div>
                     <div class="ec-base-table">
-                        <table border="1" summary="">
+                        <table border="1" >
                             <caption>배송 정보</caption>
                             <colgroup>
                                 <col style="width:139px;" />
@@ -421,7 +421,7 @@
                                     <th scope="row">받으시는 분</th>
                                     <td><span class="{$confirm_rname_css}"></span></td>
                                 </tr>
-                                <tr>
+                                <tr class="ec-shop-confirm-shippingAddress">
                                     <th scope="row">주소</th>
                                     <td><span class="{$confirm_raddr1_css}"></span></td>
                                 </tr>
@@ -468,29 +468,9 @@
                                     <th scope="row">이름(발음기호)</th>
                                     <td><span class="{$confirm_rpron_name_css}"></span></td>
                                 </tr>
-                                <tr>
-                                    <th scope="row">국가</th>
-                                    <td><span class="{$confirm_rcountry_css}"></span></td>
-                                </tr>
-                                <tr id="{$confirm_rzip_area}">
-                                    <th scope="row">우편번호</th>
-                                    <td><span class="{$confirm_rzip_css}"></span></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">주소1</th>
-                                    <td><span class="{$confirm_raddr1_css}"></span></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">주소2</th>
-                                    <td><span class="{$confirm_raddr2_css}"></span></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">도시</th>
-                                    <td><span class="{$confirm_rcity_css}"></span></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">주/지방</th>
-                                    <td><span class="{$confirm_rstate_css}"></span></td>
+                                <tr class="ec-shop-confirm-shippingAddressGlobal">
+                                    <th scope="row">주소</th>
+                                    <td><span class="{$confirm_full_addr_css}"></span></td>
                                 </tr>
                                 <tr class="{$use_delivery_tel_display|display}">
                                    <th scope="row">일반전화</th>
@@ -543,7 +523,7 @@
                         <h4>추가 정보</h4>
                     </div>
                     <div class="ec-base-table">
-                        <table border="1" summary="">
+                        <table border="1" >
                             <caption>추가 정보</caption>
                             <colgroup>
                                 <col style="width:139px;" />
@@ -559,7 +539,7 @@
                         <h4>기타 문의사항</h4>
                     </div>
                     <div class="ec-base-table">
-                        <table border="1" summary="">
+                        <table border="1" >
                             <caption>기타 문의사항</caption>
                             <colgroup>
                                 <col style="width:139px;" />
@@ -580,7 +560,7 @@
                         <h4>결제 / 할인/ 부가결제 / 적립 예정 금액</h4>
                     </div>
                     <div class="ec-base-table typeList total">
-                        <table border="1" summary="">
+                        <table border="1" >
                             <caption>결제 예정 금액</caption>
                             <colgroup>
                                 <col style="width:33.33%" />
@@ -611,7 +591,7 @@
                     </div>
                     <div class="detail">
                          <div class="ec-base-table gMerge" id="{$confirm_addsale_summary_area}">
-                            <table border="1" summary="">
+                            <table border="1" >
                                 <caption>할인 내역</caption>
                                 <colgroup>
                                     <col style="width:139px;" />
@@ -644,7 +624,7 @@
                             </table>
                         </div>
                         <div class="ec-base-table gMerge" id="{$confirm_total_addpay_summary_area}">
-                            <table border="1" summary="">
+                            <table border="1" >
                                 <caption>부가결제 내역</caption>
                                 <colgroup>
                                     <col style="width:139px;" />
@@ -671,7 +651,7 @@
                             </table>
                         </div>
                         <div class="ec-base-table gMerge" id="{$confirm_sum_mileage_area}">
-                            <table border="1" summary="">
+                            <table border="1" >
                                 <caption>적립예정 내역</caption>
                                 <colgroup>
                                     <col style="width:139px;" />
@@ -705,7 +685,7 @@
                         <h3>사은품</h3>
                     </div>
                     <div class="ec-base-table typeList">
-                        <table border="1" summary="">
+                        <table border="1" >
                             <caption>사은품</caption>
                             <colgroup>
                                 <col style="width:92px" />
@@ -735,7 +715,7 @@
                     <h4>결제수단</h4>
                 </div>
                 <div class="ec-base-table">
-                    <table border="1" summary="">
+                    <table border="1" >
                         <caption>결제수단</caption>
                         <colgroup>
                             <col style="width:139px;" />
@@ -750,6 +730,6 @@
             <a href="#none" class="btnSubmitFix sizeS" id="{$btn_layer_payment_id}">결제하기</a>
             <a href="#none" class="btnNormalFix sizeS" onclick="{$order_confirm_layer_off}">닫기</a>
         </div>
-        <a href="#none" class="close"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" onclick="{$order_confirm_layer_off}" /></a>
+        <a href="#none" class="btnClose" onclick="{$order_confirm_layer_off}">닫기</a>
     </div>
 </div>

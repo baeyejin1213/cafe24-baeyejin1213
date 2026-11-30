@@ -1,4 +1,4 @@
-$(document).ready(function(){
+$(function(){
     if (typeof(EC_SHOP_MULTISHOP_SHIPPING) != "undefined") {
         var sShippingCountryCode4Cookie = 'shippingCountryCode';
         var bShippingCountryProc = false;
@@ -39,7 +39,7 @@ $(document).ready(function(){
                 expires.setTime(expires.getTime() + (30 * 24 * 60 * 60 * 1000)); // 30일간 쿠키 유지
                 document.cookie = sShippingCountryCode4Cookie+'=' + $(".xans-layout-multishopshipping .xans-layout-multishopshippingcountrylist").val() +';path=/'+ ';expires=' + expires.toUTCString();
                 if ($("#f_country").length > 0 && location.href.indexOf("orderform.html") > -1) {
-                    $("#f_country").val(sShippingCountryValue).change();;
+                    $("#f_country").val(sShippingCountryValue).change();
                 }
             }
         }
@@ -65,11 +65,11 @@ $(document).ready(function(){
             }
         }
 
-        $(".xans-layout-multishopshipping .close").bind("click", function() {
+        $(".xans-layout-multishopshipping .btnClose").on("click", function() {
             $(".xans-layout-multishopshipping").hide();
         });
 
-        $(".xans-layout-multishopshipping .ec-base-button a").bind("click", function() {
+        $(".xans-layout-multishopshipping .ec-base-button a").on("click", function() {
             var expires = new Date();
             expires.setTime(expires.getTime() + (30 * 24 * 60 * 60 * 1000)); // 30일간 쿠키 유지
             document.cookie = sShippingCountryCode4Cookie+'=' + $(".xans-layout-multishopshipping .xans-layout-multishopshippingcountrylist").val() +';path=/'+ ';expires=' + expires.toUTCString();
@@ -79,7 +79,7 @@ $(document).ready(function(){
 
             location.href = '//'+$(".xans-layout-multishopshipping .xans-layout-multishopshippinglanguagelist").val()+sQuerySting;
         });
-        $(".xans-layout-multishoplist .xans-layout-multishoplistmultioption a").bind("click", function() {
+        $(".xans-layout-multishoplist .xans-layout-multishoplistmultioption a").on("click", function() {
             $(".xans-layout-multishopshipping").show();
         });
     }

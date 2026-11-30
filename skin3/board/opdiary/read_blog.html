@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "//www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="//www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8"/>
     <title>기본 레이아웃</title>
     <!--@css(/layout/basic/css/common.css)-->
     <!--@css(/layout/basic/css/ec-base-ui.css)-->
@@ -18,7 +18,7 @@
             $delete_success_url = /board/opdiary/list.html
          -->
         <div class="ec-base-table">
-            <table border="1" summary="">
+            <table border="1">
                 <caption>운영일지</caption>
                 <colgroup>
                     <col style="width:130px;" />
@@ -56,11 +56,11 @@
                 <div class="commentTop">
                     <strong class="name">{$checkbox} {$comment_name}</strong>
                     <span class="date">{$comment_write_date}</span>
-                    <span class="grade {$config.is_use_point|display}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/board/ico_point{$comment_point_count}.gif" alt="{$comment_point_count}점" /></span>
+                    <span class="grade {$config.is_use_point|display}"><img src="//img.echosting.cafe24.com/skin/skin/board/icon-star-rating{$comment_point_count}.svg" alt="{$comment_point_count}점" /></span>
                 </div>
                 <span class="button">
-                    <a href="javascript:;" onclick="{$action_comment_delete}" class="btnNormal"><i class="icoDelete"></i> 삭제</a>
-                    <a href="javascript:;" onclick="{$action_comment_reply}" class="btnNormal {$comment_reply_display|display}">댓글 <img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_reply.gif" alt="" /></a>
+                    <a href="javascript:;" onclick="{$action_comment_delete}" class="btnNormal">삭제</a>
+                    <a href="javascript:;" onclick="{$action_comment_reply}" class="btnNormal {$comment_reply_display|display}">댓글</a>
                 </span>
                 <div class="comment">
                     <span class="{$is_spam_display|display}"><img src="//img.echosting.cafe24.com/skin/base/board/ico_spam.gif" alt="스팸글" /></span>
@@ -71,11 +71,11 @@
                 <div class="commentTop">
                     <strong class="name">{$checkbox} {$comment_name}</strong>
                     <span class="date">{$comment_write_date}</span>
-                    <span class="grade {$config.is_use_point|display}"><img src="//img.echosting.cafe24.com/skin/base/board/ico_point{$comment_point_count}.gif" alt="{$comment_point_count}점" /></span>
+                    <span class="grade {$config.is_use_point|display}"><img src="//img.echosting.cafe24.com/skin/skin/board/icon-star-rating{$comment_point_count}.svg" alt="{$comment_point_count}점" /></span>
                 </div>
                 <span class="button">
-                    <a href="javascript:;" onclick="{$action_comment_delete}" class="btnNormal"><i class="icoDelete"></i> 삭제</a>
-                    <a href="javascript:;" onclick="{$action_comment_reply}" class="btnNormal {$comment_reply_display|display}">댓글 <img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_reply.gif" alt="" /></a>
+                    <a href="javascript:;" onclick="{$action_comment_delete}" class="btnNormal">삭제</a>
+                    <a href="javascript:;" onclick="{$action_comment_reply}" class="btnNormal {$comment_reply_display|display}">댓글</a>
                 </span>
                 <div class="comment">
                     <span class="{$is_spam_display|display}"><img src="//img.echosting.cafe24.com/skin/base/board/ico_spam.gif" alt="스팸글" /></span>
@@ -92,13 +92,13 @@
         </div>
     </div>
 
-    <div module="board_commentpaging_11" class="ec-base-paginate typeSub">
-        <a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev2.gif" alt="이전 페이지" /></a>
+    <div module="board_commentpaging_11" class="ec-base-paginate typeList">
+        <a href="{$param_prev}">이전 페이지</a>
         <ol>
             <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
             <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
         </ol>
-        <a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next2.gif" alt="다음 페이지" /></a>
+        <a href="{$param_next}">다음 페이지</a>
     </div>
 
     <div module="board_commentwrite_11">
@@ -109,7 +109,7 @@
                 <p><strong>댓글달기</strong><span class="{$comment_input_name|display}">이름 :{$form.comment_name}</span>비밀번호 : {$form.comment_password}<a href="#none" onclick="{$action_comment_admin}" class="btnNormal {$config.pre_comment|display}">관리자답변보기</a></p>
                 <div class="view">
                     {$form.comment}
-                    <a href="#none" onclick="{$action_comment_insert}" class="btnEmFix {$comment_button|display}">확인</a>
+                    <a href="#none" onclick="{$action_comment_insert}" class="btnSubmitFix {$comment_button|display}">확인</a>
                 </div>
                 <p class="grade {$config.is_use_point|display}">{$form.comment_point}</p>
                 <p class="{$config.comment_size|display}">{$comment_byte} / {$comment_size} byte</p>
@@ -134,7 +134,7 @@
                 <p><strong>댓글달기</strong><span class="{$comment_input_name|display}">이름 :{$form.comment_name}</span>비밀번호 : {$form.comment_password}</p>
                 <div class="view">
                     {$form.comment}
-                    <a href="#none" onclick="{$action_comment_insert}" class="btnEmFix {$comment_button|display}">확인</a>
+                    <a href="#none" onclick="{$action_comment_insert}" class="btnSubmitFix {$comment_button|display}">확인</a>
                 </div>
                 <p class="{$config.comment_size|display}">{$comment_byte} / {$comment_size} byte</p>
                 <p class="captcha {$config.use_captcha_comment|display}">

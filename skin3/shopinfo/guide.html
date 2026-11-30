@@ -1,139 +1,81 @@
 <!--@layout(/layout/basic/layout.html)-->
-<script>
-var yg_newTitle = "이용안내";
-var titleElement = document.querySelector("title");
-titleElement.textContent = yg_newTitle;
-</script>
-<div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>이용안내</strong></li>
-    </ol>
-</div>
 
-<div class="titleArea">
+<div class="section titleArea">
     <h2>이용안내</h2>
+	<div module="Layout_MobileAction">
+		<a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+	</div>
 </div>
 
-<div module="mall_faq">
+<div module="mall_faq" class="section">
     <!--@css(/css/module/mall/faq.css)-->
-    <div id="member" class="menu">
-        <ul class="menu">
-            <li class="selected"><a href="#member">회원가입 안내</a></li>
-            <li><a href="#order">주문 안내</a></li>
-            <li><a href="#payment">결제 안내</a></li>
-            <li><a href="#delivery">배송 안내</a></li>
-            <li><a href="#change">교환/반품 안내</a></li>
-            <li><a href="#refund">환불 안내</a></li>
-            <li><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>회원가입 안내</h3>
-            {$member_info}
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>회원가입 안내</h3>
+        </div>
+        <div class="contents">
+        	{$member_info}
         </div>
     </div>
 
-    <div id="order" class="menu">
-        <ul class="menu">
-            <li><a href="#member">회원가입 안내</a></li>
-            <li class="selected"><a href="#order">주문 안내</a></li>
-            <li><a href="#payment">결제 안내</a></li>
-            <li><a href="#delivery">배송 안내</a></li>
-            <li><a href="#change">교환/반품 안내</a></li>
-            <li><a href="#refund">환불 안내</a></li>
-            <li><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>주문 안내</h3>
-            {$order_info}
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>주문 안내</h3>
+        </div>
+        <div class="contents">
+        	{$order_info}
         </div>
     </div>
 
-    <div id="payment" class="menu">
-        <ul class="menu">
-            <li><a href="#member">회원가입 안내</a></li>
-            <li><a href="#order">주문 안내</a></li>
-            <li class="selected"><a href="#payment">결제 안내</a></li>
-            <li><a href="#delivery">배송 안내</a></li>
-            <li><a href="#change">교환/반품 안내</a></li>
-            <li><a href="#refund">환불 안내</a></li>
-            <li><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>결제안내</h3>
-            {$payment_info}
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>결제안내</h3>
+        </div>
+        <div class="contents">
+        	{$payment_info}
         </div>
     </div>
 
-    <div id="delivery" class="menu">
-        <ul class="menu">
-            <li><a href="#member">회원가입 안내</a></li>
-            <li><a href="#order">주문 안내</a></li>
-            <li><a href="#payment">결제 안내</a></li>
-            <li class="selected"><a href="#delivery">배송 안내</a></li>
-            <li><a href="#change">교환/반품 안내</a></li>
-            <li><a href="#refund">환불 안내</a></li>
-            <li><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>배송 안내</h3>
-            <!--ul>
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>배송안내</h3>
+        </div>
+        <div class="contents">
+        	<ul>
                 <li>배송 방법 : {$shipping_method}</li>
                 <li>배송 지역 : {$shipping_area}</li>
                 <li>배송 비용 : {$shipping_fee}</li>
                 <li>배송 기간 : {$shipping_period}</li>
                 <li>배송 안내 : {$shipping_agreement}</li>
-            </ul-->
-            {$shipping_agreement}
+            </ul>
         </div>
     </div>
 
-    <div id="change" class="menu">
-        <ul class="menu">
-            <li><a href="#member">회원가입 안내</a></li>
-            <li><a href="#order">주문 안내</a></li>
-            <li><a href="#payment">결제 안내</a></li>
-            <li><a href="#delivery">배송 안내</a></li>
-            <li class="selected"><a href="#change">교환/반품 안내</a></li>
-            <li><a href="#refund">환불 안내</a></li>
-            <li><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>교환/반품안내</h3>
-            {$product_change_info}
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>교환/반품안내</h3>
+        </div>
+        <div class="contents">
+        	{$product_change_info}
         </div>
     </div>
 
-    <div id="refund" class="menu">
-        <ul class="menu">
-            <li><a href="#member">회원가입 안내</a></li>
-            <li><a href="#order">주문 안내</a></li>
-            <li><a href="#payment">결제 안내</a></li>
-            <li><a href="#delivery">배송 안내</a></li>
-            <li><a href="#change">교환/반품 안내</a></li>
-            <li class="selected"><a href="#refund">환불 안내</a></li>
-            <li><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>환불안내</h3>
-            {$refund_info}
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>환불안내</h3>
+        </div>
+        <div class="contents">
+        	{$refund_info}
         </div>
     </div>
 
-    <div id="etc" class="menu">
-        <ul class="menu">
-            <li><a href="#member">회원가입 안내</a></li>
-            <li><a href="#order">주문 안내</a></li>
-            <li><a href="#payment">결제 안내</a></li>
-            <li><a href="#delivery">배송 안내</a></li>
-            <li><a href="#change">교환/반품 안내</a></li>
-            <li><a href="#refund">환불 안내</a></li>
-            <li class="selected"><a href="#etc">기타 안내</a></li>
-        </ul>
-        <div class="cont">
-            <h3>기타안내</h3>
-            {$etc_info}
+    <div class="ec-base-fold theme1 gBottomLine selected eToggle">
+    	<div class="title">
+        	<h3>기타안내</h3>
+        </div>
+        <div class="contents">
+        	{$etc_info}
         </div>
     </div>
+
 </div>

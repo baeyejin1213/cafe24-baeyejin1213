@@ -1,123 +1,91 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="consult-board">
-	<div module="board_writePackage_9">
-		<!--@css(/css/module/board/writePackage_9.css)-->
-		<div module="board_title_9">
-			<div class="path displaynone">
-				<span>현재 위치</span>
-				<ol>
-					<li><a href="/">홈</a></li>
-					<li><a href="/myshop/index.html">마이쇼핑</a></li>
-					<li title="현재 위치"><strong>{$board_name}</strong></li>
-				</ol>
-			</div>
 
-			<div class="titleArea">
-				<h2>MY PAGE</h2>
-			</div>
-			<h3>{$board_title}</h3>
-			<p class="dsc">궁금하신 부분을 남겨주시면 최대한 빠르게 답변 드리겠습니다.</p>
-		</div>		
+<div class="layout1280">
+<div class="myshopArea">
+<div  module="board_writePackage_9">
+    <!--@css(/css/module/board/writePackage_9.css)-->
+    <div module="board_title_9">
+        <div class="titleArea titleArea--myshop">
+            <div module="Layout_MobileAction">
+                <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+            </div>
+            <h2>{$board_title}</h2>
+        </div>
+    </div>
 
-		<div module="board_write_9">
-			<!--
-				$write_success_url = /board/consult/list.html
-				$login_page_url = /member/login.html
-			-->
-			<div class="ec-base-table typeWrite" id="bbsData">
+    <div module="board_write_9">
+        <!--
+            $write_success_url = /board/consult/list.html
+            $login_page_url = /member/login.html
+        -->
+        <div class="ec-base-table typeWrite">
+            <table border="1">
+            <caption>1:1 맞춤상담 글쓰기 폼</caption>
+            <colgroup>
+                <col style="width:190px;" />
+                <col style="width:auto;" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <th scope="row">제목</th>
+                    <td>{$form.board_category}{$form.subject}<span class="ec-base-label">{$form.notice}</span><span class="ec-base-label">{$form.is_post}</span></td>
+                </tr>
+                <tr>
+                    <th scope="row">이메일</th>
+                    <td>{$form.email} <span class="gBlank5">답변여부를 메일로 받으시겠습니까? {$form.cons_re}</span></td>
+                </tr>
+                <tr>
+                    <th scope="row">본문</th>
+                    <td>
+                        {$form.content}
+                    </td>
+                </tr>
+                <tr class="captcha {$config.use_captcha_write|display}">
+                    <th scope="row">보안문자</th>
+                    <td>
+                        {$captcha_image} {$captcha_refresh} {$form.captcha} <span class="ec-base-help">영문, 숫자 조합을 공백없이 입력하세요(대소문자구분)</span>
+                    </td>
+                </tr>
+            </tbody>
 
-				<div class="leftInfoForm">
-					<table border="0" summary="">
-						<caption>1:1 맞춤상담 글쓰기 폼</caption>
-						<colgroup>
-							<col style="width:80px;" />
-							<col style="width:auto;" />
-						</colgroup>
-						<tbody>
-							<tr module="Layout_stateLogon">
-								<th scope="row" class="tb-name" style="">이름</th>
-								<td class="tb-name"><div class="tb-left" style="">{$name}</div></td>
-							</tr>
-							<tr>
-								<th scope="row" style="">분류</th>
-								<td>{$form.board_category}</td>
-							</tr>
-							<tr>
-								<th scope="row">이메일</th>
-								<td><span module="Layout_stateLogon">{$email}</span><span class="email-anser">답변여부를 메일로 받으시겠습니까? {$form.cons_re}</span></td>
-							</tr>
-							<tr>
-								<th scope="row">제목</th>
-								<td>
-									<div class="tb-left">
-										<label>제목을 입력해주세요</label>
-										{$form.subject}
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<th scope="row">내용</th>
-								<td class="content">
-									{$form.content}
-								</td>
-							</tr>
-							<tr class="captcha {$config.use_captcha_write|display}">
-								<th scope="row">보안문자</th>
-								<td>
-									{$captcha_image} {$captcha_refresh}
-									<p class="gBlank5">{$form.captcha} <span class="ec-base-help txtInfo">영문, 숫자 조합을 공백없이 입력하세요(대소문자구분)</span></p>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
+            <tbody class="{$config.use_attach|display}">
+                <tr class="file">
+                    <th scope="row">첨부파일1</th>
+                    <td>{$form.attach_file}</td>
+                </tr>
+                <tr class="file">
+                    <th scope="row">첨부파일2</th>
+                    <td>{$form.attach_file}</td>
+                </tr>
+                <tr class="file">
+                    <th scope="row">첨부파일3</th>
+                    <td>{$form.attach_file}</td>
+                </tr>
+                <tr class="file">
+                    <th scope="row">첨부파일4</th>
+                    <td>{$form.attach_file}</td>
+                </tr>
+                <tr class="file">
+                    <th scope="row">첨부파일5</th>
+                    <td>{$form.attach_file}</td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
 
-				<div class="rightInfoList">
-
-					<table border="0" summary="">
-						<colgroup>
-							<col style="width:80px;" />
-							<col style="width:auto;" />
-						</colgroup>
-						<tbody class="{$config.use_attach|display} custom-file">
-							<tr>
-								<th scope="row">첨부파일1</th>
-								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
-							</tr>
-							<tr>
-								<th scope="row">첨부파일2</th>
-								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
-							</tr>
-							<tr>
-								<th scope="row">첨부파일3</th>
-								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
-							</tr>
-							<tr>
-								<th scope="row">첨부파일4</th>
-								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
-							</tr>
-							<tr>
-								<th scope="row">첨부파일5</th>
-								<td>{$form.attach_file}<input class="fileVal" value="선택한 파일 없음" disabled/><div class="attachFile">파일 선택</div></td>
-							</tr>
-						</tbody>
-					</table>
-
-					<div class="btn-foot">
-						<a href="/board/consult/list.html{$param_list}" class="CSSbuttonKoBlack first" style="">취소</a>
-						<a href="#none" onclick="{$action_write}" class="CSSbuttonKoBlack">등록</a>
-					</div>
-				</div>
-			</div>
-			<!--
-			<div class="ec-base-button">
-				<span class="gLeft">
-					<span class="{$config.is_admin|display}"><a href="#none" class="btnNormal sizeS" onclick="{$action_comment_admin}">관리자 답변보기</a></span>
-					<a href="/board/consult/list.html{$param_list}" class="btnNormalFix sizeS">목록</a>
-				</span>
-			</div>-->
-		</div>
-	</div>
+        <div class="ec-base-button gBottom">
+            <span class="gLeft RW">
+                <span class="{$config.is_admin|display}"><a href="#none" class="btnNormalFix sizeM" onclick="{$action_comment_admin}">관리자 답변보기</a>&nbsp;&nbsp;</span>
+                <a href="{$link_board_list}" class="btnNormalFix sizeM">목록</a>
+            </span>
+            <span class="gRight">
+                <a href="{$link_board_list}" class="btnNormalFix sizeM">취소</a>
+                <a href="#none" onclick="{$action_write}" class="btnSubmitFix sizeM">등록</a>
+            </span>
+        </div>
+    </div>
 </div>
 
-<!--@js(/js/boardIframeCustom.js)-->
+<!--@import(/myshop/myshop_main.html)-->
+</div>
+</div>

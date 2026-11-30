@@ -1,0 +1,47 @@
+<!-- 사이드 메뉴 -->
+<aside id="aside">
+	<div class="side_top">
+		<div class="side_head">
+			<a href="/index.html" class="side_logo" title="YG SELECT"><!--@import(/morenvyimg/logo.svg)--></a>
+			<ul class="side_util">
+				<li><button type="button" class="side_close" title="닫기"><!--@import(/morenvyimg/ico_close.svg)--></button></li>
+				<li class="cart" module="Layout_orderBasketcount"><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--><span class="count {$basket_count_display|display}">{$basket_count}</span></a></li>
+				<li><a href="https://en.ygselect.com/" target="_blank" rel="noopener noreferrer" title="ENGLISH"><!--@import(/morenvyimg/ico_globe.svg)--></a></li>
+			</ul>
+		</div>
+		<div class="side_info">
+			<!-- 사이드 메뉴 : 로그인 멘트 -->
+			<!--@import(/section/side_login_txt.html)-->
+			<!-- 사이드 메뉴 : 로그인 메뉴 -->
+			<!--@import(/section/side_login_menu.html)-->
+		</div>
+	</div>
+
+	<!-- 사이드 메뉴 : 카테고리 -->
+	<div class="side_cate">
+		<ul class="side_menu">
+			<li class="side_artist on">
+				<button type="button" class="side_toggle">ARTIST</button>
+				<div class="side_sub">
+					<!-- 앱스토어 - 배너관리자 - [상단 : 아티스트 메뉴] 에서 수정가능합니다 -->
+					<ul class="morenvy-banner-area" area_id="NEW2">
+						<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span>{#title}</a></li>
+						<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span>{#title}</a></li>
+					</ul>
+					<div class="h_other">
+						<button type="button" class="other_btn"><span class="img logo_img"></span>OTHER</button>
+						<div class="side_sub">
+							<!-- 앱스토어 - 배너관리자 - [상단 : OTHER 아티스트] 에서 수정가능합니다 -->
+							<ul class="morenvy-banner-area" area_id="NEW3">
+								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
+								<li class="morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#title}</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- 사이드 메뉴 : 수동 카테고리 -->
+			<!--@import(/section/h_add_menu.html)-->
+		</ul>
+	</div>
+</aside>

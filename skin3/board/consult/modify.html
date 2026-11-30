@@ -1,33 +1,30 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div module="board_ModifyPackage_9">
+<div class="layout1280">
+<div class="myshopArea">
+<div  module="board_ModifyPackage_9">
     <!--@css(/css/module/board/modifyPackage_9.css)-->
     <div module="board_title_9">
-        <div class="path displaynone">
-            <span>현재 위치</span>
-            <ol>
-                <li><a href="/">홈</a></li>
-                <li><a href="/myshop/index.html">마이쇼핑</a></li>
-                <li title="현재 위치"><strong>{$board_name}</strong></li>
-            </ol>
+        <div class="titleArea titleArea--myshop">
+            <div module="Layout_MobileAction">
+                <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+            </div>
+            <h2>{$board_title}</h2>
         </div>
-
-        <div class="titleArea">
-            <h2>MY PAGE</h2>
-        </div>
-		<h3>{$board_title}</h3>
     </div>
 
     <div module="board_modify_9">
         <!--
             $modify_success_url = /board/consult/read.html
         -->
+
+
         <div class="ec-base-table gLayoutFixed {$display_parent_form|display}">
-            <table border="0" summary="">
+            <table border="1">
             <caption>1:1 맞춤상담 상세</caption>
             <colgroup>
-                <col style="width:130px;" />
+                <col style="width:190px;" />
                 <col style="width:auto;" />
-                <col style="width:130px;" />
+                <col style="width:190px;" />
                 <col style="width:auto;" />
             </colgroup>
             <tbody>
@@ -54,16 +51,19 @@
             </table>
         </div>
 
+
+
+
         <div class="ec-base-table typeWrite">
-            <table border="0" summary="">
+            <table border="1">
             <caption>1:1 맞춤상담 쓰기 폼</caption>
             <colgroup>
-                <col style="width:130px;" />
+                <col style="width:190px;" />
                 <col style="width:auto;" />
             </colgroup>
             <tbody>
                 <tr>
-                    <th scope="row">제목</th>
+                    <th scope="row" class="">제목</th>
                     <td>{$form.subject}</td>
                 </tr>
                 <tr>
@@ -74,30 +74,31 @@
 
             <tbody>
                 <tr>
-                    <td colspan="2" class="clear">
+                    <th scope="row" class="top">본문</th>
+                    <td>
                         {$form.content}
                     </td>
                 </tr>
             </tbody>
 
             <tbody class="{$config.use_attach|display}">
-                <tr>
+                <tr class="file">
                     <th scope="row">첨부파일1</th>
                     <td>{$form.attach_file} {$attached_file1}</td>
                 </tr>
-                <tr>
+                <tr class="file">
                     <th scope="row">첨부파일2</th>
                     <td>{$form.attach_file} {$attached_file2}</td>
                 </tr>
-                <tr>
+                <tr class="file">
                     <th scope="row">첨부파일3</th>
                     <td>{$form.attach_file} {$attached_file3}</td>
                 </tr>
-                <tr>
+                <tr class="file">
                     <th scope="row">첨부파일4</th>
                     <td>{$form.attach_file} {$attached_file4}</td>
                 </tr>
-                <tr>
+                <tr class="file">
                     <th scope="row">첨부파일5</th>
                     <td>{$form.attach_file} {$attached_file5}</td>
                 </tr>
@@ -106,12 +107,16 @@
             </table>
         </div>
 
-        <div class="ec-base-button">
-            <span class="gLeft"><a href="/board/consult/list.html{$param_list}" class="btnNormalFix sizeS">목록</a></span>
+        <div class="ec-base-button gBottom">
+            <span class="gLeft RW"><a href="{$link_board_list}" class="btnNormalFix sizeM">목록</a></span>
             <span class="gRight">
-                <a href="#none" class="btnEmFix sizeS" onclick="{$action_modify}">수정</a>
-                <a href="/board/consult/list.html{$param_list}" class="btnBasicFix sizeS">취소</a>
+                <a href="{$link_board_list}" class="btnNormalFix sizeM">취소</a>
+                <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_modify}">수정</a>
             </span>
         </div>
     </div>
+</div>
+
+<!--@import(/myshop/myshop_main.html)-->
+</div>
 </div>

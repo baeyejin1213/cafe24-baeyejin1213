@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "//www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="//www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8"/>
     <title>세금계산서</title>
     <script type="text/javascript">
     window.resizeTo(840,800)
@@ -27,6 +27,7 @@
         </p>
 
         <table class="clear" border="1">
+            <caption>세금계산서</caption>
             <tr>
                 <th rowspan="2">
                     <h1>세금 계산서</h1> <span>{$subject_description}</span>
@@ -41,7 +42,8 @@
             </tr>
         </table>
 
-        <table module="Myshop_OrderPrintTaxSupplier" class="provider" cellspacing="0">
+        <table module="Myshop_OrderPrintTaxSupplier" class="provider">
+            <caption>세금계산서</caption>
             <tr>
                 <th class="name" rowspan="4">공급자</th>
                 <th>등록번호</th>
@@ -66,6 +68,7 @@
         </table>
 
         <table module="Myshop_OrderPrintTaxBuyer" class="provider" border="1">
+            <caption>세금계산서</caption>
             <tr>
                 <th class="name" rowspan="4">공급받는자</th>
                 <th>등록번호</th>
@@ -89,7 +92,8 @@
             </tr>
         </table>
 
-        <table module="Myshop_OrderPrintTaxAmount" cellspacing="0">
+        <table module="Myshop_OrderPrintTaxAmount">
+            <caption>세금계산서</caption>
             <tr>
                 <th colspan="3">작성</th>
                 <th colspan="12">공급가액</th>
@@ -97,32 +101,32 @@
                 <th>비고</th>
             </tr>
             <tr>
-                <th>년</th>
-                <th>월</th>
-                <th>일</th>
-                <th>공란수</th>
-                <th>백</th>
-                <th>십</th>
-                <th>억</th>
-                <th>천</th>
-                <th>백</th>
-                <th>십</th>
-                <th>만</th>
-                <th>천</th>
-                <th>백</th>
-                <th>십</th>
-                <th>일</th>
-                <th>십</th>
-                <th>억</th>
-                <th>천</th>
-                <th>백</th>
-                <th>십</th>
-                <th>만</th>
-                <th>천</th>
-                <th>백</th>
-                <th>십</th>
-                <th>일</th>
-                <th></th>
+                <th scope="col">년</th>
+                <th scope="col">월</th>
+                <th scope="col">일</th>
+                <th scope="col">공란수</th>
+                <th scope="col">백</th>
+                <th scope="col">십</th>
+                <th scope="col">억</th>
+                <th scope="col">천</th>
+                <th scope="col">백</th>
+                <th scope="col">십</th>
+                <th scope="col">만</th>
+                <th scope="col">천</th>
+                <th scope="col">백</th>
+                <th scope="col">십</th>
+                <th scope="col">일</th>
+                <th scope="col">십</th>
+                <th scope="col">억</th>
+                <th scope="col">천</th>
+                <th scope="col">백</th>
+                <th scope="col">십</th>
+                <th scope="col">만</th>
+                <th scope="col">천</th>
+                <th scope="col">백</th>
+                <th scope="col">십</th>
+                <th scope="col">일</th>
+                <th scope="col"></th>
             </tr>
             <tr>
                 <td>{$year}</td>
@@ -155,15 +159,16 @@
         </table>
 
         <table border="1">
+            <caption>세금계산서</caption>
             <tr>
-                <th colspan="2">월/일</th>
-                <th>품목</th>
-                <th>규격</th>
-                <th>수량</th>
-                <th>단가</th>
-                <th>공급가액</th>
-                <th>세액</th>
-                <th>비고</th>
+                <th scope="col" colspan="2">월/일</th>
+                <th scope="col">품목</th>
+                <th scope="col">규격</th>
+                <th scope="col">수량</th>
+                <th scope="col">단가</th>
+                <th scope="col">공급가액</th>
+                <th scope="col">세액</th>
+                <th scope="col">비고</th>
             </tr>
 
             <tbody module="MyShop_OrderPrintTaxProduct">
@@ -192,14 +197,15 @@
             </tbody>
         </table>
 
-        <table class="summary" cellspacing="0">
+        <table class="summary">
+            <caption>세금계산서</caption>
             <tr>
-                <th>합계금액</th>
-                <th>현금</th>
-                <th>수표</th>
-                <th>어음</th>
-                <th>외상미수금</th>
-                <th rowspan="2">이 금액을 영수 함</th>
+                <th scope="col">합계금액</th>
+                <th scope="col">현금</th>
+                <th scope="col">수표</th>
+                <th scope="col">어음</th>
+                <th scope="col">외상미수금</th>
+                <th scope="col" rowspan="2">이 금액을 영수 함</th>
             </tr>
             <tr>
                 <td>{$total_price}</td>

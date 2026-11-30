@@ -1,167 +1,137 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path displaynone">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li><a href="/myshop/index.html">마이쇼핑</a></li>
-        <li title="현재 위치"><strong>주문조회</strong></li>
-    </ol>
-</div>
+<div class="layout1280">
+    <div class="path">
+        <span>현재 위치</span>
+        <ol>
+            <li><a href="/">홈</a></li>
+            <li><a href="/myshop/index.html">마이쇼핑</a></li>
+            <li title="현재 위치"><strong>주문조회</strong></li>
+        </ol>
+    </div>
 
- <!--@import(/mypage_top.html)-->
+    <div class="myshopArea">
 
-<div id="myOrder" class="myshop">
-	<div class="page-body">
-		<!-- 좌측 -->
-		<div class="">
+        <div class="titleArea titleArea--myshop">
+            <h2>주문내역 조회</h2>
+            <div module="Layout_MobileAction">
+                <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+            </div>
+        </div>
+        <div module="Myshop_OrderHistoryTab" class="ec-base-tab typeNav">
+            <ul class="menu">
+                <li class="{$tab_class}"><a href="/myshop/order/list.html{$param}">주문내역조회 ({$total_orders})</a></li>
+                <li class="{$tab_class_cs}"><a href="/myshop/order/list.html{$param_cs}">취소/반품/교환 내역 ({$total_orders_cs})</a></li>
+                <li class="{$tab_class_past} {$is_past_list_display|display}"><a href="/myshop/order/list_past.html{$param_past}">과거주문내역 ({$total_orders_past})</a></li>
+                <li class="{$tab_class_old} {$old_list_display|display}"><a href="/myshop/order/list_old.html{$param_old}">이전 주문내역 ({$total_orders_old})</a></li>
+            </ul>
+        </div>
 
-			<div class="orderListWrap">
-				<div class="MK_orderlist" style="display: block">
-					<div class="no-data">
-						<p>테스트님 주문내역이 없습니다.<br>구경하러 가볼까요?<br><span class="fc-red f-nbg">:-)</span></p>
-						<a href="/index.html" class="CSSbuttonBlack">GO SHOPPING</a>
-					</div>
-				</div>
-			</div><!-- //orderListWrap -->
+        <div module="Myshop_OrderHistoryHead">
+            <!--@css(/css/module/myshop/orderHistoryHead.css)-->
+            <fieldset class="form">
+                <legend>검색기간설정</legend>
+                <div class="stateSelect">
+                    {$order_search_year}
+                </div>
+                <div class="date">
+                    <span class="btnSubmit sizeM">조회<input id="order_search_btn" type="image" src="//img.echosting.cafe24.com/skin/admin_ko_KR/myshop/btn_search.gif" onclick="OrderHistory.searchPast(true)" alt=""></span>
+                </div>
+            </fieldset>
+            <ul class="txtInfo">
+                <li>- 주문처리완료 후 36개월 이내의 최근 주문건은 주문내역조회 탭에서 확인할 수 있습니다.</li>
+                <li>- 상품구매금액은 주문 당시의 판매가와 옵션추가금액의 합(부가세 포함)에 수량이 반영된 값입니다.</li>
+            </ul>
+        </div>
 
-		</div>
+        <div module="Myshop_OrderHistoryListPast" class="ec-base-table typeList">
+            <!--@css(/css/module/myshop/orderHistoryListPast.css)-->
+            <!--
+                $login_url = /member/login.html
+            -->
+            <div class="orderList {$list_display|display}">
+                <div class="order">
+                    <h3 class="{$display_column|display}">
+                        <span class="date" title="주문일자">{$order_date}</span>
+                        <span class="number" title="주문번호">({$order_id})</span>
+                    </h3>
+                    <div class="ec-base-prdInfo">
+                        <div class="prdBox">
+                            <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" width="83" height="83" alt="" /></a></div>
+                            <div class="description">
+                                <strong class="prdName" title="상품명">{$product_name_link}</strong>
+                                <div class="price">
+                                    <span title="판매가">{$product_price_front_head}<strong>{$product_price_front}</strong>{$product_price_front_tail}<span class="refer {$product_price_ref_display|display}"> {$product_price_back_head}{$product_price_back}{$product_price_back_tail}</span></span>
+                                    <span class="qty" title="수량">({$quantity}개)</span>
+                                </div>
+                                <ul class="info">
+                                    <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                </ul>
+                                <p class="optionGroup {$option_str_display|display}">{$option_str}</p>
+                                <ul class="optionGroup" module="Myshop_optionSet">
+                                    <li><span class="product">{$product_name}</span>{$option_str} ({$qty}개)</li>
+                                    <li><span class="product">{$product_name}</span>{$option_str} ({$qty}개)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="prdFoot" title="주문처리상태">
+                            <div class="gLeft">
+                                <span class="txtStatus">{$status}</span>
+                                <span class="store">{$mobile_store_info}</span>
+                                <span class="addition {$detail_info_display|display}"><a href="order_detail_cs.html{$params}" target="_blank" class="btnText">상세정보</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-		<!-- 우측 -->
-		<div class="">
+                <div class="order">
+                    <h3 class="{$display_column|display}">
+                        <span class="date" title="주문일자">{$order_date}</span>
+                        <span class="number" title="주문번호">({$order_id})</span>
+                    </h3>
+                    <div class="ec-base-prdInfo">
+                        <div class="prdBox">
+                            <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" width="83" height="83" alt="" /></a></div>
+                            <div class="description">
+                                <strong class="prdName" title="상품명">{$product_name_link}</strong>
+                                <div class="price">
+                                    <span title="판매가">{$product_price_front_head}<strong>{$product_price_front}</strong>{$product_price_front_tail}<span class="refer {$product_price_ref_display|display}"> {$product_price_back_head}{$product_price_back}{$product_price_back_tail}</span></span>
+                                    <span class="qty" title="수량">({$quantity}개)</span>
+                                </div>
+                                <ul class="info">
+                                    <li class="{$card_installment_display|display}">무이자할부 상품</li>
+                                </ul>
+                                <p class="optionGroup {$option_str_display|display}">{$option_str}</p>
+                                <ul class="optionGroup" module="Myshop_optionSet">
+                                    <li><span class="product">{$product_name}</span>{$option_str} ({$qty}개)</li>
+                                    <li><span class="product">{$product_name}</span>{$option_str} ({$qty}개)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="prdFoot" title="주문처리상태">
+                            <div class="gLeft">
+                                <span class="txtStatus">{$status}</span>
+                                <span class="store">{$mobile_store_info}</span>
+                                <span class="addition {$detail_info_display|display}"><a href="order_detail_cs.html{$params}" target="_blank" class="btnText">상세정보</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="ec-base-prdEmpty {$empty_display|display}"><!--@import(/morenvyimg/board_noResult.svg)-->주문 내역이 없습니다.</p>
+        </div>
 
-			<div module="Myshop_OrderHistoryTab" class="ec-base-tab">
-				<ul class="menu">
-					<li class="{$tab_class}"><a href="/myshop/order/list.html{$param}">주문내역조회 ({$total_orders})</a></li>
-					<li class="{$tab_class_cs}"><a href="/myshop/order/list.html{$param_cs}">취소/반품/교환 내역 ({$total_orders_cs})</a></li>
-					<li class="{$tab_class_past}"><a href="/myshop/order/list_past.html{$param_past}">과거주문내역 ({$total_orders_past})</a></li>
-					<li class="{$tab_class_old} {$old_list_display|display}"><a href="/myshop/order/list_old.html{$param_old}">이전 주문내역 ({$total_orders_old})</a></li>
-				</ul>
-			</div>
+        <div module="Myshop_OrderHistoryPaging" class="ec-base-paginate typeList">
+            <a href="{$param_first}" class="first">첫 페이지</a>
+            <a href="{$param_prev}" class="prev">이전 페이지</a>
+            <ol>
+                <li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
+                <li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
+            </ol>
+            <a href="{$param_next}" class="next">다음 페이지</a>
+            <a href="{$param_last}" class="last">마지막 페이지</a>
+        </div>
 
-			<div module="Myshop_OrderHistoryHead">
-				<p></p>
-				<div class="orderHistoryBtn">
-					<a href="https://ygeshop.com/shop/member.html?type=myorder" target="_blank">2020년 10월 6일 이전 주문 조회</a>
-				</div>
-				<ul class="txt">
-					<li>YG SELECT 서비스 업그레이드 오픈 이전(2020년 10월 6일 14시) 주문 상세 내역 조회는 '2020년 10월 6일 이전 주문 조회' 버튼을 클릭하여 확인해 주세요.</li>
-					<li>하기 주문내역에서 조회되는 10월 6일 이전 주문내역은 주문상태, 상품상세 등의 상세 정보가 반영되어 있지 않습니다.</li>
-				</ul>
+        <!--@import(/myshop/myshop_main.html)-->
 
-				<!--@css(/css/module/myshop/orderHistoryHead.css)-->
-				<fieldset class="ec-base-box">
-					<legend>검색기간설정</legend>
-
-					<div class="periodSelect">
-
-						{$order_search_year}
-					</div>
-					<input alt="조회" id="order_search_btn" type="image" src="//img.echosting.cafe24.com/skin/admin_ko_KR/myshop/btn_search.gif" onclick="OrderHistory.searchPast(true)">
-				</fieldset>
-				<ul>
-					<li>주문처리완료 후 36개월 이내의 최근 주문건은 주문내역조회 탭에서 확인할 수 있습니다.</li>
-					<li>상품구매금액은 주문 당시의 판매가와 옵션추가금액의 합(부가세 포함)에 수량이 반영된 값입니다.</li>
-				</ul>
-			</div>
-
-			<div module="Myshop_OrderHistoryListPast" class="ec-base-table typeList">
-				<!--@css(/css/module/myshop/orderHistoryListPast.css)-->
-				<!--
-					$login_url = /member/login.html
-				-->
-
-				<div class="title">
-					<h3>주문내역</h3>
-				</div>
-
-				<table border="0" summary="">
-					<caption>{$list_title}</caption>
-					<colgroup>
-						<col style="width:120px;" />
-						<col style="width:150px;" />
-						<col style="width:auto;" />
-						<col style="width:75px;" />
-						<col style="width:110px;" />
-						<col style="width:100px;" />
-						<col style="width:100px;" />
-					</colgroup>
-					<thead>
-					<tr>
-						<th scope="col">주문일자<br />[주문번호]</th>
-						<th scope="col">이미지</th>
-						<th scope="col">상품정보</th>
-						<th scope="col">수량</th>
-						<th scope="col">상품구매금액</th>
-						<th scope="col">주문상태</th>
-						<th scope="col">최종 실결제금액</th>
-					</tr>
-					</thead>
-					<tbody class="center {$list_display|display}">
-					<tr>
-						<td {$rowspan} class="number {$display_column|display}">
-							{$order_date}
-							<p>[{$order_id}]</p>
-						</td>
-						<td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-						<td class="product left top">
-							<strong class="name">{$product_name_link}</strong>
-							<div class="option {$option_display|display}">{$option_str}</div>
-							<ul class="option" module="Myshop_optionSet">
-								<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-								<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-							</ul>
-						</td>
-						<td>{$quantity}</td>
-						<td class="right"><strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong><div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div></td>
-						<td class="state gBorder">
-							<p class="txtEm">{$status}</p>
-						</td>
-						<td {$rowspan} class="{$display_column|display}">
-							<p><strong>{$total_order_price_front_head}{$total_order_price_front}{$total_order_price_front_tail}</strong></p>
-							<p class="{$total_order_price_ref_display|display}">({$total_order_price_back_head}{$total_order_price_back}{$total_order_price_back_tail})</p>
-						</td>
-					</tr>
-					<tr>
-						<td {$rowspan} class="number {$display_column|display}">
-							{$order_date}
-							<p>[{$order_id}]</p>
-						</td>
-						<td class="thumb"><a href="/product/detail.html{$param}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></td>
-						<td class="product left top">
-							<strong class="name">{$product_name_link}</strong>
-							<div class="option {$option_display|display}">{$option_str}</div>
-							<ul class="option" module="Myshop_optionSet">
-								<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-								<li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-							</ul>
-						</td>
-						<td>{$quantity}</td>
-						<td class="right"><strong>{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</strong><div class="{$product_price_ref_display|display}">{$product_price_back_head}{$product_price_back}{$product_price_back_tail}</div></td>
-						<td class="state gBorder">
-							<p class="txtEm">{$status}</p>
-						</td>
-						<td {$rowspan} class="{$display_column|display}">
-							<p><strong>{$total_order_price_front_head}{$total_order_price_front}{$total_order_price_front_tail}</strong></p>
-							<p class="{$total_order_price_ref_display|display}">({$total_order_price_back_head}{$total_order_price_back}{$total_order_price_back_tail})</p>
-						</td>
-					</tr>
-					</tbody>
-				</table>
-				<p class="message {$empty_display|display}">주문 내역이 없습니다.</p>
-			</div>
-
-			<div module="Myshop_OrderHistoryPaging" class="ec-base-paginate">
-				<a href="{$param_first}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif" alt="첫 페이지" /></a>
-				<a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
-				<ol>
-					<li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
-					<li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
-				</ol>
-				<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
-				<a href="{$param_last}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif" alt="마지막 페이지" /></a>
-			</div>
-
-		</div><!--// 우측 -->
-
-	</div>
+    </div>
 </div>

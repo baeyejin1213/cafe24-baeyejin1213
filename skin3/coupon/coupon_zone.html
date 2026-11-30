@@ -1,5 +1,5 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path">
+<div class="section path">
     <span>현재 위치</span>
     <ol>
         <li><a href="/">홈</a></li>
@@ -7,14 +7,14 @@
     </ol>
 </div>
 
-<div class="titleArea">
+<div class="section titleArea">
     <h2>쿠폰존</h2>
 </div>
 
-<div module="Coupon_zonePackage">
+<div module="Coupon_zonePackage" class="section">
     <!--@css(/css/module/coupon/zonePackage.css)-->
     <!--@js(/js/module/coupon/zonePackage.js)-->
-    <div class="ec-base-tab">
+    <div class="ec-base-tab typeNav">
         <ul class="menu">
             <li class="selected"><a href="#none" onclick="couponZone.showBestCoupon();">Best Coupons</a></li>
             <li><a href="#none" onclick="couponZone.showNewCoupon();">New Coupons</a></li>
@@ -30,9 +30,9 @@
                 <li>
                     <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                         <div class="detail" {$call_coupon_detail}>
-                            <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                            <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                            <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                            <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                            <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                            <p class="period" style="color:#685219;">{$coupon_period}</p>
                         </div>
                         <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                     </div>
@@ -40,9 +40,9 @@
                 <li>
                     <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                         <div class="detail" {$call_coupon_detail}>
-                            <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                            <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                            <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                            <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                            <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                            <p class="period" style="color:#685219;">{$coupon_period}</p>
                         </div>
                         <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                     </div>
@@ -60,9 +60,9 @@
                 <li>
                     <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                         <div class="detail" {$call_coupon_detail}>
-                            <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                            <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                            <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                            <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                            <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                            <p class="period" style="color:#685219;">{$coupon_period}</p>
                         </div>
                         <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                     </div>
@@ -70,9 +70,9 @@
                 <li>
                     <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                         <div class="detail" {$call_coupon_detail}>
-                            <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                            <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                            <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                            <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                            <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                            <p class="period" style="color:#685219;">{$coupon_period}</p>
                         </div>
                         <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                     </div>
@@ -89,8 +89,8 @@
             <div class="title">
                 <h3>{$zone_title}</h3>
                 <p>
-                    <a href="#none" class="btnNormal" onclick="couponZone.allCheck('{$zone_form_id}')">전체선택</a>
-                    <a href="#none" class="btnNormal" onclick="couponZone.setDown('{$zone_form_id}')">선택쿠폰 다운받기</a>
+                    <a href="#none" class="btnNormal sizeS" onclick="couponZone.allCheck('{$zone_form_id}')">전체선택</a>
+                    <a href="#none" class="btnNormal sizeS" onclick="couponZone.setDown('{$zone_form_id}')">선택쿠폰 다운받기</a>
                 </p>
             </div>
             {$form_start}
@@ -99,9 +99,9 @@
                     <li>
                         <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                             <div class="detail" {$call_coupon_detail}>
-                                <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                                <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                                <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                                <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                                <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                                <p class="period" style="color:#685219;">{$coupon_period}</p>
                             </div>
                             <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                             <p class="chkBtn">{$coupon_checkbox}</p>
@@ -110,9 +110,9 @@
                     <li>
                         <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                             <div class="detail" {$call_coupon_detail}>
-                                <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                                <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                                <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                                <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                                <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                                <p class="period" style="color:#685219;">{$coupon_period}</p>
                             </div>
                             <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                             <p class="chkBtn">{$coupon_checkbox}</p>
@@ -127,8 +127,8 @@
             <div class="title">
                 <h3>{$zone_title}</h3>
                 <p>
-                    <a href="#none" class="btnNormal" onclick="couponZone.allCheck('{$zone_form_id}')">전체선택</a>
-                    <a href="#none" class="btnNormal" onclick="couponZone.setDown('{$zone_form_id}')">선택쿠폰 다운받기</a>
+                    <a href="#none" class="btnNormal sizeS" onclick="couponZone.allCheck('{$zone_form_id}')">전체선택</a>
+                    <a href="#none" class="btnNormal sizeS" onclick="couponZone.setDown('{$zone_form_id}')">선택쿠폰 다운받기</a>
                 </p>
             </div>
             {$form_start}
@@ -137,9 +137,9 @@
                     <li>
                         <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                             <div class="detail" {$call_coupon_detail}>
-                                <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                                <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                                <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                                <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                                <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                                <p class="period" style="color:#685219;">{$coupon_period}</p>
                             </div>
                             <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                             <p class="chkBtn">{$coupon_checkbox}</p>
@@ -148,9 +148,9 @@
                     <li>
                         <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                             <div class="detail" {$call_coupon_detail}>
-                                <strong class="title" style="color:#483b1b; font-family:Arial; font-size:11px;">{$coupon_name|cut:13,...}</strong>
-                                <p class="discount" style="color:#d07b01; font-family:Dotum;"><span style="font-family:Verdana;">{$coupon_content}</span></p>
-                                <p class="period" style="color:#685219; font-family:Dotum;">{$coupon_period}</p>
+                                <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name|cut:13,...}</strong>
+                                <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
+                                <p class="period" style="color:#685219;">{$coupon_period}</p>
                             </div>
                             <div class="button"><a href="{$coupon_issue_url}"><img src="{$download_url}" alt="다운받기" /></a></div>
                             <p class="chkBtn">{$coupon_checkbox}</p>
@@ -163,16 +163,16 @@
     </div>
 </div>
 
-<div class="ec-base-help">
+<div class="ec-base-help section">
     <h3>쿠폰이용안내</h3>
     <div class="inner">
-        <ol>
-            <li class="item1">쿠폰 다운로드 및 사용은 <strong>로그인 후 이용가능</strong>합니다.</li>
-            <li class="item2">쿠폰 상세정보는 쿠폰을 클릭하면 확인하실 수 있습니다.</li>
-            <li class="item3">쿠폰의 이용기간이 만료되면 별도의 통보없이 자동 소멸됩니다.</li>
-            <li class="item4">동일쿠폰은 1장 이상 중복 소유가 불가능합니다. (쿠폰 사용 후 재발급은 가능합니다.)</li>
-            <li class="item5">쿠폰의 할인 적용은 <strong>쿠폰 할인 속성에 따라 다르게 적용</strong>될 수 있습니다.</li>
-        </ol>
+        <ul>
+            <li>쿠폰 다운로드 및 사용은 <strong>로그인 후 이용가능</strong>합니다.</li>
+            <li>쿠폰 상세정보는 쿠폰을 클릭하면 확인하실 수 있습니다.</li>
+            <li>쿠폰의 이용기간이 만료되면 별도의 통보없이 자동 소멸됩니다.</li>
+            <li>동일쿠폰은 1장 이상 중복 소유가 불가능합니다. (쿠폰 사용 후 재발급은 가능합니다.)</li>
+            <li>쿠폰의 할인 적용은 <strong>쿠폰 할인 속성에 따라 다르게 적용</strong>될 수 있습니다.</li>
+        </ul>
     </div>
 </div>
 

@@ -14,9 +14,9 @@ function getQueryString(sKey)
     if (sQueryString) {
         var aFields = sQueryString.split("&");
         var aField  = [];
-        for (var i=0; i<aFields.length; i++) {
+        for(var i=0; i<aFields.length; i++){
             aField = aFields[i].split('=');
-            aParam[aField[0]] = aField[1];
+            aParam[aField[0]] = aField[1];            
         }
     }
 
@@ -24,10 +24,38 @@ function getQueryString(sKey)
     return sKey ? aParam[sKey] : aParam;
 };
 
-$(document).ready(function(){
+/**
+  *  구매버튼
+*/
+var globalBuyBtnScrollFunc = function() {
+    // 구매버튼 관련변수
+    var sFixId = $('#orderFixItem').length > 0  ? 'orderFixItem' : 'fixedActionButton',
+        $area = $('#orderFixArea'),
+        $item = $('#' + sFixId + '').not($area);
+
+    $(window).scroll(function(){
+        try {
+             // 구매버튼 관련변수
+            var iCurrentHeightPos = $(this).scrollTop() + $(this).height() - 57,
+                iButtonHeightPos = $item.offset().top;
+
+            if (iCurrentHeightPos > iButtonHeightPos || iButtonHeightPos < $(this).scrollTop() + $item.height() + 57) {
+                if (iButtonHeightPos < $(this).scrollTop() - $item.height() + 57) {
+                    $area.addClass("on");
+                } else {
+                    $area.removeClass("on");
+                }
+            } else {
+                $area.addClass("on");
+            }
+        } catch(e) { }
+    });
+};
+
+$(function(){
     // tab
-    $.eTab = function(ul){
-        $(ul).find('a').click(function(){
+    $.eTab = function(ul) {
+        $(ul).find('a').on('click', function() {
             var _li = $(this).parent('li').addClass('selected').siblings().removeClass('selected'),
                 _target = $(this).attr('href'),
                 _siblings = '.' + $(_target).attr('class');
@@ -38,4 +66,5 @@ $(document).ready(function(){
     if ( window.call_eTab ) {
         call_eTab();
     };
+    globalBuyBtnScrollFunc();
 });

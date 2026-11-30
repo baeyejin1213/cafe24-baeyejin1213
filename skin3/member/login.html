@@ -1,153 +1,107 @@
-<!--@layout(/layout/basic/layout_test.html)-->
-<script>
-  var yg_newTitle = "로그인";
-  var titleElement = document.querySelector("title");
-  titleElement.textContent = yg_newTitle;
-</script>
-<div class="path displaynone">
-  <span>현재 위치</span>
-  <ol>
-    <li><a href="/">홈</a></li>
-    <li title="현재 위치"><strong>로그인</strong></li>
-  </ol>
+<!--@layout(/layout/basic/layout.html)-->
+
+<div class="path">
+    <span>현재 위치</span>
+    <ol>
+        <li><a href="/">홈</a></li>
+        <li title="현재 위치"><strong>로그인</strong></li>
+    </ol>
 </div>
 
-<div class="titleArea">
-  <h2>로그인</h2>
-</div>
+<div class="login_wrap">
+    <div class="left">
+        <div class="login_inner">
+            <div class="titleArea login_title">
+                <h2>로그인</h2>
+                <div module="Layout_MobileAction">
+                    <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기">뒤로가기</a>
+                </div>
+            </div>
 
-<div module="member_login" class="ec-base-box typeThin">
-  <!--@css(/css/module/member/login.css)-->
-  <!--
-        $defaultReturnUrl = /index.html
-        $forbidIpUrl = member/adminFail.html
-    -->
-  <div class="login">
-    <h3 class="boxTitle">회원로그인</h3>
-    <fieldset>
-      <legend>회원로그인</legend>
-      <label class="id ePlaceholder" title="ID">{$form.member_id}</label>
-      <label class="password ePlaceholder" title="PASSWORD"
-        >{$form.member_passwd}</label
-      >
-      <div class="auto-btn">
-        <p class="auto-login security">
-          <span class="login-base-chk base-chk"
-            >{$form.member_check_save_id}<em class="checkbox"></em
-          ></span>
-          {$form.member_check_secret_connect}
-        </p>
-        <p class="txt-btn CSSbuttonTxt">
-          <span
-            ><a href="/member/id/find_id.html" class="">아아디</a> /
-            <a href="/member/passwd/find_passwd_info.html"
-              >비밀번호 찾기</a
-            ></span
-          >
-        </p>
-      </div>
-      <a href="#none" class="btns CSSbuttonBlack" onclick="{$action_func_login}"
-        >로그인</a
-      >
-      <p class="btnBtm {$display_nomember|display}" id="noMemberWrap">
-        <a
-          href="{$returnUrl}"
-          onclick="{$action_nomember_order}"
-          class="btns CSSbuttonKoWhite"
-          >비회원 구매하기</a
-        >
-      </p>
-      <div class="sign">
-        <h3 class="blind">sign up</h3>
-        <p class="msg f-nbg">
-          YG SELECT에 회원가입 시<br />2,000원 할인쿠폰을 지급해드립니다.
-        </p>
-        <div class="txt-btn">
-          <a href="/member/join.html" class="CSSbuttonTxt"
-            ><span>회원가입</span></a
-          >
-        </div>
-      </div>
-      <div style="margin-top: 20px">
-        <a
-          href="/myshop/order/list.html#noMemLoginView"
-          class="clink useFont_klavika"
-          >비회원 주문조회<span class="cicon etcIcon linkRightArrow"></span
-        ></a>
-      </div>
-      <div style="margin-top: 10px">
-        <a href="/board/urgency/urgency.html" class="clink useFont_klavika"
-          >비회원 문의<span class="cicon etcIcon linkRightArrow"></span
-        ></a>
-      </div>
-    </fieldset>
-  </div>
-  <div id="simpleLogin">
-    <div class="sns-login">
-      <p>SNS 계정 회원가입/로그인</p>
-      <ul class="snsArea">
-        <li class="{$display_facebook|display}">
-          <a
-            href="#none"
-            onclick="{$facebook_func_login}"
-            class="login_facebook"
-            ><span>LOGIN WITH<br />FACEBOOK</span></a
-          >
-        </li>
-        <li class="{$display_naver|display}">
-          <a href="#none" onclick="{$naver_func_login}" class="login_naver"
-            ><span>네이버 로그인</span></a
-          >
-        </li>
-        <li class="{$display_kakao|display}">
-          <a href="#none" onclick="{$kakao_func_login}" class="login_kakao"
-            ><span>카카오 로그인</span></a
-          >
-        </li>
-        <li class="{$display_apple|display}">
-          <a href="#none" onclick="{$apple_func_login}" class="login_apple"
-            ><span>애플 로그인</span></a
-          >
-        </li>
-        <li style="display:inline-block;">
-          <a href="#none" onclick="{$google_func_login}" class="login_google"
-            ><span>구글 로그인</span></a
-          >
-        </li>
-      </ul>
-    </div>
-  </div>
-  <div class="bridge" style="display: none">
-    <div class="tit">
-      <p><span class="returnTitle"></span>로그인이<br />필요한 서비스입니다</p>
-    </div>
-    <div class="btns">
-      <a href="#none" class="CSSbuttonBlack bridge_close">LOGIN</a>
-    </div>
-    <p class="txtBtns">
-      <a href="/shop/confirm_login.html?type=myorder"
-        >비회원으로 구매하셨나요?</a
-      >
-    </p>
-  </div>
-</div>
+            <div module="member_login" id="{$member_login_module_id}" class="login">
+                <!--@css(/css/module/member/login.css)-->
+                <!--@js(/js/module/member/login.js)-->
+                <!--
+                    $defaultReturnUrl = /index.html
+                    $forbidIpUrl = member/adminFail.html
+                -->
+                <ul class="log_menu">
+                    <li><a href="/member/login.html" class="active">기존 회원</a></li>
+                    <li><a href="/member/login.html?noMemberOrder&returnUrl=%2Fmyshop%2Forder%2Flist.html">비회원 주문조회</a></li>
+                </ul>
 
-<div module="MyShop_OrderHistoryNologin" class="ec-base-box typeThin">
-  <!--@css(/css/module/myshop/orderHistoryNologin.css)-->
-  <!--
-        $orderDetailUrl = /myshop/order/list.html
-    -->
-  <h3 class="boxTitle">비회원 로그인</h3>
-  <dl class="ec-base-desc gBlank20">
-    <dt>{$form_label.order_name}</dt>
-    <dd class="on">{$form.order_name}</dd>
-    <dt>{$form_label.order_id}</dt>
-    <dd class="on">{$form.order_id}</dd>
-    <dt>{$form_label.order_password}</dt>
-    <dd class="on">{$form.order_password}</dd>
-  </dl>
-  <p class="stit-page">주문번호는 하이픈(-) 포함하여 입력해 주세요.</p>
-  <p class="ec-base-button gColumn">
-    <button type="submit" class="CSSbuttonKoBlack btns">조회</button>
-  </p>
-</div>
+                <fieldset class="form">
+                    <legend>회원로그인</legend>
+
+                    <label class="id ePlaceholder" title="{$login_id_type_text}">{$form.member_id}</label>
+                    <label class="password ePlaceholder" title="비밀번호">{$form.member_passwd}</label>
+
+                    <div class="option">
+                        <span class="auto">{$form.use_login_keeping}</span>
+                        <span class="save">{$form.check_save_id}</span>
+                        <span class="ssl"><img src="/morenvyimg/icon/login_safe.svg" alt="보안접속"><em>보안접속</em></span>
+                        <span class="setIpSecurity">
+                            <span class="{$display_useloginkeeping_ip|display}">IP보안</span>
+                            {$form.is_use_login_keeping_ip}
+                        </span>
+                    </div>
+
+                    <div class="login__button">
+                        <a href="#none" class="btnSubmit gFull sizeL" onclick="{$action_func_login}">
+                            <span class="txt">로그인</span>
+                        </a>
+                        <a href="#none" class="btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}"><!--@import(/morenvyimg/login_kakao_icon.svg)-->카카오로 시작하기</a>
+                        <a href="{$returnUrl}" onclick="{$action_nomember_order}" class="btnNormal gFull sizeL {$display_nomember|display}">
+                            <span class="txt">비회원 구매</span>
+                        </a>
+                        <div class="{$display_nomember|display}">비회원의 경우, 해당버튼을 통해 주문이 가능합니다.</div>
+                    </div>
+
+                    <ul class="wrap_find">
+                        <li><a href="/member/id/find_id.html">아이디 찾기</a></li>
+                        <li class="line"></li>
+                        <li><a href="/member/passwd/find_passwd_info.html">비밀번호 찾기</a></li>
+                    </ul>
+
+                    <div class="login__util">
+                        <a href="/member/join.html">일반 회원가입하기</a>
+                    </div>
+
+                    <div class="login__sns">
+                        <div class="sns_h"><span>또는</span></div>
+                        <div class="wrap_sns_log">
+                            <a href="#none" class="btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}">카카오로 시작하기</a>
+                            <a href="#none" class="btnNaver {$display_naver|display}" onclick="{$naver_func_login}">네이버로 시작하기</a>
+                            <a href="#none" class="btnFacebook {$display_facebook|display}" onclick="{$facebook_func_login}">페이스북 로그인</a>
+                            <a href="#none" class="btnApple {$display_apple|display}" onclick="{$apple_func_login}">애플 로그인</a>
+                            <a href="#none" class="btnGoogle {$display_google|display}" onclick="{$google_func_login}">구글 로그인</a>
+                            <a href="#none" class="btnLine {$display_line|display}" onclick="{$line_func_login}">라인 로그인</a>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div module="MyShop_OrderHistoryNologin" id="order_history_nologin_id" class="login">
+                <!--@css(/css/module/myshop/orderHistoryNologin.css)-->
+                <!--
+                    $orderDetailUrl = /myshop/order/list.html
+                -->
+                <div class="txt_nonmem_check">비회원 주문조회</div>
+                <div class="txtInfo typeDot">비회원의 경우, 주문시의 주문번호로 주문조회가 가능합니다.</div>
+                <div class="form">
+                    {$form.order_name}
+                    {$form.order_id}
+                    {$form.order_password}
+                    <div class="login__button">
+                        <button type="submit" class="btnSubmit gFull sizeL">
+                            <span class="txt">비회원 주문조회</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="login__util">
+                    <a href="/member/join.html">회원 가입하기</a>
+                </div>
+            </div>
+        </div><!-- //login_inner -->
+    </div>
+</div><!-- //login_wrap -->

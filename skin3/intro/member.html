@@ -1,103 +1,50 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "//www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="//www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
-<head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-
-    <!-- PG크로스브라우징필수내용 -->
-    <meta http-equiv="Cache-Control" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <!-- // PG크로스브라우징필수내용 -->
-
-    <title>기본 레이아웃</title>
-    <!--@css(/layout/basic/css/common.css)--><!-- 해당 CSS는 쇼핑몰 전체 페이지에 영향을 줍니다. 삭제와 수정에 주의해주세요. -->
-</head>
-<body id="main">
-<div id="skipNavigation">
-    <p><a href="#category">전체상품목록 바로가기</a></p>
-    <p><a href="#contents">본문 바로가기</a></p>
-</div>
-
-<!--@css(/css/index_guide.css)-->
-    
-<div class="wrap">
-    <h2 class="title"><img src="/web/upload/open/title.svg"/></h2>
-    <div class="banner"><img src="/web/upload/open/img.svg"/></div>
-    <p class="search">현재 <strong>시스템 점검중</strong>입니다</p>
-    
-    <ul class="info">
-    	<li>보다 나은 서비스 환경을 만들기 위해</li>
-        <li>현재 YG SELECT 서비스를 점검 중입니다.</li>
-        <li>조금 불편하시더라도 고객님들의 너그러운 양해 부탁 드립니다.</li>
-    </ul>
-    
-    <ul class="info_time">
-    	<li class="info_time1">점검 시간</li>
-        <li>10월 6일(화) 12시 ~ 14시 (2시간)</li>
-    </ul>
-    
-    <ul class="time_over">
-    	<li>약속한 시간에 작업을 마무리하여</li>
-        <li>더욱 안전하고 편리한 서비스를 이용하실 수 있도록 최선을 다하겠습니다.</li>
-    </ul>
-    
-    <h1><img src="/web/upload/open/ygselectlogo.svg"/></h1>
-    <br><br>
-</div>
-
-<!-- 결제를 위한 필수 영역 -->
-<div id="progressPaybar" style="display:none;">
-    <div id="progressPaybarBackground" class="layerProgress"></div>
-    <div id="progressPaybarView">
-        <div class="box">
-            <p class="graph">
-                <span><img src="//img.echosting.cafe24.com/skin/base_ko_KR/layout/txt_progress.gif" alt="현재 결제가 진행중입니다." /></span>
-                <span><img src="//img.echosting.cafe24.com/skin/base/layout/img_loading.gif" alt="" /></span>
-            </p>
-            <p class="txt">
-                본 결제 창은 결제완료 후 자동으로 닫히며,결제 진행 중에 본 결제 창을 닫으시면<br />
-                주문이 되지 않으니 결제 완료 될 때 까지 닫지 마시기 바랍니다.
-            </p>
+<!--@layout(/layout/basic/intro.html)-->
+<div module="Intro_memberPackage" class="intro membership">
+    <!--@css(/css/module/intro/intro.css)-->
+    <h1>멤버쉽 로그인</h1>
+    <div class="alert">
+        <div class="inner">
+            <h2><strong class="txtEm">회원전용</strong> 쇼핑몰입니다.</h2>
+            <p class="info">회원 로그인 후 상품구매가 가능합니다. <br />회원가입 후 사용 해 주십시요.</p>
         </div>
     </div>
-</div>
-<!-- // 결제를 위한 필수 영역 -->
-
-<div module="Layout_multishopShipping">
-    <!--@css(/layout/basic/css/ec-base-layer.css)-->
-    <!--@css(/css/module/layout/multishopShipping.css)-->
-    <!--@js(/js/module/layout/multishopShipping.js)-->
-    <div class="dimmed"></div>
-    <div class="worldshipLayer ec-base-layer">
-        <div class="header">
-            <h3>WORLD SHIPPING</h3>
+    <div module="Member_Login" class="member">
+        <!--
+            $forbidIpUrl = member/adminFail.html
+            $defaultReturnUrl = /index.html
+        -->
+        <h2>회원 로그인</h2>
+        <fieldset class="login">
+            <legend>회원 로그인</legend>
+            <label class="id ePlaceholder" title="{$login_id_type_text}">{$form.member_id}</label>
+            <label class="password ePlaceholder" title="비밀번호">{$form.member_passwd}</label>
+            <p class="security"><img src="//img.echosting.cafe24.com/skin/base/member/ico_access.gif" alt="" /> 보안접속</p>
+            <a href="#none" onclick="{$action_func_login}" class="btnLogin">로그인</a>
+        </fieldset>
+        <div class="join">
+            <a href="/member/id/find_id.html{$skip_intro}">아이디찾기</a>
+            <a href="/member/passwd/find_passwd_info.html{$skip_intro}">비밀번호찾기</a>
+            <a href="/member/join.html{$skip_intro}">회원가입</a>
         </div>
-        <div class="content">
-            <p class="desc">PLEASE SELECT THE DESTINATION COUNTRY AND LANGUAGE :</p>
-            <div class="select">
-                <select module="Layout_multishopShippingCountrylist">
-                    <option value="{$country_code}"{$country_default_selected}>SHIPPING TO : {$country_name}</option>
-                    <option value="{$country_code}"{$country_default_selected}>SHIPPING TO : {$country_name}</option>
-                </select>
-            </div>
-            <div class="select">
-                <select module="Layout_multishopShippingLanguagelist">
-                    <option value="{$shop_domain}"{$shop_default_selected}>LANGUAGE : {$shop_language_name}</option>
-                    <option value="{$shop_domain}"{$shop_default_selected}>LANGUAGE : {$shop_language_name}</option>
-                </select>
-            </div>
-        </div>
-        <div class="ec-base-button">
-            <a href="#none" class="btnSubmitFix sizeS">GO</a>
-        </div>
-        <a href="#none" class="close"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" width="13" height="13" alt="close" /></a>
+        <ul class="snsArea">
+            <li class="{$display_naver|display}">
+                <a href="#none" onclick="{$naver_func_login}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_naver_login.gif" alt="네이버 로그인" /></a>
+            </li>
+            <li class="{$display_facebook|display}">
+                <a href="#none" onclick="{$facebook_func_login}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_facebook_login.gif" alt="Facebook으로 로그인" /></a>
+            </li>
+            <li class="{$display_google|display}">
+                <a href="#none" onclick="{$google_func_login}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_google_login.gif" alt="구글 로그인" /></a>
+            </li>
+            <li class="{$display_kakao|display}">
+                <a href="#none" onclick="{$kakao_func_login}"><img src="http://img.echosting.cafe24.com/skin/base_ko_KR/member/btn_kakao_login.gif" alt="카카오로 시작하기" /></a>
+            </li>
+            <li class="{$display_line|display}">
+                <a href="#none" onclick="{$line_func_login}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_line_login.gif" alt="LINE 로그인" /></a>
+            </li>
+            <li class="{$display_apple|display}">
+                <a href="#none" onclick="{$apple_func_login}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/member/btn_apple_login.gif" alt="Apple로 로그인" /></a>
+            </li>
+        </ul>
     </div>
 </div>
-
-<div module="Layout_conversionPc">
-    <!--@css(/css/module/layout/conversionpc.css)-->
-    <a href="{$mobile_url}">모바일 화면보기</a>
-</div>
-</body>
-</html>

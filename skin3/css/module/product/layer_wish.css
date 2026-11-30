@@ -1,4 +1,5 @@
-.xans-myshop-layerwish { position:fixed; top:50%; left:50%; z-index:1000; width:300px; margin:-72px 0 0 -150px; }
-.xans-myshop-layerwish .content { text-align:center; }
-.xans-myshop-layerwish .content p { color:#353535; }
-.xans-myshop-layerwish .content p strong { color:#008bcc; }
+.xans-myshop-layerwish { padding: 20px 25px 0; }
+.xans-myshop-layerwish .content { text-align:center; display: flex; flex-direction: column; justify-content: center;}
+.xans-myshop-layerwish .content p { color:#000; font-size: 13px; line-height: 20px; }
+.xans-myshop-layerwish .content p strong { color:#000; }
+

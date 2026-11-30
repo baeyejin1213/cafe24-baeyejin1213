@@ -1,15 +1,15 @@
-$(document).ready(function(){
+$(function(){
     // 상품리스트 전체선택
-    $('#product_select_all').bind('click', function() {
+    $('#product_select_all').on('click', function() {
         var _status = $(this).data('status');
 
         $('[id^="basket_chk_id_"]').each(function(){
             var bChecked = $(this).is(":checked");
 
             if (_status == 'off') {
-                if (bChecked === false) $(this).attr('checked', true);
+                if (bChecked === false) $(this).prop('checked', true);
             } else {
-                $(this).attr('checked', false);
+                $(this).prop('checked', false);
             }
         });
 
@@ -22,7 +22,7 @@ $(document).ready(function(){
         var iSumPrice = 0;
         var iCheckPrdCnt = 0;
         $('[id^="basket_chk_id_"]').each(function(){
-            if ($(this).attr('checked') == true) {
+            if ($(this).prop('checked') == true) {
                 var sCheckId = $(this).attr('id');
                 var aTemp = sCheckId.split('_');
                 var iCheckId = aTemp[3];
@@ -35,7 +35,7 @@ $(document).ready(function(){
         if (iCheckPrdCnt > 0) {
             var sTotalPrice = SHOP_PRICE_FORMAT.toShopPrice(iSumPrice);
             $('#checked_order_count').html('<strong>' + sprintf(__('%s'),iCheckPrdCnt) + '</strong>' +'개 상품선택').css('padding-bottom','5px');
-            $('#checked_order_price').html('결제예정금액 <strong><em>'+sTotalPrice+'</em></strong>').css('padding-bottom','5px');
+            $('#checked_order_price').html('결제예정금액 <strong><em><span id="checked_total_order_price">'+sTotalPrice+'</span></em></strong>').css('padding-bottom','5px');
 
             var sPriceRef = SHOP_PRICE_FORMAT.shopPriceToSubPrice(iSumPrice);
             if (sPriceRef != '') $('#checked_order_price').find('strong').append(sPriceRef);
@@ -52,14 +52,14 @@ $(document).ready(function(){
     fixLayerPriceRest();
 
     // 장바구니 체크박스 체크시 상품총합계, 체크한 숫자 구하기
-    $('[id^="basket_chk_id_"]').click(function(e) {
+    $('[id^="basket_chk_id_"]').on('click', function(e) {
         fixedLayerPriceSet();
     });
 });
 
 // 장바구니 선택상품 삭제
 function selBasketDel(id) {
-    $('[id^="'+BASKET_CHK_ID_PREFIX+'"]').attr('checked', false);
-    $('[id="'+id+'"]').attr('checked', true);
+    $('[id^="'+BASKET_CHK_ID_PREFIX+'"]').prop('checked', false);
+    $('[id="'+id+'"]').prop('checked', true);
     Basket.deleteBasket();
 }

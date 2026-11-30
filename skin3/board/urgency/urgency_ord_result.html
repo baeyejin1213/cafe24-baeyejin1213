@@ -1,6 +1,6 @@
-<!-- 비회원 -->
+<!-- logout -->
 <div module="Mall_UrgencycallOrdLogout" class="ec-base-table typeWrite {$displayLogout|display}">
-    <table border="1" summary="">
+    <table border="1">
         <caption>주문번호 검색</caption>
         <colgroup>
             <col style="width:100px;" />
@@ -9,18 +9,18 @@
         <tbody>
             <tr>
                 <th scope="row">주문번호</th>
-                <td>
-                    <input type="text" id="{$order_id1}" class="inputOrdNum" /> - <input type="text" id="{$order_id2}" class="inputOrdNum" /> <a href="#none" class="btnEmFix" onclick="{$insertfn}">등록</a>
-                    <span class="gBlank5">예) 00000000 - 0000000</span>
+                <td class="formGroup">
+                    <input type="text" id="{$order_id1}" class="inputOrdNum" /> - <input type="text" id="{$order_id2}" class="inputOrdNum" /> <a href="#none" class="btnSubmit" onclick="{$insertfn}">등록</a>
+                    <span class="gBlank5 txtInfo">예) 00000000 - 0000000</span>
                 </td>
             </tr>
         </tbody>
     </table>
 </div>
-<!-- // 비회원 -->
+<!-- // logout -->
 
 <div class="ec-base-table typeList">
-    <table border="1" summary="" module="Mall_UrgencycallOrdHeader" class="{$displayLogin|display}">
+    <table border="1"  module="Mall_UrgencycallOrdHeader" class="{$displayLogin|display}">
         <caption>검색결과</caption>
         <colgroup>
             <col style="width:auto;" />
@@ -29,14 +29,14 @@
         </colgroup>
         <tbody class="head">
             <tr>
-                <td scope="col">상품명</td>
-                <td scope="col">주문번호</td>
-                <td scope="col">{$form.ordPagenum}</td>
+                <td>상품명</td>
+                <td>주문번호</td>
+                <td>{$form.ordPagenum}</td>
             </tr>
         </tbody>
     </table>
     <div module="Mall_UrgencycallOrdResult" class="scroll {$displayLogin|display}">
-        <table border="1" summary="">
+        <table border="1">
             <caption>검색결과</caption>
             <colgroup>
                 <col style="width:auto;" />
@@ -66,8 +66,8 @@
     </div>
 </div>
 
-<div module="Mall_UrgencycallOrdPage" class="ec-base-paginate typeSub {$displayLogin|display}">
-    <a href="#none" onClick="{$prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev2.gif" alt="이전 페이지" /></a>
+<div module="Mall_UrgencycallOrdPage" class="ec-base-paginate typeList {$displayLogin|display}">
+    <a href="#none" onClick="{$prev}">이전 페이지</a>
     <ol>
         <li><a href="#none" onClick="{$select_pageno}" class="{$curPageClass}">{$num}</a></li>
         <li><a href="#none" onClick="{$select_pageno}" class="{$curPageClass}">{$num}</a></li>
@@ -75,5 +75,5 @@
         <li><a href="#none" onClick="{$select_pageno}" class="{$curPageClass}">{$num}</a></li>
         <li><a href="#none" onClick="{$select_pageno}" class="{$curPageClass}">{$num}</a></li>
     </ol>
-    <a href="#none" onClick="{$next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next2.gif" alt="다음 페이지" /></a>
+    <a href="#none" onClick="{$next}">다음 페이지</a>
 </div>

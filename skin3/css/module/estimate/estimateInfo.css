@@ -3,12 +3,10 @@ body { font:12px Dotum, AppleGothic, sans-serif; color:#333; background:#fff; }
 caption { display:none; }
 li { list-style:none; }
 
-.estimateArea {}
-
 .xans-estimate-print { overflow:hidden; padding:20px 30px; border-bottom:1px solid #6c6c6c; background:#eee; }
 .xans-estimate-print strong { display:block; color:#353535; }
 .xans-estimate-print ul { float:left; margin:7px 0 0; width:410px; color:#757575; font-size:12px; line-height:1.5; }
-.xans-estimate-print li { padding:0 0 0 9px; background:url("//img.echosting.cafe24.com/skin/base/common/ico_dash.gif") no-repeat 0 7px; }
+.xans-estimate-print li { padding:0 0 0 9px; }
 .xans-estimate-print p { float:right; width:257px; }
 .xans-estimate-print p [class^='btn'] { position:relative; display:inline-block; box-sizing:border-box; width:80px; height:80px; padding:54px 2px 4px; font-weight:bold; font-size:12px; line-height:18px; color:#fff; text-decoration:none; text-align:center; vertical-align:middle; word-spacing:-0.5px; letter-spacing:0; border:1px solid transparent; border-radius:2px; }
 .xans-estimate-print p .btnPrint { background-color:#4a5164; }
@@ -28,8 +26,6 @@ li { list-style:none; }
 .number { text-align:center; }
 .prdCode { text-align:center; }
 .prdName img { width:60px; padding:0 4px 0 0; vertical-align:middle; }
-.maker {}
-.resource {}
 .unitPrice { text-align:right; }
 .quantity { text-align:center; }
 .totalPrice { text-align:right; }

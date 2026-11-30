@@ -1,7 +1,8 @@
 <div module="product_stocklayer">
     <!--@css(/layout/basic/css/ec-base-layer.css)-->
+    <!--@css(/layout/basic/css/ec-base-table.css)-->
     <!--@css(/css/module/product/stocklayer.css)-->
-    <div id="{$stockLayerID}" class="layer {$stockLayerClass} ec-base-layer">
+    <div id="{$stockLayerID}" class="layer {$stockLayerClass} ec-base-layer gScroll typeModal">
         <div class="header">
             <h3>재고수량</h3>
         </div>
@@ -10,8 +11,8 @@
                 현재 상품의 재고수량 현황입니다.<br />
                 (현재 판매 진행 중이므로 재고 현황에 다소 차이가 날 수 있습니다.)
             </p>
-            <div class="ec-base-table typeList gBorder gBlank10">
-                <table summary="" border="1">
+            <div class="ec-base-table gBlank10">
+                <table  border="1">
                     <caption>재고수량</caption>
                     <colgroup>
                     <col style="width:70%" />
@@ -36,6 +37,6 @@
                 </table>
             </div>
         </div>
-        <a href="#none" class="close" onClick="{$stockLayerCloseAction}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a>
+        <a href="#none" class="btnClose" onClick="{$stockLayerCloseAction}">닫기</a>
     </div>
 </div>

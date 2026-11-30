@@ -1,125 +1,153 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path displaynone">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li><a href="/myshop/index.html">마이쇼핑</a></li>
-        <li title="현재 위치"><strong>마이쿠폰</strong></li>
-    </ol>
-</div>
+<div class="layout1280">
+    <div class="path">
+        <span>현재 위치</span>
+        <ol>
+            <li><a href="/">홈</a></li>
+            <li><a href="/myshop/index.html">마이쇼핑</a></li>
+            <li title="현재 위치"><strong>마이쿠폰</strong></li>
+        </ol>
+    </div>
+    <div class="myshopArea">
 
-<!--@import(/myshop/mypage_header.html)-->
-<style>#frmCouponlist .ec-base-table.typeList .center td{word-break: keep-all; padding-right: 50px;}</style>
-<div id="myCoupon" class="myshop">
-	<div class="page-body">
-		<!-- 좌측 -->
-		<div class="leftInfoForm">
-			<div module="myshop_CouponSerial">
-				<!--
-					$login_page_url = /member/login.html
-				-->
-				<div class="tit">
-					<h4>쿠폰 번호 등록</h4>
-					<p>반드시 쇼핑몰에서 발행한 쿠폰번호만 입력해주세요. (10~35자 일련번호 "-" 제외)</p>
-				</div>
-				<div class="cformBox">
-					<fieldset class="on"><legend>쿠폰번호 등록</legend>
-						{$form.coupon_code}
-						<p class="btns"><a href="#none" class="CSSbuttonBlack" onclick="{$action_coupon_submit}">CONFIRM</a></p>						
-					</fieldset>
-				</div>
-			</div>
+        <div class="titleArea titleArea--myshop">
+            <h2>쿠폰 내역</h2>
+            <div module="Layout_MobileAction">
+                <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+            </div>
+        </div>
 
-		</div>
-		<!-- 우측 -->
-		<div class="rightInfoList">
-			<div module="myshop_CouponList">
-				<!--@css(/css/module/myshop/couponList.css)-->
-				<!--
-					$product_list_url = coupon_product_list.html
-				-->
-				<div class="ec-base-table typeList">
-					<table border="0" summary="">
-						<caption>마이 쿠폰 목록</caption>
-						<colgroup>
-							<col style="width:180px" />
-							<col style="width:auto" />
-							<col style="width:100px" />
-							<col style="width:100px" />
-						</colgroup>
-						<thead>
-							<tr>
-								<th scope="col">사용기한</th>
-								<th scope="col">쿠폰이름</th>
-								<th scope="col">쿠폰혜택</th>
-								<th scope="col">사용가능금액</th>
-							</tr>
-						</thead>
-						<tbody class="{$display_coupon_list|display} center">
-							<tr>
-								<td>{$coupon_start_end_date}</td>
-								<td class="left"><strong>{$coupon_name}</strong></td>
-								<td>{$coupon_benefit_result}</td>
-								<td>{$coupon_use_price}</td>
-							</tr>
-							<tr>
-								<td>{$coupon_start_end_date}</td>
-								<td class="left"><strong>{$coupon_name}</strong></td>
-								<td>{$coupon_benefit_result}</td>
-								<td>{$coupon_use_price}</td>
-							</tr>
-						</tbody>
-						<tbody class="{$display_no_coupon_list|display}">
-							<tr>
-								<td colspan="{$colspan_no_coupon_list}" class="message">사용 가능한 쿠폰이 없습니다.</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-				<p class="ec-base-button {$coupon_mileage_display|display}"><span class="gRight"><a href="#none" class="btnSubmitFix sizeM" onclick="COUPON.useCoupon()">사용하기</a></span></p>
-			</div>
+        <div class="{$serial_coupon_input_display|display}" module="myshop_CouponSerial">
+            <!--@css(/css/module/myshop/couponSerial.css)-->
 
-			<div module="myshop_CouponListPaging" class="ec-base-paginate">
-				<a href="{$first_url}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first.gif" alt="첫 페이지" /></a>
-				<a href="{$prev_url}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
-				<ol>
-					<li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
-					<li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
-					<li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
-				</ol>
-				<a href="{$next_url}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
-				<a href="{$last_url}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last.gif" alt="마지막 페이지" /></a>
-			</div>
+            <div class="couponSerial">
+                <!--
+                    $login_page_url = /member/login.html
+                -->
+                <fieldset><legend>쿠폰번호 등록</legend>
+                    {$form.coupon_code}
+                    <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_coupon_submit}">쿠폰번호인증</a>
+                    <p class="txtInfo">반드시 쇼핑몰에서 발행한 쿠폰번호만 입력해주세요.<br class="display_tablet_only">(10~35자 일련번호 "-" 제외)</p>
+                </fieldset>
+            </div>
+        </div>
 
-			<ul class="use-dsc">
-				<li class="lv-1">
-					<p>보유하신 쿠폰은 주문시 쿠폰 선택에서 사용할 수 있습니다.</p>
-				</li>
-				<li class="lv-1">
-					<dl>    
-						<dt>주문 할인쿠폰 적용방법</dt>
-						<dd>
-							주문서 쿠폰 선택에서 고객님이 보유하신 [쿠폰번호]를 선택하시면 할인금액(또는 적립금액)이 나타납니다.<br>
-							정률할인(적립)의 경우, 할인율(적립률)이 나타납니다.
-						</dd>
-					</dl>
-				</li>
-				<li class="lv-1">
-					<dl>    
-						<dt>쿠폰 사용시 유의사항</dt>
-						<dd>
-							<ol>
-								<li>쿠폰마다 사용 가능 금액과 사용기한이 정해져 있으며, 1개 주문서에 1개의 쿠폰만을 사용하실 수 있습니다.</li>
-								<li>쿠폰을 사용한 주문 후 반품/환불/취소의 경우 한번 사용하신 쿠폰은 다시 사용하실 수 없습니다.</li>
-								<li>쿠폰 적용 품목 및 카테고리가 제한된 경우 해당 품목 또는 카테고리에서만 쿠폰을 사용하실 수 있습니다.</li>
-								<li>할인/적립 쿠폰은 적립금할인 등을 제외한 실제 결제금액에 적용됩니다.</li>
-								<li>모바일 아이콘 표시 쿠폰은 모바일에서만 사용이 가능합니다.</li>
-							</ol>
-						</dd>
-					</dl>
-				</li>
-			</ul>
-		</div><!--// 우측 -->
+        <div module="myshop_CouponList">
+            <!--@css(/css/module/myshop/couponList.css)-->
+            <!--@js(/js/module/myshop/couponList.js)-->
+            <!--
+                $product_list_url = coupon_product_list.html
+            -->
+            <div class="couponList">
+                <div class="ec-base-table {$display_coupon_list|display}">
+                    <table border="1">
+                        <caption>마이 쿠폰 목록</caption>
+                        <colgroup>
+                            <col style="width:10%;" class="RW">
+                            <col style="width:50%;">
+                            <col style="width:13%;">
+                            <col style="width:13%;">
+                            <col style="width:14%;">
+                        </colgroup>
+                        <thead>
+                        <tr>
+                            <th scope="col" class="RW">번호</th>
+                            <th scope="col">쿠폰명</th>
+                            <th scope="col">할인</th>
+                            <th scope="col">적립</th>
+                            <th scope="col">상세</th>
+                        </tr>
+                        </thead>
+                        <tbody class="center">
+                        <tr>
+                            <td class="RW">{$coupon_no}</td>
+                            <td class="coupon_name"><span class="display_tablet_only">쿠폰명</span>{$coupon_name}</td>
+                            <td><span class="display_tablet_only">할인</span>{$coupon_discount}<br>{$coupon_discount_max_benefit_price}</td>
+                            <td><span class="display_tablet_only">적립</span>{$coupon_mileage}<br>{$coupon_mileage_max_benefit_price}</td>
+                            <td class="layer"><span class="display_tablet_only">쿠폰 상세보기</span>
+                                <a href="#none">상세</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="contents">
+                                <ul>
+                                    <li><strong>쿠폰번호</strong><span class="content">{$coupon_no}</span></li>
+                                    <li><strong>구매금액</strong><span class="content">{$coupon_use_price}</span></li>
+                                    <li class="{$display_paymethod|display}"><strong>결제수단</strong><span class="content">{$coupon_paymethod}</span></li>
+                                    <li><strong>쿠폰혜택</strong><span class="content">{$coupon_benefit_result} <span>{$coupon_max_benefit_price}</span></span></li>
+                                    <li><strong>할인액(률)</strong><span class="content">{$coupon_discount}</span></li>
+                                    <li><strong>적립액(률)</strong><span class="content">{$coupon_mileage}</span></li>
+                                    <li><strong>예치금</strong><span class="content">{$coupon_deposit}</span></li>
+                                    <li><strong>사용가능 기간</strong><span class="content">{$coupon_use_date}</span></li>
+                                    <li class="gButton"><strong>쿠폰적용상품</strong><span class="content">{$coupon_use_product_icon}</span></li>
+                                </ul>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tbody class="center">
+                        <tr>
+                            <td class="RW">{$coupon_no}</td>
+                            <td class="coupon_name"><span class="display_tablet_only">쿠폰명</span>{$coupon_name}</td>
+                            <td><span class="display_tablet_only">할인</span>{$coupon_discount}<br>{$coupon_discount_max_benefit_price}</td>
+                            <td><span class="display_tablet_only">적립</span>{$coupon_mileage}<br>{$coupon_mileage_max_benefit_price}</td>
+                            <td class="layer"><span class="display_tablet_only">쿠폰 상세보기</span>
+                                <a href="#none">상세</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="contents" title="쿠폰정보">
+                                <ul>
+                                    <li><strong>쿠폰번호</strong><span class="content">{$coupon_no}</span></li>
+                                    <li><strong>구매금액</strong><span class="content">{$coupon_use_price}</span></li>
+                                    <li class="{$display_paymethod|display}"><strong>결제수단</strong><span class="content">{$coupon_paymethod}</span></li>
+                                    <li><strong>쿠폰혜택</strong><span class="content">{$coupon_benefit_result}<span>{$coupon_max_benefit_price}</span></span></li>
+                                    <li><strong>할인액(률)</strong><span class="content">{$coupon_discount}</span></li>
+                                    <li><strong>적립액(률)</strong><span class="content">{$coupon_mileage}</span></li>
+                                    <li><strong>예치금</strong><span class="content">{$coupon_deposit}</span></li>
+                                    <li><strong>사용가능 기간</strong><span class="content">{$coupon_use_date}</span></li>
+                                    <li class="gButton"><strong>쿠폰적용상품</strong><span class="content">{$coupon_use_product_icon}</span></li>
+                                </ul>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-	</div>
+                <p class="ec-base-prdEmpty {$display_no_coupon_list|display}"><!--@import(/morenvyimg/board_noResult.svg)-->보유하고 계신 쿠폰 내역이 없습니다.</p>
+
+                <div class="ec-base-button gCenter {$coupon_mileage_display|display}">
+                    <button type="button" class="btnStrong" onclick="COUPON.useCoupon()">사용하기</button>
+                </div>
+            </div>
+        </div>
+
+        <div module="myshop_CouponListPaging" class="ec-base-paginate typeList">
+            <a href="{$first_url}" class="first">첫 페이지</a>
+            <a href="{$prev_url}" class="prev">이전 페이지</a>
+            <ol>
+                <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+                <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+                <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
+            </ol>
+            <a href="{$next_url}" class="next">다음 페이지</a>
+            <a href="{$last_url}" class="last">마지막 페이지</a>
+        </div>
+
+        <div class="ec-base-help">
+            <h3>쿠폰 이용 안내</h3>
+            <div class="inner">
+                <ul>
+                    <li><strong>쿠폰인증번호 등록하기</strong>에서 쇼핑몰에서 발행한 종이쿠폰/시리얼쿠폰/모바일쿠폰 등의 인증번호를 등록하시면 온라인쿠폰으로 발급되어 사용이 가능합니다.</li>
+                    <li>쿠폰은 주문 시 1회에 한해 적용되며, 1회 사용 시 재 사용이 불가능합니다.</li>
+                    <li>쿠폰은 적용 가능한 상품이 따로 적용되어 있는 경우 해당 상품 구매 시에만 사용이 가능합니다.</li>
+                    <li>특정한 종이쿠폰/시리얼쿠폰/모바일쿠폰의 경우 단 1회만 사용이 가능할 수 있습니다.</li>
+                    <li>기본 배송비 할인쿠폰은 배송구분이 '기본배송'인 상품에 부과된 배송비만 할인이 적용됩니다.</li>
+                    <li>전체 배송비 할인쿠폰은 배송구분이 '기본배송', '개별배송', '공급사배송'인 상품에 부과된 배송비 할인이 적용됩니다.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!--@import(/myshop/myshop_main.html)-->
+
+    </div>
 </div>

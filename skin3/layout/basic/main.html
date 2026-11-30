@@ -24,10 +24,10 @@
     <!--@css(/layout/basic/css/ec-base-table.css)-->
     <!--@css(/layout/basic/css/ec-base-desc.css)-->
 
-    <!-- 스마트디자인에서는 JQuery 1.4.4 버전이 내장되어있습니다. 추가로 호출하면 충돌이 생길 수 있습니다. -->
     <!--@js(/layout/basic/js/basic.js)-->
     <!--@js(/js/common.js)-->
     <!--@js(/js/module/layout/quick_view.js)-->
+    <!--@js(/js/login_redirect.js)-->
 </head>
 <body id="main">
 <div id="skipNavigation">
@@ -56,18 +56,16 @@
 
     <div module="Layout_multishopList" class="list">
         <!--@css(/css/module/layout/multishopList.css)-->
-        <button type="button" class="toggle"><span><img src="//img.cafe24.com/img/common/global/{$current_language_code}_18x12.png" alt="" /> {$current_language}</span></button>
+        <button type="button" class="toggle"><span>{$current_language}</span></button>
         <ul module="Layout_multishopListitem">
             <li class="{$selected_class}">
                 <a href="//{$shop_domain}/">
-                    <img src="//img.cafe24.com/img/common/global/{$language}_32x24.png" alt="" />
                     <span class="name">{$locale_language}</span>
                     <span class="unit">{$currency_code}</span>
                 </a>
             </li>
             <li class="{$selected_class}">
                 <a href="//{$shop_domain}/">
-                    <img src="//img.cafe24.com/img/common/global/{$language}_32x24.png" alt="" />
                     <span class="name">{$locale_language}</span>
                     <span class="unit">{$currency_code}</span>
                 </a>
@@ -76,26 +74,14 @@
     </div>
 
     <div module="Layout_multishopList" class="thumb">
-        <!--@css(/css/module/layout/multishopList.css)-->
-        <ul module="Layout_multishopListitem">
-            <li>
-                <a href="//{$shop_domain}/">
-                    <img src="//img.cafe24.com/img/common/global/{$language}_32x24.png" alt="" />
-                </a>
-            </li>
-            <li>
-                <a href="//{$shop_domain}/">
-                    <img src="//img.cafe24.com/img/common/global/{$language}_32x24.png" alt="" />
-                </a>
-            </li>
-        </ul>
+        <!--@css(/css/module/layout/multishopList.css)-->        
         <div module="Layout_multishopListmultioption" class="multiOption">
             <a href="#none">
                 <span module="Layout_multishopListmultioptionCountry" class="ship">
                     <strong>Ship to</strong><span> : </span>
                 </span>
                 <span module="Layout_multishopListmultioptionLanguage" class="language">
-                    <strong>Language</strong><span> : <img src="//img.cafe24.com/img/common/global/{$language_code}_32x24.png" alt="" />{$language_name}</span>
+                    <strong>Language</strong><span> : {$language_name}</span>
                 </span>
             </a>
         </div>
@@ -103,7 +89,7 @@
 
     <div module="Layout_statelogoff">
         <!--@css(/css/module/layout/statelogoff.css)-->
-        <a href="/member/login.html" class="log">로그인</a>
+        <a href="#" class="log header-login-btn">로그인</a>
         <a href="/member/join.html">회원가입</a>
         <a href="/order/basket.html">장바구니 <span class="count {$basket_count_display|display} {$basket_count_display_class}"><span class="{$basket_count_class}">{$basket_count}</span></span></a>
         <a href="/myshop/order/list.html">주문조회</a>
@@ -212,7 +198,7 @@
                 <fieldset>
                     <legend>회원로그인</legend>
                     <p class="check">
-                        <span><label for="member_id" class="ePlaceholder" title="아이디">{$form.member_id}</label></span>
+                        <span><label for="member_id" class="ePlaceholder" title="{$login_id_type_text}">{$form.member_id}</label></span>
                         <span><label for="member_passwd" class="ePlaceholder" title="비밀번호">{$form.member_passwd}</label></span>
                     </p>
                     <p class="security">
@@ -327,6 +313,27 @@
                 <li><a href="/member/agreement.html">이용약관</a></li>
                 <li><a href="/member/privacy.html"><strong>개인정보처리방침</strong></a></li>
                 <li><a href="/shopinfo/guide.html">이용안내</a></li>
+                <div module="Layout_ReferenceCurrencyList" class="list">
+                    <!--@css(/css/module/layout/multiCurrency.css)-->
+                    <button type="button" class="toggle" id="reference_currency_button">
+                        <span class="btn-global">참조화폐</span>
+                        <span class="currencyNow">{$current_reference_currency_code} {$current_reference_currency_symbol}</span>
+                    </button>
+                    <ul module="Layout_ReferenceCurrencyListitem" class="multicurrencylistitem" id="reference_currency_list">
+                        <li class="">
+                            <a href="#">
+                                <span class="name">{$reference_currency_code}</span>
+                                <span class="unit">{$reference_currency_symbol}</span>
+                            </a>
+                        </li>
+                        <li class="">
+                            <a href="#">
+                                <span class="name">{$reference_currency_code}</span>
+                                <span class="unit">{$reference_currency_symbol}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </ul>
             <p class="address">
                 <span>법인명(상호) : {$company_name} </span> <span>대표자(성명) : {$president_name}</span> <span>사업자 등록번호 안내 : [{$company_regno}]</span> <span>통신판매업 신고 {$network_regno}</span> <span>{$biz_no_link}</span> <br />

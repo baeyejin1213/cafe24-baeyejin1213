@@ -1,26 +1,32 @@
-/* 게시판 전체 공통 */
-.xans-board-title .title { min-height:30px; margin:10px 0 20px; border-bottom:1px solid #e8e8e8; }
-.xans-board-title .title h2 { display:inline-block; padding:0 0 0 12px; color:#2e2e2e; font-size:16px; *display:inline; *zoom:1; background:url("//img.echosting.cafe24.com/skin/base/layout/ico_heading.gif") 0 50% no-repeat; }
-.xans-board-title .title p { display:inline-block; margin:0 0 0 6px; padding:0 0 0 10px; color:#939393; vertical-align:bottom; background:url("//img.echosting.cafe24.com/skin/base/common/ico_bar.gif") no-repeat 0 0; *display:inline; *zoom:1; }
 .xans-board-title p.imgArea { margin:0 0 20px; }
 
-/* read */
-.xans-board-read .ec-base-table .etcArea li { display:inline-block; margin:0 0 9px; padding:8px 20px 10px; vertical-align:top; line-height:22px; color:#666; }
+.ec-base-box + #BoardDelForm .ec-base-table { border-top: 0; }
+.xans-board-read .ec-base-table .head { padding: 30px 0; border-bottom:1px solid #eaeaea; }
+.xans-board-read .ec-base-table .head h3 {font-size: 18px; font-weight: normal; }
+.xans-board-read .ec-base-table .description {margin: 15px 0 0; }
+.xans-board-read .ec-base-table .description .name { display: inline-block; margin-right: 8px; }
+.xans-board-read .ec-base-table .etcArea {display: inline-block; }
+.xans-board-read .ec-base-table .etcArea li { display:inline-block; padding:0 8px; vertical-align:middle; color:#6d6d6d; }
 .xans-board-read .ec-base-table .etcArea li a { text-decoration:none; }
-.xans-board-read .ec-base-table .detail { padding:30px 20px; border-top:1px solid #eaeaea; margin:-9px 0 0; word-break:break-all; line-height:normal; }
+.xans-board-read .ec-base-table .etcArea .txtNum { font-size: 13px; color: #6d6d6d; }
+.xans-board-read .ec-base-table .detail { padding:30px 20px; word-break:break-all; line-height:normal; }
 .xans-board-read .ec-base-table .detail ol,
 .xans-board-read .ec-base-table .detail ul { margin:15px 0; padding:0 0 0 40px; }
 .xans-board-read .ec-base-table .detail ol li { list-style:decimal; }
 .xans-board-read .ec-base-table .detail ul li { list-style:disc; }
-.xans-board-read .ec-base-table tr.attach a { padding:0 0 0 12px; background:url("//img.echosting.cafe24.com/skin/base/common/ico_file.gif") no-repeat 0 0; color:#8f8f8f; }
-.xans-board-read .ec-base-table tr.attach a:hover { text-decoration:underline; }
+.xans-board-read .ec-base-table .detail img { max-width: 100%; }
+.xans-board-read .ec-base-table .attach { position: relative; padding: 20px 0; margin: 0 20px; text-align: right;}
+.xans-board-read .ec-base-table .attach a { padding:0 0 0 12px; color:#6d6d6d; }
+.xans-board-read .ec-base-table .attach a:hover { text-decoration:underline; }
+.xans-board-read .ec-base-table .attach a:first-child { padding-left: 20px; background: url("//img.echosting.cafe24.com/skin/skin/board/icon-file.svg") no-repeat 0 0; background-size: 14px auto; }
 
-.xans-board-read .ec-base-button { margin:10px 0 40px; }
+.xans-board-product .ec-base-box.typeProduct { margin:0 0 40px; }
+.xans-board-product .information h3 { margin:0 0 2px; padding:0 120px 0 0; font-size:14px; }
+.xans-board-product #sPrdCommonImg { position:absolute; top:0; right:0; width:100px; text-align:right; }
+.xans-board-product .information .button { margin:15px 0 0; }
 
-/* read - 상품 */
-.xans-board-product.ec-base-box.typeProduct { margin:0 0 20px; }
-.xans-board-product .information .icon_img { margin:0 1px 0 0; }
-.xans-board-product .information h3 { margin:17px 0 5px; font-size:14px; color:#2e2e2e; }
-.xans-board-product .information .price { font-size:14px; font-weight:bold; color:#008bcc; }
-.xans-board-product .information .button { margin:19px 0 0 0; padding:13px 0 0 0; border-top:1px solid #e8e8e8; }
-
+/********************* Mobile / Tablet *********************/
+@media all and (max-width:1024px) {
+    .xans-board-read .ec-base-table .head { padding: 20px 16px; }
+    .xans-board-read .ec-base-table .attach {margin: 0 16px; }
+}

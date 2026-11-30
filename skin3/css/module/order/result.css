@@ -1,7 +1,5 @@
 #contents { position:relative; }
-.xans-order-result .orderStep {}
 
-/* 주문완료 */
 .xans-order-result .orderInfo { width:380px; margin:45px auto 0; padding:0 0 10px 130px; color:#353535; line-height:1.5; background:url("//img.echosting.cafe24.com/skin/base/order/bg_result.png") no-repeat 0 10px; }
 .xans-order-result .orderInfo p { margin:0 0 20px; }
 .xans-order-result .orderInfo p strong { display:block; margin:0 0 7px; color:#000; font-size:20px; }
@@ -41,6 +39,5 @@
 .xans-order-result .totalArea .ec-base-table.gMerge + .ec-base-table.gMerge table { margin:-2px 0 0; }
 .xans-order-result .totalArea .ec-base-table tr.sum td { font-weight:bold; background:#fbfafa; }
 
-/* 총 주문금액 상세내역 레이어 */
 .xans-order-result .totalDetail { display:none; width:300px; color:#757575; }
 .xans-order-result .totalDetail .content p { margin:0 0 8px; padding:0 0 10px; color:#008bcc; font-size:16px; font-weight:bold; text-align:right; border-bottom:1px dotted #b0b1b3; }

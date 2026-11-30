@@ -1,6 +1,6 @@
 #popup { width:975px; }
 .xans-product-zoompackage { max-height:720px; }
-.xans-product-zoompackage .content { overflow:auto; position:relative; max-height:645px; max-height:665px\9; zoom:1; }
+.xans-product-zoompackage .content { overflow:auto; position:relative; max-height:645px; }
 
 /* imgArea */
 .xans-product-zoom .imgArea { float:left; width:500px; }
@@ -11,12 +11,12 @@
 .xans-product-zoom .imgArea .keyImg .thumbnail { display:inline-block; position:relative; max-width:100%; }
 .xans-product-zoom .imgArea .keyImg .prdIcon { position:absolute; top:0; left:0; width:100%; height:100%; background-repeat:no-repeat; }
 
-.xans-product-zoom .imgArea .topLogo { overflow: hidden; padding: 0 0 15px; *zoom:1; }
+.xans-product-zoom .imgArea .topLogo { overflow: hidden; padding: 0 0 15px; }
 .xans-product-zoom .imgArea .topLogo span { font-weight: bold; font-size: 24px; line-height: 24px; }
 
 .xans-product-zoom .imgArea .listImg { overflow:hidden; width:346px; margin:30px auto 0; }
 .xans-product-zoom .imgArea .listImg ul { height:77px; margin:0 0 0 2px; font-size:0; line-height:0; }
-.xans-product-zoom .imgArea .listImg li { display:inline-block; margin:0 1px; font-size:12px; line-height:14px; vertical-align:top; *display:inline; *zoom:1; }
+.xans-product-zoom .imgArea .listImg li { display:inline-block; margin:0 1px; font-size:12px; line-height:14px; vertical-align:top; }
 .xans-product-zoom .imgArea .listImg li img { width:65px; height:75px; border:1px solid #ececec; cursor:pointer; }
 .xans-product-zoom .imgArea .listImg button { position:absolute; top:0; width:21px; height:77px; font-size:0; line-height:0; color:transparent; background:url("//img.echosting.cafe24.com/skin/base/product/btn_product_detail_ctrl.png") no-repeat; }
 .xans-product-zoom .imgArea .listImg .prev { left:0; background-position:0 0; }
@@ -30,8 +30,8 @@
 .xans-product-zoom .imgArea .button img { margin:0 3px; }
 
 .xans-product-zoom .likeButton { margin:20px 0 10px; text-align:center; font-size:14px; }
-.xans-product-zoom .likeButton button { display:inline-block; padding:11px 20px; border:1px solid #b4b4b4; border-bottom-color:#969696; border-radius:2px; color:#737373; line-height:1em; text-align:right; background-color:#fff; *zoom:1; }
-.xans-product-zoom .likeButton button span { display:inline-block; height:16px; line-height:16px; vertical-align:middle; font-family:Gulim, sans-serif; *zoom:1; }
+.xans-product-zoom .likeButton button { display:inline-block; padding:11px 20px; border:1px solid #b4b4b4; border-bottom-color:#969696; border-radius:2px; color:#737373; line-height:1em; text-align:right; background-color:#fff; }
+.xans-product-zoom .likeButton button span { display:inline-block; height:16px; line-height:16px; vertical-align:middle; }
 .xans-product-zoom .likeButton button img { vertical-align:middle; }
 .xans-product-zoom .likeButton .title { padding:0 9px 0 0; margin:0 8px 0 0; min-width:0; text-align:left; background:url("//img.echosting.cafe24.com/skin/base_ko_KR/product/bg_bar.gif") no-repeat 100% 4px; }
 .xans-product-zoom .likeButton.selected .title { color:#ef514c; }
@@ -47,7 +47,7 @@
 .xans-product-zoom .infoArea .guideArea { overflow:hidden; margin:5px 0 0; padding:8px 11px 0; border-top:1px solid #e8e8e8; }
 .xans-product-zoom .infoArea .guideArea .info { float:left; color:#757575; }
 .xans-product-zoom .infoArea .guideArea .sizeGuide { float:right; background:url("//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_sizeGuide.gif") no-repeat 0 3px; }
-.xans-product-zoom .infoArea .sizeGuide a { display:inline-block; padding:2px 15px 2px 24px; color:#353535; vertical-align:top; background:url("//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_sizeGuide_go.gif") no-repeat 100% 6px; *zoom:1; }
+.xans-product-zoom .infoArea .sizeGuide a { display:inline-block; padding:2px 15px 2px 24px; color:#353535; vertical-align:top; background:url("//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_sizeGuide_go.gif") no-repeat 100% 6px; }
 .xans-product-zoom .infoArea .sizeGuide a:hover { text-decoration:none; }
 
 .xans-product-zoom .infoArea table { border:0; font-size:12px; margin:10px 0 0; }
@@ -67,7 +67,6 @@
 .xans-product-zoom .infoArea td .quantity .QuantityDown { position:absolute; left:32px; bottom:0; }
 .xans-product-zoom .infoArea td .delivery label { margin:0 30px 0 0; }
 .xans-product-zoom .infoArea td img.qrcode { border:1px solid #e1e1e1; }
-.xans-product-zoom .infoArea td #span_product_price_text { }
 .xans-product-zoom .infoArea td #span_product_coupon_dc_price { color:#070705; }
 .xans-product-zoom .infoArea td.fileInfo { color:#757575; }
 .xans-product-zoom .infoArea td.fileInfo input { width:288px; border:1px solid #c5c5c5; border-right:1px solid #e9e9e9; border-bottom:1px solid #e9e9e9; }
@@ -75,7 +74,7 @@
 .xans-product-zoom .infoArea td.fileInfo li { margin:4px 0 0; color:#757575; font-size:11px; }
 .xans-product-zoom .infoArea td.fileInfo li img { vertical-align:bottom; }
 .xans-product-zoom .delv_price_B strong { font-weight:normal; }
-.xans-product-zoom .btnTooltip { display:inline-block; position:relative; z-index:10; vertical-align:middle; *display:inline; *zoom:1; }
+.xans-product-zoom .btnTooltip { display:inline-block; z-index:10; vertical-align:middle; }
 
 .xans-product-zoom .infoArea td.selectButton { text-align:right; }
 .xans-product-zoom .infoArea .xans-product-addoption td,
@@ -99,12 +98,12 @@
 /* 상품옵션 */
 .xans-product-zoom .infoArea .xans-product-option .value { color:#767479; word-break:break-all; }
 .xans-product-zoom .infoArea .xans-product-option .value .ec-product-value { color:#363437; }
-.xans-product-zoom .infoArea .xans-product-option .ec-product-button li { position:relative; overflow:hidden; display:inline-block; margin:0 5px 3px 0; vertical-align:top; border:1px solid #d7d7d7; background:#fff; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; box-sizing:border-box; *display:inline; *zoom:1; }
+.xans-product-zoom .infoArea .xans-product-option .ec-product-button li { position:relative; overflow:hidden; display:inline-block; margin:0 3px 3px 0; vertical-align:top; border:1px solid #d7d7d7; background:#fff; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; box-sizing:border-box; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button li:last-child { margin-right:0; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button li a { display:block; min-width:28px; text-align:center; text-decoration:none; word-break:break-all; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button li a span { display:inline-block; padding:6px 5px; -webkit-box-sizing:border-box; -moz-box-sizing:border-box; box-sizing:border-box; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button.ec-product-preview li { padding:3px; }
-.xans-product-zoom .infoArea .xans-product-option .ec-product-button.ec-product-preview li a { min-width:22px; width:22px; height:22px; }
+.xans-product-zoom .infoArea .xans-product-option .ec-product-button.ec-product-preview li a { min-width:22px; width:50px; height:50px; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button.ec-product-preview li a img { max-width:100%; max-height:100%; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button.ec-product-preview li a span { overflow:hidden; line-height:0; font-size:0; padding:0; text-indent:120%; white-space:nowrap; }
 .xans-product-zoom .infoArea .xans-product-option .ec-product-button.ec-product-preview .ec-product-soldout span,
@@ -127,12 +126,12 @@
 .ec-base-layer .xans-product-action { padding:30px 0; border-top:1px solid #e8e8e8; }
 .ec-base-layer .xans-product-action .ec-base-button { padding:0; border-top:0; background:#fff; }
 
-#NaverChk_Button { clear:both; margin:10px 0 0; float:right; }
-
+#NaverChk_Button { clear:both; margin:10px 0 0; }
 #divNvPointInfo { display:none; position:absolute; z-index:99; width:245px; padding:10px; color:#777; background:#fff; border:1px solid #5B9761; }
 #divNvPointInfo a { display:block; padding:5px 0 0; color:#1ec228; }
 #divNvPointInfo a img { vertical-align:middle; }
 #imgNaverMileageHelp { cursor:pointer; }
+#appPaymentButtonBox { margin:10px 0 0; }
 
 /* 세트상품 */
 .xans-product-zoom .productSet { margin:10px 0 0; border:1px solid #d7d5d5; border-bottom:0; }
@@ -175,25 +174,39 @@
 #totalProducts table .left { text-align:left; }
 #totalProducts table .center { text-align:center; }
 #totalProducts table .right { padding-right:9px; font-weight:bold; color:#008bcc; text-align:right; }
-#totalProducts thead th { height:0; padding:0; font-size:0; line-height:0; *position:absolute; }
+#totalProducts thead th { height:0; padding:0; font-size:0; line-height:0; }
 #totalProducts tbody th { vertical-align:middle; }
 #totalProducts tbody td { padding:9px 0; border-top:1px solid #ebebeb; color:#353535; line-height:18px; vertical-align:middle; word-wrap:break-word; word-break:break-all; }
-#totalProducts tbody tr td:first-child { padding-left:4px; }
-#totalProducts tbody tr:first-child td { border-top:1px solid #9a9ba0; }
-#totalProducts tbody td p { padding:0 10px 0 0; font-weight:bold; line-height:21px; }
+#totalProducts tbody td p { padding:7px 10px 0 0; font-weight:bold; line-height:21px; }
 #totalProducts tbody td p.product span { font-weight:normal; color:#757575; line-height:18px; }
 #totalProducts tbody td p.product span.soldOut { color:#008bcc; }
 #totalProducts tbody td img { vertical-align:middle; }
-#totalProducts tbody td .quantity { display:inline-block; position:relative; width:50px; vertical-align:top; *margin:0 4px 0 0; }
-#totalProducts tbody td .quantity input { width:22px; height:23px; padding:0 2px 0 3px; line-height:23px; border:1px solid #d4d8d9; border-radius:3px 0 0 3px; *margin-top:-1px; }
-#totalProducts tbody td .quantity .up { position:absolute; left:28px; top:0; }
-#totalProducts tbody td .quantity .down { position:absolute; left:28px; top:12px; }
+#totalProducts .quantity { display:inline-block; position:relative; width:103px !important; padding:0 30px;vertical-align:top; box-sizing:border-box; }
+#totalProducts .quantity input { width:45px; height:30px; line-height:28px; margin-left:-1px; border:1px solid #e5e5e5; text-align:center; }
+#totalProducts .quantity input:focus,
+#totalProducts .quantity input:hover { border:1px solid #e5e5e5; }
+#totalProducts .quantity img { position: absolute;top: 0;left: 0;opacity: .00001;width: 100%;height: 100%; z-index: 10; }
+#totalProducts .quantity .up { position:absolute; right:0; top:0; }
+#totalProducts .quantity .down { position:absolute; left:0; top:0; }
+#totalProducts .quantity a { width:30px; height:30px; border:1px solid #e5e5e5; box-sizing:border-box; }
+#totalProducts .quantity a:before { content: ''; position: absolute;left:10px; top: 50%; width: 9px; height: 1px; background: #000; }
+#totalProducts .quantity .up:after {content: ''; position: absolute;left: 50%; top: 50%;width: 1px;height: 9px; margin: -4px 0 0 0; background: #000;}
     #totalProducts tbody.option_products tr td .quantity input,
     #totalProducts tbody.add_products tr td .quantity input { height:19px; line-height:19px; }
     #totalProducts tbody.option_products tr td .quantity .down,
     #totalProducts tbody.add_products tr td .quantity .down { bottom:0; top:auto; }
 #totalProducts tbody td .mileage { display:block; white-space:nowrap; }
-#totalProducts tbody td .mileage_price { }
+
+#totalProducts tbody tr.option td{border-top: 1px solid #ebebeb;}
+#totalProducts tbody tr.option th {border-top:0;}
+#totalProducts > table > tbody > tr:first-child > td{border-top: 1px solid #9a9ba0;}
+#totalProducts > table > tbody > tr > td:first-child{padding-left:4px;}
+#totalProducts table tr.option_product > td{padding:0}
+#totalProducts table tr.option_product > td > table tr:first-child td {border-top:0;}
+#totalProducts table tr.option_product > td > table tr.option > td{border-top: 1px solid #ebebeb;padding: 9px 0;}
+#totalProducts table tr.option_product > td > table tr.option > td:first-child{padding:0}
+#totalProducts table tr.option_product + tr.option_product > td{border-top: 1px solid #9a9ba0;}
+#totalProducts > table > tbody > tr#totalProductsOption > td:first-child{border-top: 0;padding:0}
 
 /* 총 상품 금액 */
 .totalPrice { margin:10px 0 0; padding:34px 9px 19px; border-top:1px solid #9a9ba0; color:#353535; vertical-align:middle; background:#fff; }
@@ -201,12 +214,14 @@
 .totalPrice .total em { font-style:normal; font-size:21px; }
 
 /* 배송비 차등부과 레이어 */
-.differentialShipping { display:none; overflow:hidden; position:absolute; right:0; top:17px; z-index:100; width:350px; margin:0 -15px 0 0; }
-.differentialShipping h3.title { height:35px; padding:0 35px 0 19px; border:0; color:#fff; font-size:14px; line-height:35px; background:#495164; }
-.differentialShipping .content { padding:12px 18px 14px 18px; border:1px solid #757575; border-top:0; text-align:center; background:#fff; }
-.differentialShipping .close { position:absolute; right:14px; top:12px; }
-.differentialShipping .close img { cursor:pointer; }
-
+.differentialShipping { display:none; overflow:hidden; position:absolute; z-index:100; border:1px solid #000; background:#fff; }
+.differentialShipping h3.title { height:60px; margin:0 20px; padding:20px 0; font-size:16px; color:#000; box-sizing:border-box; border-bottom:1px solid #e5e5e5; }
+.differentialShipping .content { padding:12px 18px 14px 18px; border-top:0; text-align:center; background:#fff; }
+.differentialShipping .close { position:absolute; right:14px; top:16px; width:20px; height:20px; -webkit-transform:rotate(45deg); transform:rotate(45deg); }
+.differentialShipping .close a { position:relative; z-index:1; display:block; width:100%; height:100%; }
+.differentialShipping .close:before { content:""; position:absolute; top:0; right:10px; width:1px; height:21px; background:#000; }
+.differentialShipping .close:after { content:""; position:absolute; top:10px; right:0; width:21px; height:1px; background:#000; }
+.differentialShipping .close img { display:none; }
 .differentialShipping .content ul { color:#757575; line-height:25px; }
 .differentialShipping .content li { overflow:hidden; }
 .differentialShipping .content li strong { float:left; font-weight:normal; }
@@ -257,3 +272,15 @@
 .xans-product-zoom .productSet .description .btnClose { background:transparent; }
 .xans-product-zoom .productSet .description > .ec-base-tooltip { display:block; top:0; }
 .xans-product-zoom .productSet .description > .ec-base-tooltip > .edge { z-index:20; position:absolute; left:auto; right:40px; display:block; margin:0 0 0 -5px; width:9px; height:6px; background:url("//img.echosting.cafe24.com/skin/base/common/ico_option_arrow.gif") no-repeat 0 0; }
+
+/********************* Mobile / Tablet *********************/
+@media all and (max-width:1024px) {
+    .xans-product-detail .btnTooltip { position:static; }
+    .differentialShipping { left:0; right:0; width:88%; margin:10px auto 0; }
+}
+
+/********************* PC *********************/
+@media all and (min-width:1025px) {
+    .xans-product-detail .btnTooltip { position:relative; }
+    .differentialShipping { left:50%; top:17px; width:350px; margin:0 0 0 -176px; }
+}

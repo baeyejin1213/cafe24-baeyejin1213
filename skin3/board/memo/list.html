@@ -49,16 +49,16 @@
                 <div class="memo">{$icon_lock} {$content|nl2br} {$icon_new}</div>
                 <p class="ec-base-button">
                     <span class="gLeft">
-                        <a href="#none" onclick="{$action_comment_write}" class="btnNormal {$display_use_comment|display}">댓글 <img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_reply.gif" alt="" /></a>
+                        <a href="#none" onclick="{$action_comment_write}" class="btnNormal sizeS {$display_use_comment|display}">댓글</a>
                         <span class="text">{$comment_count}</span>
                     </span>
                     <span class="gRight {$display_mod_button|display}">
-                        <a href="#none" class="btnNormal" onclick="{$action_memo_modify}">수정</a>
-                        <a href="#none" class="btnNormal" onclick="{$action_memo_delete}"><i class="icoDelete"></i> 삭제</a>
+                        <a href="#none" class="btnNormal sizeS" onclick="{$action_memo_modify}">수정</a>
+                        <a href="#none" class="btnNormal sizeS" onclick="{$action_memo_delete}">삭제</a>
                     </span>
                 </p>
 
-                {$view_form_div}<!-- 메모의 수정/삭제 영역이 호출되는 변수입니다 -->
+                {$view_form_div}
 
                 <div id="{$comment_form_id}" class="replyWrap" style="display:none; ">
                     <div module="board_memocmt_1001">
@@ -69,12 +69,12 @@
                                 <span class="date {$display_use_date|display}">{$comment_date}</span>
                             </p>
                             <p class="btn {$comment_display_button|display}">
-                                <a href="#none" class="btnNormal" onclick="{$action_comment_modify}">수정</a>
-                                <a href="#none" class="btnNormal" onclick="{$action_comment_delete}"><i class="icoDelete"></i> 삭제</a>
+                                <a href="#none" class="btnNormal sizeS" onclick="{$action_comment_modify}">수정</a>
+                                <a href="#none" class="btnNormal sizeS" onclick="{$action_comment_delete}">삭제</a>
                             </p>
                             <div class="memo">{$comment_icon_lock} {$comment_content}</div>
                         </div>
-                        {$view_form_div}<!-- 메모의 댓글 수정/삭제 영역이 호출되는 변수입니다 -->
+                        {$view_form_div}
                     </div>
                 </div>
             </div>
@@ -106,7 +106,7 @@
             <p class="modify">
                 {$form.content}
                 <span class="submit">
-                    <a href="#none" onclick="{$action_modify_submit}" class="btnEm sizeL">수정</a>
+                    <a href="#none" onclick="{$action_modify_submit}" class="btnSubmit sizeL">수정</a>
                     <a href="#none" class="btnNormal sizeL" onclick="{$action_modify_cancel}">취소</a>
                 </span>
             </p>
@@ -122,7 +122,7 @@
             <p class="modify">
                 {$form.content}
                 <span class="submit">
-                    <a href="#none" class="btnEm sizeL" onclick="{$action_delete_submit}">삭제</a>
+                    <a href="#none" class="btnSubmit sizeL" onclick="{$action_delete_submit}">삭제</a>
                     <a href="#none" class="btnNormal sizeL" onclick="{$action_delete_cancel}">취소</a>
                 </span>
             </p>
@@ -164,7 +164,7 @@
             <p class="modify">
                 {$form.comment_modify}
                 <span class="submit">
-                    <a href="#none" class="btnEm sizeL" onclick="{$action_comment_update}">수정</a>
+                    <a href="#none" class="btnSubmit sizeL" onclick="{$action_comment_update}">수정</a>
                     <a href="#none" class="btnNormal sizeL" onclick="{$action_comment_cancel}">취소</a>
                 </span>
             </p>
@@ -180,7 +180,7 @@
             <p class="modify">
                 {$form.comment_modify}
                 <span class="submit">
-                    <a href="#none" class="btnEm sizeL" onclick="{$action_comment_delete}">삭제</a>
+                    <a href="#none" class="btnSubmit sizeL" onclick="{$action_comment_delete}">삭제</a>
                     <a href="#none" class="btnNormal sizeL" onclick="{$action_comment_cancel}">취소</a>
                 </span>
             </p>
@@ -188,11 +188,11 @@
     </div>
 </div>
 
-<div module="board_paging_1001" class="ec-base-paginate">
-    <a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
+<div module="board_paging_1001" class="ec-base-paginate typeList">
+    <a href="{$param_prev}">이전 페이지</a>
     <ol>
         <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
         <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
     </ol>
-    <a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
+    <a href="{$param_next}">다음 페이지</a>
 </div>

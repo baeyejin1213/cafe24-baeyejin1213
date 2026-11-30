@@ -23,7 +23,7 @@
                 </div>
             </div>
 
-            <div class="ec-base-tab">
+            <div class="ec-base-tab typeNav">
                 <ul class="menu">
                     <li class="selected"><a href="refund_call.html">현금환불 요청</a></li>
                     <li><a href="refund_cancel.html">현금환불 취소</a></li>
@@ -31,13 +31,8 @@
             </div>
 
             <div class="ec-base-table typeWrite">
-                <table border="1" summary="">
+                <table border="1" >
                     <caption>현금환불요청</caption>
-                    <colgroup>
-                        <col style="width:180px" />
-                        <col style="width:160px;" />
-                        <col style="width:auto;" />
-                    </colgroup>
                     <tbody>
                         <tr>
                             <th scope="row">환불 가능 총 {$deposit_name}액</th>
@@ -51,7 +46,7 @@
                         </tr>
                         <tr>
                             <th scope="row">환불요청금액</th>
-                            <td>{$form.request_deposit_amt} 원</td>
+                            <td>{$form.request_deposit_amt} {$deposit_unit}</td>
                             <td>환불 요청 가능 {$deposit_name}액을 초과하지 않도록 주의해 주세요.</td>
                         </tr>
                         <tr>
@@ -73,7 +68,7 @@
         </div>
 
         <div class="ec-base-button">
-            <a href="#none" class="btnSubmitFix sizeS" id="{$btn_refund_id}">현금환불요청</a>
+            <a href="#none" class="btnSubmitFix sizeM" id="{$btn_refund_id}">현금환불요청</a>
         </div>
     </div>
 </div>

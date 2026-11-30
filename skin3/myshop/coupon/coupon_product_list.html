@@ -10,7 +10,7 @@
             <fieldset>
                 <legend>쿠폰선택 및 상품검색</legend>
                 <p>{$form.coupon_no} 의 적용가능 상품목록입니다.</p>
-                <p>{$form.search_key} {$form.search} <a href="#none" class="btnSubmitFix" onclick="{$action_form_submit}">검색하기</a></p>
+                <p>{$form.search_key} {$form.search} <a href="#none" class="btnSubmit" onclick="{$action_form_submit}">검색하기</a></p>
             </fieldset>
         </div>
 
@@ -19,8 +19,8 @@
                 <p class="result">총 <strong>{$totalPrd}</strong>개</p>
                 {$ec_list_size}
             </div>
-            <div class="ec-base-table typeList">
-                <table border="1" summary="">
+            <div class="ec-base-table">
+                <table border="1" >
                     <caption>{$cate_name}</caption>
                     <colgroup>
                         <col style="width:92px" />
@@ -65,16 +65,16 @@
             </div>
         </div>
 
-        <div module="myshop_CouponProductPaging" class="ec-base-paginate typeSub">
-            <a href="{$first_url}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first2.gif" alt="첫 페이지" /></a>
-            <a href="{$prev_url}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev2.gif" alt="이전 페이지" /></a>
+        <div module="myshop_CouponProductPaging" class="ec-base-paginate typeList">
+            <a href="{$first_url}" class="first">첫 페이지</a>
+            <a href="{$prev_url}" class="prev">이전 페이지</a>
             <ol>
                 <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
                 <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
                 <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
             </ol>
-            <a href="{$next_url}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next2.gif" alt="다음 페이지" /></a>
-            <a href="{$last_url}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last2.gif" alt="마지막 페이지" /></a>
+            <a href="{$next_url}" class="next">다음 페이지</a>
+            <a href="{$last_url}" class="last">마지막 페이지</a>
         </div>
     </div>
 </div>

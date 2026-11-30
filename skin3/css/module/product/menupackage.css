@@ -27,3 +27,13 @@
 .xans-product-menupackage .subCategory li.selected a { color:#008bcc; }
 .xans-product-menupackage .menuCategory .button.selected { z-index:11; }
 .xans-product-menupackage .menuCategory .button.selected .subCategory { display:block; }
+
+/********************* Mobile *********************/
+@media all and (max-width:767px) {
+    .xans-product-menupackage .gInner {margin: 0 16px;}
+}
+
+/********************* Tablet *********************/
+@media all and (min-width:768px) {
+    .xans-product-menupackage .gInner {margin: 0 24px;}
+}

@@ -3,11 +3,11 @@ a.xans-search-form { margin:0 0 20px; }
 /* .searchbox */
 .xans-search-form .searchbox { margin:21px 0 20px; padding:45px 0; background:#fff; }
 .xans-search-form .searchbox fieldset { width:486px; margin:0 auto; padding:0 47px; }
-.xans-search-form .searchbox .item { margin:8px 0 0; color:#353535; line-height:20px; *zoom:1; }
+.xans-search-form .searchbox .item { margin:8px 0 0; color:#353535; line-height:20px; }
 .xans-search-form .searchbox .item:after { content:""; display:block; clear:both; }
 .xans-search-form .searchbox .item strong { float:left; width:75px; padding:5px 10px 0 0; }
 .xans-search-form .searchbox .item input { padding:5px 4px 5px 10px; }
-.xans-search-form .searchbox .popular { margin:6px 0 0 86px; font-size:11px; line-height:18px; *zoom:1; }
+.xans-search-form .searchbox .popular { margin:6px 0 0 86px; font-size:11px; line-height:18px; }
 .xans-search-form .searchbox .popular.xans-search-hotkeyword { margin-bottom:17px; }
 .xans-search-form .searchbox .popular:after { content:""; display:block; clear:both; }
 .xans-search-form .searchbox .popular strong { float:left; min-width:55px; padding:0 10px 0 0; color:#6b6b6b; }

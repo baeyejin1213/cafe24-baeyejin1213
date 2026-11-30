@@ -1,4 +1,4 @@
-$(document).ready(function(){
+$(function(){
     $(".xans-layout-productbest ol").roate({
         'duration' : '1000',
         'interval' : 3000,

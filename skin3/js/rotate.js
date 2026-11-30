@@ -73,20 +73,20 @@
             });
         }
         , _setEventBind  = function() {
-            $(options.nextButton).bind('click.roate', function(){
+            $(options.nextButton).on('click.roate', function(){
                 pm.next();
             });
 
-            $(options.prevButton).bind('click.roate', function(){
+            $(options.prevButton).on('click.roate', function(){
                 pm.prev();
             });
 
-            $(options.playButton).bind('click.roate', function(){
+            $(options.playButton).on('click.roate', function(){
                 _stopTimer();
                 pm.play();
             });
 
-            $(options.stopButton).bind('click.roate', function(){
+            $(options.stopButton).on('click.roate', function(){
                 pm.stop();
             });
             $this.hover( function(){
@@ -162,7 +162,7 @@
                 setCss[opts.movement] = parseInt(moveDistance,10) + parseInt(distance,10);
                 setCss = _setOpacity( setCss );
                 $this.animate(moveType, opts.duration, function(){
-                    $this.children(':last').after($el);
+                    $this.children().last().after($el);
                     $this.css(setCss);
                     if ( opts.opacity ) {
                         $this.fadeIn(opts.duration);
@@ -186,11 +186,11 @@
                 if ( opts.movement == 'top' ) {
                     $this.css('top',-defaultHeight);
                     moveType[opts.movement] = 0;
-                    $this.children(':first').before($this.children(':last'));
+                    $this.children().first().before($this.children().last());
                 }
                 $this.animate(moveType, opts.duration, function(){
                     if ( opts.movement == 'left' ) {
-                        $this.children(':first').before($this.children(':last'));
+                        $this.children().first().before($this.children().last());
                     }
                     $this.css(setCss);
                     if ( opts.opacity ) {

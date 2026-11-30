@@ -24,15 +24,15 @@
                 </div>
             </div>
 
-            <div class="ec-base-tab">
+            <div class="ec-base-tab typeNav">
                 <ul class="menu">
                     <li><a href="refund_call.html">현금환불 요청</a></li>
                     <li class="selected"><a href="refund_cancel.html">현금환불 취소</a></li>
                 </ul>
             </div>
 
-            <div class="ec-base-table typeList">
-                <table border="1" summary="">
+            <div class="ec-base-table">
+                <table border="1" >
                     <caption>환불취소 목록</caption>
                     <colgroup>
                         <col style="width:20px" />
@@ -82,9 +82,9 @@
                 <p class="message {$display_refund_none|display}">환불 요청 내역이 없습니다.</p>
             </div>
 
-            <div module="myshop_DepositRefundPaging" class="ec-base-paginate typeSub">
-                <a href="{$first_url}" class="first"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_first2.gif" alt="첫 페이지" /></a>
-                <a href="{$prev_url}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev2.gif" alt="이전 페이지" /></a>
+            <div module="myshop_DepositRefundPaging" class="ec-base-paginate typeList">
+                <a href="{$first_url}" class="first">첫 페이지</a>
+                <a href="{$prev_url}">이전 페이지</a>
                 <ol>
                     <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
                     <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
@@ -97,13 +97,13 @@
                     <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
                     <li><a href="{$url_query}" class="{$param_class}">{$n}</a></li>
                 </ol>
-                <a href="{$next_url}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next2.gif" alt="다음 페이지" /></a>
-                <a href="{$last_url}" class="last"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_last2.gif" alt="마지막 페이지" /></a>
+                <a href="{$next_url}">다음 페이지></a>
+                <a href="{$last_url}" class="last">마지막 페이지</a>
             </div>
         </div>
 
         <div class="ec-base-button">
-            <a href="#none" class="btnSubmitFix sizeS" id="{$btn_refund_cancel_id}">현금환불취소</a>
+            <a href="#none" class="btnSubmitFix sizeM" id="{$btn_refund_cancel_id}">현금환불취소</a>
         </div>
     </div>
 </div>
