@@ -347,33 +347,139 @@
             }
 
             var ul = $('.pick_prd', banner);
-            $$('.pick_src .prd_item', group).slice(0, 6).forEach(function (li) { ul.appendChild(li); });
+            /* 진열 상품을 모두 옮김 : PC 는 CSS 로 앞의 6개만 보이고, 모바일은 옆으로 밀어서 전부 */
+            $$('.pick_src .prd_item', group).forEach(function (li) { ul.appendChild(li); });
             if (!ul.children.length) ul.parentNode.removeChild(ul);
+            else if (ul.children.length > 1) initPickModes(ul);
             else initPickStrip(ul);
         });
     }
 
-    /* MY PICK : 모바일 상품 줄 (맨 오른쪽 상품만 크게) */
-    function initPickStrip(ul) {
-        var raf = null;
-        function mark() {
-            raf = null;
-            var lis = $$('.prd_item', ul);
-            if (!MO.matches) { lis.forEach(function (li) { li.classList.remove('big'); }); return; }
-            var edge = ul.getBoundingClientRect().right - 32;
-            var best = null, bestGap = Infinity;
-            lis.forEach(function (li) {
-                var r = li.getBoundingClientRect();
-                var gap = Math.abs(r.right - edge);
-                if (r.right <= edge + 40 && gap < bestGap) { best = li; bestGap = gap; }
-            });
-            lis.forEach(function (li) { li.classList.toggle('big', li === best); });
+    /* MY PICK 상품 (2개 이상)
+       PC : 6개 넘으면 세로 3개씩 한 줄(위→아래 1·2·3, 다음 줄 4·5·6)로 묶어 두 줄씩 보이게, 한 줄씩 Swiper 로 넘김 (6개 이하는 칸 그대로)
+       모바일 : 한 줄 Swiper(loop). active(첫 슬라이드) = 맨 오른쪽 큰 칸, 보이는 칸 수 = 상품 수(최대 6), 나머지는 투명
+       상품 li 는 복제하지 않고 옮기기만 함(클릭 집계 유지). 모드가 바뀌면 이전 모드를 걷고 원래 줄(ul)로 되돌린 뒤 새로 만듦 */
+    function initPickModes(ul) {
+        var items = $$('.prd_item', ul);
+        var body = closest(ul, '.pick_body');
+        var pages = null, pageSw = null, strip = null, stripSw = null;
+
+        function buildPages() {
+            if (pages || !window.Swiper || items.length <= 6) return; /* 6개 이하는 PC 칸(위→아래)에 그대로 */
+            pages = document.createElement('div');
+            pages.className = 'pick_pages swiper';
+            var wrap = document.createElement('div');
+            wrap.className = 'swiper-wrapper';
+            pages.appendChild(wrap);
+            for (var i = 0; i < items.length; i += 3) {
+                var page = document.createElement('ul');
+                page.className = 'pick_prd pick_col swiper-slide';
+                items.slice(i, i + 3).forEach(function (li) { page.appendChild(li); });
+                wrap.appendChild(page);
+            }
+            ul.parentNode.insertBefore(pages, ul);
+            ul.hidden = true;
+            pageSw = new Swiper(pages, {slidesPerView: 2, speed: 500, grabCursor: true});
         }
-        function req() { if (!raf) raf = requestAnimationFrame(mark); }
-        ul.addEventListener('scroll', req, {passive: true});
-        window.addEventListener('resize', req);
-        onMedia(req);
-        req();
+        function dropPages() {
+            if (!pages) return;
+            if (pageSw) { pageSw.destroy(true, true); pageSw = null; }
+            items.forEach(function (li) { ul.appendChild(li); });
+            pages.parentNode.removeChild(pages);
+            pages = null;
+            ul.hidden = false;
+        }
+
+        /* 모바일 줄 : 칸(li) 폭 = 상품 간격(48u), 사진(.thumb)은 64u 라 16u 씩 겹침. 슬라이드는 한 줄로 쭉 놓임.
+           active(첫 슬라이드) = 맨 오른쪽 큰 자리 → 보이는 6칸(큰 자리 + 왼쪽 5칸) 밖은 투명하게 */
+        var SLOTS = 6;                              /* 시안 칸 수 : 큰 자리를 맨 오른쪽에 두는 기준 */
+        var VIS = Math.min(SLOTS, items.length);   /* 보이는 칸 수 : 상품이 3개면 오른쪽 3칸만 */
+        function unitPx() { return body ? body.getBoundingClientRect().width / 358 : 1; }
+        /* 왼쪽 여백 22u + 작은 칸 5개(48u × 5) 만큼 앞을 비워 active 를 큰 자리에 둠 */
+        function offsetBefore() { var u = unitPx(); return Math.round(u * 22 + u * 48 * (SLOTS - 1)); }
+        function stripEffect(sw) {
+            for (var k = 0; k < sw.slides.length; k++) {
+                var el = sw.slides[k], th = el.querySelector('.thumb');
+                var step = el.offsetWidth || 1;
+                /* q = 큰 자리(active 자리)에서 몇 칸 떨어졌는지 : 0 = 큰 자리, 양수 = 왼쪽, 음수 = 오른쪽.
+                   Swiper progress 는 줄 왼쪽 끝 기준이라 앞 여백(slidesOffsetBefore)만큼 되돌리면 active 자리 기준이 됨 */
+                var q = (el.progress || 0) + (sw.params.slidesOffsetBefore || 0) / step;
+                q = Math.round(q * 1000) / 1000;
+                if (Math.abs(q) < 0.05) q = 0;
+                var t = Math.max(0, 1 - Math.abs(q));
+                /* 보이는 6칸(q 0~5) 밖은 투명 : 오른쪽에서 들어오는 것·왼쪽으로 나가는 것은 한 칸 동안 서서히 */
+                el.style.opacity = q < 0 ? Math.max(0, 1 + q).toFixed(3) : (q > VIS - 1 ? Math.max(0, VIS - q).toFixed(3) : 1);
+                /* 큰 자리에 가까울수록 위 (큰 상품이 맨 위, 오른쪽 상품이 왼쪽 상품을 덮음) */
+                el.style.zIndex = 100 - Math.round(Math.abs(q) * 10);
+                if (th) th.style.transform = 'scale(' + (1 + 0.25 * t).toFixed(4) + ')';
+                el.classList.toggle('big', Math.abs(q) < 0.5);
+            }
+        }
+        function stripSpeed(sw, ms) {
+            for (var k = 0; k < sw.slides.length; k++) {
+                var el = sw.slides[k], th = el.querySelector('.thumb');
+                el.style.transitionDuration = ms + 'ms';
+                if (th) th.style.transitionDuration = ms + 'ms';
+            }
+        }
+        function buildStrip() {
+            if (strip || !window.Swiper) return;
+            strip = document.createElement('div');
+            strip.className = 'pick_strip swiper';
+            ul.parentNode.insertBefore(strip, ul);
+            strip.appendChild(ul);
+            ul.classList.add('swiper-wrapper');
+            items.forEach(function (li) { li.classList.remove('big'); li.classList.add('swiper-slide'); });
+            stripSw = new Swiper(strip, {
+                slidesPerView: 'auto',
+                loop: true,
+                loopedSlides: items.length,
+                slidesOffsetBefore: offsetBefore(),
+                speed: 500,
+                grabCursor: true,
+                watchSlidesProgress: true,
+                on: {progress: stripEffect, setTransition: stripSpeed}
+            });
+            stripEffect(stripSw);
+        }
+        function dropStrip() {
+            if (!strip) return;
+            if (stripSw) { stripSw.destroy(true, true); stripSw = null; }
+            ul.classList.remove('swiper-wrapper');
+            items.forEach(function (li) {
+                li.classList.remove('swiper-slide', 'big');
+                li.style.transform = li.style.zIndex = li.style.opacity = li.style.transitionDuration = '';
+                var th = li.querySelector('.thumb');
+                if (th) th.style.transform = th.style.transitionDuration = '';
+            });
+            strip.parentNode.insertBefore(ul, strip);
+            strip.parentNode.removeChild(strip);
+            strip = null;
+        }
+
+        function apply() {
+            if (MO.matches) { dropPages(); buildStrip(); }
+            else { dropStrip(); buildPages(); }
+        }
+        onMedia(apply);
+        var rt = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(rt);
+            rt = setTimeout(function () {
+                if (!stripSw) return;
+                stripSw.params.slidesOffsetBefore = offsetBefore();
+                stripSw.update();
+                stripSw.slideToLoop(stripSw.realIndex, 0, false);
+                stripEffect(stripSw);
+            }, 100);
+        });
+        apply();
+    }
+
+    /* MY PICK : 상품이 1개면 넘길 게 없어서 그 상품만 크게 */
+    function initPickStrip(ul) {
+        var lis = $$('.prd_item', ul);
+        lis.forEach(function (li, i) { li.classList.toggle('big', i === lis.length - 1); });
     }
 
 
@@ -613,8 +719,17 @@
     document.addEventListener('after-morenvy-banner', function () { runBanners(true); });
     document.addEventListener('after-morenvy-banner-area', function () { setTimeout(runBanners, 0); });
 
+    /* 상품 카드 가격에서 "원" 빼기 (시안 : 29,000) — 글자 노드만 고침 */
+    function stripWon() {
+        $$('.main_wrap .prd_item .spec li[rel$="가"] .m_item').forEach(function (el) {
+            var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
+            while ((n = w.nextNode())) { if (n.nodeValue.indexOf('원') > -1) n.nodeValue = n.nodeValue.replace(/\s*원/g, ''); }
+        });
+    }
+
     function init() {
         if (!$('.main_wrap')) return;
+        stripWon();
         /* 슬라이드 안 링크·이미지를 브라우저가 파일처럼 끌어가면 Swiper 드래그가 끊김 */
         $('.main_wrap').addEventListener('dragstart', function (e) {
             if (closest(e.target, '.swiper')) e.preventDefault();
@@ -626,6 +741,7 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
     window.addEventListener('load', function () {
+        stripWon();
         runBanners();
         setTimeout(function () { runBanners(true); hideEmpty(); }, 1500);
     });

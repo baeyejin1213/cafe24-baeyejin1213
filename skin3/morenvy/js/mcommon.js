@@ -448,6 +448,13 @@ document.addEventListener('after-morenvy-banner-area', function (e) {
     if (e && e.elem) mSafeLinks(e.elem);
 });
 
+/* 브랜드앱 안인지 : 앱 웹뷰의 User-Agent 에 "Cafe24Plus" 가 들어 있으면 html 에 is_app (알림함 같은 앱 전용 메뉴 표시용) */
+(function () {
+    try {
+        if (/cafe24\s?plus/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is_app');
+    } catch (e) {}
+})();
+
 /* 하단 고정 메뉴 : 지금 페이지·열린 레이어 표시 */
 function mSetNav() {
     var $nav = jQuery('.f_nav');
@@ -491,7 +498,8 @@ jQuery(function ($) {
     }
 
     function afterBanner() {
-        mSafeLinks(document);
+        /* 배너관리자가 채운 영역의 링크만 검사 (스킨에 직접 쓴 앱 링크 plus...:// 등은 그대로) */
+        $('.morenvy-banner-area').each(function () { mSafeLinks(this); });
         initBan();
     }
     document.addEventListener('after-morenvy-banner', afterBanner);
