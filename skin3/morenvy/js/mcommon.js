@@ -452,7 +452,8 @@ document.addEventListener('after-morenvy-banner-area', function (e) {
 function mSetNav() {
     var $nav = jQuery('.f_nav');
     if (!$nav.length) return;
-    var path = location.pathname;
+    /* 스킨 미리보기 주소(/skin-skin23/...)는 앞부분을 떼고 봄 */
+    var path = location.pathname.replace(/^\/skin-skin\d+(?=\/|$)/, '') || '/';
     var key = '';
     if (jQuery('body').hasClass('sideOn')) key = 'nav_cate';
     else if (jQuery('body').hasClass('searchOn')) key = 'nav_search';
@@ -481,6 +482,7 @@ jQuery(function ($) {
         if (!total) return;
         $area.addClass('swiper-wrapper');
         banSwiper = new Swiper($('.txt_ban2')[0], {
+            direction: 'vertical',
             loop: total > 1,
             speed: 600,
             autoplay: total > 1 ? {delay: 4000, disableOnInteraction: false} : false,
@@ -536,10 +538,23 @@ jQuery(function ($) {
     });
 
 
-    /* 푸터 : 모바일 메뉴 접기 */
+    /* 푸터 : 모바일 메뉴 접기 (slideUp/Down)
+       열림·닫힘 모양(display:flex)은 CSS 의 .on 이 맡고, 움직이는 동안만 jQuery 가 높이를 조절함 */
     $(document).on('click', '#footer .f_col h3 button', function () {
         if (!MO.matches) return;
-        $(this).closest('.f_col').toggleClass('on');
+        var $col = $(this).closest('.f_col');
+        var $box = $col.children('ul, .f_lines');
+        if (!$box.length) { $col.toggleClass('on'); return; }
+        $box.stop(true, true);
+        if ($col.hasClass('on')) {
+            $box.css('display', 'flex');
+            $col.removeClass('on');
+            $box.slideUp(250, function () { $box.css('display', ''); });
+        } else {
+            $box.css('display', 'none');
+            $col.addClass('on');
+            $box.slideDown(250, function () { $box.css('display', ''); });
+        }
     });
 
 

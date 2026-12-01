@@ -39,7 +39,7 @@
         var dotsBox = $('.kv_dots', sec);
         var btnPlay = $('.kv_play', sec);
         var btnPause = $('.kv_pause', sec);
-        var cur = 0, playing = true, timer = null, swiper = null;
+        var cur = 0, swiper = null;
 
         /* 유튜브(쇼츠) : 배너관리자가 넣은 iframe 을 영상 ID 로만 다시 만들고, 명령은 youtube.com 으로만 보냄
            Swiper loop 가 슬라이드를 복제하기 전에 iframe 을 떼어 두었다가, 원본 슬라이드에만 다시 붙임(복제본엔 대표 이미지만) */
@@ -76,7 +76,7 @@
         function ytCmd(yt, func, args) { post(yt, {event: 'command', func: func, args: args || [], id: yt.i, channel: 'widget'}); }
         function ytApply(yt, restart) {
             if (!yt.ready) return;
-            if (yt.i === cur && playing) {
+            if (yt.i === cur && !document.hidden) {
                 if (restart) ytCmd(yt, 'seekTo', [0, true]);
                 ytCmd(yt, 'playVideo');
             } else {
@@ -101,10 +101,9 @@
             }
             var st = d.info && typeof d.info.playerState === 'number' ? d.info.playerState : (d.event === 'onStateChange' && typeof d.info === 'number' ? d.info : null);
             if (st === null) return;
-            /* 1 재생 · 3 버퍼링 → 영상 보임 / 0 끝남 → 다음 슬라이드 */
+            /* 1 재생 · 3 버퍼링 → 영상 보임 / 0 끝남 → 자동 넘김 중이면 다음 슬라이드, 멈춤이면 처음부터 다시 */
             yt.slide.classList.toggle('yt_on', st === 1 || st === 3);
-            if (st === 0 && yt.i === cur && playing && N > 1) next();
-            else if (st === 0 && yt.i === cur && playing) ytApply(yt, true);
+            if (st === 0 && yt.i === cur) mediaEnded(function () { ytApply(yt, true); });
         });
 
         slides.forEach(function (s, i) {
@@ -117,8 +116,15 @@
                 v.setAttribute('playsinline', '');
                 v.setAttribute('preload', i === 0 ? 'auto' : 'metadata');
                 v.pause();
+                v.addEventListener('ended', function () {
+                    if (i !== cur) return;
+                    mediaEnded(function () { try { v.currentTime = 0; } catch (err) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+                });
             });
             $$('iframe', s).forEach(function (f) { ytPrep(f, s, i); });
+            /* 자동 넘김 시간 : 이미지 5초(기본) · 영상은 끝나면 넘기고, 끝남 신호가 없을 때만 mp4 1분 · 유튜브 3분 뒤 넘김 */
+            if ($('video', s)) s.setAttribute('data-swiper-autoplay', '60000');
+            else if (yts.length && yts[yts.length - 1].slide === s) s.setAttribute('data-swiper-autoplay', '180000');
         });
         if (N < 2) $('.kv_navi', sec).classList.add('hide');
 
@@ -164,10 +170,11 @@
         }
 
         function activeVideo() { return $('video', slides[cur]); }
+        /* 가운데(활성) 슬라이드의 영상만 처음부터 재생, 나머지는 멈춤 — 재생/정지 버튼과는 상관없음 */
         function playMedia() {
             slides.forEach(function (el, i) {
                 $$('video', el).forEach(function (v) {
-                    if (i === cur && playing) {
+                    if (i === cur && !document.hidden) {
                         try { v.currentTime = 0; } catch (err) {}
                         var p = v.play();
                         if (p && p.catch) p.catch(function () {});
@@ -179,26 +186,13 @@
             yts.forEach(function (yt) { ytApply(yt, true); });
         }
         function next() { if (swiper) swiper.slideNext(); }
-        /* 다음으로 넘기기 : 이미지 5초 · mp4 는 끝날 때 · 유튜브는 끝남 신호(없으면 3분) */
-        function schedule() {
-            clearTimeout(timer);
-            if (!playing || N < 2) return;
-            var v = activeVideo();
-            if (v) {
-                var idx = cur;
-                var done = function () {
-                    v.removeEventListener('ended', done);
-                    if (idx === cur && playing) next();
-                };
-                v.addEventListener('ended', done);
-                timer = setTimeout(done, 60000);
-            } else if (activeYT()) {
-                timer = setTimeout(next, 180000);
-            } else {
-                timer = setTimeout(next, 5000);
-            }
+        function autoOn() { return !!(swiper && swiper.autoplay && swiper.autoplay.running); }
+        /* 영상이 끝났을 때 : 자동 넘김 중이면 다음 슬라이드, 멈춤이면 같은 영상을 다시 */
+        function mediaEnded(replay) {
+            if (autoOn() && N > 1) next();
+            else replay();
         }
-        /* 가운데(활성) 슬라이드가 바뀔 때마다 : 그 슬라이드 영상만 재생 */
+        /* 가운데(활성) 슬라이드가 바뀔 때마다 */
         function onChange() {
             cur = swiper ? swiper.realIndex : 0;
             slides.forEach(function (el, i) {
@@ -206,20 +200,14 @@
                 $$('a', el).forEach(function (a) { a.setAttribute('tabindex', i === cur ? '0' : '-1'); });
             });
             playMedia();
-            schedule();
         }
+        /* 재생/정지 버튼 = Swiper 자동 넘김(autoplay) 시작/멈춤
+           밝은 버튼(.on) = 지금 누를 수 있는 쪽 (시안 : 넘기는 중엔 일시정지가 밝음) */
         function setPlaying(on) {
-            playing = on;
-            btnPlay.classList.toggle('on', on);
-            btnPause.classList.toggle('on', !on);
-            var v = activeVideo();
-            if (v) {
-                if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-                else v.pause();
-            }
-            var yt = activeYT();
-            if (yt) ytApply(yt, false);
-            if (on) schedule(); else clearTimeout(timer);
+            btnPlay.classList.toggle('on', !on);
+            btnPause.classList.toggle('on', on);
+            if (!swiper || !swiper.autoplay) return;
+            if (on) swiper.autoplay.start(); else swiper.autoplay.stop();
         }
 
         scale();
@@ -233,6 +221,7 @@
                 speed: 600,
                 watchSlidesProgress: true,
                 grabCursor: true,
+                autoplay: {delay: 5000, disableOnInteraction: false},
                 pagination: {
                     el: dotsBox,
                     clickable: true,
@@ -273,9 +262,11 @@
             rt = setTimeout(relayout, 100);
         });
         onMedia(relayout);
+        /* 다른 탭으로 가면 영상만 멈췄다가 돌아오면 이어서 재생 (자동 넘김은 Swiper 가 알아서 멈춤·재개) */
         document.addEventListener('visibilitychange', function () {
-            if (document.hidden) { clearTimeout(timer); var v = activeVideo(); if (v) v.pause(); var yt = activeYT(); if (yt) ytCmd(yt, 'pauseVideo'); }
-            else if (playing) { playMedia(); schedule(); }
+            var v = activeVideo(), yt = activeYT();
+            if (document.hidden) { if (v) v.pause(); if (yt) ytCmd(yt, 'pauseVideo'); }
+            else { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
         });
 
         onChange();

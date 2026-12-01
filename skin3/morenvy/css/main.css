@@ -26,7 +26,8 @@ body.is_main #wrap {background-color: #000;}
 
 /* 배경 사진 */
 .main_wrap .bg_photo::before {content: ""; position: absolute; inset: 0; background: url(/morenvyimg/bg_concert.jpg) no-repeat center top / cover; filter: grayscale(1); opacity: .12; pointer-events: none;}
-.main_wrap .m_sec04::after {content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to bottom, rgba(0,0,0,0), #000); pointer-events: none;}
+/* NEW ~ EVENT & NEWS : 위 #191919 에서 아래 검정으로 한 판 */
+.main_wrap .m_grad {background: linear-gradient(to bottom, #191919, #000);}
 
 /* 섹션 타이틀 */
 .main_wrap .m_title {display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; margin-bottom: 4rem;}
@@ -79,8 +80,10 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01 .kv_pause::after {content: ""; position: absolute; top: 50%; width: 1px; height: .6rem; margin-top: -.3rem; background-color: #fff;}
 .m_sec01 .kv_pause::before {left: calc(50% - 2px);}
 .m_sec01 .kv_pause::after {left: calc(50% + 1px);}
-.m_sec01 .kv_dots {position: static; display: flex; align-items: center; gap: .4rem; width: auto;}
-.m_sec01 .kv_dots button {width: .4rem; height: .4rem; border-radius: 10rem; background-color: rgba(255,255,255,.2); font-size: 0; transition: width .3s, background-color .3s;}
+/* 카페24가 CSS 를 묶을 때 Swiper 기본 CSS(.swiper-pagination-horizontal {width:100%})가 뒤에 와서, 한 단계 더 좁혀 씀 */
+.m_sec01 .kv_navi .kv_dots {position: static; flex: none; display: flex; align-items: center; gap: .4rem; width: auto; transform: none;}
+.m_sec01 .kv_navi > button {flex: none;}
+.m_sec01 .kv_dots button {flex: none; width: .4rem; height: .4rem; border-radius: 10rem; background-color: rgba(255,255,255,.2); font-size: 0; transition: width .3s, background-color .3s;}
 .m_sec01 .kv_dots button.on {width: 4rem; background-color: #fff;}
 
 
@@ -107,7 +110,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_more {position: absolute; left: 50%; bottom: 4rem; z-index: 1; display: inline-flex; align-items: center; gap: .8rem; padding: 1.1rem 1.9rem 1.1rem 2.3rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; white-space: nowrap; transform: translateX(-50%);}
 .m_sec02 .pick_more:not([href]) {display: none;}
 .m_sec02 .pick_more .pc_txt {white-space: pre;}
-.m_sec02 .pick_more::after {content: ""; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ne.svg) no-repeat center / 100% 100%;}
+.m_sec02 .pick_more::after {content: ""; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ur.svg) no-repeat center / 100% 100%;}
 .m_sec02 .pick_prd {display: grid; flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 1.2rem; width: 58rem;}
 .m_sec02 .pick_prd .prd_item {position: relative; aspect-ratio: 1; overflow: hidden; border-radius: .8rem; background-color: #fff; filter: drop-shadow(0 .4rem .2rem rgba(0,0,0,.25));}
 .m_sec02 .pick_prd .thumb,
@@ -208,7 +211,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec05 .img {position: relative; display: block; aspect-ratio: 190 / 238; overflow: hidden; border-radius: .8rem; background-color: var(--gray-2e);}
 .m_sec05 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s;}
 .m_sec05 .name {display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 1.2rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; text-transform: uppercase; white-space: nowrap; transition: background-color .2s, color .2s;}
-.m_sec05 .name::after {content: ""; flex: none; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ne.svg) no-repeat center / 100% 100%;}
+.m_sec05 .name::after {content: ""; flex: none; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ur.svg) no-repeat center / 100% 100%;}
 @media (hover: hover) {
     .m_sec05 .swiper-slide a:hover .img img {transform: scale(1.04);}
     .m_sec05 .swiper-slide a:hover .name {background-color: #fff; color: #000;}

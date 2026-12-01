@@ -656,7 +656,7 @@ body.searchOn {overflow: hidden;}
 /* 해외몰 · SNS */
 #footer.f_type02 .f_btns {display: flex; align-items: center; gap: 1.2rem;}
 #footer.f_type02 .lang_btn {display: flex; align-items: center; gap: .4rem; padding: .7rem 1.5rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 1.6rem; color: #fff; cursor: pointer;}
-#footer.f_type02 .lang_btn svg {width: 1.2rem; height: 1.2rem; transition: transform .2s;}
+#footer.f_type02 .lang_btn svg {flex: none; width: 1.2rem; height: 1.2rem; transition: transform .2s;}
 #footer.f_type02 .lang.open .lang_btn svg {transform: rotate(180deg);}
 #footer.f_type02 .lang .lang_list {bottom: calc(100% + .8rem); left: 0;}
 #footer.f_type02 .f_sns {display: flex; align-items: center; gap: .8rem; padding: .7rem 1.5rem; border: 1px solid #fff; border-radius: 2.5rem;}
@@ -746,10 +746,12 @@ body.searchOn {overflow: hidden;}
     .search_box.type02 .sch_close_btn {display: none;}
 
     /* 푸터 */
-    #footer.f_type02 .f_inner {gap: 3.2rem; padding: 4rem 1.6rem calc(4rem + var(--nav-h));}
+    /* 하단 고정 메뉴 자리는 body 의 padding-bottom 이 이미 비워 둠 */
+    #footer.f_type02 .f_inner {gap: 3.2rem; padding: 4rem 1.6rem;}
     #footer.f_type02 .f_top,
     #footer.f_type02 .f_bottom {flex-direction: column; gap: 0;}
-    #footer.f_type02 .f_left {order: 0; gap: 2.4rem; min-height: 0; width: 100%;}
+    /* 옛 푸터의 #footer .f_left {flex: 0 0 50%; max-width: 50%} 를 덮음 */
+    #footer.f_type02 .f_left {order: 0; flex: none; gap: 2.4rem; min-height: 0; width: 100%; max-width: none;}
     #footer.f_type02 .f_bottom {margin-top: 0;}
     #footer.f_type02 .f_logo {width: 15.1rem; height: 1.6rem;}
     #footer.f_type02 .f_cs .f_lines {gap: .4rem;}
