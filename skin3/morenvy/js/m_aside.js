@@ -24,7 +24,7 @@ jQuery(function ($) {
         $li.toggleClass('on');
     });
 
-    /* 아티스트 사진 : 배너관리자 타이틀과 분류 이름이 같으면 사진을 붙임 */
+    /* 아티스트 사진 : 배너 타이틀 = 분류 이름 */
     function norm(t) { return $.trim(String(t || '')).replace(/\s+/g, ' ').toUpperCase(); }
     function setImages() {
         var imgs = {};

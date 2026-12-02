@@ -24,7 +24,7 @@
     function areaReady(area) {
         return !!area && /\binit\b/.test(area.className) && area.style.display !== 'none' && !!area.querySelector('.morenvy-banner');
     }
-    /* 메인 01 : 키비주얼 (Swiper · 가운데만 크게, 양옆은 작고 흐리게) */
+    /* 메인 01 : 키비주얼 */
     var kvDone = false;
     function initKV() {
         var sec = $('.m_sec01');
@@ -41,8 +41,7 @@
         var btnPause = $('.kv_pause', sec);
         var cur = 0, swiper = null;
 
-        /* 유튜브(쇼츠) : 배너관리자가 넣은 iframe 을 영상 ID 로만 다시 만들고, 명령은 youtube.com 으로만 보냄
-           Swiper loop 가 슬라이드를 복제하기 전에 iframe 을 떼어 두었다가, 원본 슬라이드에만 다시 붙임(복제본엔 대표 이미지만) */
+        /* 유튜브 : 영상 ID 로만 주소를 다시 만들고 명령은 youtube.com 으로만 보냄. loop 복제본엔 대표 이미지만 */
         var YT = 'https://www.youtube.com';
         var yts = [];
         function ytPrep(f, slide, i) {
@@ -101,7 +100,7 @@
             }
             var st = d.info && typeof d.info.playerState === 'number' ? d.info.playerState : (d.event === 'onStateChange' && typeof d.info === 'number' ? d.info : null);
             if (st === null) return;
-            /* 1 재생 · 3 버퍼링 → 영상 보임 / 0 끝남 → 자동 넘김 중이면 다음 슬라이드, 멈춤이면 처음부터 다시 */
+            /* playerState : 1 재생, 3 버퍼링, 0 끝남 */
             yt.slide.classList.toggle('yt_on', st === 1 || st === 3);
             if (st === 0 && yt.i === cur) mediaEnded(function () { ytApply(yt, true); });
         });
@@ -122,13 +121,12 @@
                 });
             });
             $$('iframe', s).forEach(function (f) { ytPrep(f, s, i); });
-            /* 자동 넘김 시간 : 이미지 5초(기본) · 영상은 끝나면 넘기고, 끝남 신호가 없을 때만 mp4 1분 · 유튜브 3분 뒤 넘김 */
+            /* 영상은 끝나면 넘김. 끝남 신호가 안 올 때만 이 시간 뒤 */
             if ($('video', s)) s.setAttribute('data-swiper-autoplay', '60000');
             else if (yts.length && yts[yts.length - 1].slide === s) s.setAttribute('data-swiper-autoplay', '180000');
         });
         if (N < 2) $('.kv_navi', sec).classList.add('hide');
 
-        /* PC : 화면 높이에 맞춰 전체 크기(--kv-s) 조절 */
         function scale() {
             if (MO.matches) { sec.style.removeProperty('--kv-s'); return; }
             var head = document.getElementById('header');
@@ -143,8 +141,7 @@
         }
         function gap() { return MO.matches ? 0 : Math.round(4.8 * unit()); }
 
-        /* 슬라이드 칸은 모두 36rem · 간격 4.8rem.
-           가운데는 안쪽(a)을 1.25배(=45rem), 양옆은 바깥으로 4.5rem 밀고 흐리게 — 끄는 중에도 progress 에 맞춰 바뀜 */
+        /* 칸은 모두 36rem, 가운데만 안쪽(a)을 1.25배 */
         function effect(sw) {
             var mo = MO.matches, shift = 4.5 * unit();
             for (var k = 0; k < sw.slides.length; k++) {
@@ -170,7 +167,6 @@
         }
 
         function activeVideo() { return $('video', slides[cur]); }
-        /* 가운데(활성) 슬라이드의 영상만 처음부터 재생, 나머지는 멈춤 — 재생/정지 버튼과는 상관없음 */
         function playMedia() {
             slides.forEach(function (el, i) {
                 $$('video', el).forEach(function (v) {
@@ -187,12 +183,10 @@
         }
         function next() { if (swiper) swiper.slideNext(); }
         function autoOn() { return !!(swiper && swiper.autoplay && swiper.autoplay.running); }
-        /* 영상이 끝났을 때 : 자동 넘김 중이면 다음 슬라이드, 멈춤이면 같은 영상을 다시 */
         function mediaEnded(replay) {
             if (autoOn() && N > 1) next();
             else replay();
         }
-        /* 가운데(활성) 슬라이드가 바뀔 때마다 */
         function onChange() {
             cur = swiper ? swiper.realIndex : 0;
             slides.forEach(function (el, i) {
@@ -201,8 +195,7 @@
             });
             playMedia();
         }
-        /* 재생/정지 버튼 = Swiper 자동 넘김(autoplay) 시작/멈춤
-           밝은 버튼(.on) = 지금 누를 수 있는 쪽 (시안 : 넘기는 중엔 일시정지가 밝음) */
+        /* 밝은 버튼(.on) = 지금 누를 수 있는 쪽 */
         function setPlaying(on) {
             btnPlay.classList.toggle('on', !on);
             btnPause.classList.toggle('on', on);
@@ -231,10 +224,8 @@
                 },
                 on: {progress: effect, setTransition: speed}
             });
-            /* 복제 슬라이드의 mp4 는 멈춘 채로 */
             $$('.swiper-slide-duplicate video', stage).forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
             swiper.on('realIndexChange', onChange);
-            /* 옆 슬라이드를 누르면 링크 대신 그 슬라이드로 */
             stage.addEventListener('click', function (e) {
                 var el = closest(e.target, '.swiper-slide');
                 if (!el || /\bswiper-slide-active\b/.test(el.className)) return;
@@ -262,7 +253,6 @@
             rt = setTimeout(relayout, 100);
         });
         onMedia(relayout);
-        /* 다른 탭으로 가면 영상만 멈췄다가 돌아오면 이어서 재생 (자동 넘김은 Swiper 가 알아서 멈춤·재개) */
         document.addEventListener('visibilitychange', function () {
             var v = activeVideo(), yt = activeYT();
             if (document.hidden) { if (v) v.pause(); if (yt) ytCmd(yt, 'pauseVideo'); }
@@ -273,8 +263,10 @@
     }
 
 
-    /* 메인 02 : MY PICK (아티스트별 영역 중 하나만 표시) */
-    var PICK_KEY = 'my_artist_v1';
+    /* 메인 02 : MY PICK */
+    var PICK_KEY = 'my_artist_v2';
+    /* 저장값엔 회원 이름 대신 알아볼 수 없는 짧은 값만 (계정이 바뀌었는지 비교용) */
+    function nameKey(s) { var h = 5381; s = String(s || ''); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
     var PICK_TIME = 10 * 60 * 1000;
     var pickDone = false;
 
@@ -283,16 +275,22 @@
         var el = $('.member_name', sec);
         return el ? (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30) : '';
     }
+    function waitName(sec) {
+        return new Promise(function (done) {
+            var tries = 0;
+            (function check() {
+                var n = memberName(sec);
+                if (n || tries++ >= 20) done(n);
+                else setTimeout(check, 100);
+            })();
+        });
+    }
 
-    /* 선호 아티스트 : 로그인한 회원 본인의 회원정보 수정 페이지에서 그 항목 값만 꺼냄 (화면에 그리지 않고 이름만 비교) */
-    function readMyArtist(field) {
-        try {
-            var c = JSON.parse(sessionStorage.getItem(PICK_KEY) || 'null');
-            if (c && Array.isArray(c.v) && Date.now() - c.t < PICK_TIME) return Promise.resolve(c.v);
-        } catch (err) {}
+    /* 선호 아티스트 : 본인 회원정보 수정 페이지에서 그 항목 값만 꺼냄 */
+    function fetchMyArtist(field) {
         if (!window.fetch || !window.DOMParser || !window.Promise || !/^add\d{1,2}$/.test(field)) return Promise.resolve([]);
-        var prefix = (location.pathname.match(/^\/skin-[a-z0-9_]+(?=\/)/i) || [''])[0];
-        return fetch(prefix + '/member/modify.html', {credentials: 'same-origin', cache: 'no-store'})
+        /* 미리보기에선 카페24 가 이 주소에 /skin-skinN 을 알아서 붙임 — 직접 붙이면 두 번 붙어 404 */
+        return fetch('/member/modify.html', {credentials: 'same-origin', cache: 'no-store'})
             .then(function (r) { return r.ok && !r.redirected ? r.text() : ''; })
             .then(function (html) {
                 if (!html) return [];
@@ -309,11 +307,39 @@
                     }
                 });
                 doc = null;
-                vals = vals.map(norm).filter(function (v) { return v && v.length <= 50; }).slice(0, 20);
-                try { sessionStorage.setItem(PICK_KEY, JSON.stringify({t: Date.now(), v: vals})); } catch (err) {}
-                return vals;
+                return vals.map(norm).filter(function (v) { return v && v.length <= 50; }).slice(0, 20);
             })
             .catch(function () { return []; });
+    }
+
+    /* 선호 아티스트 읽기 : 페이지가 뜨자마자 시작(MY PICK 준비를 기다리지 않음). 회원정보 받기와 이름 기다리기를 동시에 */
+    var pickRead = null;
+    function startPickRead() {
+        if (pickRead) return pickRead;
+        var sec = $('.m_sec02');
+        /* 로그인 여부 = Layout_statelogon 자리(.member_name)가 있는지 (비로그인이면 카페24가 지움) */
+        if (!sec || !$('.member_name', sec)) {
+            try { sessionStorage.removeItem(PICK_KEY); } catch (err) {}
+            return (pickRead = Promise.resolve({name: '', mine: []}));
+        }
+        var now = memberName(sec);
+        try {
+            var c = JSON.parse(sessionStorage.getItem(PICK_KEY) || 'null');
+            if (now && c && c.n === nameKey(now) && Array.isArray(c.v) && c.v.length && Date.now() - c.t < PICK_TIME) {
+                return (pickRead = Promise.resolve({name: now, mine: c.v}));
+            }
+        } catch (err) {}
+        pickRead = Promise.all([waitName(sec), fetchMyArtist(sec.getAttribute('data-field') || 'add1')]).then(function (r) {
+            /* 빈 결과는 저장하지 않음 */
+            if (r[1].length) { try { sessionStorage.setItem(PICK_KEY, JSON.stringify({t: Date.now(), n: nameKey(r[0]), v: r[1]})); } catch (err) {} }
+            return {name: r[0], mine: r[1]};
+        });
+        return pickRead;
+    }
+    /* MY PICK 배너 영역이 모두 그려졌는지 (배너관리자 완료 신호를 놓쳤을 때 대신 확인) */
+    function pickAreasReady() {
+        var areas = $$('.m_sec02 .pick_group .morenvy-banner-area');
+        return areas.length > 0 && areas.every(function (a) { return /\binit\b/.test(a.className) || a.style.display === 'none'; });
     }
 
     function initPick() {
@@ -324,9 +350,10 @@
         pickDone = true;
         sec.classList.remove('is_empty');
 
-        var name = memberName(sec);
-        var get = name ? readMyArtist(sec.getAttribute('data-field') || 'add1') : Promise.resolve([]);
-        get.then(function (mine) {
+        var name = '';
+        startPickRead().then(function (res) {
+            name = res.name;
+            var mine = res.mine;
             var matched = groups.filter(function (g) {
                 var t = $('.morenvy-banner .name', g);
                 return t && mine.indexOf(norm(t.textContent)) > -1;
@@ -340,14 +367,18 @@
             if (matched.length) {
                 sec.classList.add('is_member');
                 var sub = $('.pick_sub', banner);
-                var strong = document.createElement('strong');
-                strong.textContent = name;
-                sub.appendChild(strong);
-                sub.appendChild(document.createTextNode(' 님의 최애 아티스트'));
+                name = name || memberName(sec);
+                if (name) {
+                    var strong = document.createElement('strong');
+                    strong.textContent = name;
+                    sub.appendChild(strong);
+                    sub.appendChild(document.createTextNode(' 님의 최애 아티스트'));
+                } else {
+                    sub.appendChild(document.createTextNode('나의 최애 아티스트'));
+                }
             }
 
             var ul = $('.pick_prd', banner);
-            /* 진열 상품을 모두 옮김 : PC 는 CSS 로 앞의 6개만 보이고, 모바일은 옆으로 밀어서 전부 */
             $$('.pick_src .prd_item', group).forEach(function (li) { ul.appendChild(li); });
             if (!ul.children.length) ul.parentNode.removeChild(ul);
             else if (ul.children.length > 1) initPickModes(ul);
@@ -355,17 +386,14 @@
         });
     }
 
-    /* MY PICK 상품 (2개 이상)
-       PC : 6개 넘으면 세로 3개씩 한 줄(위→아래 1·2·3, 다음 줄 4·5·6)로 묶어 두 줄씩 보이게, 한 줄씩 Swiper 로 넘김 (6개 이하는 칸 그대로)
-       모바일 : 한 줄 Swiper(loop). active(첫 슬라이드) = 맨 오른쪽 큰 칸, 보이는 칸 수 = 상품 수(최대 6), 나머지는 투명
-       상품 li 는 복제하지 않고 옮기기만 함(클릭 집계 유지). 모드가 바뀌면 이전 모드를 걷고 원래 줄(ul)로 되돌린 뒤 새로 만듦 */
+    /* MY PICK 상품 : li 는 복제하지 않고 옮기기만 함(클릭 집계 유지) */
     function initPickModes(ul) {
         var items = $$('.prd_item', ul);
         var body = closest(ul, '.pick_body');
         var pages = null, pageSw = null, strip = null, stripSw = null;
 
         function buildPages() {
-            if (pages || !window.Swiper || items.length <= 6) return; /* 6개 이하는 PC 칸(위→아래)에 그대로 */
+            if (pages || !window.Swiper || items.length <= 6) return;
             pages = document.createElement('div');
             pages.className = 'pick_pages swiper';
             var wrap = document.createElement('div');
@@ -379,7 +407,7 @@
             }
             ul.parentNode.insertBefore(pages, ul);
             ul.hidden = true;
-            pageSw = new Swiper(pages, {slidesPerView: 2, speed: 500, grabCursor: true});
+            pageSw = new Swiper(pages, {slidesPerView: 2, spaceBetween: Math.round((parseFloat(getComputedStyle(document.documentElement).fontSize) || 10) * 1.2), speed: 500, grabCursor: true});
         }
         function dropPages() {
             if (!pages) return;
@@ -390,26 +418,21 @@
             ul.hidden = false;
         }
 
-        /* 모바일 줄 : 칸(li) 폭 = 상품 간격(48u), 사진(.thumb)은 64u 라 16u 씩 겹침. 슬라이드는 한 줄로 쭉 놓임.
-           active(첫 슬라이드) = 맨 오른쪽 큰 자리 → 보이는 6칸(큰 자리 + 왼쪽 5칸) 밖은 투명하게 */
-        var SLOTS = 6;                              /* 시안 칸 수 : 큰 자리를 맨 오른쪽에 두는 기준 */
-        var VIS = Math.min(SLOTS, items.length);   /* 보이는 칸 수 : 상품이 3개면 오른쪽 3칸만 */
+        /* 모바일 : active = 맨 오른쪽 큰 칸 */
+        var SLOTS = 6;
+        var VIS = Math.min(SLOTS, items.length);
         function unitPx() { return body ? body.getBoundingClientRect().width / 358 : 1; }
-        /* 왼쪽 여백 22u + 작은 칸 5개(48u × 5) 만큼 앞을 비워 active 를 큰 자리에 둠 */
         function offsetBefore() { var u = unitPx(); return Math.round(u * 22 + u * 48 * (SLOTS - 1)); }
         function stripEffect(sw) {
             for (var k = 0; k < sw.slides.length; k++) {
                 var el = sw.slides[k], th = el.querySelector('.thumb');
                 var step = el.offsetWidth || 1;
-                /* q = 큰 자리(active 자리)에서 몇 칸 떨어졌는지 : 0 = 큰 자리, 양수 = 왼쪽, 음수 = 오른쪽.
-                   Swiper progress 는 줄 왼쪽 끝 기준이라 앞 여백(slidesOffsetBefore)만큼 되돌리면 active 자리 기준이 됨 */
+                /* q : 큰 칸에서 떨어진 칸 수 (+ 왼쪽, - 오른쪽). progress 는 앞 여백만큼 밀려 있어 되돌림 */
                 var q = (el.progress || 0) + (sw.params.slidesOffsetBefore || 0) / step;
                 q = Math.round(q * 1000) / 1000;
                 if (Math.abs(q) < 0.05) q = 0;
                 var t = Math.max(0, 1 - Math.abs(q));
-                /* 보이는 6칸(q 0~5) 밖은 투명 : 오른쪽에서 들어오는 것·왼쪽으로 나가는 것은 한 칸 동안 서서히 */
                 el.style.opacity = q < 0 ? Math.max(0, 1 + q).toFixed(3) : (q > VIS - 1 ? Math.max(0, VIS - q).toFixed(3) : 1);
-                /* 큰 자리에 가까울수록 위 (큰 상품이 맨 위, 오른쪽 상품이 왼쪽 상품을 덮음) */
                 el.style.zIndex = 100 - Math.round(Math.abs(q) * 10);
                 if (th) th.style.transform = 'scale(' + (1 + 0.25 * t).toFixed(4) + ')';
                 el.classList.toggle('big', Math.abs(q) < 0.5);
@@ -476,7 +499,6 @@
         apply();
     }
 
-    /* MY PICK : 상품이 1개면 넘길 게 없어서 그 상품만 크게 */
     function initPickStrip(ul) {
         var lis = $$('.prd_item', ul);
         lis.forEach(function (li, i) { li.classList.toggle('big', i === lis.length - 1); });
@@ -507,7 +529,7 @@
     }
 
 
-    /* 메인 04 : NEW (탭 순서 = 상품진열 순서 · MORE VIEW) */
+    /* 메인 04 : NEW */
     var news = {shown: 0, idx: 0, tabsDone: false};
     function newDisplays() { return $$('.m_sec04 .new_lists .prd_display'); }
     function newStep() {
@@ -556,7 +578,7 @@
         var area = getArea(sec);
         if (news.tabsDone || !areaReady(area)) return;
         news.tabsDone = true;
-        /* 탭은 배너 수만큼 다 둠 : 짝이 되는 진열이 없으면(번호가 틀리면 카페24가 진열을 지움) "등록된 상품이 없습니다" */
+        /* 진열 번호가 틀리면 카페24가 진열을 지워서, 짝이 없는 탭은 빈 안내 */
         showDisplay(0);
     }
 
@@ -577,7 +599,7 @@
     }
 
 
-    /* 메인 06 : EVENT & NEWS (게시판 목록 페이지에서 글자·주소만 꺼내 씀) */
+    /* 메인 06 : EVENT & NEWS */
     var SAFE_PATH = /^\/(?![\/\\])[^\s"'<>]*$/;
     var SAFE_IMG = /^(https?:)?\/\/[a-z0-9.-]+\/[^\s"'<>]*$|^\/(?![\/\\])[^\s"'<>]*$/i;
     var TYPES = ['event', 'news', 'story'];
@@ -705,7 +727,7 @@
     /* 배너관리자 영역이 그려진 뒤 실행 */
     function runBanners(final) {
         initKV();
-        if (final === true) initPick();
+        if (final === true || pickAreasReady()) initPick();
         initTrend();
         initNewTabs();
         initArtist();
@@ -719,7 +741,7 @@
     document.addEventListener('after-morenvy-banner', function () { runBanners(true); });
     document.addEventListener('after-morenvy-banner-area', function () { setTimeout(runBanners, 0); });
 
-    /* 상품 카드 가격에서 "원" 빼기 (시안 : 29,000) — 글자 노드만 고침 */
+    /* 상품 가격 "원" 빼기 */
     function stripWon() {
         $$('.main_wrap .prd_item .spec li[rel$="가"] .m_item').forEach(function (el) {
             var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
@@ -729,6 +751,7 @@
 
     function init() {
         if (!$('.main_wrap')) return;
+        startPickRead();
         stripWon();
         /* 슬라이드 안 링크·이미지를 브라우저가 파일처럼 끌어가면 Swiper 드래그가 끊김 */
         $('.main_wrap').addEventListener('dragstart', function (e) {

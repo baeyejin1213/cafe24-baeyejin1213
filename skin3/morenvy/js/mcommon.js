@@ -9,7 +9,7 @@ jQuery(document).ready(function () {
 
     /* ----------------------------------------------------
         상단 : 시작
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
 
 	/*  텍스트 띠배너 */
@@ -52,13 +52,13 @@ jQuery(document).ready(function () {
 
     /* ----------------------------------------------------
         상단 : 종료
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
 
 
     /* ----------------------------------------------------
         상품 진열
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
     
 	/* 장바구니 버튼 */
     jQuery(".ec-base-product .thumbnail .button .cart img.ec-admin-icon.cart").each(function () {
@@ -79,14 +79,14 @@ jQuery(document).ready(function () {
 
     /* ----------------------------------------------------
         상품 진열 종료
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
 
 
 
     /* ----------------------------------------------------
         하단 : 시작
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
 
     /* 하단 : 사업자정보확인 */
@@ -98,7 +98,7 @@ jQuery(document).ready(function () {
 
         하단 : 종료
         
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
 
 
@@ -106,7 +106,7 @@ jQuery(document).ready(function () {
 
     /* ----------------------------------------------------
         검색 페이지 : 시작
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
     /* 검색창 멘트 */
     jQuery(".xans-product-searchdata .searchField .keyword").attr("placeholder", jQuery(".search_box fieldset").attr("title"));
@@ -129,7 +129,7 @@ jQuery(document).ready(function () {
 
     /* ----------------------------------------------------
         검색 페이지 : 종료
-    ---------------------------------------------------- */
+    ------------------------------------------------------- */
 
 
     addSaleBox(); // 세일박스 추가
@@ -429,7 +429,7 @@ function getCookieM(name) {
 
 /* 상단 · 하단 공통 */
 
-/* 배너관리자 링크 정리 : 빈 링크·위험한 주소는 링크를 없애고, 새 창은 opener 차단 */
+/* 배너관리자 링크 정리 : 위험한 주소는 링크를 없애고, 새 창은 opener 차단 */
 function mSafeLinks(root) {
     var SAFE_URL = /^(https?:\/\/[^\s\\]|\/(?![\/\\])|\.{1,2}\/|\?|#.)/i;
     jQuery(root || document).find('a[href]').each(function () {
@@ -448,18 +448,23 @@ document.addEventListener('after-morenvy-banner-area', function (e) {
     if (e && e.elem) mSafeLinks(e.elem);
 });
 
-/* 브랜드앱 안인지 : 앱 웹뷰의 User-Agent 에 "Cafe24Plus" 가 들어 있으면 html 에 is_app (알림함 같은 앱 전용 메뉴 표시용) */
+/* 브랜드앱(User-Agent 에 Cafe24Plus)이면 html.is_app */
 (function () {
     try {
         if (/cafe24\s?plus/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is_app');
     } catch (e) {}
 })();
 
-/* 하단 고정 메뉴 : 지금 페이지·열린 레이어 표시 */
+/* 회원정보 수정 페이지에 오면 메인 MY PICK 의 선호 아티스트 저장값을 지움 (바꾼 값을 메인에서 바로 읽게) */
+if (/\/member\/modify/.test(location.pathname)) {
+    try { sessionStorage.removeItem('my_artist_v2'); } catch (e) {}
+}
+
+/* 하단 고정 메뉴 : 지금 페이지 표시 */
 function mSetNav() {
     var $nav = jQuery('.f_nav');
     if (!$nav.length) return;
-    /* 스킨 미리보기 주소(/skin-skin23/...)는 앞부분을 떼고 봄 */
+    /* 미리보기 주소 /skin-skinN 은 떼고 봄 */
     var path = location.pathname.replace(/^\/skin-skin\d+(?=\/|$)/, '') || '/';
     var key = '';
     if (jQuery('body').hasClass('sideOn')) key = 'nav_cate';
@@ -498,7 +503,7 @@ jQuery(function ($) {
     }
 
     function afterBanner() {
-        /* 배너관리자가 채운 영역의 링크만 검사 (스킨에 직접 쓴 앱 링크 plus...:// 등은 그대로) */
+        /* 배너 영역 링크만 검사 (스킨에 직접 쓴 앱 링크는 그대로) */
         $('.morenvy-banner-area').each(function () { mSafeLinks(this); });
         initBan();
     }
@@ -506,7 +511,7 @@ jQuery(function ($) {
     $(window).on('load', function () { setTimeout(afterBanner, 300); });
 
 
-    /* 검색 : PC는 헤더 바로 아래에 붙이고, 열려 있는 동안 화면 스크롤을 막음 */
+    /* 검색 */
     function searchPlace() {
         var form = document.getElementById('searchBarForm');
         if (!form) return;
@@ -546,8 +551,7 @@ jQuery(function ($) {
     });
 
 
-    /* 푸터 : 모바일 메뉴 접기 (slideUp/Down)
-       열림·닫힘 모양(display:flex)은 CSS 의 .on 이 맡고, 움직이는 동안만 jQuery 가 높이를 조절함 */
+    /* 푸터 : 모바일 메뉴 접기 (열린 모양은 CSS .on, 움직임만 jQuery) */
     $(document).on('click', '#footer .f_col h3 button', function () {
         if (!MO.matches) return;
         var $col = $(this).closest('.f_col');

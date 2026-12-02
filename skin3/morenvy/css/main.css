@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /* -------------------------------
     메인
-------------------------------- */
+---------------------------------- */
 /* 메인 공통 */
 #container #contents:has(> .main_wrap),
 body.is_main #container #contents {max-width: none !important; margin: 0 auto; padding: 0 !important;}
@@ -26,7 +26,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* 배경 사진 */
 .main_wrap .bg_photo::before {content: ""; position: absolute; inset: 0; background: url(/morenvyimg/bg_concert.jpg) no-repeat center top / cover; filter: grayscale(1); opacity: .12; pointer-events: none;}
-/* NEW ~ EVENT & NEWS : 위 #191919 에서 아래 검정으로 한 판 */
+/* NEW ~ EVENT & NEWS 배경 */
 .main_wrap .m_grad {background: linear-gradient(to bottom, #191919, #000);}
 
 /* 섹션 타이틀 */
@@ -37,7 +37,7 @@ body.is_main #wrap {background-color: #000;}
 .main_wrap .m_btn {display: inline-flex; align-items: center; gap: 2.4rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 99.9rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; color: #fff; white-space: nowrap; transition: background-color .2s, color .2s;}
 .main_wrap .m_btn::after {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%;}
 .main_wrap .m_btn.calendar::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; margin-right: -2rem; background: url(/morenvyimg/ico_calendar.svg) no-repeat center / 100% 100%;}
-/* 슬라이드 양옆 화살표 : 콘텐츠 밖 3.2rem(화면이 좁으면 화면 끝에서 .8rem 안쪽) */
+/* 슬라이드 양옆 화살표 */
 .main_wrap .slide_wrap {position: relative;}
 .main_wrap .m_arrows {position: absolute; z-index: 2; left: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); right: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); display: flex; justify-content: space-between; pointer-events: none;}
 .main_wrap .m_arrows button {pointer-events: auto; width: 4.8rem; height: 4.8rem; background: url(/morenvyimg/btn_next.svg) no-repeat center / 100% 100%;}
@@ -53,12 +53,12 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     메인 01 : 키비주얼
-------------------------------- */
+---------------------------------- */
 .m_sec01 {--kv-s: 1; position: relative; padding-top: 2.4rem; background-color: #000;}
 .m_sec01 .kv_stage {height: calc(80rem * var(--kv-s)); -webkit-user-select: none; user-select: none;}
 .m_sec01 .kv_stage:not(.swiper-initialized):not(.kv_single) {visibility: hidden;}
 .m_sec01 .kv_stage .swiper-wrapper {align-items: center;}
-/* 칸은 36rem · 가운데는 JS 가 안쪽(a)을 1.25배(45rem)로 */
+/* 가운데 크기는 JS 가 1.25배로 */
 .m_sec01 .morenvy-banner {width: calc(36rem * var(--kv-s)); height: calc(64rem * var(--kv-s)); transition-property: opacity;}
 .m_sec01 .morenvy-banner > a {position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background-color: #111; transition-property: transform; will-change: transform;}
 .m_sec01 .kv_single .morenvy-banner {width: calc(45rem * var(--kv-s)); height: calc(80rem * var(--kv-s)); margin: 0 auto;}
@@ -66,7 +66,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01 .morenvy-banner video,
 .m_sec01 .morenvy-banner iframe {position: absolute; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; border: 0;}
 .m_sec01 .m_iframe_box {position: absolute; inset: 0;}
-/* 유튜브 : 끌기가 영상에 막히지 않게 · 재생 중에만 영상, 그 전엔 대표 이미지 */
+/* 유튜브 : 재생 중에만 영상, 그 전엔 대표 이미지 */
 .m_sec01 .morenvy-banner iframe {pointer-events: none !important;}
 .m_sec01 .morenvy-banner iframe.kv_yt {opacity: 0; transition: opacity .4s;}
 .m_sec01 .morenvy-banner.yt_on iframe.kv_yt {opacity: 1;}
@@ -82,7 +82,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01 .kv_pause::after {content: ""; position: absolute; top: 50%; width: 1px; height: .6rem; margin-top: -.3rem; background-color: #fff;}
 .m_sec01 .kv_pause::before {left: calc(50% - 2px);}
 .m_sec01 .kv_pause::after {left: calc(50% + 1px);}
-/* 카페24가 CSS 를 묶을 때 Swiper 기본 CSS(.swiper-pagination-horizontal {width:100%})가 뒤에 와서, 한 단계 더 좁혀 씀 */
+/* 카페24 CSS 묶음에서 Swiper 기본 CSS 가 뒤에 와서 한 단계 좁혀 씀 */
 .m_sec01 .kv_navi .kv_dots {position: static; flex: none; display: flex; align-items: center; gap: .4rem; width: auto; transform: none;}
 .m_sec01 .kv_navi > button {flex: none;}
 .m_sec01 .kv_dots button {flex: none; width: .4rem; height: .4rem; border-radius: 10rem; background-color: rgba(255,255,255,.2); font-size: 0; transition: width .3s, background-color .3s;}
@@ -91,7 +91,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     메인 02 : MY PICK
-------------------------------- */
+---------------------------------- */
 .m_sec02 .pick_group,
 .m_sec02 .pick_src,
 .m_sec02 .morenvy-banner {display: none;}
@@ -118,10 +118,10 @@ body.is_main #wrap {background-color: #000;}
     .m_sec02 .pick_more:hover {background-color: #fff; color: #000;}
     .m_sec02 .pick_more:hover::after {filter: invert(1);}
 }
-.m_sec02 .pick_prd {display: grid; flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; align-content: start; gap: 0; width: 58rem;}
-.m_sec02 .pick_prd .prd_item {position: relative; aspect-ratio: 1; overflow: hidden; border-radius: .8rem; background-color: #000;}
+.m_sec02 .pick_prd {display: grid; flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; align-content: start; gap: 1.2rem; width: 58rem;}
+.m_sec02 .pick_prd .prd_item {position: relative; aspect-ratio: 1; overflow: hidden; border-radius: .8rem; background-color: #fff; filter: drop-shadow(0 .4rem .2rem rgba(0,0,0,.25));}
 .m_sec02 .pick_prd .prd_item:nth-child(n+7) {display: none;}
-/* PC : 위→아래로 채움(1·2·3 / 4·5·6). 6개 넘으면 JS 가 세로 3개씩 한 줄(ul.pick_prd.pick_col)로 묶어 두 줄씩 보이는 Swiper(.pick_pages) */
+/* PC : 위→아래로 채움 (6개 넘으면 JS 가 세로 3개씩 묶어 Swiper) */
 .m_sec02 .pick_pages {flex: none; width: 58rem; margin: 0;}
 .m_sec02 .pick_pages .pick_prd {height: auto;}
 .m_sec02 .pick_pages .pick_col {grid-template-columns: minmax(0, 1fr);}
@@ -137,16 +137,16 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_prd .icon {margin-top: .8rem;}
 
 
-/* -------------------------------
+/* -----------------------------------------------------
     공통 : 메인 상품 카드 (product/product_list3.html)
-------------------------------- */
+-------------------------------------------------------- */
 .main_wrap .prd_item .thumb {position: relative; overflow: hidden; background-color: #fff;}
 .main_wrap .prd_item .thumb a {position: relative; display: block;}
 .main_wrap .prd_item .thumb img {width: 100%; height: 100%; object-fit: cover;}
 .main_wrap .prd_item .prdIcon {position: absolute; inset: 0; background-repeat: no-repeat; background-position: 0 0; pointer-events: none;}
 .main_wrap .prd_item .soldout {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(0,0,0,.4); font-family: var(--font-en); font-size: 1.6rem; font-weight: 600; pointer-events: none;}
 .main_wrap .prd_item .soldout.displaynone {display: none;}
-/* 정보 : 브랜드·상품명·아이콘은 한 줄 전체, 가격(할인율·최종가·지운 가격)은 나란히 — 자리가 모자라면 지운 가격만 아랫줄로 */
+/* 자리가 모자라면 지운 가격만 아랫줄로 */
 .main_wrap .prd_item .info {display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; column-gap: .4rem;}
 .main_wrap .prd_item .info > *,
 .main_wrap .prd_item .spec li[rel="브랜드"],
@@ -163,12 +163,11 @@ body.is_main #wrap {background-color: #000;}
 .main_wrap .prd_item .spec li[rel="브랜드"] span {font-family: var(--font-en) !important; font-size: 1.4rem !important; line-height: 1.4rem !important; font-weight: 600 !important; letter-spacing: -.056rem; color: #fff !important;}
 .main_wrap .prd_item .spec li[rel="브랜드"] .m_item::before {content: "[";}
 .main_wrap .prd_item .spec li[rel="브랜드"] .m_item::after {content: "]";}
-/* 가격 : 공통 JS(mcommon.js cal_percent)가 할인율은 .sale_box, 최종가는 .msale, 지운 가격은 .through 로 표시하고
-   안 쓰는 가격은 인라인 display:none 으로 숨김 → 시안 순서 [할인율 빨강][최종가 흰색][지운 가격 회색 취소선] */
+/* 가격 : 할인율 .sale_box · 최종가 .msale · 지운 가격 .through (mcommon.js cal_percent) */
 .main_wrap .prd_item .spec li[rel="판매가"],
-.main_wrap .prd_item .spec li[rel="할인판매가"],
-.main_wrap .prd_item .spec li[rel="소비자가"].through {display: block; order: 3;}
-.main_wrap .prd_item .spec li[rel].through {order: 4;}
+.main_wrap .prd_item .spec li[rel="할인판매가"] {display: block; order: 3;}
+/* 지운 가격 숨김 (목록은 mcss.css) */
+.main_wrap .prd_item .spec li.through {display: none !important;}
 .main_wrap .prd_item .spec li[rel$="가"],
 .main_wrap .prd_item .spec li[rel$="가"] span {white-space: nowrap;}
 .main_wrap .prd_item .spec li.m_off {display: none !important;}
@@ -180,7 +179,7 @@ body.is_main #wrap {background-color: #000;}
 .main_wrap .prd_item .spec .sale_box {order: 2; margin: 0; padding: 0; border: 0; background: none; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.064rem; color: var(--point-red);}
 .main_wrap .prd_item .spec .sale_box:empty,
 .main_wrap .prd_item .spec .sale_box.m_off {display: none !important;}
-/* 품절 : 사진 위 덮개 대신 가격 자리에 회색 SOLD OUT */
+/* 품절 : 가격 자리에 SOLD OUT */
 .main_wrap .prd_item .thumb .soldout {display: none !important;}
 .main_wrap .prd_item:has(.thumb .soldout:not(.displaynone)) .spec li[rel$="가"],
 .main_wrap .prd_item:has(.thumb .soldout:not(.displaynone)) .spec .sale_box {display: none !important;}
@@ -192,13 +191,15 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     메인 03 : NOW TRENDING
-------------------------------- */
+---------------------------------- */
 .m_sec03 .trend_slide {overflow: hidden;}
 .m_sec03 .m_arrows {top: calc(22.9rem / 2 - 2.4rem);}
 .m_sec03 .swiper-slide {width: calc((100% - 4.4rem) / 3); height: auto;}
 .m_sec03 .swiper-slide a {display: flex; flex-direction: column;}
 .m_sec03 .img {position: relative; display: block; height: 22.9rem; overflow: hidden; border-radius: 1.6rem; background-color: var(--gray-2e);}
 .m_sec03 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s;}
+.m_sec03 .artist_badge {position: absolute; top: 1.6rem; left: 1.6rem; z-index: 1; padding: .4rem .8rem; border-radius: .4rem; background-color: #202020; font-family: var(--font-en); font-size: 1rem; line-height: 1.4rem; font-weight: 600; font-style: normal; letter-spacing: -.04rem; text-transform: uppercase; color: #fff;}
+.m_sec03 .artist_badge:empty {display: none;}
 .m_sec03 .tit {display: block; margin-top: 2.4rem; overflow: hidden; font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 700; letter-spacing: -.072rem; white-space: nowrap; text-overflow: ellipsis;}
 .m_sec03 .desc {display: -webkit-box; margin-top: 1.2rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.064rem; white-space: pre-line; opacity: .8;}
 .m_sec03 .desc:empty {display: none;}
@@ -209,7 +210,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     메인 04 : NEW
-------------------------------- */
+---------------------------------- */
 .m_sec04 .m_title {margin-bottom: 3.2rem;}
 .m_sec04 .new_tabs {display: flex; align-items: center; gap: 1.6rem; margin: 0 calc(var(--side-pad) * -1) 4.8rem; padding: 0 var(--side-pad); overflow-x: auto; scrollbar-width: none;}
 .m_sec04 .new_tabs::-webkit-scrollbar {display: none;}
@@ -237,7 +238,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     메인 05 : FIND YOUR ARTIST
-------------------------------- */
+---------------------------------- */
 .m_sec05 .artist_slide {overflow: hidden;}
 .m_sec05 .swiper-slide {width: calc((100% - 14rem) / 6);}
 .m_sec05 .swiper-slide a {display: flex; flex-direction: column; gap: 2.4rem;}
@@ -254,7 +255,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     메인 06 : EVENT & NEWS
-------------------------------- */
+---------------------------------- */
 .m_sec06 .m_title {margin-bottom: 3.2rem;}
 .m_sec06 .board_tabs {display: flex; margin-bottom: 4.8rem; overflow-x: auto; scrollbar-width: none;}
 .m_sec06 .board_tabs::-webkit-scrollbar {display: none;}
@@ -279,7 +280,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     반응형 : 1440px
-------------------------------- */
+---------------------------------- */
 @media all and (max-width:1440px) {
     .m_sec02 .pick_prd,
     .m_sec02 .pick_pages {width: 45%;}
@@ -289,7 +290,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     반응형 : 1280px
-------------------------------- */
+---------------------------------- */
 @media all and (max-width:1280px) {
     .m_sec04 .prd_list {grid-template-columns: repeat(4, minmax(0, 1fr));}
     .m_sec05 .swiper-slide {width: calc((100% - 9.6rem) / 5);}
@@ -298,7 +299,7 @@ body.is_main #wrap {background-color: #000;}
 
 /* -------------------------------
     반응형 : 1024px
-------------------------------- */
+---------------------------------- */
 @media all and (max-width:1024px) {
     .main_wrap .m_sec {padding-top: 12rem;}
     .main_wrap .m_sec02,
@@ -335,8 +336,7 @@ body.is_main #wrap {background-color: #000;}
     .m_sec02 .pick_prd .prd_item.big {z-index: 1; width: 8rem; height: 8rem;}
     .m_sec02 .pick_prd .prd_item:nth-child(n+7) {display: block;}
     .m_sec02 .pick_prd .prd_item:first-child {margin-left: auto;}
-    /* 시안(사진 영역 358 기준) 값을 사진 영역 폭 비율로 : 왼쪽 22 · 오른쪽 16 · 작은 상품 64(16씩 겹침) · 큰 상품 80
-       --u = 사진 영역 폭 / 358 (cqw = .pick_body 폭의 1%) → 360 화면에서도 6개가 시안처럼 딱 들어감 */
+    /* --u = 사진 영역 폭 / 358 (시안 기준) */
     @supports (width: 1cqw) {
         .m_sec02 .pick_body {container-type: inline-size;}
         .m_sec02 .pick_prd,
@@ -348,8 +348,7 @@ body.is_main #wrap {background-color: #000;}
         .m_sec02 .pick_more {bottom: calc(var(--u) * 80 + 2.8rem);}
     }
     .m_sec02 .pick_prd .info {display: none;}
-    /* 6개 넘을 때 : Swiper 줄(.pick_strip > ul.pick_prd.swiper-wrapper > li.swiper-slide, loop)
-       칸(li) = 상품 간격 48, 사진(.thumb) = 64 → 16씩 겹침. 크기·겹쳐 쌓기는 JS(progress)가 transform 으로 */
+    /* Swiper 줄 : 칸 48, 사진 64 */
     .m_sec02 .pick_strip {position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 11.2rem; padding: 1.6rem 0; overflow: hidden;}
     .m_sec02 .pick_strip .pick_prd {position: relative; display: flex; align-items: flex-start; width: 100%; height: 8rem; padding: 0; overflow: visible; scroll-snap-type: none;}
     .m_sec02 .pick_strip .pick_prd .prd_item.swiper-slide {flex: none; width: 4.8rem; height: 8rem; margin: 0; overflow: visible; aspect-ratio: auto; border-radius: 0; background: none; filter: none; transition-property: transform, opacity;}
