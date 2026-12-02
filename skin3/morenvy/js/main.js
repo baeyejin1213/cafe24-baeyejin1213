@@ -746,12 +746,9 @@
     document.addEventListener('after-morenvy-banner', function () { runBanners(true); });
     document.addEventListener('after-morenvy-banner-area', function () { setTimeout(runBanners, 0); });
 
-    /* 상품 가격 "원" 빼기 */
+    /* 상품 가격 "원" 빼기 (mcommon.js) */
     function stripWon() {
-        $$('.main_wrap .prd_item .spec li[rel$="가"] .m_item').forEach(function (el) {
-            var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
-            while ((n = w.nextNode())) { if (n.nodeValue.indexOf('원') > -1) n.nodeValue = n.nodeValue.replace(/\s*원/g, ''); }
-        });
+        if (window.mStripWon) window.mStripWon($('.main_wrap'));
     }
 
     function init() {

@@ -460,6 +460,15 @@ if (/\/member\/modify/.test(location.pathname)) {
     try { sessionStorage.removeItem('my_artist_v2'); } catch (e) {}
 }
 
+/* 상품 카드(.prd_item) 가격 "원" 빼기 : 글자만 고침, 여러 번 불러도 같음 */
+function mStripWon(root) {
+    var list = (root || document).querySelectorAll('.prd_item .spec li[rel$="가"] .m_item');
+    Array.prototype.forEach.call(list, function (el) {
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
+        while ((n = w.nextNode())) { if (n.nodeValue.indexOf('원') > -1) n.nodeValue = n.nodeValue.replace(/\s*원/g, ''); }
+    });
+}
+
 /* 하단 고정 메뉴 : 지금 페이지 표시 */
 function mSetNav() {
     var $nav = jQuery('.f_nav');

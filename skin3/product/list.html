@@ -1,123 +1,148 @@
 <!--@layout(/layout/basic/layout.html)-->
-<!--@js(/js/module/product/menucategory.js)-->
-<!--@css(/css/module/product/menupackage.css)-->
 
 <!--@js(/morenvy/js/product_list.js)-->
-<!--@js(/morenvy/js/product_hover.js)-->
 
-<div class="list_wrap">
+<!-- data-group : 이 분류 번호 아래 분류는 한 단계 아래(아티스트)부터 제목으로 씀 -->
+<div class="list_wrap list_cate" data-group="24">
 
-    <!-- 분류 01 : 타이틀 -->
-    <div class="list_title" module="product_headcategory">
-        <div class="title_wrap">
-            <div module="Layout_MobileAction">
-                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/list_back.svg)--><span>뒤로가기</span></a>
-            </div>
-            <h2>{$title_text_or_image}</h2>
+    <div class="cate_top">
+        <!-- 분류 01 : 상단 비주얼 -->
+        <div class="cate_visual" hidden>
+            <div class="cv_bg"></div>
+            <div class="cv_pc"></div>
+            <div class="cv_mo"></div>
         </div>
-    </div>
+        <!-- 아티스트마다 영역 1개 (data-cate_no = 그 아티스트 분류 번호)
+             타이틀 "배경" 배너 = 배경 (이미지1 PC · 이미지2 모바일), 나머지 배너 = 누끼 (이미지1, 텍스트1 = 마우스 올리면 나오는 글, 링크1)
+             이미지는 주소만 받아 지금 분류 것만 그림 (다른 아티스트 이미지를 내려받지 않게) -->
+        <div class="cv_src" hidden>
+            <!-- 앱스토어 - 배너관리자 - [분류 : BIGBANG 상단] 에서 수정가능합니다 -->
+            <ul class="morenvy-banner-area" area_id="5890" data-cate_no="29">
+                <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}" data-link="{#link_1}" data-target="{#target_1}">{#text_1}</li>
+            </ul>
+            <!-- 앱스토어 - 배너관리자 - [분류 : WINNER 상단] 에서 수정가능합니다 -->
+            <ul class="morenvy-banner-area" area_id="d1b6" data-cate_no="31">
+                <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}" data-link="{#link_1}" data-target="{#target_1}">{#text_1}</li>
+            </ul>
+            <!-- 앱스토어 - 배너관리자 - [분류 : BLACKPINK 상단] 에서 수정가능합니다 -->
+            <ul class="morenvy-banner-area" area_id="cd7b" data-cate_no="43">
+                <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}" data-link="{#link_1}" data-target="{#target_1}">{#text_1}</li>
+            </ul>
+            <!-- 앱스토어 - 배너관리자 - [분류 : TREASURE 상단] 에서 수정가능합니다 -->
+            <ul class="morenvy-banner-area" area_id="0211" data-cate_no="592">
+                <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}" data-link="{#link_1}" data-target="{#target_1}">{#text_1}</li>
+            </ul>
+            <!-- 앱스토어 - 배너관리자 - [분류 : BABYMONSTER 상단] 에서 수정가능합니다 -->
+            <ul class="morenvy-banner-area" area_id="ad53" data-cate_no="1116">
+                <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}" data-link="{#link_1}" data-target="{#target_1}">{#text_1}</li>
+            </ul>
+            <!-- 앱스토어 - 배너관리자 - [분류 : EUN JIWON 상단] 에서 수정가능합니다 -->
+            <ul class="morenvy-banner-area" area_id="b2ae" data-cate_no="">
+                <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}" data-link="{#link_1}" data-target="{#target_1}">{#text_1}</li>
+            </ul>
+        </div>
 
-    <!-- 분류 02 : 하위 분류 탭 -->
-    <div class="swiper swiper_title_tab">
-        <ul class="title_tab swiper-wrapper">
-            <li module="product_displaycategory" style="display:{$display};" class="{$selected} swiper-slide">
-                <a href="{$link_product_list_sub}">{$category_name}</a>
-            </li>
-        </ul>
+        <!-- 분류 02 : 타이틀 -->
+        <div class="cate_head" module="product_headcategory">
+            <div class="l_inner">
+                <div class="cate_title">
+                    <div module="Layout_MobileAction" class="cate_back">
+                        <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+                    </div>
+                    <h2 class="cate_name">{$title_text_or_image}</h2>
+                    <button type="button" class="cate_pick" aria-haspopup="dialog" aria-controls="artistPop" hidden><span class="hide_txt">아티스트 선택</span></button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- 분류 03 : 상단 이미지 -->
-    <div class="list_ban">
-        <div module="product_headcategory" class="product_top_image">{$top_image1_tag}{$top_image2_tag}{$top_image3_tag}</div>
-    </div>
-
-    <!-- 분류 04 : 추천상품 -->
-    <div module="product_listrecommend" class="ec-base-product list_slide list_recmd">
-        <!--
-            $count = 8
-        -->
-        <div class="l_title">
-            <!-- 분류 : 추천상품 타이틀 -->
-            <!--@import(/section/list_recmd_title.html)-->
-        </div>
-        <div class="swiper swiper_recmd">
-            <ul class="prdList swiper-wrapper">
-                <!--@import(/product/product_list.html)-->
-            </ul>
+    <div class="cate_ban" module="product_headcategory">
+        <div class="l_inner">
+            <div class="swiper">
+                <div class="swiper-wrapper">{$top_image1_tag}{$top_image2_tag}{$top_image3_tag}</div>
+            </div>
+            <div class="cate_ban_dots"></div>
         </div>
     </div>
 
-    <!-- 분류 05 : 신상품 -->
-    <div module="product_listnew" class="ec-base-product list_slide list_new">
-        <!--
-            $count = 8
-        -->
-        <div class="l_title">
-            <!-- 분류 : 신상품 타이틀 -->
-            <!--@import(/section/list_new_title.html)-->
-        </div>
-        <div class="swiper swiper_new">
-            <ul class="prdList swiper-wrapper">
-                <!--@import(/product/product_list.html)-->
-            </ul>
-        </div>
+    <!-- 분류 04 : SHOP · NEWS · EVENT (data-url = 게시판 목록 주소) -->
+    <div class="cate_tabs" role="tablist" hidden>
+        <button type="button" role="tab" class="on" data-tab="shop" aria-selected="true">SHOP</button>
+        <button type="button" role="tab" data-tab="news" data-url="/board/gallery/list.html?board_no=26" aria-selected="false">NEWS</button>
+        <button type="button" role="tab" data-tab="event" data-url="/board/gallery/list.html?board_no=12" aria-selected="false">EVENT</button>
     </div>
 
-    <!-- 분류 06 : 상품 목록 -->
-    <div class="list_prd">
-        <!--@import(/product/shoppQ/searchContent.html)-->
+    <!-- 아티스트별 게시판 : data-news = NEWS 게시판 분류 이름(또는 번호), data-event = EVENT 게시판 번호 (비우거나 없는 분류면 위 data-url 게시판 전체) -->
+    <ul class="board_map" hidden>
+        <li data-cate_no="29" data-news="빅뱅" data-event=""></li><!-- BIGBANG -->
+        <li data-cate_no="46" data-news="" data-event=""></li><!-- 2NE1 -->
+        <li data-cate_no="31" data-news="위너" data-event=""></li><!-- WINNER -->
+        <li data-cate_no="43" data-news="블랙핑크" data-event=""></li><!-- BLACKPINK -->
+        <li data-cate_no="45" data-news="" data-event=""></li><!-- AKMU -->
+        <li data-cate_no="592" data-news="트레저" data-event=""></li><!-- TREASURE -->
+        <li data-cate_no="1116" data-news="베이비몬스터" data-event=""></li><!-- BABYMONSTER -->
+        <li data-cate_no="50" data-news="" data-event=""></li><!-- KRUNK -->
+    </ul>
+
+    <!-- 분류 05 : 게시판 (NEWS · EVENT) -->
+    <div class="cate_board l_inner" data-panel="news" role="tabpanel" hidden>
+        <ul class="board_list"></ul>
+        <p class="board_empty" hidden>등록된 게시물이 없습니다.</p>
+        <a class="cate_more board_more" hidden>MORE VIEW</a>
+    </div>
+    <div class="cate_board l_inner" data-panel="event" role="tabpanel" hidden>
+        <!-- 게시판 분류 이름과 같게 (전체는 비움) -->
+        <div class="board_cate">
+            <button type="button" class="on" data-cate="">전체</button>
+            <button type="button" data-cate="진행중">진행중</button>
+            <button type="button" data-cate="종료">종료</button>
+        </div>
+        <ul class="board_list"></ul>
+        <p class="board_empty" hidden>등록된 게시물이 없습니다.</p>
+        <a class="cate_more board_more" hidden>MORE VIEW</a>
+    </div>
+
+    <div data-panel="shop" role="tabpanel">
+    <!-- 분류 06 : 하위 분류 -->
+    <nav class="cate_nav" aria-label="하위 분류" hidden>
+        <div class="cate_row cate_d1">
+            <div class="l_inner"><div class="swiper"><ul class="swiper-wrapper"></ul></div></div>
+        </div>
+        <div class="cate_row cate_d2">
+            <div class="l_inner"><div class="swiper"><ul class="swiper-wrapper"></ul></div></div>
+        </div>
+    </nav>
+
+    <!-- 분류 07 : 상품 목록 -->
+    <div class="cate_prd l_inner">
         <div module="product_normalpackage">
-            <!--@css(/css/module/product/listnormal.css)-->
-            <!--@js(/js/module/product/normalmenu.js)-->
             <div module="product_normalmenu">
-                <!--
-                    $compare_page = /product/compare.html
-                -->
-                <div class="function" id="{$listmenu_position}">
-                    <p class="prdCount"><span class="mo_only">총 </span><strong>{$total_count}</strong><span class="pc_only">개의 제품</span><span class="mo_only"> 개의 상품이 있습니다.</span></p>
+                <div class="cate_sort" id="{$listmenu_position}">
+                    <p class="prdCount">총 <strong>{$total_count}</strong>개 상품</p>
                     <div class="sort">
-                        <select id="selArray" name="selArray" module="product_Orderby">
+                        <select id="selArray" name="selArray" module="product_Orderby" title="정렬">
                             <option value>기본 정렬</option>
                             <option value="{$param}">{$sort_name}</option>
                             <option value="{$param}">{$sort_name}</option>
                         </select>
                     </div>
                 </div>
-                <fieldset class="condition {$select_search_display|display}">
-                    <legend>조건별 검색</legend>
-                    <p>
-                        <!--@js(/js/module/product/product_selectsearch.js)-->
-                        <select class="FirstSelect" module="product_FirstSelect">
-                            <option value>-조건선택-</option>
-                            <option value="{$value}" {$selected}>{$title}</option>
-                            <option value="{$value}" {$selected}>{$title}</option>
-                        </select>
-                        <select class="SecondSelect" module="product_SecondSelect">
-                            <option value>-조건선택-</option>
-                            <option value="{$value}" {$selected}>{$title}</option>
-                            <option value="{$value}" {$selected}>{$title}</option>
-                        </select>
-                        <a href="#SelectSearch" class="btnSubmitFix">검색</a>
-                    </p>
-                </fieldset>
             </div>
-            <div module="product_listnormal" class="ec-base-product">
+            <div module="product_listnormal" class="ec-base-product cate_list">
                 <!--
                     $count = 20
                     $cache = no
-                    ※ 상품진열갯수를 설정하는 변수입니다. 설정하지 않을 경우, 최대 200개의 상품이 진열 됩니다.
-                    ※ 진열된 상품이 많으면, 쇼핑몰에 부하가 발생할 수 있습니다.
-
-                    $basket_result = /product/add_basket.html
-                    $basket_option = /product/basket_option.html
                 -->
-                <ul class="prdList prdList_normal">
-                    <!--@import(/product/product_list.html)-->
+                <ul class="prd_list">
+                    <!--@import(/product/product_list3.html)-->
                 </ul>
             </div>
         </div>
+        <p class="cate_empty" hidden>등록된 상품이 없습니다.</p>
+        <button type="button" class="cate_more" hidden>MORE VIEW</button>
 
-        <!-- 분류 07 : 페이지 번호 -->
+        <!-- 분류 08 : 페이지 번호 (MORE VIEW 가 다음 페이지를 이어 붙이면 숨김) -->
         <div module="product_normalpaging" class="ec-base-paginate list_paging">
             <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
             <a href="{$param_before}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
@@ -132,45 +157,24 @@
             <a href="{$param_last}" class="last"><!--@import(/morenvyimg/list_page2.svg)--><span>마지막 페이지</span></a>
         </div>
     </div>
+    </div>
+    <!-- //shop -->
+
+    <!-- 아티스트 선택 : 사진·이름은 배너관리자 [공통 : 아티스트] (사이드 메뉴와 같은 영역) -->
+    <div class="artist_pop" id="artistPop" role="dialog" aria-modal="true" aria-labelledby="artistPopTit" hidden>
+        <div class="ap_dim"></div>
+        <div class="ap_box">
+            <span class="ap_bar"></span>
+            <div class="ap_head">
+                <strong id="artistPopTit">SELECT ARTIST</strong>
+                <button type="button" class="ap_close"><!--@import(/morenvyimg/ico_close.svg)--><span class="hide_txt">닫기</span></button>
+            </div>
+            <!-- 앱스토어 - 배너관리자 - [공통 : 아티스트] 에서 수정가능합니다 -->
+            <ul class="ap_list morenvy-banner-area" area_id="18aa">
+                <li class="morenvy-banner" data-name="{#title}"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span><span class="name">{#title}</span></a></li>
+            </ul>
+        </div>
+    </div>
 
 </div>
 <!-- //list_wrap -->
-
-<script>
-    /* 상품이 없을 때 안내 문구 */
-    (function () {
-        function checkEmptyProductList() {
-            var listWrap = document.querySelector('.list_prd');
-            if (!listWrap) return;
-
-            var normalPackage = listWrap.querySelector('.xans-product-normalpackage');
-            var prdList = listWrap.querySelector('.prdList_normal');
-            var paging = listWrap.querySelector('.list_paging');
-            var emptyMessage = listWrap.querySelector('.js-empty-product-message');
-            var hasProduct = !!(prdList && prdList.querySelector('li[id^="anchorBoxId_"]'));
-
-            if (!hasProduct) {
-                if (!emptyMessage) {
-                    emptyMessage = document.createElement('p');
-                    emptyMessage.className = 'message js-empty-product-message';
-                    emptyMessage.textContent = '등록된 상품이 없습니다.';
-                    if (prdList) prdList.insertAdjacentElement('afterend', emptyMessage);
-                    else if (normalPackage) normalPackage.appendChild(emptyMessage);
-                    else listWrap.appendChild(emptyMessage);
-                }
-                if (prdList) prdList.style.display = 'none';
-                if (paging) paging.style.display = 'none';
-            } else {
-                if (emptyMessage) emptyMessage.remove();
-                if (prdList) prdList.style.display = '';
-            }
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', checkEmptyProductList);
-        } else {
-            checkEmptyProductList();
-        }
-        window.addEventListener('load', checkEmptyProductList);
-    })();
-</script>

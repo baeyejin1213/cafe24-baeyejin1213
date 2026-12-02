@@ -137,57 +137,6 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_prd .icon {margin-top: .8rem;}
 
 
-/* -----------------------------------------------------
-    공통 : 메인 상품 카드 (product/product_list3.html)
--------------------------------------------------------- */
-.main_wrap .prd_item .thumb {position: relative; overflow: hidden; background-color: #fff;}
-.main_wrap .prd_item .thumb a {position: relative; display: block;}
-.main_wrap .prd_item .thumb img {width: 100%; height: 100%; object-fit: cover;}
-.main_wrap .prd_item .prdIcon {position: absolute; inset: 0; background-repeat: no-repeat; background-position: 0 0; pointer-events: none;}
-.main_wrap .prd_item .soldout {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(0,0,0,.4); font-family: var(--font-en); font-size: 1.6rem; font-weight: 600; pointer-events: none;}
-.main_wrap .prd_item .soldout.displaynone {display: none;}
-/* 자리가 모자라면 지운 가격만 아랫줄로 */
-.main_wrap .prd_item .info {display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; column-gap: .4rem;}
-.main_wrap .prd_item .info > *,
-.main_wrap .prd_item .spec li[rel="브랜드"],
-.main_wrap .prd_item .info::after {flex: 0 0 100%;}
-.main_wrap .prd_item .info > .spec {flex: none;}
-.main_wrap .prd_item .name {order: 1; margin: 0;}
-.main_wrap .prd_item .name a,
-.main_wrap .prd_item .name a span {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-kr) !important; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 400 !important; color: #fff !important;}
-.main_wrap .prd_item .name a span {display: inline;}
-.main_wrap .prd_item .spec {display: contents;}
-.main_wrap .prd_item .spec li {display: none; margin: 0; padding: 0;}
-.main_wrap .prd_item .spec li.displaynone {display: none !important;}
-.main_wrap .prd_item .spec li[rel="브랜드"] {display: block; order: -1; opacity: .8;}
-.main_wrap .prd_item .spec li[rel="브랜드"] span {font-family: var(--font-en) !important; font-size: 1.4rem !important; line-height: 1.4rem !important; font-weight: 600 !important; letter-spacing: -.056rem; color: #fff !important;}
-.main_wrap .prd_item .spec li[rel="브랜드"] .m_item::before {content: "[";}
-.main_wrap .prd_item .spec li[rel="브랜드"] .m_item::after {content: "]";}
-/* 가격 : 할인율 .sale_box · 최종가 .msale · 지운 가격 .through (mcommon.js cal_percent) */
-.main_wrap .prd_item .spec li[rel="판매가"],
-.main_wrap .prd_item .spec li[rel="할인판매가"] {display: block; order: 3;}
-/* 지운 가격 숨김 (목록은 mcss.css) */
-.main_wrap .prd_item .spec li.through {display: none !important;}
-.main_wrap .prd_item .spec li[rel$="가"],
-.main_wrap .prd_item .spec li[rel$="가"] span {white-space: nowrap;}
-.main_wrap .prd_item .spec li.m_off {display: none !important;}
-.main_wrap .prd_item .spec li[rel="판매가"] span,
-.main_wrap .prd_item .spec li[rel="할인판매가"] span,
-.main_wrap .prd_item .spec li[rel="소비자가"] span {font-family: var(--font-en) !important; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 600 !important; letter-spacing: -.064rem; text-decoration: none !important; color: #fff !important;}
-.main_wrap .prd_item .spec li[rel="할인판매가"] span span:not([id]) {font-size: 1.2rem !important;}
-.main_wrap .prd_item .spec li.through span {font-size: 1.2rem !important; font-weight: 400 !important; letter-spacing: -.048rem; text-decoration: line-through !important; color: var(--gray-a7) !important;}
-.main_wrap .prd_item .spec .sale_box {order: 2; margin: 0; padding: 0; border: 0; background: none; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.064rem; color: var(--point-red);}
-.main_wrap .prd_item .spec .sale_box:empty,
-.main_wrap .prd_item .spec .sale_box.m_off {display: none !important;}
-/* 품절 : 가격 자리에 SOLD OUT */
-.main_wrap .prd_item .thumb .soldout {display: none !important;}
-.main_wrap .prd_item:has(.thumb .soldout:not(.displaynone)) .spec li[rel$="가"],
-.main_wrap .prd_item:has(.thumb .soldout:not(.displaynone)) .spec .sale_box {display: none !important;}
-.main_wrap .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {content: "SOLD OUT"; order: 3; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.064rem; color: var(--gray-75);}
-.main_wrap .prd_item .icon {display: flex; flex-wrap: wrap; order: 5; gap: .4rem 1rem; margin-top: .8rem;}
-.main_wrap .prd_item .icon:not(:has(img)) {display: none;}
-.main_wrap .prd_item .icon img {width: auto; height: 2.4rem;}
-
 
 /* -------------------------------
     메인 03 : NOW TRENDING
@@ -222,15 +171,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec04 .prd_display {display: none;}
 .m_sec04 .prd_display.on {display: block;}
 .m_sec04 .prd_list {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.4rem;}
-.m_sec04 .prd_item {display: flex; flex-direction: column; gap: 2.4rem; padding: clamp(2rem, 2.1vw, 4rem); border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: transform .3s cubic-bezier(0, 0, .5, 1);}
 .m_sec04 .prd_item.hide {display: none;}
-.m_sec04 .prd_item .thumb {aspect-ratio: 1; border-radius: .8rem;}
-.m_sec04 .prd_item .thumb a {height: 100%;}
-.m_sec04 .prd_item .info {gap: .4rem;}
-.m_sec04 .prd_item .spec li[rel="브랜드"] {margin-bottom: .8rem;}
-@media (hover: hover) {
-    .m_sec04 .prd_item:hover {transform: scale(1.02);}
-}
 .m_sec04 .more_btn {display: flex; gap: .8rem; margin: 6.4rem auto 0; padding: 1.1rem 1.9rem 1.1rem 2.3rem;}
 .m_sec04 .more_btn::after {transform: rotate(90deg);}
 .m_sec04 .new_empty {padding: 8rem 0; font-size: 1.6rem; color: var(--gray-a7); text-align: center;}
@@ -347,7 +288,7 @@ body.is_main #wrap {background-color: #000;}
         .m_sec02 .pick_prd .prd_item.big {width: calc(var(--u) * 80); height: calc(var(--u) * 80);}
         .m_sec02 .pick_more {bottom: calc(var(--u) * 80 + 2.8rem);}
     }
-    .m_sec02 .pick_prd .info {display: none;}
+    .m_sec02 .pick_prd .prd_item .info {display: none;}
     /* Swiper 줄 : 칸 48, 사진 64 */
     .m_sec02 .pick_strip {position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 11.2rem; padding: 1.6rem 0; overflow: hidden;}
     .m_sec02 .pick_strip .pick_prd {position: relative; display: flex; align-items: flex-start; width: 100%; height: 8rem; padding: 0; overflow: visible; scroll-snap-type: none;}
@@ -359,19 +300,6 @@ body.is_main #wrap {background-color: #000;}
         .m_sec02 .pick_strip .pick_prd .prd_item.swiper-slide {width: calc(var(--u) * 48); height: calc(var(--u) * 80);}
         .m_sec02 .pick_strip .pick_prd .prd_item.swiper-slide .thumb {top: calc(var(--u) * 8); width: calc(var(--u) * 64); height: calc(var(--u) * 64);}
     }
-
-    /* 상품 카드 */
-    .main_wrap .prd_item .name a,
-    .main_wrap .prd_item .name a span {font-size: 1.4rem !important; line-height: 2rem !important;}
-    .main_wrap .prd_item .spec li[rel="브랜드"] span {font-size: 1.2rem !important;}
-    .main_wrap .prd_item .spec li[rel="판매가"] span,
-    .main_wrap .prd_item .spec li[rel="할인판매가"] span,
-    .main_wrap .prd_item .spec li[rel="소비자가"] span {font-size: 1.4rem !important; line-height: 2rem !important;}
-    .main_wrap .prd_item .spec li.through span {font-family: var(--font-kr) !important; font-size: 1.2rem !important; letter-spacing: 0;}
-    .main_wrap .prd_item .spec .sale_box,
-    .main_wrap .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {font-size: 1.4rem; line-height: 2rem; letter-spacing: -.056rem;}
-    .main_wrap .prd_item .icon {margin-top: .4rem;}
-    .main_wrap .prd_item .icon img {height: 2.2rem;}
 
     /* NOW TRENDING · FIND YOUR ARTIST · EVENT & NEWS 슬라이드 */
     .m_sec03 .trend_slide,
@@ -389,7 +317,6 @@ body.is_main #wrap {background-color: #000;}
     .m_sec04 .m_tab .img {width: 2.8rem; height: 2.8rem;}
     .main_wrap .logo_img {background-size: 1.7rem .9rem !important;}
     .m_sec04 .prd_list {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.2rem;}
-    .m_sec04 .prd_item {gap: 1.6rem; padding: 1.2rem; border-radius: .8rem;}
     .m_sec04 .more_btn {margin-top: 4rem;}
 
     /* FIND YOUR ARTIST */
