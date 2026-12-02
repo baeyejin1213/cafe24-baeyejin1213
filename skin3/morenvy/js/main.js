@@ -226,6 +226,11 @@
             });
             $$('.swiper-slide-duplicate video', stage).forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
             swiper.on('realIndexChange', onChange);
+            /* 한 바퀴 돌면 복제본에 멈춤(복제본 영상은 재생 안 됨) → 같은 모양의 원본으로 바로 옮김 */
+            swiper.on('transitionEnd', function () {
+                var el = swiper.slides[swiper.activeIndex];
+                if (el && /\bswiper-slide-duplicate\b/.test(el.className)) swiper.loopFix();
+            });
             stage.addEventListener('click', function (e) {
                 var el = closest(e.target, '.swiper-slide');
                 if (!el || /\bswiper-slide-active\b/.test(el.className)) return;
