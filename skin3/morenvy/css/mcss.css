@@ -933,8 +933,25 @@ body.searchOn {overflow: hidden;}
 :is(.main_wrap, .list_cate) .prd_item .icon {display: flex; flex-wrap: wrap; order: 5; gap: .4rem 1rem; margin-top: .8rem;}
 :is(.main_wrap, .list_cate) .prd_item .icon:not(:has(img)) {display: none;}
 :is(.main_wrap, .list_cate) .prd_item .icon img {width: auto; height: 2.4rem;}
-/* 유리 카드 */
-:is(.m_sec04, .list_cate) .prd_item {display: flex; flex-direction: column; gap: 2.4rem; padding: clamp(2rem, 2.1vw, 4rem); border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: transform .3s cubic-bezier(0, 0, .5, 1);}
+/* 유리 카드 : 피그마 GLASS(굴절·분산)는 CSS로 안 돼서 테두리 빛으로 흉내 (시안 샘플 738:4553, 빛 0°)
+   1px 선 = 위·아래 가운데가 가장 밝고 꼭짓점·좌우로 갈수록 연하게 (타원 빛 + 좌우 기본색)
+   안쪽 빛 = 테두리에서 가운데로 갈수록 연해지는 inset 그림자 (둥근 모양을 따라가서 꼭짓점도 부드러움, 위·아래가 조금 더 강함)
+   --g-top · --g-bot = 위·아래 가운데 밝기, --g-side = 좌우 테두리 밝기, --g-r = border-radius */
+:is(.m_sec04, .list_cate) .prd_item {
+    --g-top: rgba(255,255,255,.6); --g-bot: rgba(255,255,255,.5); --g-side: rgba(255,255,255,.16); --g-r: 1.2rem;
+    position: relative; display: flex; flex-direction: column; gap: 2.4rem; padding: clamp(2rem, 2.1vw, 4rem); border-radius: var(--g-r); background-color: rgba(46,46,46,.2);
+    box-shadow: inset 0 0 6px rgba(255,255,255,.06), inset 0 4px 8px -4px rgba(255,255,255,.22), inset 0 -4px 8px -4px rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: transform .3s cubic-bezier(0, 0, .5, 1);
+}
+:is(.m_sec04, .list_cate) .prd_item::before {
+    content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+    background:
+        radial-gradient(75% 30% at 50% 0, var(--g-top), transparent),
+        radial-gradient(75% 30% at 50% 100%, var(--g-bot), transparent),
+        linear-gradient(var(--g-side), var(--g-side));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
 :is(.m_sec04, .list_cate) .prd_item .thumb {aspect-ratio: 1; border-radius: .8rem;}
 :is(.m_sec04, .list_cate) .prd_item .thumb a {height: 100%;}
 :is(.m_sec04, .list_cate) .prd_item .info {gap: .4rem;}
@@ -954,7 +971,7 @@ body.searchOn {overflow: hidden;}
     :is(.main_wrap, .list_cate) .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {font-size: 1.4rem; line-height: 2rem; letter-spacing: -.056rem;}
     :is(.main_wrap, .list_cate) .prd_item .icon {margin-top: .4rem;}
     :is(.main_wrap, .list_cate) .prd_item .icon img {height: 2.2rem;}
-    :is(.m_sec04, .list_cate) .prd_item {gap: 1.6rem; padding: 1.2rem; border-radius: .8rem;}
+    :is(.m_sec04, .list_cate) .prd_item {--g-r: .8rem; gap: 1.6rem; padding: 1.2rem;}
 }
 
 /* -------------------------------------------------------------------
@@ -1343,8 +1360,17 @@ body.ap_open {overflow: hidden;}
     .list_cate .board_more {margin-top: 4rem;}
 
     .artist_pop {align-items: flex-end;}
-    .artist_pop .ap_box {width: 100%; max-height: 80%; padding: 0 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); border: 0; border-radius: 2.4rem 2.4rem 0 0; background-color: rgba(46,46,46,.2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transform: translateY(100%);}
-    .artist_pop .ap_bar {display: block; width: 14.9rem; height: .5rem; margin: 1.75rem auto 4.15rem; border-radius: 1rem; background-color: #fff;}
+    /* 아래 시트 = 레고트 카운트다운과 같은 유리 테두리 (빛 -45° : 135° 그라데이션, 왼쪽 위가 가장 밝고 가운데 흐리고 오른쪽 아래 다시 밝게)
+       테두리가 목록과 같이 밀리지 않게 시트는 고정, 목록만 스크롤 */
+    .artist_pop .ap_box {display: flex; flex-direction: column; width: 100%; max-height: 80%; padding: 0 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); overflow: hidden; border: 0; border-radius: 2.4rem 2.4rem 0 0; background-color: rgba(46,46,46,.2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transform: translateY(100%);}
+    .artist_pop .ap_box::before {
+        content: ""; position: absolute; inset: 0; padding: 1px 1px 0; border-radius: inherit; pointer-events: none;
+        background: linear-gradient(135deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,.1) 35%, rgba(255,255,255,.1) 65%, rgba(255,255,255,.45) 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+    .artist_pop .ap_bar {display: block; flex: none; width: 14.9rem; height: .5rem; margin: 1.75rem auto 4.15rem; border-radius: 1rem; background-color: #fff;}
+    .artist_pop .ap_list {flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;}
     .artist_pop .ap_head {display: none;}
     .list_cate .cate_row .swiper {overflow: visible;}  /* 모바일 : 시안처럼 화면 끝까지 */
     .list_cate .cate_d1 a {font-size: 1.5rem; line-height: 2rem; letter-spacing: -.03rem;}
