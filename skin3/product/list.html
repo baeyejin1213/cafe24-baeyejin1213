@@ -1,9 +1,54 @@
 <!--@layout(/layout/basic/layout.html)-->
-
 <!--@js(/morenvy/js/product_list.js)-->
 
 <!-- data-group : 이 분류 번호 아래 분류는 한 단계 아래(아티스트)부터 제목으로 씀 -->
 <div class="list_wrap list_cate" data-group="24">
+
+    <!-- 분류 00 : 인트로 (아티스트 분류에 처음 들어올 때 한 번, 24시간 동안 다시 안 뜸)
+         배너관리자 배너그룹 이름 = "분류 : {아티스트명} 인트로", 아티스트마다 영역 1개 (data-cate_no = 그 아티스트 분류 번호)
+         첫 번째 배너만 씀 : 이미지1 = PC 배경, 이미지2 = 모바일 배경 (둘 다 없으면 안 뜸)
+         배너를 모두 "사용안함"으로 하면 안 뜸 / 배너 내용(이미지·타이틀·텍스트)을 고치면 24시간이 안 지났어도 모두에게 다시 뜸
+         하위 분류 페이지에서는 안 뜸 (아티스트 분류 자체로 들어올 때만) -->
+    <div class="ci_src" hidden>
+        <!-- 앱스토어 - 배너관리자 - [분류 : BIGBANG 인트로] 에서 수정가능합니다 -->
+        <ul class="morenvy-banner-area" area_id="bea7" data-cate_no="29">
+            <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
+        </ul>
+        <!-- 앱스토어 - 배너관리자 - [분류 : WINNER 인트로] 에서 수정가능합니다 -->
+        <ul class="morenvy-banner-area" area_id="74ad" data-cate_no="31">
+            <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
+        </ul>
+        <!-- 앱스토어 - 배너관리자 - [분류 : BLACKPINK 인트로] 에서 수정가능합니다 -->
+        <ul class="morenvy-banner-area" area_id="220c" data-cate_no="43">
+            <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
+        </ul>
+        <!-- 앱스토어 - 배너관리자 - [분류 : TREASURE 인트로] 에서 수정가능합니다 -->
+        <ul class="morenvy-banner-area" area_id="8235" data-cate_no="592">
+            <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
+        </ul>
+        <!-- 앱스토어 - 배너관리자 - [분류 : BABYMONSTER 인트로] 에서 수정가능합니다 -->
+        <ul class="morenvy-banner-area" area_id="3c17" data-cate_no="1116">
+            <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
+        </ul>
+        <!-- 앱스토어 - 배너관리자 - [분류 : EUN JIWON 인트로] 에서 수정가능합니다 -->
+        <ul class="morenvy-banner-area" area_id="d8d7" data-cate_no="">
+            <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
+        </ul>
+    </div>
+    <!-- 인트로 영역이 있는 분류면 (쿠키가 있어도) 인트로를 띄울지 정할 때까지 분류 상단·상품 목록을 가림. 쿠키가 있어도 내용이 바뀌었으면 다시 뜨기 때문. 4초 뒤엔 무조건 풀림 -->
+    <script>
+    (function () {
+        var m = location.search.match(/[?&]cate_no=(\d+)/) || location.pathname.match(/\/category\/[^\/]+\/(\d+)/);
+        if (!m || !document.querySelector('.ci_src [data-cate_no="' + m[1] + '"]')) return;
+        var html = document.documentElement;
+        html.classList.add('intro_wait');
+        setTimeout(function () { html.classList.remove('intro_wait'); }, 4000);
+    })();
+    </script>
+    <div class="cate_intro" id="cateIntro" role="dialog" aria-modal="true" aria-label="아티스트 인트로" hidden>
+        <div class="ci_bg"></div>
+        <button type="button" class="ci_go"><strong class="ci_name"></strong><span class="ci_txt">SHOP 으로 이동<!--@import(/morenvyimg/ico_arrow_r.svg)--></span></button>
+    </div>
 
     <div class="cate_top">
         <!-- 분류 01 : 상단 비주얼 -->

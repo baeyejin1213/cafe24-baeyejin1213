@@ -274,24 +274,32 @@
 #contents .xans-product-detail .productAction .action_button.displaynone,
 #wrap #orderFixArea .action_button.displaynone {display: none;}
 #contents .xans-product-detail .productAction .action_button > *,
-#wrap #orderFixArea .action_button > * {flex: 1; display: flex; align-items: center; justify-content: center; height: 5.6rem; margin: 0; padding: 0; border: 1px solid var(--c-line); border-radius: 1.6rem; background-color: #fff; font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--c-black); box-sizing: border-box; cursor: pointer; transition: border-color .2s;}
+#wrap #orderFixArea .action_button > * {flex: 1; display: flex; align-items: center; justify-content: center; height: 5.6rem; margin: 0; padding: 0; border: 1px solid var(--c-line); border-radius: 1.6rem; background-color: #fff; font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--c-black); box-sizing: border-box; cursor: pointer; --fill: var(--c-black); background-image: linear-gradient(var(--fill), var(--fill)); background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0; transition: border-color .2s, color .3s, background-size .5s cubic-bezier(.16, 1, .3, 1);}
 #contents .xans-product-detail .productAction .action_button > .displaynone,
 #wrap #orderFixArea .action_button > .displaynone {display: none;}
 #contents .xans-product-detail .productAction .action_button .btn_buy,
-#wrap #orderFixArea .action_button .btn_buy {border-color: var(--c-black); background-color: var(--c-black); color: #fff;}
+#wrap #orderFixArea .action_button .btn_buy {--fill: #fff; border-color: var(--c-black); background-color: var(--c-black); color: #fff;}
 #contents .xans-product-detail .productAction .action_button .btn_buy span,
-#wrap #orderFixArea .action_button .btn_buy span {color: #fff;}
-#contents .xans-product-detail .productAction .action_button .btn_cart:hover,
-#wrap #orderFixArea .action_button .btn_cart:hover {border-color: var(--c-black);}
+#wrap #orderFixArea .action_button .btn_buy span {color: inherit;}
 #contents .xans-product-detail .productAction .action_button .btn_sold,
-#wrap #orderFixArea .action_button .btn_sold {border-color: var(--c-line); background-color: var(--c-line); color: var(--c-grey); cursor: default;}
+#wrap #orderFixArea .action_button .btn_sold {border-color: var(--c-line); background-color: var(--c-line); background-image: none; color: var(--c-grey); cursor: default;}
+/* 호버 차오름 (메인 .m_btn 과 같은 효과) : 장바구니 = 검정, 구매하기 = 흰색이 아래에서 차오름 (품절 버튼은 없음) */
+@media (hover: hover) {
+    #contents .xans-product-detail .productAction .action_button > :not(.btn_sold):hover,
+    #wrap #orderFixArea .action_button > :not(.btn_sold):hover {border-color: var(--c-black); background-size: 100% 100%; color: #fff;}
+    #contents .xans-product-detail .productAction .action_button .btn_buy:hover,
+    #wrap #orderFixArea .action_button .btn_buy:hover {color: var(--c-black);}
+    #contents .xans-product-detail .etc_btns .btn_inquiry:hover,
+    #contents .xans-product-detail .etc_btns .btn_restock:hover {border-color: var(--c-black); background-size: 100% 100%; color: #fff;}
+    #coupon_pop.layer_pop #btn_all_coupondown:hover {background-size: 100% 100%; color: var(--c-black); box-shadow: inset 0 0 0 1px var(--c-black);}
+}
 
 
 #contents .xans-product-detail .price_help {margin-top: 1.2rem; padding: 0; background: none; font-size: 1.2rem; line-height: 1.6rem; color: var(--c-grey);}
 #contents .xans-product-detail .price_help::before {content: none;}
 #contents .xans-product-detail .etc_btns {margin: 0;}
 #contents .xans-product-detail .etc_btns .btn_inquiry,
-#contents .xans-product-detail .etc_btns .btn_restock {display: flex; align-items: center; justify-content: center; height: 4.8rem; margin-top: 1.2rem; border: 1px solid var(--c-line); border-radius: .8rem; font-size: 1.3rem; color: var(--c-black);}
+#contents .xans-product-detail .etc_btns .btn_restock {display: flex; align-items: center; justify-content: center; height: 4.8rem; margin-top: 1.2rem; border: 1px solid var(--c-line); border-radius: .8rem; font-size: 1.3rem; color: var(--c-black); background: linear-gradient(var(--c-black), var(--c-black)) no-repeat 50% 100% / 100% 0; transition: border-color .2s, color .3s, background-size .5s cubic-bezier(.16, 1, .3, 1);}
 #contents .xans-product-detail .etc_btns #NaverChk_Button:not(:empty) {margin-top: 1.2rem;}
 #contents .xans-product-detail .member_benefit {margin-top: 1.6rem; padding: 1.6rem; border-radius: .8rem; background-color: #f9f9f9;}
 #contents .xans-product-detail .member_benefit .information {display: flex; gap: 1.2rem; align-items: flex-start;}
@@ -395,6 +403,9 @@ body.fix_option_open #wrap #orderFixArea.on {box-shadow: none;}
 .xans-product-additional .board_list .view .btnNormal {display: inline-flex; align-items: center; gap: .4rem; height: 3.2rem; margin: 0; padding: 0 1.2rem; border: 1px solid var(--c-line); border-radius: .4rem; background-color: #fff; font-size: 1.2rem; line-height: 1.6rem; color: var(--c-black);}
 .xans-product-additional .board_list .view .btnNormal em {font-style: normal; font-family: var(--font-en);}
 .xans-product-additional .board_list .view .btnNormal .icon {display: none;}
+@media (hover: hover) {
+    .xans-product-additional .board_list .view .btnNormal:hover {border-color: var(--c-black); color: #fff;}  /* 위 색 지정이 공통 호버(검정 차오름)보다 세서 */
+}
 .xans-product-additional .board_list .boardComment,
 .xans-product-additional .board_list .memoCont {margin-top: 0; padding: 2rem 8rem; background-color: var(--c-bg); text-align: left;}
 .xans-product-additional .board_list .boardComment li {padding-right: 0;}
@@ -441,7 +452,7 @@ body > .layer_pop button {padding: 0; border: 0; background: none; font-family: 
 #coupon_pop.layer_pop .coupon .button {flex: none; display: flex; align-items: center; justify-content: flex-end; width: 5.6rem; height: 7.2rem; margin: 0; background: url(/morenvyimg/coupon_line.svg) no-repeat left center;}
 #coupon_pop.layer_pop .coupon .button a {display: block; width: 4rem; height: 4rem; font-size: 0; color: transparent;}
 #coupon_pop.layer_pop .coupon .button svg {display: block; width: 4rem; height: 4rem;}
-#coupon_pop.layer_pop #btn_all_coupondown {display: flex; align-items: center; justify-content: center; height: 4.8rem; margin-top: 2.4rem; border: 0; border-radius: .4rem; background-color: var(--c-black); font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff;}
+#coupon_pop.layer_pop #btn_all_coupondown {display: flex; align-items: center; justify-content: center; height: 4.8rem; margin-top: 2.4rem; border: 0; border-radius: .4rem; background: var(--c-black) linear-gradient(#fff, #fff) no-repeat 50% 100% / 100% 0; font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff; transition: color .3s, box-shadow .3s, background-size .5s cubic-bezier(.16, 1, .3, 1);}
 
 .sns_popup .share_list {display: flex; justify-content: center; gap: 2.4rem; margin: 0; padding: 4rem 2rem;}
 .sns_popup .share_list li {margin: 0;}

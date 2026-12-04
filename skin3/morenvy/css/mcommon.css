@@ -26,7 +26,11 @@ html {
 
 
 /* 버튼 스타일 */
-[class^='btn'] {font-family: var(--font-kr); transition: border-color .3s, background-color .3s, color .3s;}
+[class^='btn'] {font-family: var(--font-kr); transition: border-color .3s, background-color .3s, color .3s, background-size .5s cubic-bezier(.16, 1, .3, 1);}
+/* 호버 차오름 (메인 .m_btn 과 같은 효과) : --fill 색이 아래에서 차오름 — 흰 버튼은 검정, 검정 버튼은 흰색 */
+[class^='btnNormal'], #contents [class^='btnBasic'] {--fill: var(--c-black);}
+[class^='btnSubmit'] {--fill: #fff;}
+[class^='btnNormal'], #contents [class^='btnBasic'], [class^='btnSubmit'] {background-image: linear-gradient(var(--fill), var(--fill)); background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0;}
 [class^='btn'].sizeS {display: inline-flex; align-items: center; justify-content: center; height: 3.2rem; padding: 0 1.2rem; border-radius: .8rem; font-size: 1.2rem !important; line-height: 1.6rem;}
 [class^='btn'].sizeM {display: inline-flex; align-items: center; justify-content: center; height: 4.4rem; padding: 0 1.6rem; border-radius: .8rem; font-size: 1.3rem !important; font-weight: 400;}
 [class^='btn'].sizeL {display: inline-flex; align-items: center; justify-content: center; height: 5.6rem; border-radius: .8rem; font-size: 1.5rem !important; font-weight: 500;}
@@ -40,14 +44,16 @@ html {
 
 [class^='btnNormal'],
 a[class^='btnNormal'] {border: 1px solid var(--c-line); border-radius: .8rem; background-color: #fff; color: var(--c-black); font-size: 1.3rem !important;}
-[class^='btnNormal']:hover,
-a[class^='btnNormal']:hover {border-color: var(--c-black);}
 #contents [class^='btnBasic'] {display: inline-flex; align-items: center; justify-content: center; height: 4.4rem; padding: 0 1.6rem; border: 1px solid var(--c-line); border-radius: .8rem; background-color: #fff; font-size: 1.3rem; color: var(--c-black); box-sizing: border-box;}
-#contents [class^='btnBasic']:hover {border-color: var(--c-black);}
 [class^='btnSubmit'],
 a[class^='btnSubmit'] {border: 1px solid var(--c-black); border-radius: .8rem; background-color: var(--c-black); color: #fff; font-size: 1.3rem !important; font-weight: 500;}
-[class^='btnSubmit']:hover,
-a[class^='btnSubmit']:hover {border-color: var(--c-black); background-color: #fff; color: var(--c-black);}
+@media (hover: hover) {
+    [class^='btnNormal']:hover,
+    a[class^='btnNormal']:hover,
+    #contents [class^='btnBasic']:hover {border-color: var(--c-black); background-size: 100% 100%; color: #fff;}
+    [class^='btnSubmit']:hover,
+    a[class^='btnSubmit']:hover {border-color: var(--c-black); background-size: 100% 100%; color: var(--c-black);}
+}
 
 
 /* tab */
@@ -618,6 +624,9 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList {display: inline-flex; align-items: center; gap: .4rem;}
 #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList .icoArrowBottom {position: static; width: 1.2rem; height: 1.2rem; border: 0; background: url(/morenvyimg/list_arr_d.svg) no-repeat center / 1.2rem; text-indent: 0; transform: none;}
 #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList.on .icoArrowBottom {transform: rotate(180deg);}
+@media (hover: hover) {
+    #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList:hover .icoArrowBottom {filter: invert(1);}  /* 검정 차오름 위에서 화살표 보이게 */
+}
 #contents .xans-board-commentreply {margin: 1.6rem 0 0; padding: 0; background-color: transparent;}
 #contents .xans-board-commentreply::before {display: none;}
 #contents .xans-board-commentlist .boardComment li.replyArea {padding-left: 2.4rem; background-color: var(--c-bg);}
@@ -1435,6 +1444,9 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #contents .login_wrap .login__button > a,
 #contents .login_wrap .login__button > button {display: flex; align-items: center; justify-content: center; padding: 0; width: 100%; height: 5.6rem; font-size: 1.4rem !important; line-height: 1.43; font-weight: 500;}
 #contents .login_wrap .login__button > .btnSubmit {background-color: var(--c-black); color: var(--white); }
+@media (hover: hover) {
+    #contents .login_wrap .login__button > .btnSubmit:hover {color: var(--c-black);}  /* 위 색 지정이 공통 호버(흰색 차오름)보다 세서 */
+}
 #contents .login_wrap .login__button > a.btnNormal:hover {border-color: var(--c-line);}
 #contents .login_wrap .login__button > div {text-align: center; font-size: 1.2rem; line-height: 2rem; font-weight: 400; color: var(--c-black); opacity: .5; margin-top: 6px;}
 #contents .login_wrap .login__button a.btnKakao {background-color: #FEE500; width: 100%; border-radius: .8rem; display: flex; align-items: center; justify-content: center; gap: .8rem; font-weight: 500;}

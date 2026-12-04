@@ -581,3 +581,89 @@ jQuery(function ($) {
 
     mSetNav();
 });
+
+
+/* 공통 : 스크롤 페이드인 — 화면에 들어오면 아래에서 살짝 올라오며 나타남 (CSS 는 mcss.css "스크롤 페이드인")
+   한 번에 들어온 것끼리 0.08초씩 차례로. 다 나타나면 클래스를 떼서 원래 transition(호버 등)이 그대로 돌아옴
+   메인·목록 + 모든 페이지 제목·게시판·상세·검색. 슬라이드 안 낱개는 슬라이드(.swiper) 묶음째 (낱개로 하면 옆으로 벗어난 건 안 보인 채 남음) */
+(function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var FADE = [
+        /* 메인 */
+        '.main_wrap .m_title', '.m_sec02 .pick_visual', '.m_sec02 .pick_prd .prd_item',
+        '.m_sec03 .slide_wrap', '.m_sec04 .new_tabs', '.m_sec04 .prd_item', '.m_sec04 .more_btn',
+        '.m_sec05 .artist_slide', '.m_sec06 .board_tabs', '.m_sec06 .board_slide',
+        /* 분류 목록 */
+        '.list_cate .prd_item', '.list_cate .cate_tabs', '.list_cate .board_list > *', '.list_cate .cate_more',
+        /* 페이지 제목 · 상품 목록(검색 등) */
+        '#contents .titleArea', '.list_wrap .list_title', '.ec-base-product .prdList > li', '.ec-base-paginate',
+        /* 게시판 */
+        '.boardList ul > li', '#contents .ec-base-table.typeList', '.xans-board-read', '.xans-board-commentpackage', '.xans-board-movement',
+        /* 상품 상세 */
+        '.detailArea .imgArea', '.detailArea .infoArea > *', '#prdDetail', '#prdReview', '#prdQnA', '.product_relation'
+    ].join(',');
+    /* 안에 화면에 고정되는 것(하단 구매 바·옵션 창·레이어)이 있으면 뺌 — 움직이는 동안 translate 가 고정 위치를 깨뜨림 */
+    var FIXED = '#orderFixArea, #pop_option_box, .ec-base-layer, .layer_pop';
+    var html = document.documentElement;
+    /* 키가 화면보다 큰 덩어리(상세 설명 등)도 잡히게 비율 대신 "위쪽이 화면 아래 8% 선을 넘으면" */
+    var io = new IntersectionObserver(function (es) {
+        var n = 0;
+        es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target, i = Math.min(n++, 8);
+            io.unobserve(el);
+            el.style.setProperty('--fade-i', i);
+            el.classList.add('fade_in');
+            setTimeout(function () { el.classList.remove('fade_rv', 'fade_in'); el.style.removeProperty('--fade-i'); }, 1100 + i * 80);
+        });
+    }, {threshold: 0, rootMargin: '0px 0px -8% 0px'});
+    function scan() {
+        Array.prototype.forEach.call(document.querySelectorAll(FADE), function (el) {
+            var sw = el.parentNode.closest && el.parentNode.closest('.swiper');
+            if (sw) el = sw;  /* 슬라이드 안 낱개 → 슬라이드 묶음째 */
+            if (el.__fade) return;
+            el.__fade = 1;
+            if (el.matches(FIXED) || el.querySelector(FIXED) || (el.parentNode.closest && el.parentNode.closest('.fade_rv'))) return;
+            el.classList.add('fade_rv');
+            io.observe(el);
+        });
+    }
+    function start() {
+        scan();
+        html.classList.add('fade_ready');
+        /* MORE VIEW·탭·게시판 불러오기로 새로 붙는 것도 */
+        var t, box = document.getElementById('contents') || document.body;
+        new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 60); }).observe(box, {childList: true, subtree: true});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
+
+
+/* 공통 : 지금 있는 헤더 메뉴 표시 (li.on → mcss.css 가 헤더 줄 맨 아래 빨간 선)
+   게시판 메뉴 = 게시판 번호가 같으면 (목록 ?board_no=12 · 글 /article/이름/12/글번호/ 모두), 그 밖 = 같은 폴더면 (예: /calendar/)
+   ARTIST 는 목록 페이지에서 product_list.js 가 붙임. 추가 메뉴는 배너관리자가 그린 뒤 표시 */
+(function () {
+    function boardNo(u) {
+        var m = u.search.match(/[?&]board_no=(\d+)/) || u.pathname.match(/\/(?:article|board)\/[^\/]+\/(\d+)(?:\/|$)/);
+        return m ? m[1] : '';
+    }
+    function dir(path) { return path.replace(/[^\/]*$/, ''); }
+    function mark() {
+        var here = location, hb = boardNo(here);
+        Array.prototype.forEach.call(document.querySelectorAll('#header .h_add > li > a[href]'), function (a) {
+            var u, raw = a.getAttribute('href') || '';
+            /* #none 처럼 주소 없는 링크는 지금 페이지로 읽혀 늘 켜지므로 건너뜀 */
+            if (!raw || raw.charAt(0) === '#') return;
+            try { u = new URL(a.href, here.href); } catch (e) { return; }
+            if (u.origin !== here.origin) return;
+            var ab = boardNo(u);
+            if (ab ? ab === hb : dir(u.pathname) === dir(here.pathname)) a.parentNode.classList.add('on');
+        });
+    }
+    document.addEventListener('after-morenvy-banner-area', function (e) {
+        if (e && e.elem && /h_add/.test(e.elem.className)) mark();
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
+    else mark();
+})();
