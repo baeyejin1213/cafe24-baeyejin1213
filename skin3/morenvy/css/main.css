@@ -70,11 +70,19 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01 .morenvy-banner video,
 .m_sec01 .morenvy-banner iframe {position: absolute; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; border: 0;}
 .m_sec01 .m_iframe_box {position: absolute; inset: 0;}
-/* 유튜브 : 재생 중에만 영상, 그 전엔 대표 이미지 */
+/* 영상 : 재생 중에만 영상, 그 전·멈춤엔 이미지1 (유튜브는 이미지1 없으면 대표 이미지) */
 .m_sec01 .morenvy-banner iframe {pointer-events: none !important;}
 .m_sec01 .morenvy-banner iframe.kv_yt {opacity: 0; transition: opacity .4s;}
 .m_sec01 .morenvy-banner.yt_on iframe.kv_yt {opacity: 1;}
 .m_sec01 .kv_poster {pointer-events: none;}
+.m_sec01 .has_poster video {opacity: 0; transition: opacity .4s;}
+.m_sec01 .has_poster.vd_on video {opacity: 1;}
+/* 확대된 칸에서 영상 가장자리로 이미지가 1px 비침 → 영상이 다 나타난 뒤(.4s) 이미지를 숨김, 멈추면 바로 다시 */
+.m_sec01 .has_poster > a > img,
+.m_sec01 .kv_poster {transition: opacity 0s;}
+.m_sec01 .has_poster.yt_on > a > img,
+.m_sec01 .has_poster.vd_on > a > img,
+.m_sec01 .yt_on .kv_poster {opacity: 0; transition-delay: .4s;}
 .m_sec01 .kv_navi {display: flex; align-items: center; justify-content: center; gap: 1.6rem; height: 10.4rem; margin-top: 1.6rem;}
 .m_sec01 .kv_navi.hide {visibility: hidden;}
 .m_sec01 .kv_play,

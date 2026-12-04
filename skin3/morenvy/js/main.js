@@ -41,20 +41,23 @@
         var btnPause = $('.kv_pause', sec);
         var cur = 0, swiper = null;
 
-        /* 유튜브 : 영상 ID 로만 주소를 다시 만들고 명령은 youtube.com 으로만 보냄. loop 복제본엔 대표 이미지만 */
+        /* 유튜브 : 영상 ID 로만 주소를 다시 만들고 명령은 youtube.com 으로만 보냄. loop 복제본엔 이미지만
+           재생 전·멈춤엔 등록한 이미지1 (없으면 유튜브 대표 이미지) */
         var YT = 'https://www.youtube.com';
         var yts = [];
         function ytPrep(f, slide, i) {
             var m = (f.getAttribute('src') || '').match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})(?:[?\/#]|$)/);
             if (!m) return;
-            var id = m[1];
-            var poster = document.createElement('img');
-            poster.className = 'kv_poster';
-            poster.setAttribute('alt', '');
-            poster.setAttribute('src', 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
-            f.parentNode.insertBefore(poster, f);
-            f.parentNode.removeChild(f);
-            yts.push({f: f, box: poster.parentNode, id: id, slide: slide, i: i, ready: false});
+            var id = m[1], box = f.parentNode;
+            if (!slide.classList.contains('has_poster')) {
+                var poster = document.createElement('img');
+                poster.className = 'kv_poster';
+                poster.setAttribute('alt', '');
+                poster.setAttribute('src', 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+                box.insertBefore(poster, f);
+            }
+            box.removeChild(f);
+            yts.push({f: f, box: box, id: id, slide: slide, i: i, ready: false});
         }
         function ytMount(yt) {
             var f = yt.f;
@@ -106,6 +109,8 @@
         });
 
         slides.forEach(function (s, i) {
+            /* 이미지1 + 영상 주소 둘 다 있으면 이미지 = 재생 전·멈춤 화면 */
+            if ($('a > img', s) && $('video, iframe', s)) s.classList.add('has_poster');
             $$('video', s).forEach(function (v) {
                 v.loop = false;
                 v.removeAttribute('loop');
@@ -115,6 +120,8 @@
                 v.setAttribute('playsinline', '');
                 v.setAttribute('preload', i === 0 ? 'auto' : 'metadata');
                 v.pause();
+                v.addEventListener('playing', function () { s.classList.add('vd_on'); });
+                v.addEventListener('pause', function () { s.classList.remove('vd_on'); });
                 v.addEventListener('ended', function () {
                     if (i !== cur) return;
                     mediaEnded(function () { try { v.currentTime = 0; } catch (err) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); });
