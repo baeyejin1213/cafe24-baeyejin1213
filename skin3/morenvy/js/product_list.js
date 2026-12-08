@@ -487,6 +487,34 @@ $(document).ready(function () { // 시작 코드블럭
         var bar = wrap.querySelector('.cate_tabs'), tabs = wrap.querySelectorAll('.cate_tabs [data-tab]');
         if (!bar || !tabs.length || !inf.artist) return;
         bar.hidden = false;
+        /* 흰 알약 (CSS mcss.css "흰 알약") : 고른 탭 자리·너비로 미끄러짐. 처음·크기 바뀔 땐(글꼴 로드·화면 회전) 움직임 없이 바로 */
+        var pill = document.createElement('span');
+        pill.className = 'ct_pill';
+        pill.setAttribute('aria-hidden', 'true');
+        bar.insertBefore(pill, bar.firstChild);
+        bar.classList.add('has_pill');
+        /* 도착 자리 : 탭 여백이 아직 바뀌는 중이라 지금 자리를 재면 틀림 → 움직임 없는 복사본을 잠깐 붙여 마지막 자리를 잼 */
+        function finalBox(name) {
+            var c = bar.cloneNode(true);
+            c.style.cssText = 'position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; pointer-events: none;';
+            each(c.querySelectorAll('button'), function (x) { x.style.transition = 'none'; });
+            bar.appendChild(c);
+            var b = c.querySelector('[data-tab="' + name + '"]'), box = b ? [b.offsetLeft, b.offsetWidth] : null;
+            bar.removeChild(c);
+            return box;
+        }
+        function placePill(slide) {
+            var on = bar.querySelector('[data-tab].on'), box = on && finalBox(on.getAttribute('data-tab'));
+            if (!box) return;
+            if (!slide) pill.style.transition = 'none';
+            pill.style.setProperty('--x', box[0] + 'px');
+            pill.style.setProperty('--w', box[1] + 'px');
+            if (!slide) { void pill.offsetWidth; pill.style.removeProperty('transition'); }
+        }
+        /* 누르면 굵기·여백이 바뀌어 막대 너비도 바뀜 → 그때 알림은 미끄러짐을 끊지 않게 (누른 뒤 0.7초 안이면 그대로 미끄러짐) */
+        var clickAt = 0;
+        placePill(false);
+        if (window.ResizeObserver) new ResizeObserver(function () { placePill(Date.now() - clickAt < 700); }).observe(bar);
         function show(name, save) {
             if (TABS.indexOf(name) < 0) name = 'shop';
             each(tabs, function (t) {
@@ -494,6 +522,8 @@ $(document).ready(function () { // 시작 코드블럭
                 t.classList.toggle('on', on);
                 t.setAttribute('aria-selected', on ? 'true' : 'false');
             });
+            if (save) clickAt = Date.now();
+            placePill(save);
             each(wrap.querySelectorAll('[data-panel]'), function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
             wrap.classList.toggle('is_board', name !== 'shop');
             if (name !== 'shop') {

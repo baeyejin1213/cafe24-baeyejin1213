@@ -25,6 +25,20 @@
 	<!-- 앱스토어 - 배너관리자 - [메인 : 아티스트명] 에서 수정가능합니다 -->
 	<section class="m_sec m_sec02" data-field="add1">
 		<div class="m_inner">
+			<!-- 선호 아티스트가 없을 때 (비회원 · 선호 아티스트 미설정) : 안내 + 아티스트 탭 (탭은 main.js 가 배너로 만듦) -->
+			<div class="pick_guest">
+				<div class="pick_intro">
+					<h2>MY PICK!</h2>
+					<p>최애 아티스트를 선택하고<br />상품과 소식을 한눈에 만나보세요.</p>
+					<a href="/member/modify.html" class="m_btn pick_set">관심 아티스트 설정하기</a>
+				</div>
+				<div class="pick_tabs" role="tablist" aria-label="아티스트"></div>
+			</div>
+			<!-- 아티스트 탭 사진·이름 : 사이드바·아티스트 선택 팝업과 같은 배너 -->
+			<!-- 앱스토어 - 배너관리자 - [공통 : 아티스트] 에서 수정가능합니다. (타이틀 = 위 MY PICK 아티스트명과 같게, 순서 = 탭 순서) -->
+			<ul class="pick_artist morenvy-banner-area" area_id="18aa" hidden>
+				<li class="morenvy-banner" data-name="{#title}">{#imgTag_1}</li>
+			</ul>
 			<div class="pick_group">
 				<div class="morenvy-banner-area" area_id="f5b6">
 					<div class="morenvy-banner">

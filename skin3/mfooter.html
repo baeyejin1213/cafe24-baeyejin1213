@@ -26,25 +26,31 @@
 				<div class="f_menu">
 					<!-- 하단 : 메뉴 -->
 					<!--@import(/section/f_menu.html)-->
-					<div class="f_col">
-						<h3><button type="button">LEGAL NOTICE</button></h3>
-						<ul>
-							<!-- 하단 : 이용약관 -->
-							<!--@import(/section/f_terms.html)-->
-						</ul>
-					</div>
+					<!-- 모바일 전용 : 회사 정보 (처음부터 펼침), 이용약관 · 구매안전서비스는 그 아래 따로 -->
 					<div class="f_col f_company on">
 						<h3><button type="button">COMPANY INFO</button></h3>
-						<div class="f_lines">
-							<p class="white">{$company_name}</p>
-							<p>대표 : {$president_name}</p>
-							<p>주소 : {$mall_zipcode} {$mall_addr1} {$mall_addr2}</p>
-							<p>사업자등록번호 : {$company_regno}<span class="com_regno_btn">{$biz_no_link}</span></p>
-							<p>통신판매업신고번호 : {$network_regno}</p>
-							<p>개인정보처리책임자 : {$cpo_name}<span>이메일 : {$cpo_email}</span></p>
+						<div class="f_company_box">
+							<div class="f_lines">
+								<p class="white">{$company_name}</p>
+								<p><span>대표 : {$president_name}</span><i></i><span>주소 : {$mall_zipcode} {$mall_addr1} {$mall_addr2}</span></p>
+								<p><span>사업자등록번호 : {$company_regno}</span><span class="com_regno_btn">{$biz_no_link}</span></p>
+								<p>통신판매업신고번호 : {$network_regno}</p>
+								<p><span>개인정보처리책임자 : {$cpo_name}</span><span>이메일 : {$cpo_email}</span></p>
+							</div>
 							<p class="copy">COPYRIGHT {$company_name}. ALL RIGHTS RESERVED.</p>
 						</div>
 					</div>
+					<div class="f_mo_bottom">
+						<ul class="f_terms">
+							<!--@import(/section/f_terms.html)-->
+						</ul>
+						<div class="f_escrow">
+							<!--@import(/section/f_escrow.html)-->
+						</div>
+					</div>
+
+					<!-- 하단 : 앱 다운로드 -->
+					<!--@import(/section/f_app.html)-->
 				</div>
 			</div>
 
@@ -56,6 +62,10 @@
 						<p><span>개인정보처리책임자 : {$cpo_name}</span><span>이메일 : {$cpo_email}</span></p>
 					</div>
 					<p class="copy">COPYRIGHT {$company_name}. ALL RIGHTS RESERVED.</p>
+					<ul class="f_terms">
+						<!-- 하단 : 이용약관 -->
+						<!--@import(/section/f_terms.html)-->
+					</ul>
 				</div>
 				<div class="f_escrow">
 					<!-- 하단 : 구매안전서비스 -->
@@ -65,6 +75,9 @@
 		</div>
 	</footer>
 </div>
+
+<!-- 퀵 탑 : 조금 내려가면 오른쪽 아래에 보임 (mcommon.js) -->
+<button type="button" class="quick_top" title="맨 위로"><!--@import(/morenvyimg/ico_top.svg)--></button>
 
 
 <!-- 모렌비 배너관리자 - 스킨명 : [모렌비] 261130 작업-->

@@ -350,7 +350,7 @@
     }
     /* MY PICK 배너 영역이 모두 그려졌는지 (배너관리자 완료 신호를 놓쳤을 때 대신 확인) */
     function pickAreasReady() {
-        var areas = $$('.m_sec02 .pick_group .morenvy-banner-area');
+        var areas = $$('.m_sec02 .pick_group .morenvy-banner-area, .m_sec02 .pick_artist');
         return areas.length > 0 && areas.every(function (a) { return /\binit\b/.test(a.className) || a.style.display === 'none'; });
     }
 
@@ -373,8 +373,14 @@
             var pool = matched.length ? matched : groups;
             var group = pool[Math.floor(Math.random() * pool.length)];
             var banner = $('.morenvy-banner', group);
-            group.classList.add('on');
-            banner.classList.add('on');
+
+            /* 선호 아티스트 없음(비회원 포함) : 아티스트 탭 + 좌우 화살표로 바꿔 보기 */
+            if (!matched.length) {
+                sec.classList.add('is_guest');
+                initPickGuest(sec, groups, group);
+                return;
+            }
+            showPickGroup(group);
 
             if (matched.length) {
                 sec.classList.add('is_member');
@@ -389,13 +395,112 @@
                     sub.appendChild(document.createTextNode('나의 최애 아티스트'));
                 }
             }
-
-            var ul = $('.pick_prd', banner);
-            $$('.pick_src .prd_item', group).forEach(function (li) { ul.appendChild(li); });
-            if (!ul.children.length) ul.parentNode.removeChild(ul);
-            else if (ul.children.length > 1) initPickModes(ul);
-            else initPickStrip(ul);
         });
+    }
+
+    /* 아티스트 하나 보이기 : 상품은 처음 보일 때 한 번만 옮겨 담음 (숨긴 채로 Swiper 를 만들면 크기가 0) */
+    function showPickGroup(group) {
+        var sec = closest(group, '.m_sec02');
+        $$('.pick_group.on, .pick_group .morenvy-banner.on', sec).forEach(function (el) { el.classList.remove('on'); });
+        var banner = $('.morenvy-banner', group);
+        group.classList.add('on');
+        banner.classList.add('on');
+        if (group.getAttribute('data-built')) return;
+        group.setAttribute('data-built', '1');
+        var ul = $('.pick_prd', banner);
+        if (!ul) return;
+        $$('.pick_src .prd_item', group).forEach(function (li) { ul.appendChild(li); });
+        if (!ul.children.length) ul.parentNode.removeChild(ul);
+        else if (ul.children.length > 1) initPickModes(ul);
+        else initPickStrip(ul);
+    }
+
+    function initPickGuest(sec, groups, first) {
+        var tabs = $('.pick_tabs', sec);
+        if (!tabs) { showPickGroup(first); return; }
+        var arrows = document.createElement('div');
+        arrows.className = 'm_arrows pick_arrows';
+        arrows.innerHTML = '<button type="button" class="prev" title="이전 아티스트"></button><button type="button" class="next" title="다음 아티스트"></button>';
+        if (groups.length < 2) arrows.classList.add('hide');
+        var btns = [];
+
+        function go(i) {
+            i = (i + groups.length) % groups.length;
+            showPickGroup(groups[i]);
+            btns.forEach(function (b, k) {
+                b.classList.toggle('on', k === i);
+                b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+                b.tabIndex = k === i ? 0 : -1;
+            });
+            var body = $('.morenvy-banner.on .pick_body', groups[i]);
+            if (body) body.appendChild(arrows);
+            /* 모바일 : 고른 탭이 가로 스크롤 안에 보이게 */
+            var b = btns[i];
+            if (b && tabs.scrollWidth > tabs.clientWidth) {
+                var left = b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2;
+                try { tabs.scrollTo({left: left, behavior: 'smooth'}); } catch (err) { tabs.scrollLeft = left; }
+            }
+            cur = i;
+        }
+        var cur = 0;
+
+        /* 아티스트 사진·이름 = 배너 [공통 : 아티스트] (사이드바·아티스트 선택 팝업과 같은 배너, 타이틀로 맞춤)
+           탭 순서도 그 배너 순서. 그 배너에 없는 아티스트는 뒤에 두고 큰 이미지를 잘라 씀 */
+        var artists = {}, order = [];
+        $$('.pick_artist .morenvy-banner', sec).forEach(function (li) {
+            var key = norm(li.getAttribute('data-name'));
+            var im = $('img', li);
+            var src = im ? (im.getAttribute('src') || '').trim() : '';
+            if (!key || artists[key]) return;
+            artists[key] = {name: (li.getAttribute('data-name') || '').replace(/\s+/g, ' ').trim(), src: /^(https?:)?\/\/|^\/(?!\/)/.test(src) ? src : ''};
+            order.push(key);
+        });
+        function groupKey(g) { var t = $('.morenvy-banner .name', g); return t ? norm(t.textContent) : ''; }
+        groups = groups.slice().sort(function (a, b) {
+            var ia = order.indexOf(groupKey(a)), ib = order.indexOf(groupKey(b));
+            return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+        });
+
+        groups.forEach(function (g, i) {
+            var banner = $('.morenvy-banner', g);
+            var nameEl = $('.name', banner);
+            var art = artists[groupKey(g)];
+            var vis = $('.pick_visual img', banner);
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pick_tab';
+            b.setAttribute('role', 'tab');
+            var ph = document.createElement('span');
+            ph.className = 'ph';
+            var src = art && art.src ? art.src : (vis ? vis.currentSrc || vis.src : '');
+            if (src) {
+                var img = document.createElement('img');
+                img.src = src;
+                img.alt = '';
+                img.loading = 'lazy';
+                if (!(art && art.src)) img.className = 'crop';
+                ph.appendChild(img);
+            }
+            var nm = document.createElement('span');
+            nm.className = 'nm';
+            nm.textContent = art && art.name ? art.name : (nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '');
+            b.appendChild(ph);
+            b.appendChild(nm);
+            b.addEventListener('click', function () { go(i); });
+            tabs.appendChild(b);
+            btns.push(b);
+        });
+        /* 키보드 : 좌우 화살표로 탭 이동 */
+        tabs.addEventListener('keydown', function (e) {
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!d) return;
+            e.preventDefault();
+            go(cur + d);
+            btns[cur].focus();
+        });
+        $('.prev', arrows).addEventListener('click', function () { go(cur - 1); });
+        $('.next', arrows).addEventListener('click', function () { go(cur + 1); });
+        go(groups.indexOf(first));
     }
 
     /* MY PICK 상품 : li 는 복제하지 않고 옮기기만 함(클릭 집계 유지) */

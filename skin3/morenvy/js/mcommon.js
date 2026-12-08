@@ -547,6 +547,24 @@ jQuery(function ($) {
     $(document).on('keydown', function (e) { if (e.key === 'Escape') searchToggle(false); });
     $(window).on('resize', function () { if ($body.hasClass('searchOn')) searchPlace(); });
 
+    /* 검색창 (헤더 검색 · 검색 결과 페이지) : 글자가 있으면 돋보기 대신 X(.has_kw), X = 비우고 다시 입력 */
+    var KW_BOX = '.search_box fieldset, .ls_form fieldset';
+    function kwSync(box) {
+        var input = $(box).find('input[name="keyword"]')[0];
+        $(box).toggleClass('has_kw', !!input && $.trim(input.value) !== '');
+    }
+    $(KW_BOX).each(function () { kwSync(this); });
+    $(window).on('load', function () { $(KW_BOX).each(function () { kwSync(this); }); });  /* 브라우저가 뒤로가기로 값을 되살리는 경우 */
+    $(document).on('input change keyup', '.search_box fieldset input[name="keyword"], .ls_form fieldset input[name="keyword"]', function () {
+        kwSync($(this).closest('fieldset')[0]);
+    });
+    $(document).on('click', '.search_box fieldset .btn_clear, .ls_form fieldset .btn_clear', function (e) {
+        e.preventDefault();
+        var box = $(this).closest('fieldset'), input = box.find('input[name="keyword"]');
+        input.val('').trigger('focus');
+        kwSync(box[0]);
+    });
+
 
     /* 해외몰 */
     $(document).on('click', '.lang .lang_btn', function (e) {
@@ -564,7 +582,7 @@ jQuery(function ($) {
     $(document).on('click', '#footer .f_col h3 button', function () {
         if (!MO.matches) return;
         var $col = $(this).closest('.f_col');
-        var $box = $col.children('ul, .f_lines');
+        var $box = $col.children('ul, .f_company_box');
         if (!$box.length) { $col.toggleClass('on'); return; }
         $box.stop(true, true);
         if ($col.hasClass('on')) {
@@ -577,6 +595,51 @@ jQuery(function ($) {
             $box.slideDown(250, function () { $box.css('display', ''); });
         }
     });
+
+
+    /* 푸터 : 앱 다운로드 (PC = QR 팝업 열고 닫기, 모바일 = 휴대폰에 맞는 스토어로 바로 이동)
+       스토어 주소는 section/f_app.html 의 두 링크 (https 만 이동) */
+    function appPopClose() {
+        $('#footer .f_app.open').removeClass('open').find('.f_app_btn').attr('aria-expanded', 'false');
+    }
+    $(document).on('click', '#footer .f_app_btn', function () {
+        var $app = $(this).closest('.f_app');
+        if (MO.matches) {
+            var ua = navigator.userAgent;
+            var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+            var a = $app.find(ios ? '.f_app_store .ios' : '.f_app_store .aos')[0];
+            if (a && /^https:\/\//i.test(a.href)) window.location.href = a.href;
+            return;
+        }
+        var open = !$app.hasClass('open');
+        $app.toggleClass('open', open);
+        $(this).attr('aria-expanded', String(open));
+    });
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest('#footer .f_app').length) appPopClose();
+    });
+    $(document).on('keydown', function (e) {
+        if (e.key === 'Escape') appPopClose();
+    });
+    MO.addEventListener ? MO.addEventListener('change', appPopClose) : MO.addListener(appPopClose);
+
+
+    /* 퀵 탑 : 조금 내려가면 보이고, 누르면 맨 위로 */
+    var qtBtn = document.querySelector('.quick_top');
+    if (qtBtn) {
+        var qtTick = false;
+        var qtSync = function () {
+            qtTick = false;
+            qtBtn.classList.toggle('on', (window.pageYOffset || document.documentElement.scrollTop) > 400);
+        };
+        window.addEventListener('scroll', function () {
+            if (!qtTick) { qtTick = true; window.requestAnimationFrame(qtSync); }
+        }, {passive: true});
+        qtSync();
+        qtBtn.addEventListener('click', function () {
+            try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch (err) { window.scrollTo(0, 0); }
+        });
+    }
 
 
     mSetNav();

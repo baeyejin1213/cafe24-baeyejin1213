@@ -1,33 +1,118 @@
 <!--@layout(/layout/basic/layout.html)-->
 <!--@js(/morenvy/js/search.js)-->
-<!--@js(/morenvy/js/product_hover.js)-->
 
-<div class="list_wrap list_search">
+<!-- 검색 결과 : 상품 카드·정렬·MORE VIEW 는 분류 목록(list_cate)과 같은 모양 -->
+<div class="list_wrap list_cate list_search">
 
-    <div class="list_title">
-        <div class="title_wrap">
-            <div module="Layout_MobileAction">
-                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/list_back.svg)--><span>뒤로가기</span></a>
+    <div module="product_searchdata" class="ls_top">
+        <!--@css(/css/module/product/searchdata.css)-->
+
+        <!-- 검색창 줄 : 모바일 = 뒤로 · 검색창 · 장바구니 (헤더 대신), PC = 검색창만 -->
+        <div class="ls_head">
+            <div module="Layout_MobileAction" class="ls_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
             </div>
-            <h2>Search</h2>
+            <form class="ls_form" id="{$searchkeyword_form}" action="/product/search.html" method="get">
+                <fieldset>
+                    <legend>상품검색</legend>
+                    {$searchdata_keywordform}
+                    <button type="submit" class="btn_sch" id="{$search_submit_button}" title="검색"><!--@import(/morenvyimg/ico_search32.svg)--></button>
+                    <button type="button" class="btn_clear" title="검색어 지우기"><!--@import(/morenvyimg/ico_x32.svg)--></button>
+                </fieldset>
+            </form>
+            <ul class="ls_util">
+                <li class="cart" module="Layout_orderBasketcount"><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--><span class="count {$basket_count_display|display}">{$basket_count}</span></a></li>
+            </ul>
+        </div>
+
+        <!-- 인기 검색어 (카페24 관리자 > 상품 > 검색 설정 > 인기 검색어) -->
+        <div module="product_HotKeyword" class="ls_hot">
+            <ul>
+                <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
+                <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
+            </ul>
+        </div>
+
+        <!-- 정렬은 카페24 검색 조건 폼으로 다시 검색 (화면엔 안 보임) -->
+        <div module="product_searchdata" id="searchContent" class="ls_cond">
+            <form class="searchCondition" id="{$searchdata_form}" name="" method="get">
+                <input type="hidden" name="keyword" id="{$searchdata_keyword_hidden}" />
+                <div class="searchArea" id="ec-searchdata-area">
+                    <table>
+                        <caption>검색조건</caption>
+                        <colgroup>
+                            <col style="width:157px;">
+                            <col style="width:auto;">
+                        </colgroup>
+                        <tbody>
+                            <tr module="product_SearchFilterList">
+                                <th scope="row" class="title">{$filter_name}</th>
+                                <td class=" {$filter_type}">
+                                    <div class="cell">
+                                        <ul module="product_filterform" class="content">
+                                            <li class=" {$filter_class}">{$filter_value}</li>
+                                            <li class="{$filter_class}">{$filter_value}</li>
+                                        </ul>
+                                        <div class="withinInput {$within_input_display|display}">{$within_input} <button
+                                                type="button" class="btnResearch">검색</button>{$within_suggest}</div>
+                                        <div class="priceInput {$price_input_display|display}">직접입력 {$price_input} <span
+                                                class="btnPriceSearch"><a href="#none" id="{$searchdata_submit}">검색<img
+                                                        src="//img.echosting.cafe24.com/skin/base_ko_KR/product/btn_price_search.gif"
+                                                        alt="검색" /></a></span></div>
+                                        <div class="slider {$price_slider_display|display}">{$price_slider}</div>
+                                        <p class="value {$price_slider_display|display}">{$price_txt}</p>
+                                        <div class="extend">
+                                            <button type="button"
+                                                class="btnExtend ec-searchdata-option-title">펼치기/열기</button>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+        </div>
+
+        <div class="cate_prd ls_prd">
+            <div class="cate_sort xans-product-normalmenu">
+                <p class="prdCount">총 <strong>{$total_count}</strong>개의 상품이 검색되었습니다.</p>
+                <div class="sort">
+                    <div module="product_searchdata">
+                        <div class="searchOrder">{$searchOrderby}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 검색 결과 없음 -->
+        <div class="ls_none {$search_fail_display|display}">
+            <p class="ls_none_tit">입력하신 검색어와 일치하는 결과가 없습니다 <em>:-(</em></p>
+            <p class="ls_none_sub">이런 검색어는 어떠세요?</p>
+            <div module="product_HotKeyword" class="ls_tags">
+                <ul>
+                    <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
+                    <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
+                </ul>
+            </div>
         </div>
     </div>
 
-    <!--@import(/product/shoppQ/searchForm_typeTop.html)-->
-
-    <div class="list_prd">
-        <div module="Search_Result" class="ec-base-product">
+    <div class="cate_prd ls_prd">
+        <div module="Search_Result" class="ec-base-product cate_list">
             <!--
                 $count = 20
 
                 $basket_result = /product/add_basket.html
                 $basket_option = /product/basket_option.html
             -->
-            <ul class="prdList prdList_normal">
-                <!--@import(/product/search_list.html)-->
+            <ul class="prd_list">
+                <!--@import(/product/search_list2.html)-->
             </ul>
         </div>
+        <button type="button" class="cate_more" hidden>MORE VIEW</button>
 
+        <!-- 페이지 번호 (MORE VIEW 가 다음 페이지를 이어 붙이면 숨김) -->
         <div module="search_paging" class="ec-base-paginate list_paging">
             <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
             <a href="{$param_before}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
@@ -44,29 +129,3 @@
     </div>
 
 </div>
-
-
-<script>
-    (function () {
-        function changeOrderText() {
-            var orderSelect = document.querySelector('.searchOrder select#order_by');
-
-            if (!orderSelect) return;
-
-            var firstOption = orderSelect.querySelector('option[value=""]');
-
-            if (firstOption) {
-                firstOption.textContent = '기본 정렬';
-            }
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', changeOrderText);
-        } else {
-            changeOrderText();
-        }
-
-        setTimeout(changeOrderText, 300);
-        setTimeout(changeOrderText, 1000);
-    })();
-</script>

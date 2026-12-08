@@ -1,51 +1,53 @@
-$(document).ready(function () {
-    /* 정렬 옵션의 value 값 받기 */
-    jQuery('#selArray option').each(function () { // 셀렉 박스에 모든 옵션을 확인 
-        var sortValue = jQuery(this).val(); // 해당 옵션의 벨류 값
-        var sortText = jQuery(this).text(); // 해당 옵션의 텍스트 값
-
-
-        // console.log(sortIndex); // 값 확인
-        // console.log(sortValue); // 값 확인
-
-        /* 카테고리 만큼 자동 추가 */
-        jQuery('.custom_sort').append('<li><a href="' + sortValue + '">' + sortText + '</a></li>');
-    });
-
-    /* 지금 링크의 값이랑 똑같은 a 태그는 클래스 추가 */
-    var sort_method = new URLSearchParams(location.search).get('sort_method');
-    jQuery('[href*="sort_method=' + sort_method + '"]').addClass('selected');
-
-
-    jQuery('#order_by option').each(function () { // 셀렉 박스에 모든 옵션을 확인 
-        var sortIndex = jQuery(this).index(); // 해당 옵션의 인덱스 값
-        var sortValue = jQuery(this).val(); // 해당 옵션의 벨류 값
-        var sortText = jQuery(this).text(); // 해당 옵션의 텍스트 값
-
-
-        // console.log(sortIndex); // 값 확인
-        // console.log(sortValue); // 값 확인
-
-        /* 카테고리 만큼 자동 추가 */
-        jQuery('.custom_sort').append('<li><button value="' + sortValue + '">' + sortText + '</button></li>');
-
-        if (jQuery(this).attr('selected') == 'selected') {
-            jQuery('.custom_sort li').eq(sortIndex).addClass('selected');
-        }
-    });
-
-    jQuery('.custom_sort button').click(function () { // 커스텀한 버튼을 클릭하면
-        var changeValue = jQuery(this).attr('value'); // 커스텀 버튼의 벨류값
-        jQuery('#order_by').val(changeValue).trigger('change'); // 셀렉 박스에 벨류 값 집어넣고 강제 실행
-    });
-
-
-    /* 인기 검색어 */
-    var swiper_search_key = new Swiper(".swiper_search_key", {
-        observer: true,
-        observerParents: true,
-        watchOverflow: true,
-        slidesPerView: "auto",
-        spaceBetween: 10,
-    });
-});
+/* -------------------------------------------------------------------
+    검색 결과 (product/search.html .list_search)
+    MORE VIEW = 다음 페이지 상품을 받아 이어 붙임 (분류 목록 product_list.js 와 같은 방식, 실패하면 그 페이지로 이동)
+---------------------------------------------------------------------- */
+(function () {
+    function pageOf(href) {
+        try { return parseInt(new URL(href, location.href).searchParams.get('page'), 10) || 1; } catch (e) { return 1; }
+    }
+    function initMore(wrap) {
+        var list = wrap.querySelector('.cate_list .prd_list'), btn = wrap.querySelector('.cate_more');
+        var lastA = wrap.querySelector('.list_paging .last');
+        if (!list || !btn || !list.children.length || !window.fetch || !window.URL || !window.DOMParser) return;
+        var cur = pageOf(location.href), last = lastA ? pageOf(lastA.getAttribute('href')) : cur;
+        wrap.classList.add('is_more');
+        btn.hidden = cur >= last;
+        btn.addEventListener('click', function () {
+            if (btn.disabled) return;
+            var u = new URL(location.href);
+            u.searchParams.set('page', String(cur + 1));
+            u.hash = '';
+            if (u.origin !== location.origin) return;
+            btn.disabled = true;
+            fetch(u.href, {credentials: 'same-origin'})
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                .then(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    var items = doc.querySelectorAll('.list_search .cate_list .prd_list > li[id^="anchorBoxId_"]');
+                    if (!items.length) throw new Error('empty');
+                    Array.prototype.forEach.call(items, function (li) {
+                        if (!document.getElementById(li.id)) list.appendChild(document.importNode(li, true));
+                    });
+                    cur += 1;
+                    if (window.addSaleBox) window.addSaleBox();
+                    if (window.cal_percent) window.cal_percent();
+                    if (window.mStripWon) window.mStripWon(list);
+                    btn.hidden = cur >= last;
+                    btn.disabled = false;
+                })['catch'](function () { location.href = u.href; });
+        });
+    }
+    function init() {
+        var wrap = document.querySelector('.list_search');
+        if (!wrap) return;
+        /* 결과 없음이면 인기 검색어 줄·개수·정렬 대신 안내만 (CSS .is_none) */
+        var none = wrap.querySelector('.ls_none');
+        if (none && !none.classList.contains('displaynone')) wrap.classList.add('is_none');
+        initMore(wrap);
+        if (window.mStripWon) window.mStripWon(wrap);
+        window.addEventListener('load', function () { if (window.mStripWon) window.mStripWon(wrap); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();

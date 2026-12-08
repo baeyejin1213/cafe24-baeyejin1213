@@ -31,7 +31,23 @@
 		<ul class="h_util">
 			<li class="search"><a href="#none" title="검색"><!--@import(/morenvyimg/ico_search.svg)--></a></li>
 			<li class="wish"><a href="/myshop/wish_list.html" title="좋아요"><!--@import(/morenvyimg/ico_heart.svg)--></a></li>
-			<li class="user"><a href="/myshop/index.html" title="마이페이지"><!--@import(/morenvyimg/ico_my.svg)--></a></li>
+			<li class="user">
+				<a href="/myshop/index.html" title="마이페이지"><!--@import(/morenvyimg/ico_my.svg)--></a>
+				<!-- 상단 : 회원 메뉴 (아이콘에 마우스를 올리면 열림, 로그인 전/후 메뉴가 다름) -->
+				<div class="user_menu">
+					<ul module="Layout_statelogoff">
+						<li><a href="/member/agreement.html">회원가입</a></li>
+						<li><a href="/member/login.html">로그인</a></li>
+						<li><a href="/myshop/index.html">마이페이지</a></li>
+						<li><a href="/myshop/order/list.html">비회원 주문조회</a></li>
+					</ul>
+					<ul module="Layout_stateLogon">
+						<li><a href="{$action_logout}">로그아웃</a></li>
+						<li><a href="/myshop/index.html">마이페이지</a></li>
+						<li><a href="/myshop/order/list.html">주문조회</a></li>
+					</ul>
+				</div>
+			</li>
 			<li class="alarm app_only">
 				<!-- 상단 : 알림함 (브랜드앱 전용) -->
 				<!--@import(/section/h_app_alarm.html)-->
@@ -53,20 +69,21 @@
 		$product_page=/product/detail.html
 		$category_page=/product/list.html
 	-->
+	<!-- 검색창 줄 : 모바일 = 뒤로 · 검색창 · 장바구니, PC = 검색창만 -->
 	<div class="sch_head">
-		<h2><button type="button" class="sch_close" title="닫기"><!--@import(/morenvyimg/ico_back.svg)--></button>SEARCH</h2>
-		<ul class="sch_util">
-			<li><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--></a></li>
-			<li><a href="https://en.ygselect.com/" target="_blank" rel="noopener noreferrer" title="ENGLISH"><!--@import(/morenvyimg/ico_globe.svg)--></a></li>
-		</ul>
-	</div>
-	<div class="sch_body">
+		<button type="button" class="sch_close" title="닫기"><!--@import(/morenvyimg/ico_back.svg)--></button>
 		<!-- 검색창 : 문구 수정 -->
 		<!--@import(/section/h_search.html)-->
 			<legend>SEARCH</legend>
 			{$form.keyword}
 			<a href="#none" class="btn_sch" onclick="{$action_search_submit}" title="검색"><!--@import(/morenvyimg/ico_search32.svg)--></a>
+			<button type="button" class="btn_clear" title="검색어 지우기"><!--@import(/morenvyimg/ico_x32.svg)--></button>
 		</fieldset>
+		<ul class="sch_util">
+			<li class="cart" module="Layout_orderBasketcount"><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--><span class="count {$basket_count_display|display}">{$basket_count}</span></a></li>
+		</ul>
+	</div>
+	<div class="sch_body">
 
 		<div class="sch_keyword">
 			<div class="hot_keyword">
