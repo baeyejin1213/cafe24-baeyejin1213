@@ -1,0 +1,192 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@js(/morenvy/js/family_sale.js)-->
+
+<!-- 테스트용: 입장 후 이동 주소 (실제 family.html에는 넣지 않고 family_sale.js 설정 saleUrl을 쓴다) -->
+<div data-sale-url="/section/sample/sample89.html" hidden></div>
+
+<!-- 아래 코드부터 복사하기 -->
+<span module="Layout_statelogoff" class="fg_logoff" hidden></span>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+
+<div id="family_wrap" class="family_wrap is_idle">
+    <div class="fg_main">
+        <div class="fg_visual">
+            <p class="fg_date">12.15 (Tue) - 12.21 (Mon)</p>
+            <div class="fg_gate">
+                <img class="fg_house" src="/morenvyimg/promotion/261215_LegodtFamilySale/gate_house.svg" alt="">
+                <img class="fg_ground" src="/morenvyimg/promotion/261215_LegodtFamilySale/gate_ground.svg" alt="">
+                <div class="fg_chikee">
+                    <img class="face_idle" src="/morenvyimg/promotion/261215_LegodtFamilySale/chikee_idle.svg" alt="문을 지키는 치키">
+                    <img class="face_cover" src="/morenvyimg/promotion/261215_LegodtFamilySale/chikee_cover.svg" alt="">
+                    <img class="face_peek" src="/morenvyimg/promotion/261215_LegodtFamilySale/chikee_peek.svg" alt="">
+                    <img class="face_no" src="/morenvyimg/promotion/261215_LegodtFamilySale/chikee_no.svg" alt="">
+                    <img class="face_yes" src="/morenvyimg/promotion/261215_LegodtFamilySale/chikee_yes.svg" alt="">
+                </div>
+                <p class="fg_badge outfit">FAMILY ONLY</p>
+                <div class="fg_bubble">
+                    <img class="fg_tail" src="/morenvyimg/promotion/261215_LegodtFamilySale/gate_tail.svg" alt="">
+                    <p class="fg_say" aria-live="polite">코드를 알려주면<br>문 열어줄게요!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fg_body">
+            <div class="fg_head">
+                <h2 class="fg_title outfit">2026 LEGODT<br>FAMILY SALE</h2>
+                <p class="fg_lead">치키가 문을 지키고 있어요.<br>초대장에 적힌 입장코드를 입력해 주세요.</p>
+            </div>
+            <div class="fg_form_box">
+                <div class="fg_card fg_open">
+                    <label class="fg_label" for="fg_input">입장 코드</label>
+                    <div class="fg_form">
+                        <input type="text" id="fg_input" class="fg_input" maxlength="6" placeholder="초대장에 적힌 코드" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" lang="en">
+                        <button type="button" class="fg_enter">치키에게 코드 보여주기</button>
+                        <p class="fg_msg" aria-live="polite"></p>
+                    </div>
+                </div>
+                <div class="fg_card fg_closed">
+                    <p class="fg_closed_txt">패밀리세일 진행 기간이 아닙니다.</p>
+                </div>
+                <p class="fg_note">본 패밀리세일은 입장코드를 부여받은 고객을 대상으로 진행되며,<br class="mo"> 공식 온라인 스토어 로그인 후 구매하실 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="fg_modal" id="fg_modal_login" role="dialog" aria-modal="true" aria-labelledby="fg_modal_login_txt">
+        <div class="fg_modal_box">
+            <button type="button" class="fg_modal_close" aria-label="닫기"></button>
+            <p class="fg_modal_txt" id="fg_modal_login_txt">로그인 후 입장 가능합니다.</p>
+            <div class="fg_modal_foot"><button type="button" class="fg_modal_btn">확인</button></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 공통 */
+    div#container #contents {max-width: 100%; width: 100%; margin: 0; padding: 0;}
+    #family_wrap {position: relative; overflow: hidden; background-color: #fff7f2; color: #1e1e1e; font-family: "SUIT Variable", "SUIT", sans-serif; word-break: keep-all; text-align: left;}
+    #family_wrap *, #family_wrap *::before, #family_wrap *::after {box-sizing: border-box;}
+    #family_wrap h2, #family_wrap p {margin: 0; padding: 0;}
+    #family_wrap button {margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
+    #family_wrap img {display: block; max-width: none;}
+    #family_wrap .outfit {font-family: "Outfit", "SUIT Variable", sans-serif;}
+    #family_wrap .mo {display: none;}
+
+    /* 입장 화면 */
+    #family_wrap .fg_main {display: flex; justify-content: center; align-items: center; gap: clamp(6rem, 6.25vw, 12rem); min-height: calc(100vh - 118px); padding: clamp(4rem, 4.167vw, 8rem) clamp(2rem, 2.083vw, 4rem);}
+    #family_wrap .fg_visual {display: flex; flex-direction: column; align-items: center; flex: none;}
+    #family_wrap .fg_date {font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.5; font-weight: 800; letter-spacing: -0.01em; color: #e0509a; text-align: center;}
+
+    /* 문 + 치키 (360×300 기준 em, 1em = 10px × 배율) */
+    #family_wrap .fg_gate {position: relative; flex: none; width: 36em; height: 30em; font-size: clamp(0.833rem, 0.868vw, 1.667rem);}
+    #family_wrap .fg_gate > * {position: absolute;}
+    #family_wrap .fg_house {left: 3em; bottom: 1.8em; width: 30em; height: 24em;}
+    #family_wrap .fg_ground {left: 4.4em; bottom: 0.7em; width: 27.2em; height: 2em;}
+    #family_wrap .fg_chikee {left: 9em; bottom: 1.3em; width: 18em; height: 22em;}
+    #family_wrap .fg_chikee img {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.2s;}
+    #family_wrap.is_idle .face_idle,
+    #family_wrap.is_cover .face_cover,
+    #family_wrap.is_peek .face_peek,
+    #family_wrap.is_no .face_no,
+    #family_wrap.is_yes .face_yes {opacity: 1;}
+    #family_wrap .fg_chikee.is_hop {animation: fgHop 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
+    #family_wrap.is_no .fg_chikee.is_hop {animation: fgShake 0.45s cubic-bezier(0.22, 1, 0.36, 1);}
+    #family_wrap .fg_badge {left: 50%; top: 1.93em; transform: translateX(-50%); padding: 0.42857em 1.14286em; border: 0.14286em solid #e05099; border-radius: 0.85714em; background-color: #fff; font-size: 1.4em; line-height: 1.4; font-weight: 800; letter-spacing: 0.04em; color: #e05099; white-space: nowrap;}
+    #family_wrap .fg_bubble {left: 21.7em; bottom: 17.2em; padding-left: 0.7em;}
+    #family_wrap .fg_say {padding: 0.57143em 1.14286em; border: 0.14286em solid #7d101d; border-radius: 0.85714em; background-color: #fff; font-size: 1.4em; line-height: 1.4; font-weight: 600; letter-spacing: 0.04em; color: #7d101d; white-space: nowrap;}
+    #family_wrap .fg_tail {position: absolute; left: 0; top: 50%; width: 1.4em; height: 1.6em; transform: translateY(-50%); z-index: 1;}
+    #family_wrap .fg_say.is_pop {animation: fgPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);}
+    #family_wrap.is_closed .fg_bubble {display: none;}
+
+    #family_wrap .fg_body {display: flex; flex-direction: column; gap: clamp(1.2rem, 1.25vw, 2.4rem); flex: none; width: clamp(19.15rem, 19.948vw, 38.3rem);}
+    #family_wrap .fg_head {display: flex; flex-direction: column; gap: clamp(0.8rem, 0.833vw, 1.6rem);}
+    #family_wrap .fg_title {font-size: clamp(3.48rem, 3.021vw, 5.8rem); line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; color: #1e1e1e; white-space: nowrap;}
+    #family_wrap .fg_lead {font-size: clamp(1.2rem, 0.938vw, 1.8rem); line-height: 1.5; font-weight: 400; letter-spacing: -0.01em;}
+    #family_wrap .fg_form_box {display: flex; flex-direction: column; gap: clamp(0.8rem, 0.833vw, 1.6rem);}
+    #family_wrap .fg_card {display: flex; flex-direction: column; gap: clamp(0.8rem, 0.833vw, 1.6rem); padding: clamp(0.8rem, 0.833vw, 1.6rem); border: 1px solid #e9a8c5; border-radius: clamp(0.6rem, 0.625vw, 1.2rem); background-color: #fff;}
+    #family_wrap .fg_label {font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.5; letter-spacing: -0.01em; color: #1e1e1e;}
+    #family_wrap .fg_form {display: flex; flex-direction: column; gap: clamp(0.6rem, 0.625vw, 1.2rem);}
+    #family_wrap .fg_input {display: block; width: 100%; height: clamp(2.8rem, 2.917vw, 5.6rem); margin: 0; padding: 0 clamp(0.8rem, 0.833vw, 1.6rem); border: 1px solid #f1dce5; border-radius: clamp(0.6rem, 0.625vw, 1.2rem); background-color: #fff7f2; font-family: inherit; font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.5; font-weight: 600; letter-spacing: -0.01em; color: #1e1e1e; text-transform: uppercase; outline: none; box-shadow: none; -webkit-appearance: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;}
+    #family_wrap .fg_input::placeholder {font-weight: 400; color: #888; opacity: 1;}
+    #family_wrap .fg_input:focus {border-color: #e0509a; box-shadow: inset 0 0 0 1px #e0509a;}
+    #family_wrap .fg_enter {display: flex; justify-content: center; align-items: center; width: 100%; height: clamp(2.8rem, 2.917vw, 5.6rem); padding: 0 clamp(0.8rem, 0.833vw, 1.6rem); border-radius: clamp(0.6rem, 0.625vw, 1.2rem); background-color: #e0509a; font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.5; font-weight: 800; letter-spacing: -0.01em; color: #fff; transition: opacity 0.2s;}
+    #family_wrap .fg_msg {min-height: clamp(1.2rem, 1.25vw, 2.4rem); font-size: clamp(1.2rem, 0.729vw, 1.4rem); line-height: 1.5; letter-spacing: -0.01em; color: #888;}
+    #family_wrap .fg_note {font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.5; letter-spacing: -0.01em; color: #666;}
+
+    /* 입력 상태 */
+    #family_wrap.is_error .fg_input,
+    #family_wrap.is_error .fg_input:focus {border-color: #c62a3a; box-shadow: inset 0 0 0 1px #c62a3a;}
+    #family_wrap.is_error .fg_msg,
+    #family_wrap.is_pass .fg_msg {color: #c62a3a;}
+    #family_wrap.is_lock .fg_input {border-color: #e0509a; box-shadow: inset 0 0 0 1px #e0509a;}
+    #family_wrap.is_peek .fg_input {background-color: #f3eef0; color: #86707b;}
+    #family_wrap.is_lock .fg_enter {opacity: 0.6; pointer-events: none;}
+
+    /* 기간 밖 */
+    #family_wrap .fg_closed {display: none;}
+    #family_wrap.is_closed .fg_open {display: none;}
+    #family_wrap.is_closed .fg_closed {display: flex;}
+    #family_wrap .fg_closed_txt {padding: clamp(1.2rem, 1.25vw, 2.4rem) 0; font-size: clamp(1.2rem, 0.938vw, 1.8rem); line-height: 1.5; font-weight: 600; letter-spacing: -0.01em; color: #7d101d; text-align: center;}
+
+    /* 모달 */
+    html.fg_modal_on {overflow: hidden;}
+    #family_wrap .fg_modal {display: none; position: fixed; inset: 0; z-index: 1000; justify-content: center; align-items: center; padding: 20px; background-color: rgba(30, 30, 30, 0.5);}
+    #family_wrap .fg_modal.on {display: flex;}
+    #family_wrap .fg_modal_box {position: relative; width: 340px; max-width: 100%; border-radius: 12px; background-color: #fff; text-align: center;}
+    #family_wrap .fg_modal_close {position: absolute; top: 14px; right: 14px; width: 24px; height: 24px;}
+    #family_wrap .fg_modal_close::before,
+    #family_wrap .fg_modal_close::after {content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 1.5px; background-color: #1e1e1e;}
+    #family_wrap .fg_modal_close::before {transform: translate(-50%, -50%) rotate(45deg);}
+    #family_wrap .fg_modal_close::after {transform: translate(-50%, -50%) rotate(-45deg);}
+    #family_wrap .fg_modal_txt {padding: 60px 24px 36px; font-size: 16px; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; color: #1e1e1e;}
+    #family_wrap .fg_modal_foot {padding: 0 24px 24px;}
+    #family_wrap .fg_modal_btn {display: flex; justify-content: center; align-items: center; width: 100%; height: 48px; border-radius: 12px; background-color: #e0509a; font-size: 15px; line-height: 1.5; font-weight: 800; color: #fff; outline: none;}
+
+    /* animation */
+    @keyframes fgHop {
+        0% {transform: translateY(0);}
+        40% {transform: translateY(-0.6em);}
+        100% {transform: translateY(0);}
+    }
+    @keyframes fgShake {
+        0%, 100% {transform: translateX(0);}
+        25% {transform: translateX(-0.5em);}
+        50% {transform: translateX(0.5em);}
+        75% {transform: translateX(-0.25em);}
+    }
+    @keyframes fgPop {
+        0% {opacity: 0; transform: scale(0.9);}
+        100% {opacity: 1; transform: none;}
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #family_wrap .fg_chikee.is_hop,
+        #family_wrap.is_no .fg_chikee.is_hop,
+        #family_wrap .fg_say.is_pop {animation: none;}
+        #family_wrap .fg_chikee img {transition: none;}
+    }
+
+    /* 반응형 */
+    @media all and (max-width: 1024px) {
+        #family_wrap .pc {display: none;}
+        #family_wrap .mo {display: inline;}
+        #family_wrap .fg_main {flex-direction: column; justify-content: flex-start; gap: 0; min-height: 0; padding: clamp(2.04rem, 6.667vw, 3.6rem) clamp(1.36rem, 4.444vw, 2.4rem) clamp(4.08rem, 13.333vw, 7.2rem);}
+        #family_wrap .fg_date {font-size: clamp(1.36rem, 4.444vw, 2.4rem); color: #7d101d;}
+        #family_wrap .fg_gate {font-size: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #family_wrap .fg_body {align-items: center; gap: clamp(2.04rem, 6.667vw, 3.6rem); width: 100%; max-width: clamp(27.88rem, 91.111vw, 49.2rem); padding-top: 0;}
+        #family_wrap .fg_head {align-items: center; gap: clamp(1.02rem, 3.333vw, 1.8rem); text-align: center;}
+        #family_wrap .fg_title {font-size: clamp(3.4rem, 11.111vw, 6rem); line-height: 1.2;}
+        #family_wrap .fg_lead {font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
+        #family_wrap .fg_form_box {gap: clamp(1.36rem, 4.444vw, 2.4rem); width: 100%;}
+        #family_wrap .fg_card {gap: clamp(1.36rem, 4.444vw, 2.4rem); padding: clamp(1.36rem, 4.444vw, 2.4rem); border-radius: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #family_wrap .fg_label {font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
+        #family_wrap .fg_form {gap: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #family_wrap .fg_input {height: clamp(4.42rem, 14.444vw, 7.8rem); padding: 0 clamp(1.36rem, 4.444vw, 2.4rem); border-radius: clamp(1.02rem, 3.333vw, 1.8rem); font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
+        #family_wrap .fg_enter {height: clamp(4.42rem, 14.444vw, 7.8rem); padding: 0 clamp(1.36rem, 4.444vw, 2.4rem); border-radius: clamp(1.02rem, 3.333vw, 1.8rem); font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
+        #family_wrap .fg_msg {min-height: clamp(2.04rem, 6.667vw, 3.6rem); font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
+        #family_wrap .fg_note {font-size: clamp(1.105rem, 3.611vw, 1.95rem); text-align: center;}
+        #family_wrap .fg_closed_txt {padding: clamp(2.04rem, 6.667vw, 3.6rem) 0; font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
+    }
+</style>

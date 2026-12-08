@@ -1,0 +1,14 @@
+<svg width="300" height="240" viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Section 1">
+<g id="Frame 1171276816">
+<g id="&#236;&#167;&#145;">
+<mask id="mask0_0_1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="30" y="0" width="240" height="240">
+<path id="Rectangle 955762" d="M30 120C30 53.7258 83.7258 0 150 0V0C216.274 0 270 53.7258 270 120V240H30V120Z" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_1)">
+<rect id="Rectangle 955761" x="34" y="4" width="232" height="592" rx="116" fill="#F8D9E6" stroke-width="8" stroke="#E7A3C2"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Section 1">
+<g id="Frame 1171276816">
+<g id="&#237;&#133;&#141;&#236;&#138;&#164;&#237;&#138;&#184;">
+<g id="Frame 1171276818">
+<g id="Polygon 1">
+<path d="M0.5 8L8.75 1.0718L8.75 14.9282L0.5 8Z" fill="white"/>
+<mask id="stroke0_0_1" fill="white">
+<path d="M0.5 8L8.75 1.0718L8.75 14.9282L0.5 8Z"/>
+</mask>
+<path d="M0.5 8L8.75 1.0718L8.75 14.9282L0.5 8Z" stroke-width="4" stroke="#7D101D" mask="url(#stroke0_0_1)"/>
+</g>
+<g id="Polygon 2">
+<path d="M3 8L11.25 1.0718L11.25 14.9282L3 8Z" fill="white"/>
+<mask id="stroke1_0_1" fill="white">
+<path d="M3 8L11.25 1.0718L11.25 14.9282L3 8Z"/>
+</mask>
+<path d="M3 8L11.25 1.0718L11.25 14.9282L3 8Z" stroke-width="4" stroke="white" mask="url(#stroke1_0_1)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
