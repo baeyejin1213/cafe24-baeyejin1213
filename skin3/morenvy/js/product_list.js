@@ -792,6 +792,8 @@ $(document).ready(function () { // 시작 코드블럭
             window.addEventListener('load', place);
             box.hidden = false;
             document.body.classList.add('intro_open');
+            fadeHold();
+            if (window.mFadeKeep) window.mFadeKeep();  /* 닫을 때까지 (6초 넘어도) */
             /* 가림은 인트로가 다 나타난 뒤(.6s)에 풀기 — 먼저 풀면 반투명한 인트로 뒤로 분류 상단이 비침 */
             requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); setTimeout(done, 650); }); });
             var go = box.querySelector('.ci_go');
@@ -805,6 +807,7 @@ $(document).ready(function () { // 시작 코드블럭
                 var shop = wrap.querySelector('.cate_tabs [data-tab="shop"]');
                 if (shop && shop.getAttribute('aria-selected') !== 'true') shop.click();
                 setTimeout(function () { box.hidden = true; }, 700);
+                setTimeout(fadeGo, 300);  /* 인트로가 반쯤 걷혔을 때 분류 상단이 올라오게 */
             }
             go.addEventListener('click', close);
             box.addEventListener('keydown', function (e) {
@@ -819,9 +822,23 @@ $(document).ready(function () { // 시작 코드블럭
         });
     }
 
+    /* 페이드인(mcommon.js) 잠깐 멈춤 — 멈춘 까닭이 다 풀려야(fadeWait 0) 다시 시작
+       ① 위쪽(비주얼·탭)이 다 붙기 전 : 상품이 첫 화면에 있다가 밀려 내려가, 효과가 안 보인 채 끝나 버림
+       ② 인트로가 떠 있는 동안 : 분류 상단이 인트로 뒤에서 나타나 버림 */
+    var fadeWait = 0;
+    function fadeHold() { fadeWait++; document.documentElement.classList.add('fade_hold'); }
+    function fadeGo() {
+        if (--fadeWait > 0) return;
+        if (window.mFadeRecheck) window.mFadeRecheck();
+        else document.documentElement.classList.remove('fade_hold');
+    }
     function init() {
         wrap = document.querySelector('.list_cate');
         if (!wrap) return;
+        fadeHold();
+        onInfo(function () {
+            bannerReady(['.cv_src [data-cate_no]', '.artist_pop .ap_list'], function () { setTimeout(fadeGo, 50); });
+        });
         var gnbArtist = document.querySelector('#header .h_artist');  /* 헤더 ARTIST 아래 빨간 선 */
         if (gnbArtist) gnbArtist.classList.add('on');
         initIntro();

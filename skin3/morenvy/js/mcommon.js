@@ -594,6 +594,7 @@ jQuery(function ($) {
         '.m_sec03 .slide_wrap', '.m_sec04 .new_tabs', '.m_sec04 .prd_item', '.m_sec04 .more_btn',
         '.m_sec05 .artist_slide', '.m_sec06 .board_tabs', '.m_sec06 .board_slide',
         /* 분류 목록 */
+        '.list_cate .cate_visual', '.list_cate .cate_nav', '.list_cate .cate_sort',
         '.list_cate .prd_item', '.list_cate .cate_tabs', '.list_cate .board_list > *', '.list_cate .cate_more',
         /* 페이지 제목 · 상품 목록(검색 등) */
         '#contents .titleArea', '.list_wrap .list_title', '.ec-base-product .prdList > li', '.ec-base-paginate',
@@ -606,7 +607,15 @@ jQuery(function ($) {
     var FIXED = '#orderFixArea, #pop_option_box, .ec-base-layer, .layer_pop';
     var html = document.documentElement;
     /* 키가 화면보다 큰 덩어리(상세 설명 등)도 잡히게 비율 대신 "위쪽이 화면 아래 8% 선을 넘으면" */
+    /* html.fade_hold = 위쪽이 아직 그려지는 중(분류 목록 비주얼·탭 등) → 그동안은 안 나타나게 기다림.
+       지금 첫 화면에 있다고 바로 띄우면, 위가 채워지며 밀려 내려간 뒤엔 이미 나타난 상태라 효과가 안 보임.
+       풀 땐 window.mFadeRecheck() — 스크립트가 멈춰도 6초 뒤엔 저절로 풂.
+       window.mFadeKeep() = 6초를 넘겨도 계속 기다림 (인트로처럼 사용자가 닫을 때까지 — 닫을 때 꼭 mFadeRecheck) */
+    var t0 = Date.now(), keep = false;
+    function held() { return html.classList.contains('fade_hold') && (keep || Date.now() - t0 < 6000); }
+    window.mFadeKeep = function () { keep = true; html.classList.add('fade_hold'); };
     var io = new IntersectionObserver(function (es) {
+        if (held()) return;
         var n = 0;
         es.forEach(function (e) {
             if (!e.isIntersecting) return;
@@ -617,23 +626,39 @@ jQuery(function ($) {
             setTimeout(function () { el.classList.remove('fade_rv', 'fade_in'); el.style.removeProperty('--fade-i'); }, 1100 + i * 80);
         });
     }, {threshold: 0, rootMargin: '0px 0px -8% 0px'});
+    /* 숨김(.fade_rv)은 transition 없이 바로 — 이미 보이던 것(MORE VIEW 로 붙은 상품 등)에 그냥 붙이면
+       1→0 으로 천천히 흐려지는 중에 곧바로 fade_in 이 붙어, 사라졌다 나타나는 게 안 보이고 그대로 있음 */
     function scan() {
+        var added = [];
         Array.prototype.forEach.call(document.querySelectorAll(FADE), function (el) {
             var sw = el.parentNode.closest && el.parentNode.closest('.swiper');
             if (sw) el = sw;  /* 슬라이드 안 낱개 → 슬라이드 묶음째 */
             if (el.__fade) return;
             el.__fade = 1;
             if (el.matches(FIXED) || el.querySelector(FIXED) || (el.parentNode.closest && el.parentNode.closest('.fade_rv'))) return;
+            el.style.transition = 'none';
             el.classList.add('fade_rv');
-            io.observe(el);
+            added.push(el);
         });
+        if (!added.length) return;
+        void html.offsetWidth;  /* 숨긴 상태를 먼저 확정 (그다음 transition 을 돌려놓음) */
+        added.forEach(function (el) { el.style.removeProperty('transition'); io.observe(el); });
     }
+    /* 기다리던 것 다시 확인 (observe 를 다시 걸면 지금 보이는 것부터 바로 알려 줌) */
+    function recheck() {
+        keep = false;
+        html.classList.remove('fade_hold');
+        Array.prototype.forEach.call(document.querySelectorAll('.fade_rv:not(.fade_in)'), function (el) { io.unobserve(el); io.observe(el); });
+    }
+    window.mFadeRecheck = recheck;
     function start() {
         scan();
         html.classList.add('fade_ready');
-        /* MORE VIEW·탭·게시판 불러오기로 새로 붙는 것도 */
-        var t, box = document.getElementById('contents') || document.body;
-        new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 60); }).observe(box, {childList: true, subtree: true});
+        setTimeout(function () { if (!keep && html.classList.contains('fade_hold')) recheck(); }, 6000);
+        /* MORE VIEW·탭·게시판 불러오기로 새로 붙는 것도 —
+           다음 화면을 그리기 전에 숨김을 걸어, 붙자마자 잠깐 보였다 사라지는 깜빡임이 없게 */
+        var t = 0, box = document.getElementById('contents') || document.body;
+        new MutationObserver(function () { if (!t) t = requestAnimationFrame(function () { t = 0; scan(); }); }).observe(box, {childList: true, subtree: true});
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();

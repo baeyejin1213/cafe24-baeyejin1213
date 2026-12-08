@@ -576,18 +576,25 @@ html.fade_ready .fade_rv.fade_in {opacity: 1; translate: none;}
 #header.h_type02 .h_category > li:focus-within > .slideSubMenu,
 #header.h_type02 .slideSubMenu li:hover > .depth3,
 #header.h_type02 .slideSubMenu li:focus-within > .depth3 {visibility: visible; opacity: 1;}
-#header.h_type02 .slideSubMenu ul {display: flex; flex-direction: column; gap: .8rem;}
-#header.h_type02 .slideSubMenu li {position: relative; display: flex; align-items: center; border-radius: .8rem; transition: background-color .2s;}
-#header.h_type02 .slideSubMenu li a {flex: 1; min-width: 0; padding: .4rem .8rem; overflow: hidden; font-size: 1.4rem; line-height: 2rem; font-weight: 500; letter-spacing: -.07rem; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: rgba(255,255,255,.4); transition: color .2s;}
-#header.h_type02 .slideSubMenu li:hover,
-#header.h_type02 .slideSubMenu li:focus-within {background-color: var(--gray-1e);}
+/* 줄 사이 틈(.8rem)을 각 줄 위아래 패딩 .4rem 으로 : 틈에서 호버가 풀려 깜빡이지 않게. 회색 배경은 ::before 로 패딩 안쪽만 */
+#header.h_type02 .slideSubMenu ul {display: flex; flex-direction: column; margin: -.4rem 0;}
+#header.h_type02 .slideSubMenu li {position: relative; display: flex; align-items: center; padding: .4rem 0;}
+#header.h_type02 .slideSubMenu li::before {content: ""; position: absolute; inset: .4rem 0; z-index: -1; border-radius: .8rem; transition: background-color .2s;}
+#header.h_type02 .slideSubMenu li a {flex: 1; min-width: 0; padding: .4rem .8rem; overflow: hidden; font-size: 1.4rem; line-height: 2rem; font-weight: 500; letter-spacing: -.07rem; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: #fff; transition: color .2s;}
+#header.h_type02 .slideSubMenu li:hover::before,
+#header.h_type02 .slideSubMenu li:focus-within::before {background-color: var(--gray-1e);}
 #header.h_type02 .slideSubMenu li:hover > a,
 #header.h_type02 .slideSubMenu li:focus-within > a {color: #fff;}
 #header.h_type02 .slideSubMenu .open_arr {display: none;}
-#header.h_type02 .slideSubMenu li:not(.noChild) > .open_arr {display: block; flex: none; width: 1.2rem; height: 1.2rem; margin-right: .8rem; background: url(/morenvyimg/ico_arrow_r12.svg) no-repeat center / 100% 100%; opacity: .4; transition: opacity .2s;}
+#header.h_type02 .slideSubMenu li:not(.noChild) > .open_arr {display: block; flex: none; width: 1.2rem; height: 1.2rem; margin-right: .8rem; background: url(/morenvyimg/ico_arrow_r12.svg) no-repeat center / 100% 100%; transition: opacity .2s;}
 #header.h_type02 .slideSubMenu li:hover > .open_arr,
 #header.h_type02 .slideSubMenu li:focus-within > .open_arr {opacity: 1;}
-#header.h_type02 .slideSubMenu .depth3 {top: -.9rem; left: calc(100% + 1.2rem);}
+/* 하위 메뉴 : 기본은 모두 흰색, 한 줄에 호버(또는 키보드 포커스)하면 같은 목록의 나머지만 흐리게 */
+#header.h_type02 .slideSubMenu ul:has(> li:hover) > li:not(:hover) > a,
+#header.h_type02 .slideSubMenu ul:has(> li:focus-within) > li:not(:focus-within) > a {color: rgba(255,255,255,.4);}
+#header.h_type02 .slideSubMenu ul:has(> li:hover) > li:not(:hover) > .open_arr,
+#header.h_type02 .slideSubMenu ul:has(> li:focus-within) > li:not(:focus-within) > .open_arr {opacity: .4;}
+#header.h_type02 .slideSubMenu .depth3 {top: -.5rem; left: calc(100% + 1.2rem);}
 #header.h_type02 .slideSubMenu .depth3::before {top: 0; bottom: 0; left: auto; right: 100%; width: 1.4rem; height: auto;}
 
 /* 아이콘 */

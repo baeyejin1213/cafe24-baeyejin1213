@@ -1,0 +1,121 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@js(/morenvy/js/family_sale.js)-->
+
+<link href="//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css" rel="stylesheet" type="text/css">
+<!-- 테스트용: 입장 후 이동 주소 (실제 family.html에는 넣지 않고 family_sale.js 설정 saleUrl을 쓴다) -->
+<div data-sale-url="/section/sample/sample84.html" hidden></div>
+
+<!-- 아래부터 복사 -->
+<span module="Layout_statelogoff" class="fg_logoff" hidden></span>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Noto+Sans+KR:wght@400&display=swap">
+
+<div id="family_wrap" class="family_wrap">
+    <div class="fg_visual"></div>
+    <div class="fg_panel">
+        <div class="fg_card">
+            <div class="fg_card_in">
+                <div class="fg_head">
+                    <p class="fg_label">INVITATION&nbsp;&nbsp;·&nbsp;&nbsp;2026</p>
+                    <h2 class="fg_title">Family Sale</h2>
+                    <p class="fg_sub">오덴세 패밀리 세일에 초대합니다.</p>
+                    <span class="fg_line"></span>
+                    <p class="fg_date">2026.12.15 (TUE) - 12.21 (MON)</p>
+                </div>
+
+                <div class="fg_open">
+                    <div class="fg_form">
+                        <input type="text" class="fg_input" maxlength="6" placeholder="ENTRY CODE" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="입장 코드">
+                        <button type="button" class="fg_enter">입장하기</button>
+                    </div>
+                    <p class="fg_note">본 패밀리세일은 입장코드를 부여받은 고객을 대상으로<br>진행되며, 공식 온라인 스토어 로그인 후 구매하실 수 있습니다.</p>
+                </div>
+
+                <div class="fg_closed">
+                    <div class="fg_closed_txt">
+                        <p class="fg_label">NOT AVAILABLE</p>
+                        <p class="fg_msg">패밀리 세일 기간이 아닙니다.</p>
+                    </div>
+                    <a href="/" class="fg_store">온라인 스토어 바로가기</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fg_modal" id="fg_modal_login" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <img class="fg_modal_logo" src="/web/promotion/project/project_261207/pc/logo.svg" alt="odense">
+            <p class="fg_modal_txt">로그인 후 입장 가능합니다.</p>
+            <button type="button" class="fg_modal_btn">확인</button>
+        </div>
+    </div>
+    <div class="fg_modal" id="fg_modal_empty" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <img class="fg_modal_logo" src="/web/promotion/project/project_261207/pc/logo.svg" alt="odense">
+            <p class="fg_modal_txt">입장 코드를 입력해주세요.</p>
+            <button type="button" class="fg_modal_btn">확인</button>
+        </div>
+    </div>
+    <div class="fg_modal" id="fg_modal_wrong" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <img class="fg_modal_logo" src="/web/promotion/project/project_261207/pc/logo.svg" alt="odense">
+            <p class="fg_modal_txt">입장 코드를 확인 후<br>다시 입력해 주세요.</p>
+            <button type="button" class="fg_modal_btn">확인</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 공통 */
+    #container {margin-bottom: 0 !important; max-width: 100% !important; padding: 0 !important;}
+    #container #contents {max-width: 100% !important; margin: 0 !important; padding: 0 !important;}
+    #footer {margin-top: 0 !important;}
+    #family_wrap {position: relative; display: flex; height: calc(100vh - 104px); min-height: 680px; color: #1a1a1a; background-color: #efeae2; word-break: keep-all; font-family: "Spoqa Han Sans Neo", sans-serif; text-align: center;}
+    #family_wrap *, #family_wrap *::before, #family_wrap *::after {box-sizing: border-box;}
+    #family_wrap h2, #family_wrap p {margin: 0; padding: 0;}
+    #family_wrap a, #family_wrap a:hover {color: inherit; text-decoration: none;}
+    #family_wrap button {margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
+    #family_wrap img {display: block; max-width: none;}
+    #family_wrap .fg_label,
+    #family_wrap .fg_title,
+    #family_wrap .fg_date,
+    #family_wrap .fg_input {font-family: "Figtree", sans-serif; font-weight: 500;}
+
+    /* 입장 화면 */
+    #family_wrap .fg_visual {flex: 1 1 50%; background: #d8d2c8 url("/web/promotion/project/project_261207/pc/entry_visual.webp") center / cover no-repeat;}
+    #family_wrap .fg_panel {flex: 1 1 50%; display: flex; justify-content: center; align-items: center; padding: 40px;}
+    #family_wrap .fg_card {width: 512px; padding: 10px; background: #fbfaf7 url("/web/promotion/project/project_261207/pc/paper.webp") 0 0 / 600px repeat; box-shadow: 0 12px 40px rgba(140, 90, 74, 0.1);}
+    #family_wrap .fg_card_in {display: flex; flex-direction: column; gap: 32px; padding: 64px 53px; border: 1px solid #8c5a4a;}
+    #family_wrap .fg_head {display: flex; flex-direction: column; align-items: center;}
+    #family_wrap .fg_label {font-size: 13px; line-height: 18px; letter-spacing: 0.15em; color: #8c5a4a;}
+    #family_wrap .fg_title {margin-top: 24px; font-size: 56px; line-height: 64px; font-weight: 600; color: #1a1a1a;}
+    #family_wrap .fg_sub {margin-top: 16px; font-size: 16px; line-height: 24px; color: #7a7a7a;}
+    #family_wrap .fg_line {display: block; width: 40px; height: 1px; margin-top: 24px; background-color: #8c5a4a;}
+    #family_wrap .fg_date {margin-top: 24px; font-size: 14px; line-height: 20px; letter-spacing: 0.05em;}
+
+    #family_wrap .fg_form {display: flex; flex-direction: column; gap: 8px;}
+    #family_wrap .fg_input {display: block; width: 100%; height: 56px; margin: 0; padding: 0 16px; border: 1px solid #ddd; border-radius: 0; background-color: #fff; font-size: 14px; line-height: 20px; letter-spacing: 0.2em; color: #1a1a1a; text-align: center; text-transform: uppercase; outline: none; -webkit-appearance: none; appearance: none;}
+    #family_wrap .fg_input::placeholder {color: #9a9389; opacity: 1;}
+    #family_wrap .fg_input:focus {border-color: #1a1a1a;}
+    #family_wrap .fg_input:focus::placeholder {color: transparent;}
+    #family_wrap .fg_enter {display: block; width: 100%; height: 56px; background-color: #1a1a1a; font-size: 16px; line-height: 24px; font-weight: 700; color: #fff; transition: opacity 0.3s;}
+    #family_wrap .fg_note {margin-top: 24px; font-family: "Noto Sans KR", sans-serif; font-size: 11px; line-height: 1.6; letter-spacing: -0.03em; color: #9a9389;}
+    #family_wrap.is_lock .fg_input {color: #9a9389;}
+    #family_wrap.is_lock .fg_enter {opacity: 0.5; pointer-events: none;}
+
+    #family_wrap .fg_closed {display: none; flex-direction: column; gap: 32px;}
+    #family_wrap .fg_closed_txt {display: flex; flex-direction: column; gap: 8px;}
+    #family_wrap .fg_closed .fg_label {color: #9a9389;}
+    #family_wrap .fg_msg {font-size: 18px; line-height: 28px; font-weight: 700;}
+    #family_wrap .fg_store {display: flex; justify-content: center; align-items: center; height: 56px; border: 1px solid #1a1a1a; background-color: #fff; font-size: 16px; line-height: 24px; font-weight: 700;}
+    #family_wrap.is_closed .fg_open {display: none;}
+    #family_wrap.is_closed .fg_closed {display: flex;}
+
+    /* 모달 */
+    html.fg_modal_on {overflow: hidden;}
+    #family_wrap .fg_modal {display: none; position: fixed; inset: 0; z-index: 1000; justify-content: center; align-items: center; background-color: rgba(26, 26, 26, 0.5);}
+    #family_wrap .fg_modal.on {display: flex;}
+    #family_wrap .fg_modal_box {display: flex; flex-direction: column; align-items: center; width: 400px; padding-top: 64px; border-radius: 5px; background-color: #fff; overflow: hidden;}
+    #family_wrap .fg_modal_logo {width: 101.67px; height: 20px;}
+    #family_wrap .fg_modal_txt {margin-top: 16px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; color: #7a7a7a;}
+    #family_wrap .fg_modal_btn {width: 100%; height: 56px; margin-top: 64px; background-color: #f5f5f5; font-size: 16px; line-height: 24px; font-weight: 700; color: #1a1a1a; outline: none;}
+</style>
