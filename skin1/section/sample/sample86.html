@@ -1,0 +1,227 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@js(/morenvy/js/family_sale.js)-->
+
+<!-- 테스트 스킨 확인용 (복사 제외) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/nbw0biw.css">
+<!-- 테스트용: 입장 후 이동 주소 (실제 family.html에는 넣지 않고 family_sale.js 설정 saleUrl을 쓴다) -->
+<div data-sale-url="/section/sample/sample87.html" hidden></div>
+
+<!-- 아래부터 복사 -->
+<span module="Layout_statelogoff" class="fg_logoff" hidden></span>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Noto+Sans+KR:wght@400&display=swap">
+<link href="//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css" rel="stylesheet" type="text/css">
+
+<div id="family_wrap" class="family_wrap">
+    <div class="fg_scene fg_m">
+        <div class="fg_env_box">
+            <div class="fg_env">
+                <div class="fg_env_in fg_m">
+                    <span class="fg_shadow"></span>
+                    <img class="fg_back" src="/web/promotion/project/261208_familysale/env_back.webp" alt="">
+                    <div class="fg_card fg_m"><img src="/web/promotion/project/261208_familysale/env_card.webp" alt="You’re Cordially Invited, Up To 80%"></div>
+                    <div class="fg_flap fg_m">
+                        <span class="fg_face fg_front"><img src="/web/promotion/project/261208_familysale/env_flap.webp" alt=""></span>
+                        <span class="fg_face fg_inner"><img src="/web/promotion/project/261208_familysale/env_liner.webp" alt=""></span>
+                    </div>
+                    <img class="fg_pocket" src="/web/promotion/project/261208_familysale/env_pocket.webp" alt="">
+                    <img class="fg_seal fg_m" src="/web/promotion/project/261208_familysale/env_seal.webp" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="fg_panel">
+            <div class="fg_panel_in">
+                <div class="fg_info">
+                    <div class="fg_titles">
+                        <p class="fg_date">12.15 (Tue) - 12.21 (Mon)</p>
+                        <div class="fg_title_box">
+                            <h2 class="fg_title">Family &amp;<br>Friends Sale</h2>
+                            <p class="fg_by">By Invitation Only</p>
+                        </div>
+                    </div>
+                    <span class="fg_line"></span>
+                    <div class="fg_lead fg_open">
+                        <p class="fg_lead_t">한 해의 끝에 전하는 특별한 초대.</p>
+                        <p class="fg_lead_s">전달받으신 입장 코드를 입력해 주세요.</p>
+                    </div>
+                    <p class="fg_lead_t fg_closed">패밀리세일 진행 기간이 아닙니다.</p>
+                </div>
+
+                <div class="fg_form_box fg_open">
+                    <div class="fg_form">
+                        <input type="text" class="fg_input" maxlength="6" placeholder="입장 코드 입력" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="입장 코드">
+                        <button type="button" class="fg_enter">입장하기</button>
+                    </div>
+                    <p class="fg_note">본 패밀리세일은 입장코드를 부여받은 고객을 대상으로 진행되며,<br>공식 온라인 스토어 로그인 후 구매하실 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fg_fade fg_m"></div>
+
+    <div class="fg_modal" id="fg_modal_login" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <button type="button" class="fg_modal_close" aria-label="닫기"></button>
+            <p class="fg_modal_txt">로그인 후 입장 가능합니다.</p>
+            <div class="fg_modal_foot"><button type="button" class="fg_modal_btn">확인</button></div>
+        </div>
+    </div>
+    <div class="fg_modal" id="fg_modal_empty" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <button type="button" class="fg_modal_close" aria-label="닫기"></button>
+            <p class="fg_modal_txt">입장 코드를 입력해주세요.</p>
+            <div class="fg_modal_foot"><button type="button" class="fg_modal_btn">확인</button></div>
+        </div>
+    </div>
+    <div class="fg_modal" id="fg_modal_wrong" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <button type="button" class="fg_modal_close" aria-label="닫기"></button>
+            <p class="fg_modal_txt">입장 코드가 일치하지 않습니다.<br>다시 확인해주세요.</p>
+            <div class="fg_modal_foot"><button type="button" class="fg_modal_btn">확인</button></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 공통 */
+    #container #contents,
+    div#container #contents {max-width: 100%; width: 100%; margin: 0; padding: 0;}
+    #family_wrap {position: relative; color: #323952; word-break: keep-all; font-family: var(--font-kor, "Gothic A1"), sans-serif; text-align: center; background: #1f2f56 url("/web/promotion/project/261208_familysale/bg_navy.webp") 0 0 / 512px repeat; overflow: hidden;}
+    #family_wrap *, #family_wrap *::before, #family_wrap *::after {box-sizing: border-box;}
+    #family_wrap h2, #family_wrap p {margin: 0; padding: 0;}
+    #family_wrap button {margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
+    #family_wrap img {display: block; max-width: none;}
+
+    /* 입장 화면 */
+    #family_wrap .fg_scene {display: flex; justify-content: center; align-items: center; gap: 280px; min-height: calc(100vh - 112px); padding: 40px;}
+    #family_wrap .fg_env_box {position: relative; flex: none; width: 560px; height: 350px;}
+    #family_wrap .fg_env {position: absolute; top: 0; left: 0; width: 560px; height: 350px; transform-origin: 0 0;}
+    #family_wrap .fg_env_in {position: absolute; inset: 0;}
+    #family_wrap .fg_env_in > * {position: absolute;}
+    #family_wrap .fg_shadow {top: 326.5px; left: 3px; width: 553px; height: 45px; border-radius: 50%; background-color: rgba(26, 26, 26, 0.4); filter: blur(18px);}
+    #family_wrap .fg_back {top: 0; left: 0; width: 560px; height: 350px; z-index: 0;}
+    #family_wrap .fg_card {top: -24px; left: -7px; width: 574px; z-index: 2;}
+    #family_wrap .fg_card img {width: 100%;}
+    #family_wrap .fg_flap {top: 0; left: 0; width: 560px; height: 210px; z-index: 5; transform: perspective(1400px) rotateX(0deg); transform-origin: 50% 0; transform-style: preserve-3d;}
+    #family_wrap .fg_face {position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden;}
+    #family_wrap .fg_face img {position: absolute; top: -24px; left: -24px; width: 608px;}
+    #family_wrap .fg_inner {transform: rotateX(180deg);}
+    #family_wrap .fg_pocket {top: -24px; left: -24px; width: 608px; z-index: 3;}
+    #family_wrap .fg_seal {top: 98.8px; left: 204.3px; width: 150.7px; z-index: 6;}
+
+    #family_wrap .fg_panel {flex: none; width: 520px; padding: 12px; background: #e7e2d9 url("/web/promotion/project/261208_familysale/paper.webp") center / cover no-repeat; box-shadow: 0 10px 20px rgba(8, 31, 45, 0.3);}
+    #family_wrap .fg_panel_in {display: flex; flex-direction: column; gap: 24px; padding: 32px; border: 2px solid #dfdbd2; box-shadow: inset -1px -1px 0 rgba(169, 166, 158, 0.2);}
+    #family_wrap .fg_info {display: flex; flex-direction: column; align-items: center; gap: 24px;}
+    #family_wrap .fg_titles {display: flex; flex-direction: column; gap: 16px;}
+    #family_wrap .fg_title_box {display: flex; flex-direction: column; gap: 16px;}
+    #family_wrap .fg_date {font-family: var(--font-eng, "proxima-nova"), sans-serif; font-size: 16px; line-height: 24px; font-weight: 600; color: #4a4a4a;}
+    #family_wrap .fg_title {font-family: "Playfair Display", serif; font-size: 56px; line-height: 64px; font-weight: 500; font-style: italic; color: #323952;}
+    #family_wrap .fg_by {font-family: var(--font-eng, "proxima-nova"), sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; color: #4a4a4a;}
+    #family_wrap .fg_line {display: block; width: 40px; height: 1px; background-color: #323952;}
+    #family_wrap .fg_lead {display: flex; flex-direction: column; gap: 4px;}
+    #family_wrap .fg_lead_t {font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: -0.02em; color: #323952;}
+    #family_wrap .fg_lead_s {font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; color: #7a7a7a;}
+
+    #family_wrap .fg_form_box {display: flex; flex-direction: column; gap: 24px;}
+    #family_wrap .fg_form {display: flex; flex-direction: column; gap: 8px;}
+    #family_wrap .fg_input {display: block; width: 100%; height: 56px; margin: 0; padding: 0 16px; border: 1px solid #dddddd; border-radius: 0; background-color: #fff; font-family: var(--font-kor, "Gothic A1"), sans-serif; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.1em; color: #212121; text-align: center; text-transform: uppercase; outline: none; box-shadow: none; -webkit-appearance: none; appearance: none;}
+    #family_wrap .fg_input::placeholder {letter-spacing: 0; color: #9a9a9a; opacity: 1;}
+    #family_wrap .fg_input:focus {border-color: #081f2e; box-shadow: inset 0 0 0 1px #081f2e;}
+    #family_wrap .fg_input:focus::placeholder {color: transparent;}
+    #family_wrap .fg_enter {display: block; width: 100%; height: 56px; background-color: #323952; font-size: 16px; line-height: 24px; font-weight: 700; color: #fff; transition: opacity 0.3s;}
+    #family_wrap .fg_note {font-family: "Noto Sans KR", sans-serif; font-size: 12px; line-height: 18px; letter-spacing: -0.01em; color: #7a7a7a;}
+    #family_wrap.is_lock .fg_input {border-color: #d9d9d9; box-shadow: none; background-color: #f2f2f2; color: #999;}
+    #family_wrap.is_lock .fg_enter {opacity: 0.5; pointer-events: none;}
+
+    #family_wrap .fg_closed {display: none;}
+    #family_wrap.is_closed .fg_open {display: none;}
+    #family_wrap.is_closed .fg_closed {display: block;}
+
+    /* 모달 */
+    html.fg_modal_on {overflow: hidden;}
+    #family_wrap .fg_modal {display: none; position: fixed; inset: 0; z-index: 1000; justify-content: center; align-items: center; padding: 20px; background-color: rgba(26, 26, 26, 0.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);}
+    #family_wrap .fg_modal.on {display: flex;}
+    #family_wrap .fg_modal_box {position: relative; width: 320px; max-width: 100%; border-radius: 8px; background-color: rgba(255, 255, 255, 0.9);}
+    #family_wrap .fg_modal_close {position: absolute; top: 16px; right: 16px; width: 24px; height: 24px;}
+    #family_wrap .fg_modal_close::before,
+    #family_wrap .fg_modal_close::after {content: ""; position: absolute; top: 50%; left: 50%; width: 19.8px; height: 1px; background-color: #081f2d;}
+    #family_wrap .fg_modal_close::before {transform: translate(-50%, -50%) rotate(45deg);}
+    #family_wrap .fg_modal_close::after {transform: translate(-50%, -50%) rotate(-45deg);}
+    #family_wrap .fg_modal_txt {padding: 64px 24px 48px; font-family: "Spoqa Han Sans Neo", sans-serif; font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: -0.01em; color: #4a4a4a;}
+    #family_wrap .fg_modal_foot {padding: 0 24px 24px;}
+    #family_wrap .fg_modal_btn {display: flex; justify-content: center; align-items: center; width: 100%; height: 48px; border-radius: 4px; background-color: #081f2d; font-size: 14px; line-height: 20px; font-weight: 500; color: #fff; outline: none;}
+
+    /* 봉투 모션 */
+    #family_wrap .fg_fade {display: none; position: fixed; inset: 0; z-index: 1001; background-color: #f5f1e7; opacity: 0; pointer-events: none;}
+    #family_wrap.is_motion .fg_fade {display: block; animation: fgFade 2.1s linear both;}
+    #family_wrap.is_motion .fg_seal {animation: fgSeal 2.1s linear both;}
+    #family_wrap.is_motion .fg_flap {animation: fgFlap 2.1s linear both, fgFlapZ 2.1s linear both;}
+    #family_wrap.is_motion .fg_card {animation: fgCard 2.1s linear both;}
+    #family_wrap.is_motion .fg_env_in {animation: fgShift 2.1s linear both;}
+
+    @keyframes fgSeal {
+        0% {opacity: 1; transform: translateY(0) scale(1); animation-timing-function: ease-in;}
+        10.71% {opacity: 1; transform: translateY(0) scale(1.1); animation-timing-function: ease-in;}
+        21.43%, 100% {opacity: 0; transform: translateY(-40px) scale(1.1);}
+    }
+    @keyframes fgFlap {
+        0%, 14.29% {transform: perspective(1400px) rotateX(0deg); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);}
+        50%, 100% {transform: perspective(1400px) rotateX(180deg);}
+    }
+    @keyframes fgFlapZ {
+        0%, 32.38% {z-index: 5;}
+        32.39%, 100% {z-index: 1;}
+    }
+    @keyframes fgCard {
+        0%, 45.24% {transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);}
+        85.71%, 100% {transform: translateY(-190px);}
+    }
+    @keyframes fgShift {
+        0%, 14.29% {transform: translateY(0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);}
+        50%, 100% {transform: translateY(105px);}
+    }
+    @keyframes fgShiftMo {
+        0%, 14.29% {transform: translateY(0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);}
+        50%, 100% {transform: translateY(90px);}
+    }
+    @keyframes fgFade {
+        0%, 85.71% {opacity: 0;}
+        100% {opacity: 1;}
+    }
+
+    /* 반응형 */
+    @media (max-width: 1439px) and (min-width: 1025px) {
+        #family_wrap .fg_scene {gap: 80px;}
+        #family_wrap .fg_env_box {width: 420px; height: 262.5px;}
+        #family_wrap .fg_env {transform: scale(0.75);}
+    }
+
+    @media (max-width: 1024px) {
+        #family_wrap {background-size: 360px;}
+        #family_wrap .fg_scene {flex-direction: column; justify-content: flex-start; gap: 32px; min-height: 0; padding: 32px 16px 24px;}
+        #family_wrap .fg_env_box {width: 240px; height: 150px;}
+        #family_wrap .fg_env {transform: scale(0.428571);}
+        #family_wrap .fg_panel {width: 100%; max-width: 480px; padding: 6px;}
+        #family_wrap .fg_panel_in {padding: 24px 12px;}
+        #family_wrap .fg_info {gap: 16px;}
+        #family_wrap .fg_titles,
+        #family_wrap .fg_title_box {gap: 8px;}
+        #family_wrap .fg_date {font-size: 13px; line-height: 18px;}
+        #family_wrap .fg_title {font-size: 36px; line-height: 44px;}
+        #family_wrap .fg_by {font-size: 13px; line-height: 20px;}
+        #family_wrap .fg_line {width: 32px;}
+        #family_wrap .fg_lead_t {font-size: 13px; line-height: 18px;}
+        #family_wrap .fg_lead_s {font-size: 12px; line-height: 16px;}
+        #family_wrap .fg_form_box {gap: 16px;}
+        #family_wrap .fg_input {height: 40px; font-size: 16px; line-height: 20px;}
+        #family_wrap .fg_input::placeholder {font-size: 13px;}
+        #family_wrap .fg_enter {height: 40px; font-size: 13px; line-height: 20px;}
+        #family_wrap .fg_note {font-size: 10px; line-height: 16px;}
+
+        #family_wrap.is_motion .fg_env_in {animation: none;}
+        #family_wrap.is_motion .fg_scene {animation: fgShiftMo 2.1s linear both;}
+        #family_wrap.is_motion {padding-bottom: 90px;} /* fg_scene이 transform으로 90px 내려가도 부모 높이는 그대로라 아래가 잘림 → 내려가는 만큼 부모를 늘려 둔다(모션 시작과 함께, 화면 아래쪽에서 생겨서 눈에 띄지 않음) */
+    }
+</style>

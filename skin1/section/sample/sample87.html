@@ -1,0 +1,277 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@js(/morenvy/js/family_sale.js)-->
+
+<!-- 테스트 스킨 확인용 (복사 제외) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/nbw0biw.css">
+<style>
+    #container #contents {max-width: 1840px; padding: 0 40px; margin: 0 auto; box-sizing: content-box;}
+
+    @media (max-width: 1024px) {
+        div#container #contents {width: calc(100% - 32px); padding: 0; box-sizing: border-box;}
+    }
+</style>
+<!-- 테스트용: 실제 쇼핑몰은 분류 번호(1242 및 하위)로 입장 확인을 한다. 입장 화면 주소도 family_sale.js 설정 introUrl을 쓴다 -->
+<div class="family_guard" data-intro-url="/section/sample/sample86.html" hidden></div>
+
+<div id="morenvy-catedeco">
+    <!-- 아래부터 복사 (HTML 칸) -->
+    <div class="fs_wrap">
+        <div class="fs_hero">
+            <div class="fs_hero_img">
+                <img class="pc_only" src="/web/promotion/project/261208_familysale/hero_l.webp" alt="">
+                <img class="pc_only" src="/web/promotion/project/261208_familysale/hero_r.webp" alt="">
+                <img class="mo_only" src="/web/promotion/project/261208_familysale/hero_m.webp" alt="">
+            </div>
+            <div class="fs_hero_txt">
+                <img class="fs_fleece" src="/web/promotion/project/261208_familysale/fleece.webp" alt="Brooks Brothers">
+                <div class="fs_hero_copy">
+                    <p class="fs_date">12.15 (Tue) - 12.21 (Mon)</p>
+                    <h2 class="fs_tit">Up To 80%</h2>
+                    <p class="fs_sub">for Family &amp; Friends</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fs_cate swiper">
+            <ul class="swiper-wrapper">
+                <li class="swiper-slide">
+                    <a href="/product/list.html?cate_no=1300">
+                        <span class="fs_thumb">
+                            <img class="pc_only" src="/web/promotion/project/261208_familysale/tile1.webp" alt="">
+                            <img class="mo_only" src="/web/promotion/project/261208_familysale/tile1_m.webp" alt="">
+                            <span class="fs_off"><span class="fs_off_t">24hrs</span><span class="fs_off_v">50%</span></span>
+                        </span>
+                        <span class="fs_name"><span class="fs_name_en">The 24-Hour Edit</span><span class="fs_name_ko">하루 한정, 새로운 셀렉션</span></span>
+                    </a>
+                </li>
+                <li class="swiper-slide">
+                    <a href="/product/list.html?cate_no=1299">
+                        <span class="fs_thumb">
+                            <img class="pc_only" src="/web/promotion/project/261208_familysale/tile2.webp" alt="">
+                            <img class="mo_only" src="/web/promotion/project/261208_familysale/tile2_m.webp" alt="">
+                            <span class="fs_off"><span class="fs_off_t">up to</span><span class="fs_off_v">60%</span></span>
+                        </span>
+                        <span class="fs_name"><span class="fs_name_en">Online Exclusive</span><span class="fs_name_ko">온라인 익스클루시브</span></span>
+                    </a>
+                </li>
+                <li class="swiper-slide">
+                    <a href="/product/list.html?cate_no=1305">
+                        <span class="fs_thumb">
+                            <img class="pc_only" src="/web/promotion/project/261208_familysale/tile3.webp" alt="">
+                            <img class="mo_only" src="/web/promotion/project/261208_familysale/tile3_m.webp" alt="">
+                            <span class="fs_off"><span class="fs_off_t">up to</span><span class="fs_off_v">50%</span></span>
+                        </span>
+                        <span class="fs_name"><span class="fs_name_en">Collaboration</span><span class="fs_name_ko">콜라보레이션</span></span>
+                    </a>
+                </li>
+                <li class="swiper-slide">
+                    <a href="/product/list.html?cate_no=1243">
+                        <span class="fs_thumb">
+                            <img class="pc_only" src="/web/promotion/project/261208_familysale/tile4.webp" alt="">
+                            <img class="mo_only" src="/web/promotion/project/261208_familysale/tile4_m.webp" alt="">
+                            <span class="fs_off"><span class="fs_off_t">up to</span><span class="fs_off_v">80%</span></span>
+                        </span>
+                        <span class="fs_name"><span class="fs_name_en">Men’s Wear</span><span class="fs_name_ko">남성</span></span>
+                    </a>
+                </li>
+                <li class="swiper-slide">
+                    <a href="/product/list.html?cate_no=1288">
+                        <span class="fs_thumb">
+                            <img class="pc_only" src="/web/promotion/project/261208_familysale/tile5.webp" alt="">
+                            <img class="mo_only" src="/web/promotion/project/261208_familysale/tile5_m.webp" alt="">
+                            <span class="fs_off"><span class="fs_off_t">up to</span><span class="fs_off_v">80%</span></span>
+                        </span>
+                        <span class="fs_name"><span class="fs_name_en">Women’s Wear</span><span class="fs_name_ko">여성</span></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="fs_notice">
+            <div class="fs_notice_item">
+                <button type="button" class="fs_notice_btn" aria-expanded="false">
+                    <span class="fs_notice_tit">입장 및 구매 안내</span>
+                    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 13L10 7L16 13" fill="none" stroke="#081f2d" stroke-width="1"/></svg>
+                </button>
+                <div class="fs_notice_body">
+                    <div class="fs_notice_in">
+                        <ul>
+                            <li>본 패밀리세일은 입장코드를 부여받은 고객을 대상으로 진행되며, 공식 온라인 스토어 로그인 후 구매하실 수 있습니다.</li>
+                            <li>패밀리세일 상품 구매 시 보유하신 쿠폰 및 적립금을 사용하실 수 없습니다.</li>
+                            <li>패밀리세일 상품은 구매 적립금 및 리뷰 작성에 따른 혜택 지급이 제한됩니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="fs_notice_item">
+                <button type="button" class="fs_notice_btn" aria-expanded="false">
+                    <span class="fs_notice_tit">주문 및 배송 안내</span>
+                    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 13L10 7L16 13" fill="none" stroke="#081f2d" stroke-width="1"/></svg>
+                </button>
+                <div class="fs_notice_body">
+                    <div class="fs_notice_in">
+                        <ul>
+                            <li>실시간 재고 변동에 따라 결제 완료 후에도 상품 품절로 인해 주문이 취소될 수 있습니다.</li>
+                            <li>주문 취소 요청은 담당자 확인 후 순차적으로 처리됩니다.</li>
+                            <li>상품은 결제 완료 순으로 출고되며, 배송까지 영업일 기준 1~10일 정도 소요될 수 있습니다. 주문량 및 물류 상황에 따라 추가 지연될 수 있는 점 양해 부탁드립니다.</li>
+                            <li>여러 상품을 함께 주문하신 경우에도 출고지에 따라 개별 배송될 수 있습니다.</li>
+                            <li>패밀리세일 상품의 교환 및 반품은 공식 온라인 스토어의 교환·반품 정책에 따릅니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="fs_notice_item">
+                <button type="button" class="fs_notice_btn" aria-expanded="false">
+                    <span class="fs_notice_tit">기타 안내</span>
+                    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 13L10 7L16 13" fill="none" stroke="#081f2d" stroke-width="1"/></svg>
+                </button>
+                <div class="fs_notice_body">
+                    <div class="fs_notice_in">
+                        <ul>
+                            <li>패밀리세일 관련 문의는 공식 온라인 스토어 내 1:1 문의 게시판을 통해 접수해 주시기 바랍니다. 행사 기간 중 문의량 증가로 답변이 다소 지연될 수 있습니다.</li>
+                            <li>패밀리세일 상품은 개인 사용을 목적으로 판매되며, 상업적 재판매를 목적으로 한 구매는 제한됩니다.</li>
+                            <li>본 패밀리세일은 재고 상황에 따라 사전 안내 없이 조기 종료될 수 있습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* 공통 */
+        #morenvy-catedeco .fs_wrap, #morenvy-catedeco .fs_wrap *, #morenvy-catedeco .fs_wrap *::before, #morenvy-catedeco .fs_wrap *::after {box-sizing: border-box;}
+        #morenvy-catedeco .fs_wrap {padding-bottom: 72px; font-family: var(--font-kor, "Gothic A1"), sans-serif; word-break: keep-all; letter-spacing: 0;}
+        #morenvy-catedeco :where(.fs_wrap h2, .fs_wrap p, .fs_wrap ul) {margin: 0; padding: 0;}
+        #morenvy-catedeco .fs_wrap li {list-style: none;}
+        #morenvy-catedeco .fs_wrap img {display: block; max-width: none;}
+        #morenvy-catedeco .fs_wrap a, #morenvy-catedeco .fs_wrap a:hover {color: inherit; text-decoration: none;}
+        #morenvy-catedeco .fs_wrap button {margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
+        #morenvy-catedeco .fs_wrap .pc_only {display: block;}
+        #morenvy-catedeco .fs_wrap .mo_only {display: none;}
+
+        /* 키비주얼 */
+        #morenvy-catedeco .fs_hero {position: relative; width: 100%; aspect-ratio: 1840 / 320; min-height: 280px; overflow: hidden; background-color: #1f2f56;}
+        #morenvy-catedeco .fs_hero_img {position: absolute; inset: 0; display: flex;}
+        #morenvy-catedeco .fs_hero_img img {flex: 1 1 50%; width: 50%; height: 100%; object-fit: cover;}
+        #morenvy-catedeco .fs_hero_txt {position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 32px 0; color: #fff; text-align: center;}
+        #morenvy-catedeco .fs_fleece {width: 48px; height: auto;}
+        #morenvy-catedeco .fs_hero_copy {display: flex; flex-direction: column; gap: 4px; width: 352px;}
+        #morenvy-catedeco .fs_date {font-family: var(--font-eng, "proxima-nova"), sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em;}
+        #morenvy-catedeco .fs_tit {font-family: var(--font-point, "freight-display-pro"), serif; font-size: 48px; line-height: 56px; font-weight: 500; color: #fff;}
+        #morenvy-catedeco .fs_sub {font-family: var(--font-point, "freight-display-pro"), serif; font-size: 24px; line-height: 36px; font-weight: 500; font-style: italic; color: #ffe295;}
+
+        /* 분류 배너 */
+        #morenvy-catedeco .fs_cate {margin-top: 24px; overflow: hidden;}
+        #morenvy-catedeco .fs_cate .swiper-wrapper {display: flex; gap: 15px;}
+        #morenvy-catedeco .fs_cate li {flex: 1 1 0; width: auto; min-width: 0;}
+        #morenvy-catedeco .fs_cate a {display: flex; flex-direction: column; gap: 12px;}
+        #morenvy-catedeco .fs_thumb {position: relative; display: block; aspect-ratio: 356 / 240; border-radius: 6px; overflow: hidden; background-color: #fff;}
+        #morenvy-catedeco .fs_thumb img {width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;}
+        #morenvy-catedeco .fs_off {position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 66px; padding: 0 16px 16px; background: linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 0.5) 100%); color: #fff; font-family: var(--font-eng, "proxima-nova"), sans-serif; font-weight: 500;}
+        #morenvy-catedeco .fs_off_t {font-size: 18px; line-height: 1;}
+        #morenvy-catedeco .fs_off_v {font-size: 24px; line-height: 1;}
+        #morenvy-catedeco .fs_name {display: flex; flex-direction: column; gap: 4px;}
+        #morenvy-catedeco .fs_name_en {font-family: var(--font-eng, "proxima-nova"), sans-serif; font-size: 14px; line-height: 1.4; font-weight: 500; color: #323952;}
+        #morenvy-catedeco .fs_name_ko {font-size: 12px; line-height: 1.4; font-weight: 400; color: #6a6a6a;}
+
+        @media (hover: hover) {
+            #morenvy-catedeco .fs_cate a:hover .fs_thumb img {transform: scale(1.04);}
+        }
+
+        /* 유의사항 */
+        #morenvy-catedeco .fs_notice {display: flex; align-items: flex-start; gap: 20px; margin-top: 40px;}
+        #morenvy-catedeco .fs_notice_item {flex: 1 1 0; min-width: 0;}
+        #morenvy-catedeco .fs_notice_btn {display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0; border-bottom: 1px solid #e0e0e0; text-align: left;}
+        #morenvy-catedeco .fs_notice_tit {font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; color: #323952;}
+        #morenvy-catedeco .fs_notice_btn svg {flex: none; display: block; width: 20px; height: 20px; transform: rotate(180deg); transition: transform 0.3s;}
+        #morenvy-catedeco .fs_notice_item.on .fs_notice_btn svg {transform: rotate(0deg);}
+        #morenvy-catedeco .fs_notice_body {display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease;}
+        #morenvy-catedeco .fs_notice_item.on .fs_notice_body {grid-template-rows: 1fr;}
+        #morenvy-catedeco .fs_notice_in {min-height: 0; overflow: hidden;}
+        #morenvy-catedeco .fs_notice_in ul {display: flex; flex-direction: column; gap: 8px; padding: 16px 0;}
+        #morenvy-catedeco .fs_notice_in li {position: relative; padding-left: 11px; font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: -0.02em; color: #6a6a6a;}
+        #morenvy-catedeco .fs_notice_in li::before {content: ""; position: absolute; top: 6.5px; left: 0; width: 3px; height: 3px; border-radius: 50%; background-color: #6a6a6a;}
+
+        @media (prefers-reduced-motion: reduce) {
+            #morenvy-catedeco .fs_notice_body, #morenvy-catedeco .fs_notice_btn svg, #morenvy-catedeco .fs_thumb img {transition: none;}
+        }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            #morenvy-catedeco {margin-left: -16px; margin-right: -16px;} /* 분류 상단을 화면 양끝까지 — 1881 등 다른 분류 상단과 같은 방식 */
+            #morenvy-catedeco .fs_wrap {padding-bottom: 56px;}
+            #morenvy-catedeco .fs_wrap .pc_only {display: none;}
+            #morenvy-catedeco .fs_wrap .mo_only {display: block;}
+
+            #morenvy-catedeco .fs_hero {aspect-ratio: 1 / 1; max-height: 600px; min-height: 0;}
+            #morenvy-catedeco .fs_hero_img img {flex: 1 1 100%; width: 100%;}
+            #morenvy-catedeco .fs_hero_txt {top: auto; justify-content: flex-start; gap: 12px; height: 225px; background: linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 0.8) 100%);}
+            #morenvy-catedeco .fs_fleece {width: 32px;}
+            #morenvy-catedeco .fs_hero_copy {gap: 0;}
+            #morenvy-catedeco .fs_date {font-size: 13px; line-height: 18px;}
+            #morenvy-catedeco .fs_hero_copy .fs_tit {margin-bottom: 4px;}
+
+            #morenvy-catedeco .fs_cate {padding: 0 16px;} /* 좌우 16px: Swiper가 padding을 빼고 계산해서 마지막 타일 뒤에도 16px가 남는다 */
+            #morenvy-catedeco .fs_cate .swiper-wrapper {gap: 0;} /* 간격은 Swiper spaceBetween(10) */
+            #morenvy-catedeco .fs_cate li {flex: 0 0 auto; width: 128px;}
+            #morenvy-catedeco .fs_cate a {gap: 10px;}
+            #morenvy-catedeco .fs_thumb {aspect-ratio: 128 / 156;}
+            #morenvy-catedeco .fs_off {gap: 0; height: 54px; padding: 0 12px 8px; background: linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(8, 31, 45, 0.5) 100%);}
+            #morenvy-catedeco .fs_off_t {font-size: 13px; line-height: 18px;}
+            #morenvy-catedeco .fs_off_v {font-size: 20px; line-height: 28px;}
+            #morenvy-catedeco .fs_name_en {font-size: 13px;}
+            #morenvy-catedeco .fs_name_ko {font-size: 11px;}
+
+            #morenvy-catedeco .fs_notice {flex-direction: column; align-items: stretch; gap: 0; padding: 0 16px;}
+            #morenvy-catedeco .fs_notice_item:first-child .fs_notice_btn {padding-top: 0;}
+            #morenvy-catedeco .fs_notice_tit {font-size: 12px;}
+        }
+    </style>
+
+    <!-- 아래부터 복사 끝 (HTML 칸) -->
+</div>
+
+<script>
+    /* 아래부터 복사 (스크립트 칸 — <script> 태그 안쪽만) */
+    /* 유의사항 */
+    (function () {
+        if (window.__fsNotice) return;
+        window.__fsNotice = true;
+        document.addEventListener("click", function (e) {
+            const btn = e.target && e.target.closest ? e.target.closest("#morenvy-catedeco .fs_notice_btn") : null;
+            if (!btn) return;
+            const open = btn.getAttribute("aria-expanded") !== "true";
+            btn.setAttribute("aria-expanded", open);
+            btn.parentNode.classList.toggle("on", open);
+        });
+    })();
+    /* 분류 배너: 1024px 이하에서만 Swiper(PC는 다섯 칸 한 줄). Swiper는 분류 목록 페이지에 이미 불러와져 있다 */
+    (function () {
+        if (window.__fsCate) return;
+        window.__fsCate = true;
+        const mq = window.matchMedia("(max-width: 1024px)");
+        let sw = null;
+        function set() {
+            const el = document.querySelector("#morenvy-catedeco .fs_cate");
+            if (!el || typeof window.Swiper !== "function") return false;
+            if (mq.matches && !sw) {
+                sw = new Swiper(el, { slidesPerView: "auto", spaceBetween: 10 });
+            } else if (!mq.matches && sw) {
+                sw.destroy(true, true);
+                sw = null;
+            }
+            return true;
+        }
+        /* 분류 상단 HTML이 스크립트보다 늦게 그려질 수 있어 0.2초마다 최대 5초 기다린다 */
+        let tries = 0;
+        const timer = setInterval(function () {
+            tries++;
+            if (set() || tries >= 25) clearInterval(timer);
+        }, 200);
+        if (mq.addEventListener) mq.addEventListener("change", set);
+        else if (mq.addListener) mq.addListener(set);
+    })();
+    /* 아래부터 복사 끝 (스크립트 칸) */
+</script>
