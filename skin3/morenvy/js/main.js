@@ -24,6 +24,53 @@
     function areaReady(area) {
         return !!area && /\binit\b/.test(area.className) && area.style.display !== 'none' && !!area.querySelector('.morenvy-banner');
     }
+    /* 첫 방문 인트로 : 키비주얼 카드들이 가운데 한 묶음(부채꼴)으로 겹쳐 있다가 양옆 제자리로 펼쳐짐
+       같은 창에서 한 번만, 동작 줄이기면 안 함. 가운데 사진이 오면 시작 (늦으면 1.2초 뒤) */
+    var FAN_KEY = 'kv_intro';
+    function kvFan(sec, stage, swiper) {
+        if (!swiper) return;
+        try {
+            if (sessionStorage.getItem(FAN_KEY) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            sessionStorage.setItem(FAN_KEY, '1');
+        } catch (err) { return; }
+
+        var box = stage.getBoundingClientRect(), cx = box.left + box.width / 2;
+        var cards = [], PROPS = ['--fan-x', '--fan-r', '--fan-d', '--fan-z'];
+        swiper.slides.forEach(function (el) {
+            var ap = Math.abs(el.progress || 0);
+            if (ap > 3.5) return;
+            var r = el.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), k = Math.min(ap, 3);
+            el.style.setProperty('--fan-x', dx.toFixed(1) + 'px');
+            el.style.setProperty('--fan-r', ((dx > 0 ? -1 : 1) * k * 5).toFixed(1) + 'deg');  /* 왼쪽 카드는 왼쪽으로, 오른쪽은 오른쪽으로 기울어 부채꼴 */
+            el.style.setProperty('--fan-d', (0.35 + k * 0.05).toFixed(2) + 's');
+            el.style.setProperty('--fan-z', String(10 - Math.round(ap)));  /* 가운데 카드가 맨 위 (모바일은 effect 가 z-index 를 안 줌) */
+            cards.push(el);
+        });
+        sec.classList.add('kv_fan', 'kv_fan_from');
+
+        var started = false;
+        function go() {
+            if (started) return;
+            started = true;
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    sec.classList.remove('kv_fan_from');
+                    setTimeout(function () {
+                        sec.classList.remove('kv_fan');
+                        cards.forEach(function (el) { PROPS.forEach(function (p) { el.style.removeProperty(p); }); });
+                    }, 1600);
+                });
+            });
+        }
+        var img = $('img', swiper.slides[swiper.activeIndex]);
+        if (!img || img.complete) go();
+        else {
+            img.addEventListener('load', go);
+            img.addEventListener('error', go);
+            setTimeout(go, 1200);
+        }
+    }
+
     /* 메인 01 : 키비주얼 */
     var kvDone = false;
     function initKV() {
@@ -272,6 +319,7 @@
         });
 
         onChange();
+        kvFan(sec, stage, swiper);
     }
 
 

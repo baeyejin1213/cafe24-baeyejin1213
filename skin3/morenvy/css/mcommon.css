@@ -702,8 +702,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #contents .xans-board-listpackage-8 .boardList ul li {width: auto; margin: 0; padding: 0;}
 #contents .xans-board-listpackage-8 .boardList ul li a {display: block;}
 #contents .xans-board-listpackage-8 .boardList ul li a .thumbnail {position: relative; display: block; overflow: hidden; background-color: var(--c-bg); font-size: 0; line-height: 0;}
-#contents .xans-board-listpackage-8 .boardList ul li a .thumbnail img {display: block; width: 100%; height: auto; transition: transform .6s;}
-#contents .xans-board-listpackage-8 .boardList ul li:hover a .thumbnail img {transform: scale(1.05);}
+#contents .xans-board-listpackage-8 .boardList ul li a .thumbnail img {display: block; width: 100%; height: auto;}
 #contents .xans-board-listpackage-8 .boardList ul li a[data-status="종료된 이벤트"] {cursor: default;}
 #contents .xans-board-listpackage-8 .boardList ul li a[data-status="종료된 이벤트"] .thumbnail::after {content: "종료된 이벤트"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(26,26,26,.4); font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; color: #fff;}
 #contents .xans-board-listpackage-8 .boardList ul li:hover a[data-status="종료된 이벤트"] .thumbnail img {transform: none;}
