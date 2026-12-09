@@ -1,0 +1,132 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@js(/morenvy/js/family_sale.js)-->
+
+<!-- 테스트용: 입장 후 이동 주소 (실제 family.html에는 넣지 않고 family_sale.js 설정 saleUrl을 쓴다) -->
+<div data-sale-url="/section/sample/sample92.html" hidden></div>
+
+<!-- 아래부터 복사 -->
+<span module="Layout_statelogoff" class="fg_logoff" hidden></span>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+
+<div id="family_wrap" class="family_wrap">
+    <div class="fg_top">
+        <img class="fg_logo" src="/promotion/img/261209_familysale/logo.svg" alt="ROCKPORT">
+        <p class="fg_private">PRIVATE ACCESS</p>
+    </div>
+
+    <div class="fg_bottom">
+        <div class="fg_head">
+            <p class="fg_label">INVITATION&nbsp;&nbsp;·&nbsp;&nbsp;2026</p>
+            <h2 class="fg_title eb">Family Sale</h2>
+            <p class="fg_sub">락포트 패밀리 세일에 초대합니다.</p>
+            <p class="fg_date">2026.12.15 (TUE) — 12.21 (MON)</p>
+        </div>
+
+        <div class="fg_card fg_open">
+            <div class="fg_code_head">
+                <p class="fg_code_tit">ENTRY CODE</p>
+                <p class="fg_count">0/6</p>
+            </div>
+            <div class="fg_form">
+                <input type="text" class="fg_input" maxlength="6" placeholder="입장 코드를 입력해 주세요." autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="입장 코드">
+                <button type="button" class="fg_enter">입장하기</button>
+            </div>
+            <p class="fg_note">본 패밀리세일은 입장코드를 부여받은 고객을 대상으로 진행되며,<br>공식 온라인 스토어 로그인 후 구매하실 수 있습니다.</p>
+        </div>
+
+        <div class="fg_card fg_closed">
+            <div class="fg_closed_txt">
+                <p class="fg_closed_label">NOT AVAILABLE</p>
+                <p class="fg_msg">패밀리 세일 기간이 아닙니다.</p>
+                <p class="fg_msg_sub">진행 기간에 다시 방문해 주세요.</p>
+            </div>
+            <a href="/" class="fg_store">온라인 스토어 바로가기</a>
+        </div>
+    </div>
+
+    <div class="fg_modal" id="fg_modal_login" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <p class="fg_modal_txt">로그인 후 입장 가능합니다.</p>
+            <button type="button" class="fg_modal_btn">확인</button>
+        </div>
+    </div>
+    <div class="fg_modal" id="fg_modal_empty" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <p class="fg_modal_txt">입장 코드를 입력해주세요.</p>
+            <button type="button" class="fg_modal_btn">확인</button>
+        </div>
+    </div>
+    <div class="fg_modal" id="fg_modal_wrong" role="dialog" aria-modal="true">
+        <div class="fg_modal_box">
+            <p class="fg_modal_txt">입장 코드를 확인 후<br>다시 입력해 주세요.</p>
+            <button type="button" class="fg_modal_btn">확인</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 공통 */
+    #container {max-width: 100%; padding: 0;}
+    #container #contents {max-width: 100%; padding: 0;}
+    #family_wrap {position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; height: calc(100vh - 114px); min-height: 760px; padding: 80px; background: #fff url("/promotion/img/261209_familysale/entry_visual.webp") center / cover no-repeat; color: #1a1a1a; word-break: keep-all; overflow: hidden;}
+    #family_wrap::before {content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52.083%; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff); pointer-events: none;}
+    #family_wrap *,
+    #family_wrap *::before,
+    #family_wrap *::after {box-sizing: border-box;}
+    #family_wrap * {font-family: "Pretendard", "Pretendard Variable", sans-serif;}
+    #family_wrap .eb {font-family: "EB Garamond", serif;}
+    #family_wrap h2,
+    #family_wrap p {margin: 0; padding: 0;}
+    #family_wrap a,
+    #family_wrap a:hover {color: inherit; text-decoration: none;}
+    #family_wrap button {margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;}
+    #family_wrap img {display: block; max-width: none;}
+
+    /* 입장 화면 */
+    #family_wrap .fg_top {position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center;}
+    #family_wrap .fg_logo {width: 124.3px; height: 12px;}
+    #family_wrap .fg_private {font-size: 12px; line-height: 12px; font-weight: 400; letter-spacing: 0.3em;}
+    #family_wrap .fg_bottom {position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;}
+
+    #family_wrap .fg_label {font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.3em; color: #5b6b82;}
+    #family_wrap .fg_title {margin-top: 8px; font-size: 168px; line-height: 176px; font-weight: 400; letter-spacing: -0.02em; white-space: nowrap;}
+    #family_wrap .fg_sub {margin-top: 16px; font-size: 18px; line-height: 24px; font-weight: 400; color: #666;}
+    #family_wrap .fg_date {margin-top: 12px; font-size: 18px; line-height: 24px; font-weight: 500;}
+
+    #family_wrap .fg_card {flex: none; width: 400px; background-color: rgba(255, 255, 255, 0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);}
+    #family_wrap .fg_open {padding: 24px 32px;}
+    #family_wrap .fg_code_head {display: flex; justify-content: space-between; align-items: center;}
+    #family_wrap .fg_code_tit {font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: 0.3em;}
+    #family_wrap .fg_count {font-size: 12px; line-height: 20px; font-weight: 300; letter-spacing: 0.3em; color: #aaa;}
+    #family_wrap .fg_form {display: flex; flex-direction: column; margin-top: 16px; font-size: 0; line-height: 0;}
+    #family_wrap .fg_input {display: block; width: 100%; height: 56px; margin: 0; padding: 0 16px; border: 1px solid #e6e6e6; border-radius: 0; background-color: #fff; font-size: 16px; line-height: 24px; font-weight: 400; color: #1a1a1a; text-transform: uppercase; outline: none; box-shadow: none; -webkit-appearance: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s;}
+    #family_wrap .fg_input::placeholder {color: rgba(26, 26, 26, 0.5); opacity: 1; text-transform: none;}
+    #family_wrap .fg_input:focus {border-color: #1a1a1a; box-shadow: inset 0 0 0 1px #1a1a1a;}
+    #family_wrap .fg_enter {display: block; width: 100%; height: 48px; margin-top: 16px; border: 1px solid #1a1a1a; background-color: #1a1a1a; font-size: 16px; line-height: 24px; font-weight: 700; color: #fff; transition: opacity 0.3s;}
+    #family_wrap .fg_note {margin-top: 16px; font-size: 13px; line-height: 20px; font-weight: 400; color: #aaa;}
+    #family_wrap.is_lock .fg_input {border-color: #d9d9d9; box-shadow: none; background-color: #f2f2f2; color: #999;}
+    #family_wrap.is_lock .fg_enter {opacity: 0.5; pointer-events: none;}
+
+    #family_wrap .fg_closed {display: none; flex-direction: column; gap: 32px; padding: 32px;}
+    #family_wrap .fg_closed_txt {display: flex; flex-direction: column; gap: 12px;}
+    #family_wrap .fg_closed_label {font-size: 12px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; color: #9a9a9a;}
+    #family_wrap .fg_msg {font-size: 28px; line-height: 32px; font-weight: 700;}
+    #family_wrap .fg_msg_sub {font-size: 16px; line-height: 24px; font-weight: 400; color: #666;}
+    #family_wrap .fg_store {display: flex; justify-content: center; align-items: center; height: 56px; background-color: #fff; font-size: 16px; line-height: 24px; font-weight: 700; color: #1a1a1a;}
+    #family_wrap.is_closed .fg_open {display: none;}
+    #family_wrap.is_closed .fg_closed {display: flex;}
+
+    /* 모달 */
+    html.fg_modal_on {overflow: hidden;}
+    #family_wrap .fg_modal {display: none; position: fixed; inset: 0; z-index: 1000; justify-content: center; align-items: center; background-color: rgba(0, 0, 0, 0.5);}
+    #family_wrap .fg_modal.on {display: flex;}
+    #family_wrap .fg_modal_box {width: 400px; border-radius: 10px; background-color: #fff; overflow: hidden; text-align: center;}
+    #family_wrap .fg_modal_txt {padding: 80px 8px; font-size: 16px; line-height: 24px; font-weight: 500; color: #000;}
+    #family_wrap .fg_modal_btn {display: block; width: 100%; height: 57px; border-top: 1px solid #e6e6e6; font-size: 16px; line-height: 24px; font-weight: 700; color: #000; outline: none;}
+
+    @media (prefers-reduced-motion: reduce) {
+        #family_wrap * {transition: none !important;}
+    }
+</style>

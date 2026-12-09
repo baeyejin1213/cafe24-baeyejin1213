@@ -1,22 +1,21 @@
 /*
- * 레고트 패밀리세일 입장코드 - 공통 스크립트 (반응형 스킨 한 벌)
- * 바탕: morenvy-core cafe24-entry-code-sale templates/family_sale.js (오덴세·브룩스브라더스 패밀리세일 때 고친 것을 이어서 고침)
+ * 락포트 패밀리세일 입장코드 - 공통 스크립트 (PC·MO 스킨 공통)
+ * 바탕: morenvy-core cafe24-entry-code-sale templates/family_sale.js (오덴세·브룩스브라더스·레고트 패밀리세일 때 고친 것을 이어서 고침)
  *
  * 이 파일 하나가 네 곳에서 같이 쓰인다.
- *   1) 입장 화면(family.html)              : 코드 확인 후 쿠키 저장, 치키 표정·안내 문구를 바꾸고 프로모션으로 이동
- *   2) 프로모션(상품 분류 314 및 하위)     : 쿠키가 없으면 알럿 후 입장 화면으로 교체
+ *   1) 입장 화면(family.html)              : 코드 확인 후 쿠키 저장, 프로모션으로 이동
+ *   2) 프로모션(기획전 분류 및 하위)       : 쿠키가 없으면 알럿 후 입장 화면으로 교체
  *   3) 상품 상세                           : 패밀리세일 상품인데 쿠키가 없으면 알럿 후 입장 화면으로 교체
  *   4) 주문서                              : 주문서 추가항목 칸에 입장코드를 넣음
  *
- * 공용 템플릿과 다른 점 (레고트 "치키 문지기" 기획안 기준)
- *   - 기간·이동 주소를 배너관리자 대신 아래 설정에서 읽는다.
- *   - 입장 화면은 모달 대신 치키 표정(idle·cover·peek·no·yes) + 말풍선 + 입력칸 아래 안내 문구로 상태를 보여 준다.
- *       기본 idle / 입력 중 cover / 확인 중 peek(350ms) / 빈 값·불일치 no / 일치 yes
- *       한글·공백·특수문자는 바로 지우고 "영문과 숫자만 입력할 수 있어요." (표정은 그대로)
- *   - 모달은 하나: 로그아웃 상태로 입력칸을 누르면 "로그인 후 입장 가능합니다." → [확인] 로그인 화면(돌아올 곳 = 입장 화면). [X]·ESC는 닫기만.
+ * 공용 템플릿과 다른 점 (락포트 기획안 기준)
+ *   - 기간·이동 주소를 배너관리자 대신 아래 설정에서 읽는다. 기간 밖이면 입장 화면에 NOT AVAILABLE.
+ *   - 모달 3개: 로그인(A) / 빈 값(B) / 불일치(C). A [확인] → 로그인 화면(돌아올 곳 = 입장 화면), B·C [확인] → 입력칸 다시 포커스·값 유지. ESC는 닫기만.
+ *   - 로그아웃 상태로 입력칸을 누르면 포커스를 풀고 모달 A.
+ *   - 입력칸 위 글자 수(0/6)를 입력에 맞춰 바꾼다.
  *   - 저장된 코드가 있으면 입장 화면에 다시 들어와도 바로 프로모션으로 이동한다.
  *   - 쿠키는 2일, 단 행사 종료 시각을 넘지 않는다.
- *   - 코드가 없을 때 알럿 "입장 코드가 누락되었어요." + location.replace(뒤로가기로 재진입 안 됨).
+ *   - 코드가 없을 때 알럿 "입장 코드가 누락되었습니다." + location.replace(뒤로가기로 재진입 안 됨).
  *   - 하위 분류 번호를 다 적지 못한 경우를 위해, 목록의 경로(브레드크럼)에 패밀리세일 분류가 있으면 같이 막는다.
  *
  * 사이트마다 바꿀 값은 아래 "설정"에만 있다. 그 아래는 고치지 않는다.
@@ -32,12 +31,12 @@
 		/* 입장코드 목록 파일. 새 목록을 받으면 파일 이름을 바꿔 올리고 여기도 바꾼다. */
 		codeFile: '/collection/familycode/familycode_261207.json',
 
-		/* 행사 기간 (한국 시간). 이 기간 밖이면 입장 화면에 "패밀리세일 진행 기간이 아닙니다." */
+		/* 행사 기간 (한국 시간). 이 기간 밖이면 입장 화면에 "패밀리 세일 기간이 아닙니다." */
 		saleStart: '2026-12-15T00:00:00',
 		saleEnd: '2026-12-21T23:59:59',
 
-		/* 패밀리세일 상품 분류 번호. 314 및 하위 분류를 모두 적는다. */
-		saleCategoryNos: ['314'],
+		/* 패밀리세일 기획전 분류 번호. 본 분류 및 하위 분류를 모두 적는다. */
+		saleCategoryNos: ['1242'],
 
 		/* 목록 경로(브레드크럼)의 링크. 여기에 위 분류가 있으면 하위 분류 페이지로 보고 막는다. 비우면('') 검사 안 함 */
 		breadcrumbSelector: '.xans-product-headcategory a',
@@ -53,7 +52,7 @@
 
 		/* 주소는 도메인 없이 / 로 시작하게 적는다. */
 		introUrl: '/family.html',
-		saleUrl: '/product/list.html?cate_no=314',
+		saleUrl: '/product/project.html?cate_no=1242',
 		loginUrl: '/member/login.html',
 
 		/* 로그인하지 않았을 때만 화면에 있는 요소 */
@@ -65,28 +64,7 @@
 
 		codeMaxLength: 6,
 
-		/* 확인 중(peek) 상태를 보여 주는 최소 시간, 일치 문구를 보여 준 뒤 이동까지 시간(ms) */
-		checkMs: 350,
-		passMs: 1200,
-
-		/* 치키 말풍선 (줄바꿈은 \n) */
-		say: {
-			idle: '코드를 알려주면\n문 열어줄게요!',
-			cover: '안 봤어요,\n안 봤어요!',
-			peek: '흠… 어디 보자',
-			no: '음…\n다시 볼래요?',
-			yes: '어서 와요,\n레고트 패밀리!'
-		},
-
-		/* 입력칸 아래 안내 문구 */
-		msgInvalid: '영문과 숫자만 입력할 수 있어요.',
-		msgEmpty: '입장 코드를 입력해 주세요.',
-		msgWrong: '코드를 다시 확인해 주세요.',
-		msgPass: '확인됐어요! 문을 열게요.',
-		btnCheck: '확인 중…',
-		btnPass: '입장 중…',
-
-		msgMissing: '입장 코드가 누락되었어요.',
+		msgMissing: '입장 코드가 누락되었습니다.',
 		msgLoadFail: '입장코드를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.'
 	};
 	/* ===================== 설정 끝 ===================== */
@@ -150,12 +128,6 @@
 
 	function isLogoff() {
 		return !!(SET.logoffSelector && document.querySelector(SET.logoffSelector));
-	}
-
-	function wait(ms) {
-		return new Promise(function (resolve) {
-			setTimeout(resolve, ms);
-		});
 	}
 
 	/* 주소에서 분류 번호 찾기: ?cate_no=123, /category/이름/123/, /product/이름/45/category/123/display/1/ */
@@ -249,47 +221,9 @@
 
 		var input = wrap.querySelector('.fg_input');
 		var enterBtn = wrap.querySelector('.fg_enter');
-		var msg = wrap.querySelector('.fg_msg');
-		var say = wrap.querySelector('.fg_say');
-		var chikee = wrap.querySelector('.fg_chikee');
-		var btnText = enterBtn ? enterBtn.textContent : '';
-		var face = 'idle';
+		var count = wrap.querySelector('.fg_count');
+		var lastModal = null;
 		var locked = false;
-
-		/* 치키 표정 + 말풍선 */
-		function setFace(name) {
-			if (face === name) return;
-			wrap.classList.remove('is_' + face);
-			wrap.classList.add('is_' + name);
-			face = name;
-			if (say) {
-				say.innerHTML = '';
-				SET.say[name].split('\n').forEach(function (line, i) {
-					if (i) say.appendChild(document.createElement('br'));
-					say.appendChild(document.createTextNode(line));
-				});
-				replay(say, 'is_pop');
-			}
-			replay(chikee, 'is_hop');
-		}
-
-		function replay(el, cls) {
-			if (!el) return;
-			el.classList.remove(cls);
-			void el.offsetWidth; /* 애니메이션 다시 시작 */
-			el.classList.add(cls);
-		}
-
-		/* 입력칸 아래 문구. type: '' 회색 / 'error' 빨간 테두리 / 'pass' */
-		function setMsg(text, type) {
-			if (msg) msg.textContent = text || '';
-			wrap.classList.toggle('is_error', type === 'error');
-			wrap.classList.toggle('is_pass', type === 'pass');
-		}
-
-		function setBtn(text) {
-			if (enterBtn) enterBtn.textContent = text || btnText;
-		}
 
 		if (!isSaleOpen()) {
 			wrap.classList.add('is_closed');
@@ -304,7 +238,7 @@
 		wrap.classList.add('is_open');
 
 		var codes = loadCodes();
-		codes.catch(function () {}); /* 실패는 버튼을 누를 때 알린다 */
+		codes.catch(function () {}); /* 실패는 입장 버튼을 누를 때 알린다 */
 
 		function openModal(id) {
 			closeModal();
@@ -312,6 +246,7 @@
 			if (!m) return;
 			m.classList.add('on');
 			document.documentElement.classList.add('fg_modal_on');
+			lastModal = id;
 			var btn = m.querySelector('.fg_modal_btn');
 			if (btn) btn.focus();
 		}
@@ -324,6 +259,12 @@
 
 		function clean(value) {
 			return value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, SET.codeMaxLength);
+		}
+
+		/* 글자 수(0/6) */
+		function paint() {
+			var v = input ? input.value : '';
+			if (count) count.textContent = v.length + '/' + SET.codeMaxLength;
 		}
 
 		function lock(on) {
@@ -340,57 +281,30 @@
 			}
 
 			var typed = input ? clean(input.value) : '';
-			if (typed === '') {
-				setFace('no');
-				setMsg(SET.msgEmpty, 'error');
-				if (input) input.focus();
-				return;
-			}
+			if (input) input.blur(); /* 모바일 키보드 내리기 */
+			if (typed === '') return openModal('fg_modal_empty');
 
-			/* 확인 중 */
-			setMsg('', '');
-			lock(true);
-			setFace('peek');
-			setBtn(SET.btnCheck);
-
-			Promise.all([codes, wait(SET.checkMs)]).then(function (res) {
-				var map = res[0];
+			lock(true); /* 확인하는 동안 중복 입력 막기 */
+			codes.then(function (map) {
 				if (Object.prototype.hasOwnProperty.call(map, typed)) {
 					setCookie(SET.cookieName, map[typed]);
-					setFace('yes');
-					setBtn(SET.btnPass);
-					setMsg(SET.msgPass, 'pass');
-					setTimeout(function () {
-						location.href = SET.saleUrl;
-					}, SET.passMs);
+					location.href = SET.saleUrl;
 				} else {
 					lock(false);
-					setBtn('');
-					setFace('no');
-					setMsg(SET.msgWrong, 'error');
-					if (input) input.focus(); /* 입력값은 그대로 두고 다시 입력할 수 있게 */
+					openModal('fg_modal_wrong');
 				}
 			}).catch(function () {
 				lock(false);
-				setBtn('');
-				setFace('idle');
 				alert(SET.msgLoadFail);
 			});
 		}
 
 		if (input) {
-			/* 영문은 대문자로, 한글·공백·특수문자는 바로 지우고 안내 */
+			/* 영문은 대문자로, 한글·공백·특수문자는 지움 */
 			var fix = function () {
-				var raw = input.value;
-				var v = clean(raw);
-				var bad = /[^A-Za-z0-9]/.test(raw);
-				if (raw !== v) input.value = v;
-				if (bad) {
-					setMsg(SET.msgInvalid, '');
-				} else if (wrap.classList.contains('is_error') || (msg && msg.textContent)) {
-					setMsg('', ''); /* 앞선 오류·안내 문구는 정상 입력을 시작하면 지운다 */
-				}
-				if (!locked) setFace('cover');
+				var v = clean(input.value);
+				if (input.value !== v) input.value = v;
+				paint();
 			};
 			input.addEventListener('input', function (e) {
 				if (e.isComposing) return;
@@ -400,20 +314,11 @@
 				setTimeout(fix, 0);
 			});
 
-			/* 로그아웃 상태로 입력칸을 누르면 포커스를 풀고 로그인 모달. 로그인 상태면 치키가 눈을 가린다 */
+			/* 로그아웃 상태로 입력칸을 누르면 포커스를 풀고 로그인 모달 */
 			input.addEventListener('focus', function () {
-				if (locked) return;
-				if (isLogoff()) {
-					input.blur();
-					openModal('fg_modal_login');
-					return;
-				}
-				if (!wrap.classList.contains('is_error')) setFace('cover');
-			});
-
-			input.addEventListener('blur', function () {
-				if (locked) return;
-				if (face === 'cover') setFace('idle');
+				if (locked || !isLogoff()) return;
+				input.blur();
+				openModal('fg_modal_login');
 			});
 
 			input.addEventListener('keydown', function (e) {
@@ -425,10 +330,6 @@
 		}
 
 		if (enterBtn) {
-			/* 버튼을 누를 때 입력칸 blur로 표정이 idle로 잠깐 바뀌지 않게 */
-			enterBtn.addEventListener('mousedown', function (e) {
-				e.preventDefault();
-			});
 			enterBtn.addEventListener('click', function (e) {
 				e.preventDefault();
 				enter();
@@ -436,20 +337,16 @@
 		}
 
 		document.addEventListener('click', function (e) {
-			if (!e.target || !e.target.closest) return;
-
-			/* [X]: 닫기만 */
-			if (e.target.closest('.fg_modal_close')) {
-				e.preventDefault();
-				closeModal();
-				return;
-			}
-
-			var btn = e.target.closest('.fg_modal_btn');
+			var btn = e.target && e.target.closest ? e.target.closest('.fg_modal_btn') : null;
 			if (!btn) return;
 			e.preventDefault();
+			var id = lastModal;
 			closeModal();
-			location.href = SET.loginUrl + '?returnUrl=' + encodeURIComponent(location.pathname + location.search);
+			if (id === 'fg_modal_login') {
+				location.href = SET.loginUrl + '?returnUrl=' + encodeURIComponent(location.pathname + location.search);
+			} else if (input) {
+				input.focus(); /* 입력값은 그대로 두고 다시 입력할 수 있게 */
+			}
 		});
 
 		document.addEventListener('keydown', function (e) {
@@ -464,11 +361,11 @@
 				return;
 			}
 			lock(false);
-			setBtn('');
-			setMsg('', '');
-			setFace('idle');
 			if (input) input.value = '';
+			paint();
 		});
+
+		paint();
 	}
 
 	/* ---------- 실행 ---------- */
