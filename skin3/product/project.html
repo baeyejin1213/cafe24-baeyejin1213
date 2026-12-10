@@ -4,21 +4,11 @@
 <div module="Project_Package" class="list_wrap list_project">
     <!--@css(/css/module/product/project_package.css)-->
 
-    <!-- 기획전 01 : 타이틀 (모바일 헤더 자리에 복사해서 씀) -->
-    <div class="pj_head" module="product_headcategory">
-        <div class="cate_title">
-            <div module="Layout_MobileAction" class="cate_back">
-                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
-            </div>
-            <h2 class="cate_name">{$title_text_or_image}</h2>
-        </div>
-    </div>
-
-    <!-- 기획전 02 : 상단 비주얼 -->
+    <!-- 기획전 01 : 상단 비주얼 -->
     <!-- 기획전 관리 상단 이미지 : 이미지1 = PC, 이미지2 = 모바일 (없으면 이미지1) -->
     <div class="pj_visual" module="product_headcategory">{$top_image1_tag}{$top_image2_tag}</div>
 
-    <!-- 기획전 03 : 구역 이동 탭 -->
+    <!-- 기획전 02 : 구역 이동 탭 -->
     <div class="pj_tab">
         <div class="swiper">
             <ul class="swiper-wrapper">
@@ -29,7 +19,7 @@
         </div>
     </div>
 
-    <!-- 기획전 04 : 상품 목록 -->
+    <!-- 기획전 03 : 상품 목록 -->
     <div module="project_list" class="pj_sec l_inner">
         <!--
             $basket_result = /product/add_basket.html

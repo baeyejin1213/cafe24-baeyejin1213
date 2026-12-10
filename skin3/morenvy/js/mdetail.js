@@ -3,6 +3,17 @@ jQuery(function ($) {
     var isMo = function () { return window.innerWidth < 1025; };
 
 
+    /* 모바일 뒤로가기 : 이 사이트에서 들어왔으면 이전 페이지, 아니면 메인 */
+    (function () {
+        var $back = $('.xans-product-detail .h_back').first();
+        if (!$back.length) return;
+        $back.prependTo('#header .h_left').on('click', function () {
+            if (history.length > 1 && document.referrer.indexOf(location.origin + '/') === 0) history.back();
+            else location.href = '/';
+        });
+    })();
+
+
     /* 대표 이미지 슬라이드 + 썸네일 (PC) · 점 (모바일) */
     var $keyImg = $('.swiper_keyimg');
     if ($keyImg.find('.swiper-slide').length) {
@@ -35,16 +46,11 @@ jQuery(function ($) {
         $(thumbList).on('click', 'li', function () { keySwiper.slideTo(Number(this.getAttribute('data-i')) || 0); });
     }
 
-    /* 판매 일정 · 배송 일정 : 배송 일정은 상품정보의 상품간략설명 줄을 옮겨 옴, 값이 없으면 숨김 */
-    (function () {
-        var ship = document.querySelector('.prd_sched .sched_ship dd');
-        var td = document.querySelector('.spec_box tr[rel="상품간략설명"]:not(.displaynone) td');
-        if (ship && td) while (td.firstChild) ship.appendChild(td.firstChild);
-        $('.prd_sched dl').each(function () {
-            var dd = this.querySelector('dd');
-            this.hidden = !(dd && ($.trim(dd.textContent) || dd.querySelector('img')));
-        });
-    })();
+    /* 판매 일정 · 배송 일정 : 값이 없으면 숨김 */
+    $('.prd_sched dl').each(function () {
+        var dd = this.querySelector('dd');
+        this.hidden = !(dd && ($.trim(dd.textContent) || dd.querySelector('img')));
+    });
 
     /* 가격 "원" 빼기 : 공통 할인율 계산(cal_percent)이 넣은 뒤에 */
     function stripWon() {
@@ -104,6 +110,7 @@ jQuery(function ($) {
     var $dim = $('<div class="pop_dim"></div>').appendTo('body');
     function openPop($pop) {
         $('body > .layer_pop').removeClass('on');
+        if ($pop[0]) $pop[0].offsetHeight; // 처음 열 때도 올라오는 효과가 보이게
         $pop.addClass('on');
         $dim.addClass('on');
         $('html').css('overflow', 'hidden');
@@ -174,21 +181,172 @@ jQuery(function ($) {
     });
 
 
+    /* 공통 배너 : 배너가 있으면 보이고, 2장 이상이면 자동 넘김 + 번호 */
+    (function () {
+        var ban = document.querySelector('.detail_ban');
+        var area = ban && ban.querySelector('.morenvy-banner-area');
+        if (!area) return;
+        var done = false;
+        function initBan(force) {
+            if (done || !(force || area.classList.contains('init'))) return;
+            done = true;
+            $(area).children().not(':has(img)').remove();
+            var cnt = area.querySelectorAll('.morenvy-banner img').length ? area.children.length : 0;
+            if (!cnt) return;
+            ban.hidden = false;
+            if (cnt < 2) return;
+            var two = function (n) { return n < 10 ? '0' + n : n; };
+            new Swiper(area.parentNode, {
+                loop: true,
+                speed: 600,
+                grabCursor: true,
+                autoplay: {delay: 4000, disableOnInteraction: false},
+                pagination: {el: '.detail_ban .ban_page', type: 'fraction', formatFractionCurrent: two, formatFractionTotal: two}
+            });
+        }
+        document.addEventListener('after-morenvy-banner-area', function () { setTimeout(initBan, 0); });
+        document.addEventListener('after-morenvy-banner', function () { initBan(true); });
+        $(window).on('load', function () { setTimeout(function () { initBan(true); }, 1500); });
+        initBan();
+    })();
+
+
+    /* 이벤트 안내 : 상품의 "게시판 URL" 글을 가져와 허용한 태그만 새로 그림 */
+    (function () {
+        var box = document.querySelector('#prdDetail .notice_box');
+        var $url = $('.xans-product-detaildesign tr').filter(function () {
+            return (this.getAttribute('rel') || '').replace(/\s/g, '').toUpperCase() === '게시판URL';
+        }).find('td').first();
+        if (!box || !$url.length || !window.fetch || !window.DOMParser || !window.URL) return;
+
+        /* 주소는 그대로 쓰지 않고 게시판 번호·글 번호만 꺼내 다시 만듦 */
+        function postPath(v) {
+            var u, q;
+            try { u = new URL($.trim(v), location.origin); } catch (err) { return ''; }
+            if (!/^https?:$/.test(u.protocol) || !(u.hostname === location.hostname || /(^|\.)ygselect\.com$/.test(u.hostname))) return '';
+            q = u.pathname.match(/\/article\/[^\/]+\/(\d{1,6})\/(\d{1,12})(?:\/|$)/) || [0, u.searchParams.get('board_no'), u.searchParams.get('no')];
+            return /^\d{1,6}$/.test(q[1] || '') && /^\d{1,12}$/.test(q[2] || '') ? '/article/event/' + q[1] + '/' + q[2] + '/' : '';
+        }
+
+        var KEEP = /^(P|DIV|SPAN|BR|B|STRONG|I|EM|U|S|UL|OL|LI|TABLE|THEAD|TBODY|TR|TH|TD|A|IMG)$/;
+        var DROP = /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT|SVG|MATH|FORM|INPUT|BUTTON|SELECT|TEXTAREA|LINK|META|VIDEO|AUDIO)$/;
+        var SAFE = /^(https?:\/\/[^\s\\"'<>]+|\/(?![\/\\])[^\s\\"'<>]*)$/i;
+        var SHOP = /shop[\s_-]*now/i;
+        /* SHOP NOW 버튼 : 글자 또는 버튼 이미지 */
+        function isShop(a) {
+            var img = a.querySelector('img');
+            return SHOP.test(a.textContent) || /^show(Pc|Mo|Mb)$/i.test(a.className) || !!(img && SHOP.test((img.getAttribute('src') || '') + ' ' + (img.getAttribute('alt') || '')));
+        }
+        function copy(from, to) {
+            Array.prototype.forEach.call(from.childNodes, function (n) {
+                if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.nodeValue)); return; }
+                if (n.nodeType !== 1) return;
+                var tag = n.tagName.toUpperCase(), el, v;
+                if (DROP.test(tag) || (tag === 'A' && isShop(n))) return;
+                if (/^H[1-6]$/.test(tag)) {
+                    el = document.createElement('p');
+                    el.className = 'n_tit';
+                } else if (KEEP.test(tag)) {
+                    el = document.createElement(tag);
+                    if (n.classList.contains('event-notice')) el.className = 'n_sub';
+                } else { copy(n, to); return; }
+                if (tag === 'A') {
+                    v = $.trim(n.getAttribute('href'));
+                    if (SAFE.test(v)) el.setAttribute('href', v);
+                }
+                if (tag === 'IMG') {
+                    v = $.trim(n.getAttribute('src'));
+                    if (!SAFE.test(v) || SHOP.test(v)) return;
+                    el.setAttribute('src', v);
+                    el.setAttribute('alt', n.getAttribute('alt') || '');
+                }
+                if (tag === 'TH' || tag === 'TD') {
+                    ['colspan', 'rowspan'].forEach(function (k) {
+                        if (/^\d{1,2}$/.test(n.getAttribute(k) || '')) el.setAttribute(k, n.getAttribute(k));
+                    });
+                }
+                copy(n, el);
+                to.appendChild(el);
+            });
+        }
+        /* 제목 뒤 빈 줄·빈 태그 정리 */
+        function tidy(con) {
+            var br;
+            while ((br = con.querySelector('.n_tit + br'))) br.parentNode.removeChild(br);
+            $(con).find('p, div, span').addBack().each(function () {
+                if (this !== con && !$.trim(this.textContent) && !this.querySelector('img, br')) $(this).remove();
+            });
+        }
+
+        var path = postPath($url.text());
+        if (!path) return;
+        fetch(path, {credentials: 'same-origin'}).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var read = doc.querySelector('.xans-board-read .detail');
+            var post = read && (read.querySelector('#boardCopy') || read.querySelector('.fr-view') || read);
+            var con = box.querySelector('.notice_con');
+            if (!post) return;
+            copy(post, con);
+            tidy(con);
+            if (!$.trim(con.textContent) && !con.querySelector('img')) return;
+            box.querySelector('.notice_go').setAttribute('href', path);
+            box.hidden = false;
+        }).catch(function () {});
+    })();
+
+    /* MORE VIEW : 안내 + 상세정보를 합친 높이로 판단, 이미지가 늦게 떠도 다시 잼 */
+    (function () {
+        var view = document.querySelector('#prdDetail .detail_view');
+        if (!view) return;
+        var con = view.querySelector('.view_con'), btn = view.querySelector('.view_more'), io;
+        function check() {
+            if (view.classList.contains('open')) return;
+            var cut = con.scrollHeight > con.clientHeight + 1;
+            view.classList.toggle('cut', cut);
+            btn.hidden = !cut;
+        }
+        btn.addEventListener('click', function () {
+            view.classList.add('open');
+            view.classList.remove('cut');
+            btn.hidden = true;
+            if (io) io.disconnect();
+        });
+        if (window.ResizeObserver) {
+            io = new ResizeObserver(check);
+            Array.prototype.forEach.call(con.children, function (el) { io.observe(el); });
+        }
+        $(window).on('load resize', check);
+        check();
+    })();
+
     /* 상세 탭 이동 */
     $('.xans-product-additional .detail_menu a').on('click', function (e) {
         var $target = $($(this).attr('href'));
         if (!$target.length) return;
         e.preventDefault();
-        var gap = window.innerWidth > 1024 ? 24 : 16;
+        var gap = isMo() ? 16 : 24;
         $('html, body').stop().animate({scrollTop: $target.offset().top - ($('#header').outerHeight() || 0) - gap}, 400);
     });
 
-    /* 구매안내 펼침 */
+    /* 안내 펼침 */
     $('#prdInfo .info_t').each(function () {
-        if (!$.trim($(this).find('.prdInfo_text').text())) $(this).addClass('empty');
+        var $text = $(this).find('.prdInfo_text');
+        if (!$.trim($text.text()) && !$text.find('img').length) $(this).addClass('empty');
     });
-    $('#prdInfo .info_t_title').on('click', function () {
-        $(this).parent().toggleClass('active').children('.prdInfo_text').stop().slideToggle(300);
+    $('#prdInfo .info_t_title').each(function () {
+        $(this).attr('aria-expanded', $(this).parent().hasClass('active'));
+    }).on('click', function () {
+        var $item = $(this).parent(), $text = $item.children('.prdInfo_text').stop(true, true), on = !$item.hasClass('active');
+        $(this).attr('aria-expanded', on);
+        if (on) {
+            $text.hide();
+            $item.addClass('active');
+            $text.slideDown(300);
+        } else {
+            $text.css('display', 'block');
+            $item.removeClass('active');
+            $text.slideUp(300);
+        }
     });
 
 
@@ -280,7 +438,7 @@ jQuery(function ($) {
 // function sendLink() {
 //     var newURL = window.location.protocol + "//" + window.location.host + window.location.pathname;
 //     var sharetitle = jQuery(".xans-product-detail .infoArea .prd_name").first().text();
-//     var summary = jQuery(".xans-product-detail .infoArea .summary_desc").first().text();
+//     var summary = jQuery(".xans-product-detail .infoArea .prd_desc").first().text();
 //     var shareimg = jQuery(".xans-product-detail .imgArea .swiper_keyimg .swiper-slide:first-child img").attr('src');
 //     Kakao.Link.sendDefault({
 //     objectType: 'feed',

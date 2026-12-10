@@ -36,23 +36,23 @@
 		saleEnd: '2026-12-21T23:59:59',
 
 		/* 패밀리세일 기획전 분류 번호. 본 분류 및 하위 분류를 모두 적는다. */
-		saleCategoryNos: ['1242'],
+		saleCategoryNos: ['802'],
 
 		/* 목록 경로(브레드크럼)의 링크. 여기에 위 분류가 있으면 하위 분류 페이지로 보고 막는다. 비우면('') 검사 안 함 */
 		breadcrumbSelector: '.xans-product-headcategory a',
 
 		/* 패밀리세일 상품을 알아보는 글자. 상품명에 이 글자가 있으면 패밀리세일 상품으로 본다. 비우면('') 상품명 검사 안 함 */
-		productNameKeyword: '',
+		productNameKeyword: '시크릿',
 
 		/* 상품 상세에서 상품명이 들어 있는 자리. (og:title 메타도 같이 본다) */
-		productNameSelector: '.headingArea h2, .infoArea .name',
+		productNameSelector: '.info_cont .name, .prdDesc .name h2',
 
 		/* 주문서 추가항목 이름. 관리자 화면에 만든 항목명과 글자가 같아야 한다. */
 		orderItemLabel: '입장코드',
 
 		/* 주소는 도메인 없이 / 로 시작하게 적는다. */
-		introUrl: '/family.html',
-		saleUrl: '/product/project.html?cate_no=1242',
+		introUrl: '/family2026.html',
+		saleUrl: '/product/project.html?cate_no=802',
 		loginUrl: '/member/login.html',
 
 		/* 로그인하지 않았을 때만 화면에 있는 요소 */

@@ -8,14 +8,6 @@
         var body = document.body;
         var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-        /* 모바일 : 기획전 이름을 상단 헤더 자리에 */
-        var t = wrap.querySelector('.pj_head .cate_title'), left = document.querySelector('#header.h_type02 .h_left');
-        if (t && left && !left.querySelector('.h_page')) {
-            var c = t.cloneNode(true);
-            c.className = 'h_page';
-            left.insertBefore(c, left.firstChild);
-        }
-
         if (window.mStripWon) window.mStripWon(wrap);
         window.addEventListener('load', function () { if (window.mStripWon) window.mStripWon(wrap); });
 
