@@ -1,7 +1,9 @@
 @charset "utf-8";
 
 #container #contents:has(.xans-product-detail) {max-width: none !important; padding: 0 !important;}
-#contents .xans-product-detail {padding: 8rem 0 16rem; font-family: var(--font-kr); color: var(--c-black);}
+body:has(.xans-product-detail) #wrap {background-color: #000;}
+/* 상세 안 공통 색 : 검은 화면 */
+#contents .xans-product-detail {--c-black: #fff; --c-grey: var(--gray-a7); --c-line: var(--gray-45); --c-bg: var(--gray-2e); padding: 4rem 0 16rem; font-family: var(--font-kr); color: #fff;}
 #contents .xans-product-detail h2,
 #contents .xans-product-detail h3,
 #contents .xans-product-detail p {margin: 0;}
@@ -9,62 +11,94 @@
 #contents .xans-product-detail svg {display: block;}
 #contents .xans-product-detail .displaynone {display: none !important;}
 
-#contents .xans-product-detail .detailArea,
-#contents .xans-product-additional {box-sizing: border-box; max-width: 176rem; margin-left: auto; margin-right: auto; padding: 0 4rem;}
+#contents .xans-product-detail .detailArea {box-sizing: border-box; max-width: calc(128rem + var(--side-pad) * 2); margin: 0 auto; padding: 0 var(--side-pad);}
+
+
+/* 상세 01 : 틀 (왼쪽 이미지·상세 / 오른쪽 정보 고정) */
+#contents .xans-product-detail .detailArea {display: grid; grid-template-columns: minmax(0, 1fr) 45.6rem; grid-template-rows: auto 1fr; column-gap: 6.4rem; align-items: start; font-size: 1.4rem; line-height: 2rem;}
+#contents .xans-product-detail .imgArea {grid-column: 1; grid-row: 1; display: block; width: auto; margin: 0;}
+#contents .xans-product-detail .detail_rest {grid-column: 1; grid-row: 2; min-width: 0; margin-top: 16rem;}
+/* 정보 칸이 화면보다 길면 --info-top(mdetail.js) 으로 아래쪽에 맞춰 멈춤 */
+#contents .xans-product-detail .infoArea {grid-column: 2; grid-row: 1 / span 2; position: sticky; top: var(--info-top, calc(var(--head-h) + 4rem)); display: block; width: auto; min-width: 0; margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem;}
 
 
 /* 상세 01 : 이미지 */
-#contents .xans-product-detail .detailArea {display: flex; align-items: flex-start; font-size: 1.4rem; line-height: 2rem;}
-#contents .xans-product-detail .imgArea {position: sticky; top: calc(var(--head-h) + 2.4rem); display: block; flex: none; width: 50%; margin: 0;}
-.imgArea .swiper_keyimg {aspect-ratio: 1 / 1; background-color: var(--c-bg);}
+.imgArea .swiper_keyimg {aspect-ratio: 1 / 1; border-radius: 1.6rem; background-color: #fff; overflow: hidden;}
 .imgArea .swiper_keyimg .swiper-wrapper {margin: 0; padding: 0;}
 .imgArea .swiper_keyimg .swiper-slide {display: flex; align-items: center; justify-content: center; height: auto;}
-.imgArea .swiper_keyimg .swiper-slide img {width: 100%; height: 100%; object-fit: cover; mix-blend-mode: darken;}
-.imgArea .swiper-pagination-keyimg {position: absolute; left: 50%; top: auto; bottom: 4rem; z-index: 2; display: flex; align-items: center; gap: 1.2rem; width: auto; padding: .8rem 2.4rem; border: 1px solid var(--c-black); border-radius: 10rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; color: var(--c-black); transform: translateX(-50%);}
-.imgArea .swiper-pagination-keyimg:empty {display: none;}
-.imgArea .swiper-pagination-keyimg .cur {font-weight: 500;}
-.imgArea .swiper-pagination-keyimg .bar {width: 1px; height: 1.2rem; background-color: var(--c-black); transform: rotate(30deg);}
+.imgArea .swiper_keyimg .swiper-slide img {width: 100%; height: 100%; object-fit: cover;}
+.imgArea .swiper-pagination-keyimg {display: none;}
+
+/* 썸네일 */
+.imgArea .swiper_thumb {margin-top: 1.6rem;}
+.imgArea .swiper_thumb:not(:has(li + li)) {display: none;}
+.imgArea .swiper_thumb .swiper-wrapper {margin: 0; padding: 0;}
+.imgArea .swiper_thumb li {width: 12rem; aspect-ratio: 1 / 1; border-radius: 1.6rem; background-color: #fff; overflow: hidden; opacity: .4; cursor: pointer; transition: opacity .2s;}
+.imgArea .swiper_thumb li.on {opacity: 1;}
+.imgArea .swiper_thumb li img {display: block; width: 100%; height: 100%; object-fit: cover;}
+@media (hover: hover) {
+    .imgArea .swiper_thumb li:hover {opacity: 1;}
+}
 
 
 /* 상세 01 : 상품 정보 */
-#contents .xans-product-detail .infoArea {display: block; flex: 1; width: auto; min-width: 0; margin: 0; padding-left: clamp(4rem, 9.5238%, 16rem); font-size: 1.4rem; line-height: 2rem;}
 .infoArea .topLogo {margin-bottom: 1.6rem;}
-.infoArea .mainArea {display: flex; flex-direction: column; gap: 1.6rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--c-black);}
-.infoArea .prd_name_box {display: flex; align-items: center; justify-content: space-between; gap: 1.6rem;}
-#contents .xans-product-detail .prd_name_box .prd_name {font-size: 2rem; line-height: 2.8rem; font-weight: 500; word-break: keep-all;}
-.infoArea .util_btns {display: flex; align-items: center; gap: .8rem; flex: none;}
-.infoArea .util_btns .xans-product-action {margin: 0;}
-.infoArea .util_btns button {display: block; width: 2.4rem; height: 2.4rem;}
-.infoArea .util_btns button svg {width: 100%; height: 100%;}
-.infoArea .summary_desc {font-size: 1.4rem; line-height: 2rem; color: var(--c-grey);}
-.infoArea .summary_desc:empty {display: none;}
-.infoArea .hit_count {font-size: 1.3rem; line-height: 2rem; color: var(--c-grey);}
-.infoArea .hit_count span {font-family: var(--font-en); font-weight: 600; color: var(--c-point);}
+.infoArea .mainArea {display: flex; flex-direction: column; gap: 2.4rem;}
 
-.infoArea .price_box {position: relative; min-height: 3rem;}
-.infoArea .prd_price {display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem;}
-.infoArea .prd_price > span {font-family: var(--font-en); font-size: 2rem; line-height: 2.4rem; font-weight: 600; color: var(--c-black);}
-.infoArea .prd_price .custom {width: 100%; font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--c-grey); text-decoration: line-through;}
+/* 아티스트 · 관심 · 공유 */
+.infoArea .prd_top {display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; min-height: 2rem;}
+.infoArea .prd_artist {margin: 0; padding: 0; list-style: none;}
+.infoArea .prd_artist li {display: none;}
+.infoArea .prd_artist li:nth-child(2):not(.displaynone) {display: block;}
+.infoArea .prd_artist a {display: flex; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; font-weight: 600; color: var(--gray-a7);}
+.infoArea .prd_artist a::after {content: ""; width: 1.2rem; height: 1.2rem; background: url(/morenvyimg/detail_arr_r12.svg) no-repeat center / 100%;}
+.infoArea .util_btns {display: flex; align-items: center; gap: 1.2rem; flex: none; margin-left: auto;}
+.infoArea .util_btns .xans-product-action {margin: 0;}
+.infoArea .util_btns button {display: block; width: 1.6rem; height: 1.6rem;}
+.infoArea .util_btns button svg {width: 100%; height: 100%;}
+
+/* 상품명 · 아이콘 */
+.infoArea .prd_title {display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--gray-45);}
+#contents .xans-product-detail .prd_title .prd_name {font-family: var(--font-en); font-size: 2rem; line-height: 3.6rem; font-weight: 400; color: #fff; word-break: keep-all;}
+.infoArea .prd_icon {display: flex; flex-wrap: wrap; gap: 1rem; margin: 0;}
+.infoArea .prd_icon:not(:has(img)) {display: none;}
+.infoArea .prd_icon img {display: block; max-height: 2.4rem;}
+
+/* 가격 · 쿠폰 */
+.infoArea .price_box {display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; min-height: 4rem;}
+.infoArea .prd_price {display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem;}
+.infoArea .prd_price > span {order: 2; font-family: var(--font-en); font-size: 2rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
 .infoArea .prd_price .custom:empty,
 .xans-product-detail:has(.xans-product-setproduct) .infoArea .prd_price .custom:not(.through) {display: none;}
-.infoArea .prd_price .sale_box {display: none; color: var(--c-point);}
+.infoArea .prd_price .sale_box {order: 1; display: none; color: var(--point-red);}
 .infoArea .prd_price .sale_box:not(:empty) {display: inline-block;}
-.infoArea .prd_price .through {color: var(--c-grey);}
-.xans-product-detail:has(.xans-product-setproduct) .infoArea .prd_price .price.through {order: -1; width: 100%; font-size: 1.4rem; line-height: 2rem; font-weight: 400; text-decoration: line-through;}
+.infoArea .prd_price .through,
+.xans-product-detail:has(.xans-product-setproduct) .infoArea .prd_price .price.through {order: 3; font-size: 1.4rem; line-height: 2.4rem; font-weight: 400; text-decoration: line-through; color: var(--gray-a7);}
 
-.infoArea .coupon_box {position: absolute; right: 0; bottom: 0; margin: 0;}
-#contents .xans-product-detail .infoArea .coupon_btn {display: flex; align-items: center; gap: .8rem; padding: .5rem 1rem; border-radius: .4rem; background-color: var(--c-black); font-size: 1.3rem; line-height: 2rem; color: #fff;}
+.infoArea .coupon_box {flex: none; margin: 0;}
+#contents .xans-product-detail .infoArea .coupon_btn {display: flex; align-items: center; justify-content: space-between; width: 12rem; height: 4rem; padding: 0 1.6rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; color: #fff; box-sizing: border-box;}
 .infoArea .coupon_btn svg {width: 1.6rem; height: 1.6rem;}
 
-.infoArea .timesale_box_shell {margin-top: 2.4rem; padding: 1.6rem; background-color: var(--c-bg);}
-.infoArea .timesale_box_shell h3 {margin-bottom: .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 2rem; font-weight: 600; color: var(--c-point);}
+/* 판매 일정 · 배송 일정 */
+.infoArea .prd_sched {display: flex; flex-direction: column; gap: 1.6rem; margin-top: 4rem;}
+.infoArea .prd_sched dl {display: flex; gap: 1.6rem; margin: 0; padding: 1.6rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.3rem; line-height: 2rem;}
+.infoArea .prd_sched dl[hidden] {display: none;}
+.infoArea .prd_sched dt {flex: none; width: 8rem; font-weight: 400; color: var(--gray-a7);}
+.infoArea .prd_sched dd {flex: 1; min-width: 0; margin: 0; color: #fff; word-break: keep-all;}
+.infoArea .prd_sched dd * {font-size: inherit !important; line-height: inherit !important; color: inherit !important;}
+.infoArea .prd_sched:not(:has(dl:not([hidden]))) {display: none;}
 
-/* 배송 정보 표 */
-#contents .xans-product-detail .spec_box {margin: 0; padding: 2.4rem 0; border-bottom: 1px solid var(--c-line);}
+.infoArea .timesale_box_shell {margin-top: 1.6rem; padding: 1.6rem; border-radius: .8rem; background-color: var(--gray-2e);}
+.infoArea .timesale_box_shell h3 {margin-bottom: .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 2rem; font-weight: 600; color: var(--point-red);}
+
+/* 적립금 · 배송 정보 표 */
+#contents .xans-product-detail .spec_box {margin: 1.6rem 0 0; padding: 1.6rem 0; border-bottom: 1px solid var(--gray-45);}
+.infoArea:not(:has(.prd_sched dl:not([hidden]))) .spec_box {margin-top: 2.4rem;}
 #contents .xans-product-detail .spec_box table {width: 100%; margin: 0; border: 0; table-layout: auto;}
 .spec_box caption {display: none;}
-.spec_box tbody {display: flex; flex-direction: column; gap: 1.2rem;}
+.spec_box tbody {display: flex; flex-direction: column; gap: .8rem;}
 .spec_box tr {display: flex; align-items: flex-start; gap: 1.6rem;}
+.spec_box tr[rel=""],
 .spec_box tr[rel="상품명"],
 .spec_box tr[rel="상품요약정보"],
 .spec_box tr[rel="상품간략설명"],
@@ -73,44 +107,47 @@
 .spec_box tr[rel="할인판매가"] {display: none;}
 #contents .xans-product-detail .spec_box th,
 #contents .xans-product-detail .spec_box td {padding: 0; border: 0; font-weight: 400; text-align: left;}
-#contents .xans-product-detail .spec_box th {flex: none; width: 16rem;}
-#contents .xans-product-detail .spec_box td {flex: 1; text-align: right;}
+#contents .xans-product-detail .spec_box th {flex: none; width: 12rem;}
+#contents .xans-product-detail .spec_box td {flex: 1; min-width: 0;}
 .spec_box th,
-.spec_box th span {font-family: var(--font-kr) !important; font-size: 1.4rem !important; line-height: 1.8rem; font-weight: 400 !important; color: var(--c-grey) !important;}
+.spec_box th span {font-family: var(--font-kr) !important; font-size: 1.3rem !important; line-height: 2rem !important; font-weight: 400 !important; color: var(--gray-a7) !important;}
 .spec_box td,
-.spec_box td span {font-family: var(--font-kr) !important; font-size: 1.4rem !important; line-height: 1.8rem; font-weight: 400 !important; color: var(--c-black) !important;}
+.spec_box td span {font-family: var(--font-kr) !important; font-size: 1.3rem !important; line-height: 2rem !important; font-weight: 400 !important; color: #fff !important;}
 .spec_box td a {color: inherit;}
 .spec_box td img {vertical-align: middle;}
-.spec_box:not(:has(tr:not([rel="상품명"], [rel="상품요약정보"], [rel="상품간략설명"], [rel="판매가"], [rel="소비자가"], [rel="할인판매가"], .displaynone))) {display: none;}
+.spec_box:not(:has(tr:not([rel=""], [rel="상품명"], [rel="상품요약정보"], [rel="상품간략설명"], [rel="판매가"], [rel="소비자가"], [rel="할인판매가"], .displaynone))) {display: none;}
 
 .infoArea .regularDelivery,
 .infoArea > table {margin-top: 2.4rem;}
 
 
 /* 상세 01 : 옵션 */
-#contents .xans-product-detail #pop_option_box {position: static; display: block; margin-top: 2.4rem; padding: 0; background: none;}
+#contents .xans-product-detail #pop_option_box {position: static; display: block; margin-top: 1.6rem; padding: 0; background: none;}
 #pop_option_box .layer_close,
-#pop_option_box .pop_layer_info {display: none;}
+#pop_option_box .sheet_handle,
+#orderFixArea .sheet_handle {display: none;}
 #contents .xans-product-detail #pop_option_box table {width: 100%; margin: 0; border: 0;}
 #contents .xans-product-detail #pop_option_box caption {display: none;}
 
-#contents .xans-product-detail .pop_layer_content > table.xans-product-option {display: flex; flex-direction: column; gap: 2.4rem;}
-#contents .xans-product-detail .pop_layer_content > table.xans-product-option > tbody {display: block;}
+#contents .xans-product-detail .pop_layer_content > table.xans-product-option {display: flex; flex-direction: column; gap: 1.6rem;}
 #contents .xans-product-detail .pop_layer_content > table.xans-product-option > tbody:not(:has(tr:not(.displaynone))) {display: none;}
-#contents .xans-product-detail .pop_layer_content .xans-product-option tr {display: flex; flex-direction: column; gap: .8rem; border: 0;}
+#contents .xans-product-detail .pop_layer_content > table.xans-product-option > tbody {display: flex; flex-direction: column; gap: 1.6rem;}
+#contents .xans-product-detail .pop_layer_content .xans-product-option tr {display: flex; align-items: center; gap: 1.6rem; border: 0;}
 #contents .xans-product-detail .pop_layer_content .xans-product-option th,
-#contents .xans-product-detail .pop_layer_content .xans-product-option td {display: block; width: 100%; padding: 0; border: 0; font-size: 1.4rem; line-height: 2rem; font-weight: 400; text-align: left; color: var(--c-black);}
+#contents .xans-product-detail .pop_layer_content .xans-product-option td {display: block; padding: 0; border: 0; font-size: 1.3rem; line-height: 2rem; font-weight: 400; text-align: left; color: var(--c-black);}
+#contents .xans-product-detail .pop_layer_content .xans-product-option th {flex: none; width: 12rem; color: var(--gray-a7); word-break: keep-all;}
+#contents .xans-product-detail .pop_layer_content .xans-product-option td {flex: 1; min-width: 0;}
 #contents .xans-product-detail .pop_layer_content .xans-product-option .value,
 #contents .xans-product-detail .pop_layer_content .xans-product-option .selectButton {display: none;}
 
-#wrap #contents .xans-product-detail #pop_option_box select {width: 100%; height: 4.4rem; margin: 0; padding: 0 4.4rem 0 1.6rem; border: 1px solid var(--c-line); border-radius: .8rem; background: #fff url(/morenvyimg/list_arr_d.svg) no-repeat right 1.6rem center / 1.6rem; font-family: var(--font-kr); font-size: 1.3rem; line-height: 2rem; color: var(--c-grey); box-sizing: border-box; -webkit-appearance: none; appearance: none;}
-#wrap #contents .xans-product-detail #pop_option_box select:has(option:checked:not([value="*"])) {color: var(--c-black);}
-#contents .xans-product-detail #pop_option_box input[type="text"]:not(.quantity_opt, #quantity) {width: 100%; height: 4.4rem; padding: 0 1.6rem; border: 1px solid var(--c-line); border-radius: .8rem; font-size: 1.3rem; box-sizing: border-box;}
+#wrap #contents .xans-product-detail #pop_option_box select {width: 100%; height: 5rem; margin: 0; padding: 0 4.8rem 0 1.6rem; border: 1px solid #fff; border-radius: .8rem; background: transparent url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.6rem center / 1.6rem; font-family: var(--font-kr); font-size: 1.3rem; line-height: 2rem; color: #fff; box-sizing: border-box; cursor: pointer; -webkit-appearance: none; appearance: none;}
+#wrap #contents .xans-product-detail #pop_option_box select option {background-color: #000; color: #fff;}
+#contents .xans-product-detail #pop_option_box input[type="text"]:not(.quantity_opt, #quantity) {width: 100%; height: 5rem; padding: 0 1.6rem; border: 1px solid #fff; border-radius: .8rem; background: transparent; font-size: 1.3rem; color: #fff; box-sizing: border-box;}
 
 /* 텍스트 버튼 · 색상 칩 */
 #contents .xans-product-detail #pop_option_box .ec-product-button {display: flex; flex-wrap: wrap; gap: .8rem; margin: 0; padding: 0;}
 #contents .xans-product-detail #pop_option_box .ec-product-button li {position: relative; margin: 0; border: 0; background: none; overflow: visible;}
-#contents .xans-product-detail #pop_option_box .ec-product-button li a {display: flex; align-items: center; justify-content: center; min-width: 0; width: auto; height: 4.4rem; padding: 0 1.6rem; border: 1px solid var(--c-line); border-radius: .8rem; background-color: #fff; text-decoration: none; box-sizing: border-box; transition: border-color .2s, color .2s;}
+#contents .xans-product-detail #pop_option_box .ec-product-button li a {display: flex; align-items: center; justify-content: center; min-width: 0; width: auto; height: 4.4rem; padding: 0 1.6rem; border: 1px solid var(--c-line); border-radius: .8rem; background-color: transparent; text-decoration: none; box-sizing: border-box; transition: border-color .2s, color .2s;}
 #contents .xans-product-detail #pop_option_box .ec-product-button li a span {position: static; display: inline; width: auto; height: auto; padding: 0; font-size: 1.3rem; line-height: 2rem; text-indent: 0; color: var(--c-grey); white-space: nowrap;}
 #contents .xans-product-detail #pop_option_box .ec-product-button li a span::before {content: none;}
 #contents .xans-product-detail #pop_option_box .ec-product-button li.ec-product-selected a,
@@ -166,7 +203,7 @@
 #contents .xans-product-detail .pop_layer_content .productSet .thumbnail,
 #contents .xans-product-detail .pop_layer_content .add_item_box .thumbnail {position: static; grid-column: 1; grid-row: 1 / span 6; width: 5.6rem; margin: 0;}
 #contents .xans-product-detail .pop_layer_content .productSet .thumbnail img,
-#contents .xans-product-detail .pop_layer_content .add_item_box .thumbnail img {width: 100%; aspect-ratio: 1 / 1; border: 0; background-color: var(--c-bg); object-fit: cover; mix-blend-mode: darken;}
+#contents .xans-product-detail .pop_layer_content .add_item_box .thumbnail img {width: 100%; aspect-ratio: 1 / 1; border: 0; background-color: #fff; object-fit: cover;}
 #contents .xans-product-detail .pop_layer_content .productSet .information > *:not(.thumbnail),
 #contents .xans-product-detail .pop_layer_content .productSet .product > li > .option,
 #contents .xans-product-detail .pop_layer_content .productSet .product > li > .guide,
@@ -210,95 +247,107 @@
 #contents .xans-product-detail .pop_layer_content .productSet > .ec-base-desc {padding: 1.2rem 1.6rem; border-top: 1px solid var(--c-line);}
 
 /* 고른 옵션 */
-#contents .xans-product-detail #totalProducts {margin: 2.4rem 0 0;}
+#contents .xans-product-detail #totalProducts {margin: 1.6rem 0 0;}
 #contents .xans-product-detail #totalProducts table,
 #contents .xans-product-detail #totalProducts tbody {display: block; width: 100%;}
 #contents .xans-product-detail #totalProducts colgroup,
 #contents .xans-product-detail #totalProducts thead {display: none;}
-#contents .xans-product-detail #totalProducts table {display: flex; flex-direction: column; gap: .8rem;}
+#contents .xans-product-detail #totalProducts table {display: flex; flex-direction: column; gap: 1.6rem;}
 #contents .xans-product-detail #totalProducts tbody.option_products,
-#contents .xans-product-detail #totalProducts tbody.add_products {display: flex; flex-direction: column; gap: .8rem;}
+#contents .xans-product-detail #totalProducts tbody.add_products {display: flex; flex-direction: column; gap: 1.6rem;}
 #contents .xans-product-detail #totalProducts tbody:not(:has(tr:not(.displaynone))) {display: none;}
 #contents .xans-product-detail #totalProducts tbody.option_products tr,
 #contents .xans-product-detail #totalProducts tbody.add_products tr,
-#contents .xans-product-detail #totalProducts tbody:not(.displaynone, .option_products, .add_products) > tr:first-child {position: relative; display: block; min-height: 2.4rem; padding: 1.6rem; border: 0; border-radius: 1.6rem; background-color: #f9f9f9;}
+#contents .xans-product-detail #totalProducts tbody:not(.displaynone, .option_products, .add_products) > tr:first-child {position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 0 0 1.6rem; border: 0; border-bottom: 1px solid var(--gray-45); border-radius: 0; background: none;}
 #contents .xans-product-detail #totalProducts tbody.noOption > tr:not(:first-child) {display: none;}
 #contents .xans-product-detail #totalProducts tbody > tr.option:not(:has(tbody tr)) {display: none;}
 #contents .xans-product-detail #totalProducts tbody td {display: block; padding: 0; border: 0; line-height: 2rem; text-align: left;}
-#contents .xans-product-detail #totalProducts tbody td:first-child {padding-right: 2.4rem; padding-bottom: 1.6rem; font-size: 1.4rem; color: var(--c-black);}
-#contents .xans-product-detail #totalProducts tbody td .product {margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--c-black);}
-#contents .xans-product-detail #totalProducts tbody td .product span {font-size: 1.3rem; color: var(--c-grey);}
-#contents .xans-product-detail #totalProducts .quantity {position: relative; display: flex; align-items: center; justify-content: space-between; width: 8.8rem !important; height: 2.4rem; padding: 0; border: 0; background: none;}
-#contents .xans-product-detail #totalProducts .quantity input {order: 2; width: 4rem; height: 2.4rem; margin: 0; padding: 0; border: 0; background: none; font-family: var(--font-en); font-size: 1.3rem; line-height: 2rem; text-align: center; color: var(--c-black);}
-#contents .xans-product-detail #totalProducts .quantity a {position: relative; inset: auto; display: block; width: 2.4rem; height: 2.4rem; border: 1px solid var(--c-line); border-radius: 50%; background: #fff no-repeat center / 1.2rem; font-size: 0; text-indent: -999rem; overflow: hidden; box-sizing: border-box;}
-#contents .xans-product-detail #totalProducts .quantity a.down {order: 1; background-image: url(/morenvyimg/list_minus.svg);}
-#contents .xans-product-detail #totalProducts .quantity a.up {order: 3; background-image: url(/morenvyimg/list_plus.svg); color: var(--c-black);}
-#contents .xans-product-detail #totalProducts .quantity a::before,
-#contents .xans-product-detail #totalProducts .quantity a::after {content: none;}
-#contents .xans-product-detail #totalProducts .quantity img {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;}
-#contents .xans-product-detail #totalProducts .delete {position: absolute; top: 1.6rem; right: 1.6rem; width: 1.6rem; height: 1.6rem; margin: 0; background: url(/morenvyimg/list_close.svg) no-repeat center / 100%;}
-#contents .xans-product-detail #totalProducts .delete img {width: 100%; height: 100%; opacity: 0;}
-#contents .xans-product-detail #totalProducts td.right {position: absolute; right: 1.6rem; bottom: 1.6rem; padding: 0; text-align: right;}
-#contents .xans-product-detail #totalProducts td.right span {font-family: var(--font-en); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600; color: var(--c-black);}
-#contents .xans-product-detail #totalProducts td.right .mileage {display: none;}
-
-#contents .xans-product-detail #totalProducts tbody td:first-child:has(> p > .quantity_opt) {padding-bottom: 0;}
+#contents .xans-product-detail #totalProducts tbody td:first-child {grid-column: 1 / -1; padding-right: 3.6rem; padding-bottom: 1.6rem; font-size: 1.3rem; line-height: 2.4rem; color: #fff; word-break: keep-all;}
+/* 상품명 줄만 흰색, 옵션명 줄은 회색 */
+#contents .xans-product-detail #totalProducts tbody td .product {margin: 0; padding: 0; font-size: 1.3rem; line-height: 2.4rem; font-weight: 400; color: var(--gray-a7);}
+#contents .xans-product-detail #totalProducts tbody td .product::first-line {color: #fff;}
+#contents .xans-product-detail #totalProducts tbody td .product span {font-size: 1.3rem; color: var(--gray-a7);}
 #contents .xans-product-detail #totalProducts tbody td .product strong {font-weight: inherit;}
-#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) {position: relative; display: flex; align-items: center; justify-content: space-between; width: 8.8rem; height: 2.4rem; margin: 1.6rem 0 0; padding: 0; font-size: 0;}
-#contents .xans-product-detail #totalProducts td > p > .quantity_opt {order: 2; width: 4rem; height: 2.4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font-family: var(--font-en); font-size: 1.3rem; line-height: 2rem; text-align: center; color: var(--c-black); -moz-appearance: textfield; appearance: textfield;}
+
+/* 수량 */
+#contents .xans-product-detail #totalProducts .quantity,
+#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) {position: relative; display: inline-flex; align-items: center; width: auto !important; height: 2.6rem; margin: 0; padding: 0; border: 0; border-radius: .4rem; background-color: #fff; font-size: 0; vertical-align: top;}
+#contents .xans-product-detail #totalProducts .quantity input,
+#contents .xans-product-detail #totalProducts td > p > .quantity_opt {order: 2; width: 3.2rem; height: 2.6rem; margin: 0 -1px; padding: 0 .4rem; border: 1px solid #e5e5e5; border-radius: 0; background: #fff; font-family: var(--font-en); font-size: 1.3rem; line-height: 2.4rem; text-align: center; color: var(--gray-2e); box-sizing: border-box; -moz-appearance: textfield; appearance: textfield;}
+#contents .xans-product-detail #totalProducts .quantity input::-webkit-inner-spin-button,
+#contents .xans-product-detail #totalProducts .quantity input::-webkit-outer-spin-button,
 #contents .xans-product-detail #totalProducts td > p > .quantity_opt::-webkit-inner-spin-button,
 #contents .xans-product-detail #totalProducts td > p > .quantity_opt::-webkit-outer-spin-button {margin: 0; -webkit-appearance: none;}
-#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) a {position: relative; inset: auto; display: block; width: 2.4rem; height: 2.4rem; margin: 0; border: 1px solid var(--c-line); border-radius: 50%; background: #fff no-repeat center / 1.2rem; font-size: 0; overflow: hidden; box-sizing: border-box;}
-#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) a.down {order: 1; background-image: url(/morenvyimg/list_minus.svg);}
-#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) a.up {order: 3; background-image: url(/morenvyimg/list_plus.svg);}
+#contents .xans-product-detail #totalProducts .quantity a,
+#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) a {position: relative; inset: auto; display: block; width: 2.6rem; height: 2.6rem; margin: 0; border: 1px solid #e5e5e5; border-radius: 0; background: #fff no-repeat center / 1.6rem; font-size: 0; text-indent: -999rem; overflow: hidden; box-sizing: border-box;}
+#contents .xans-product-detail #totalProducts .quantity a.down,
+#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) a.down {order: 1; border-radius: .4rem 0 0 .4rem; background-image: url(/morenvyimg/detail_qty_minus.svg);}
+#contents .xans-product-detail #totalProducts .quantity a.up,
+#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) a.up {order: 3; border-radius: 0 .4rem .4rem 0; background-image: url(/morenvyimg/detail_qty_plus.svg);}
+#contents .xans-product-detail #totalProducts .quantity a::before,
+#contents .xans-product-detail #totalProducts .quantity a::after {content: none;}
+#contents .xans-product-detail #totalProducts .quantity img,
 #contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) img {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;}
+#contents .xans-product-detail #totalProducts tbody td:first-child:has(> p > .quantity_opt) {padding-bottom: 0;}
+#contents .xans-product-detail #totalProducts td > p:has(> .quantity_opt) {margin-top: 1.6rem;}
+
+/* 가격 · 삭제 */
+#contents .xans-product-detail #totalProducts td.right {position: static; padding: 0 0 0 1.6rem; line-height: 2.6rem; text-align: right;}
+#contents .xans-product-detail #totalProducts td.right span {font-family: var(--font-en); font-size: 1.4rem; line-height: 2.6rem; font-weight: 600; color: #fff;}
 #contents .xans-product-detail #totalProducts td.right .price {font-weight: inherit;}
+#contents .xans-product-detail #totalProducts td.right .mileage {display: none;}
+#contents .xans-product-detail #totalProducts .delete {position: absolute; top: 1.8rem; right: 0; width: 2rem; height: 2rem; margin: 0; background: url(/morenvyimg/detail_opt_close.svg) no-repeat center / 100%;}
+#contents .xans-product-detail #totalProducts .delete img {width: 100%; height: 100%; opacity: 0;}
 
 #contents .xans-product-detail .guideArea {margin: 0;}
 #contents .xans-product-detail .guideArea:not(:has(> *:not(.displaynone))) {display: none;}
 #contents .xans-product-detail .guideArea > * {display: block; float: none; margin-top: 1.2rem; font-size: 1.2rem; line-height: 1.6rem; color: var(--c-grey);}
 
 /* 총 상품금액 */
-#contents .xans-product-detail #totalPrice {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 4rem 0 0; padding: 0; border: 0;}
-#contents .xans-product-detail #totalPrice .txtWarn {width: 100%; margin-bottom: .8rem; font-size: 1.2rem;}
-#contents .xans-product-detail #totalPrice .title {font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--c-black);}
-#contents .xans-product-detail #totalPrice .title span {display: none;}
-#contents .xans-product-detail #totalPrice .total {font-size: 0; line-height: 0;}
+#contents .xans-product-detail #totalPrice {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.6rem; margin: 1.6rem 0 0; padding: 0; border: 0;}
+#contents .xans-product-detail #totalPrice .txtWarn {width: 100%; margin: 0; font-size: 1.2rem;}
+#contents .xans-product-detail #totalPrice .title {font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff;}
+#contents .xans-product-detail #totalPrice .title span {font-weight: 400; color: var(--gray-a7);}
+#contents .xans-product-detail #totalPrice .total {font-size: 1.4rem; line-height: 2.4rem; color: var(--gray-a7);}
 #contents .xans-product-detail #totalPrice .total strong,
-#contents .xans-product-detail #totalPrice .total em {font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; font-weight: 600; font-style: normal; color: var(--c-black);}
+#contents .xans-product-detail #totalPrice .total em {font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 600; font-style: normal; color: #fff;}
 
-/* 장바구니 · 구매하기 */
-#contents .xans-product-detail .productAction {margin: 2.4rem 0 0;}
+/* 장바구니 · 구매하기 · 품절 */
+#contents .xans-product-detail .productAction {margin: 4rem 0 0;}
 #contents .xans-product-detail .productAction .action_button,
 #wrap #orderFixArea .action_button {display: flex; gap: 1.6rem; margin: 0; padding: 0;}
 #contents .xans-product-detail .productAction .action_button.displaynone,
 #wrap #orderFixArea .action_button.displaynone {display: none;}
 #contents .xans-product-detail .productAction .action_button > *,
-#wrap #orderFixArea .action_button > * {flex: 1; display: flex; align-items: center; justify-content: center; height: 5.6rem; margin: 0; padding: 0; border: 1px solid var(--c-line); border-radius: 1.6rem; background-color: #fff; font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--c-black); box-sizing: border-box; cursor: pointer; transition: border-color .2s;}
+#wrap #orderFixArea .action_button > * {flex: 1; display: flex; align-items: center; justify-content: center; height: 5.6rem; margin: 0; padding: 0; border: 1px solid #fff; border-radius: .8rem; background: none; font-family: var(--font-kr); font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; color: #fff; box-sizing: border-box; cursor: pointer;}
 #contents .xans-product-detail .productAction .action_button > .displaynone,
 #wrap #orderFixArea .action_button > .displaynone {display: none;}
 #contents .xans-product-detail .productAction .action_button .btn_buy,
-#wrap #orderFixArea .action_button .btn_buy {border-color: var(--c-black); background-color: var(--c-black); color: #fff;}
+#wrap #orderFixArea .action_button .btn_buy {border-color: var(--point-red); background-color: var(--point-red); font-weight: 700; color: #fff;}
 #contents .xans-product-detail .productAction .action_button .btn_buy span,
 #wrap #orderFixArea .action_button .btn_buy span {color: inherit;}
+/* 품절이면 품절 버튼만 꽉 차게 */
+#contents .xans-product-detail .productAction .action_button:has(> .btn_sold:not(.displaynone)) > :not(.btn_sold),
+#wrap #orderFixArea .action_button:has(> .btn_sold:not(.displaynone)) > :not(.btn_sold) {display: none;}
 #contents .xans-product-detail .productAction .action_button .btn_sold,
-#wrap #orderFixArea .action_button .btn_sold {border-color: var(--c-line); background-color: var(--c-line); background-image: none; color: var(--c-grey); cursor: default;}
-/* 호버 : 차오름 효과는 뺌, 흰 버튼만 테두리 진하게 (품절 버튼은 없음) */
-@media (hover: hover) {
-    #contents .xans-product-detail .productAction .action_button > :not(.btn_sold):hover,
-    #wrap #orderFixArea .action_button > :not(.btn_sold):hover {border-color: var(--c-black);}
-    #contents .xans-product-detail .etc_btns .btn_inquiry:hover,
-    #contents .xans-product-detail .etc_btns .btn_restock:hover {border-color: var(--c-black);}
-}
-
-
+#wrap #orderFixArea .action_button .btn_sold {border-color: var(--gray-a7); background: var(--gray-a7); font-family: var(--font-en); font-weight: 700; color: #fff; cursor: default;}
 #contents .xans-product-detail .price_help {margin-top: 1.2rem; padding: 0; background: none; font-size: 1.2rem; line-height: 1.6rem; color: var(--c-grey);}
 #contents .xans-product-detail .price_help::before {content: none;}
 #contents .xans-product-detail .etc_btns {margin: 0;}
 #contents .xans-product-detail .etc_btns .btn_inquiry,
-#contents .xans-product-detail .etc_btns .btn_restock {display: flex; align-items: center; justify-content: center; height: 4.8rem; margin-top: 1.2rem; border: 1px solid var(--c-line); border-radius: .8rem; font-size: 1.3rem; color: var(--c-black); background: none; transition: border-color .2s;}
-#contents .xans-product-detail .etc_btns #NaverChk_Button:not(:empty) {margin-top: 1.2rem;}
-#contents .xans-product-detail .member_benefit {margin-top: 1.6rem; padding: 1.6rem; border-radius: .8rem; background-color: #f9f9f9;}
+#contents .xans-product-detail .etc_btns .btn_restock {display: flex; align-items: center; justify-content: center; height: 5.6rem; margin: 1.6rem 0 0; border: 1px solid #fff; border-radius: .8rem; background: none; font-family: var(--font-kr); font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; color: #fff; box-sizing: border-box;}
+
+/* 네이버페이 */
+#contents .xans-product-detail .etc_btns #NaverChk_Button:not(:empty) {display: flex; align-items: center; justify-content: center; min-height: 8.7rem; margin-top: 2.4rem; border-radius: .8rem; background-color: #434343; overflow: hidden;}
+
+/* 음반 판매량 집계 안내 */
+#contents .xans-product-detail .chart_box {display: flex; align-items: center; justify-content: center; gap: 4rem; margin-top: 2.4rem; padding: 1.2rem 2.4rem; border-radius: .8rem; background-color: var(--gray-2e);}
+#contents .xans-product-detail .chart_box p {font-size: 1.4rem; line-height: 2rem; letter-spacing: -.028rem; color: #fff; white-space: nowrap;}
+#contents .xans-product-detail .chart_box .chart_logo {display: flex; flex: none; align-items: center; gap: 1.6rem;}
+#contents .xans-product-detail .chart_box .chart_logo img {display: block; width: auto; height: 3.6rem;}
+#contents .xans-product-detail .chart_box .chart_logo img + img {height: 3.2rem;}
+
+#contents .xans-product-detail .member_benefit {margin-top: 1.6rem; padding: 1.6rem; border-radius: .8rem; background-color: var(--c-bg);}
 #contents .xans-product-detail .member_benefit .information {display: flex; gap: 1.2rem; align-items: flex-start;}
 #contents .xans-product-detail .member_benefit .thumbnail img {width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover;}
 #contents .xans-product-detail .member_benefit .description p {font-size: 1.2rem; line-height: 1.8rem; color: var(--c-grey);}
@@ -308,27 +357,27 @@
 #contents .xans-product-detail .eventArea {margin-top: 2.4rem;}
 
 
-/* 상세 01 : 아래 고정 구매 버튼(#orderFixArea) · 옵션 레이어 */
+/* 상세 01 : 아래 고정 구매바 · 옵션 시트 (모바일만, mdetail.js 가 .on / .is_open 을 붙임) */
 #wrap #orderFixArea {display: none !important;}
-#wrap #orderFixArea.on {position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: block !important; margin: 0; padding: 4rem max(4rem, calc((100% - 144rem) / 2)); border: 0; background-color: #fff; box-shadow: 0 -2px 6.5px rgba(0,0,0,.1); box-sizing: border-box;}
-body.fix_option_open #wrap #orderFixArea.on {box-shadow: none;}
+#wrap #orderFixArea.on {position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: block !important; margin: 0; padding: 6.4rem 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); border: 0; border-radius: 2.4rem 2.4rem 0 0; background-color: #000; box-sizing: border-box;}
+body.fix_option_open #wrap #orderFixArea.on {padding-top: 2.4rem; border-radius: 0;}
 
 #contents .xans-product-detail #pop_option_box.is_open {position: fixed; left: 0; right: 0; bottom: var(--fix-h, 0); z-index: 945; margin: 0;}
-#pop_option_box.is_open .pop_layer_wrap {position: relative; z-index: 1; max-height: calc(100vh - var(--head-h) - var(--fix-h, 0px) - 4rem); padding: 4rem max(4rem, calc((100% - 144rem) / 2)) 0; background-color: #fff; box-shadow: 0 -2px 6.5px rgba(0,0,0,.1); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;}
-#quick {display: none !important;}
-@media all and (min-width:1025px) {
-    #pop_option_box.is_open .pop_layer_wrap {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "info opt" "info total"; align-items: start; column-gap: 1.6rem;}
-    #pop_option_box.is_open .pop_layer_info {grid-area: info; display: block; max-width: 60rem;}
-    #pop_option_box.is_open .pop_layer_info .spec_box {padding-bottom: 0; border-bottom: 0;}
-    #pop_option_box.is_open .pop_layer_content {grid-area: opt;}
-    #contents .xans-product-detail #pop_option_box.is_open #totalPrice {grid-area: total; margin-top: 2.4rem;}
-}
+#pop_option_box.is_open .layer_close {position: fixed; inset: 0; z-index: 0; display: block; background-color: rgba(0,0,0,.8);}
+#pop_option_box.is_open .pop_layer_wrap {position: relative; z-index: 1; max-height: calc(80vh - var(--fix-h, 0px)); padding: 6.4rem 1.6rem 0; border-radius: 2.4rem 2.4rem 0 0; background-color: #000; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;}
+#contents .xans-product-detail #pop_option_box.is_open #totalPrice {margin-top: 1.6rem;}
 
-#footer.f_type01 {padding-bottom: 13.6rem;}
+/* 손잡이 : 시트 맨 위 */
+#wrap #orderFixArea.on .sheet_handle,
+#pop_option_box.is_open .sheet_handle {position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: block; width: 100%; height: 4rem;}
+body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
+#wrap #orderFixArea .sheet_handle::before,
+#pop_option_box .sheet_handle::before {content: ""; position: absolute; left: 50%; top: 1.8rem; width: 14.9rem; height: .5rem; border-radius: 1rem; background-color: #fff; transform: translateX(-50%);}
+#quick {display: none !important;}
 
 
 /* 상세 02 : 탭 */
-#contents .xans-product-additional {margin-top: 16rem;}
+#contents .xans-product-additional {margin-top: 0;}
 #contents .xans-product-additional .section + .section {margin-top: 16rem;}
 .xans-product-additional .detail_fix_menu {position: static;}
 .xans-product-additional .detail_menu {display: flex; margin: 0; padding: 0;}
@@ -362,8 +411,8 @@ body.fix_option_open #wrap #orderFixArea.on {box-shadow: none;}
 .xans-product-additional .board_title p {font-size: 2.2rem; line-height: 3.2rem; font-weight: 500; color: var(--c-black);}
 .xans-product-additional .board_menu {display: flex; gap: 1.6rem; margin: 0; padding: 0;}
 .xans-product-additional .board_menu li {margin: 0;}
-.xans-product-additional .board_menu a {display: flex; align-items: center; justify-content: center; padding: 1.1rem 3.2rem; border: 1px solid #3a3a3a; border-radius: .8rem; font-size: 1.3rem; line-height: 1.8rem; letter-spacing: -.026rem; color: var(--c-black);}
-.xans-product-additional .board_menu a.all {border-color: var(--c-line); background-color: #f9f9f9; color: var(--c-grey);}
+.xans-product-additional .board_menu a {display: flex; align-items: center; justify-content: center; padding: 1.1rem 3.2rem; border: 1px solid #3a3a3a; border-radius: .8rem; font-size: 1.3rem; line-height: 1.8rem; color: var(--c-black);}
+.xans-product-additional .board_menu a.all {border-color: var(--c-line); background-color: var(--c-bg); color: var(--c-grey);}
 .xans-product-additional .board_menu.bottom {display: none;}
 .xans-product-additional .xans-product-review,
 .xans-product-additional .xans-product-qna {margin: 0;}
@@ -397,7 +446,7 @@ body.fix_option_open #wrap #orderFixArea.on {box-shadow: none;}
 .xans-product-additional .board_list .view .attach img {max-width: 40rem;}
 .xans-product-additional .board_list .view .ec-base-button {display: flex; justify-content: space-between; gap: .8rem; margin: 2.4rem 0 0; padding: 0;}
 .xans-product-additional .board_list .view .ec-base-button > div {display: flex; flex-wrap: wrap; gap: .8rem;}
-.xans-product-additional .board_list .view .btnNormal {display: inline-flex; align-items: center; gap: .4rem; height: 3.2rem; margin: 0; padding: 0 1.2rem; border: 1px solid var(--c-line); border-radius: .4rem; background-color: #fff; font-size: 1.2rem; line-height: 1.6rem; color: var(--c-black);}
+.xans-product-additional .board_list .view .btnNormal {display: inline-flex; align-items: center; gap: .4rem; height: 3.2rem; margin: 0; padding: 0 1.2rem; border: 1px solid var(--c-line); border-radius: .4rem; background-color: transparent; font-size: 1.2rem; line-height: 1.6rem; color: var(--c-black);}
 .xans-product-additional .board_list .view .btnNormal em {font-style: normal; font-family: var(--font-en);}
 .xans-product-additional .board_list .view .btnNormal .icon {display: none;}
 @media (hover: hover) {
@@ -408,7 +457,7 @@ body.fix_option_open #wrap #orderFixArea.on {box-shadow: none;}
 .xans-product-additional .board_list .boardComment li {padding-right: 0;}
 .xans-product-additional .board_list .memoCont textarea,
 .xans-product-additional .board_list .memoCont input[type="text"],
-.xans-product-additional .board_list .memoCont input[type="password"] {border: 1px solid var(--c-line); border-radius: .4rem; background-color: #fff; box-sizing: border-box;}
+.xans-product-additional .board_list .memoCont input[type="password"] {border: 1px solid var(--c-line); border-radius: .4rem; background-color: transparent; box-sizing: border-box;}
 .xans-product-additional .star {position: relative; display: inline-block; width: 7.4rem; height: 1.4rem; background: url(/morenvyimg/detail_star_off.svg) repeat-x 0 0 / 1.5rem 1.4rem; vertical-align: middle;}
 .xans-product-additional .star::before {content: ""; position: absolute; left: 0; top: 0; width: calc(var(--point, 0) * 1.5rem); max-width: 100%; height: 100%; background: url(/morenvyimg/detail_star_on.svg) repeat-x 0 0 / 1.5rem 1.4rem;}
 .xans-product-additional .list_paging {padding-top: 4rem;}
@@ -417,46 +466,53 @@ body.fix_option_open #wrap #orderFixArea.on {box-shadow: none;}
 /* 상세 03 : 관련상품 */
 #contents .xans-product-detail .product_relation {margin-top: 16rem;}
 .product_relation .m_title {display: flex; flex-direction: column; align-items: center; margin-bottom: 4rem; padding: 0 4rem; text-align: center;}
-.product_relation .m_title h2 {font-family: var(--font-en); font-size: 3.6rem; line-height: 4.8rem; font-weight: 700; letter-spacing: .036rem; text-transform: capitalize; color: var(--c-black);}
+.product_relation .m_title h2 {font-family: var(--font-en); font-size: 3.6rem; line-height: 4.8rem; font-weight: 700; text-transform: capitalize; color: var(--c-black);}
 #contents .xans-product-detail .product_relation .prd_slide.swiper {padding: 0 4rem; overflow: hidden;}
 .product_relation .prd_slide .prdList {display: flex; margin: 0; padding: 0; border: 0;}
 .product_relation .prd_slide .prdList > li {flex-shrink: 0; height: auto; margin: 0; border: 0;}
-.product_relation .prd_box .thumb .img > img {mix-blend-mode: darken;}
 
 
 /* 팝업 : 쿠폰 · 공유 */
-.pop_dim {position: fixed; inset: 0; z-index: 1500; background-color: rgba(0,0,0,.7); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;}
+.pop_dim {position: fixed; inset: 0; z-index: 1500; background-color: rgba(0,0,0,.8); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;}
 .pop_dim.on {opacity: 1; visibility: visible;}
 .layer_pop,
 .infoArea .layer_pop {display: none !important;}
-body > .layer_pop.on {display: block !important;}
-body > .layer_pop {position: fixed; left: 50%; top: 50%; z-index: 1501; width: 36rem; max-height: calc(100% - 4rem); background-color: #fff; font-family: var(--font-kr); color: var(--c-black); transform: translate(-50%, -50%); overflow-y: auto;}
+body > .layer_pop.on {display: flex !important;}
+body > .layer_pop {position: fixed; left: 50%; top: 50%; z-index: 1501; flex-direction: column; gap: 2.4rem; width: 48rem; max-height: calc(100% - 4rem); padding: 2.4rem; border-radius: 2.4rem; background-color: #fff; font-family: var(--font-kr); color: var(--gray-2e); box-sizing: border-box; transform: translate(-50%, -50%); overflow-y: auto;}
 body > .layer_pop h3 {margin: 0;}
 body > .layer_pop button {padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer;}
-.layer_pop .pop_title {display: flex; align-items: center; justify-content: space-between; padding: 1.6rem 2rem; border-bottom: 1px solid var(--c-line);}
-.layer_pop .pop_title h3 {font-size: 1.6rem; line-height: 2.4rem; font-weight: 500;}
+.layer_pop .pop_title {display: flex; flex: none; align-items: center; justify-content: space-between; padding: 0 0 1.6rem; border-bottom: 1px solid #e5e5e5;}
+.layer_pop .pop_title h3 {font-size: 1.8rem; line-height: 3.2rem; font-weight: 500; letter-spacing: -.072rem; color: var(--gray-2e);}
 .layer_pop .pop_close {width: 2.4rem; height: 2.4rem;}
 .layer_pop .pop_close svg {display: block; width: 100%; height: 100%;}
+.layer_pop .pop_close svg path {stroke: var(--gray-2e); stroke-width: 1.2;}
 
-#coupon_pop.layer_pop .couponSkinArea {padding: 2.4rem 2rem;}
-#coupon_pop.layer_pop .couponSkinArea ul {display: flex; flex-direction: column; gap: 1.6rem; width: auto; margin: 0; padding: 0;}
+/* 쿠폰 */
+#coupon_pop.layer_pop .couponSkinArea {width: 32rem; max-width: 100%; margin: 0 auto; padding: 0;}
+#coupon_pop.layer_pop .couponSkinArea ul {display: flex; flex-direction: column; gap: 2.4rem; width: auto; margin: 0; padding: 0;}
 #coupon_pop.layer_pop .couponSkinArea li {float: none; width: auto; margin: 0;}
-#coupon_pop.layer_pop .coupon {display: flex; align-items: center; justify-content: space-between; width: auto; height: auto; margin: 0; padding: 2rem 1.6rem 2rem 2rem; border: 1px solid #ddd; border-radius: .4rem; background: #fff; text-align: left;}
+#coupon_pop.layer_pop .coupon {display: flex; align-items: center; justify-content: space-between; width: auto; height: auto; margin: 0; padding: 2.4rem 1.6rem 2.4rem 2.4rem; border: 1px solid #e5e5e5; border-radius: .8rem; background: #fff; text-align: left;}
 #coupon_pop.layer_pop .coupon .detail {display: flex; flex-direction: column; gap: .4rem; min-width: 0; cursor: pointer;}
-#coupon_pop.layer_pop .coupon .title {display: block; padding: 0; font-size: 1.2rem; line-height: 1.6rem; font-weight: 500; text-align: left; color: var(--c-point);}
-#coupon_pop.layer_pop .coupon .discount {font-size: 2rem; line-height: 2.8rem; font-weight: 700; letter-spacing: 0; text-align: left; text-decoration: none; color: var(--c-black);}
-#coupon_pop.layer_pop .coupon .period {margin-top: .4rem; font-family: var(--font-en); font-size: 1.2rem; line-height: 1.6rem; font-weight: 400; letter-spacing: 0; text-align: left; color: #8a8a8a;}
+#coupon_pop.layer_pop .coupon .title {display: block; padding: 0; font-size: 1.2rem; line-height: 1.6rem; font-weight: 700; text-align: left; color: var(--point-red);}
+#coupon_pop.layer_pop .coupon .discount {font-size: 2rem; line-height: 2.8rem; font-weight: 700; letter-spacing: 0; text-align: left; text-decoration: none; color: var(--gray-2e);}
+#coupon_pop.layer_pop .coupon .period {margin-top: .4rem; font-family: var(--font-kr); font-size: 1.2rem; line-height: 1.6rem; font-weight: 400; letter-spacing: 0; text-align: left; color: #898989;}
 #coupon_pop.layer_pop .coupon .button {flex: none; display: flex; align-items: center; justify-content: flex-end; width: 5.6rem; height: 7.2rem; margin: 0; background: url(/morenvyimg/coupon_line.svg) no-repeat left center;}
-#coupon_pop.layer_pop .coupon .button a {display: block; width: 4rem; height: 4rem; font-size: 0; color: transparent;}
+#coupon_pop.layer_pop .coupon .button a {display: block; width: 4rem; height: 4rem;}
 #coupon_pop.layer_pop .coupon .button svg {display: block; width: 4rem; height: 4rem;}
-#coupon_pop.layer_pop #btn_all_coupondown {display: flex; align-items: center; justify-content: center; height: 4.8rem; margin-top: 2.4rem; border: 0; border-radius: .4rem; background: var(--c-black); font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff;}
+#coupon_pop.layer_pop .coupon .button svg path {stroke: var(--gray-2e);}
+#coupon_pop.layer_pop #btn_all_coupondown {display: flex; align-items: center; justify-content: center; height: 5.6rem; margin-top: 2.4rem; padding: 0; border: 0; border-radius: .8rem; background: var(--gray-2e); font-size: 1.6rem; line-height: 2.4rem; font-weight: 700; color: #fff;}
+/* 쿠폰 받기 결과 : 카페24 가 띄우는 결과 창을 쿠폰 팝업 위로 */
+body #couponDownLayer {z-index: 1600;}
 
-.sns_popup .share_list {display: flex; justify-content: center; gap: 2.4rem; margin: 0; padding: 4rem 2rem;}
+/* 공유 : 카카오는 앱 키를 넣기 전까지 숨김 */
+.sns_popup .share_list {display: flex; justify-content: center; gap: 1.6rem; margin: 0; padding: 0;}
 .sns_popup .share_list li {margin: 0;}
-.sns_popup .share_list button {display: flex; align-items: center; justify-content: center; width: 4.8rem; height: 4.8rem; border-radius: 50%; background-color: #f5f5f5 !important;}
+.sns_popup .share_list li:has(.share_kakao) {display: none;}
+.sns_popup .share_list button {display: flex; align-items: center; justify-content: center; width: 5.6rem; height: 5.6rem; border-radius: 50%; background-color: #000 !important;}
 .sns_popup .share_list button svg {display: block;}
-.sns_popup .share_list .share_x img {display: block; width: 1.8rem; height: 1.6rem;}
-.sns_popup .share_list .share_url {font-family: var(--font-en); font-size: 1rem; line-height: 1.6rem; font-weight: 700; letter-spacing: .05rem; color: var(--c-black);}
+.sns_popup .share_list .share_facebook svg {width: 2.4rem; height: 2.4rem;}
+.sns_popup .share_list .share_x svg {width: 1.8rem; height: 1.6rem;}
+.sns_popup .share_list .share_url {font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; font-weight: 600; color: #fff;}
 
 
 /* -------------------------------------------------------------------
@@ -467,27 +523,38 @@ body > .layer_pop button {padding: 0; border: 0; background: none; font-family: 
     #contents .xans-product-detail .detailArea,
     #contents .xans-product-additional {padding: 0;}
 
-    #contents .xans-product-detail .detailArea {flex-direction: column;}
-    #contents .xans-product-detail .imgArea {position: relative; top: auto; width: 100%;}
-    .imgArea .swiper-pagination-keyimg {bottom: 2.4rem; gap: .6rem; padding: .2rem 1.2rem; font-size: 1.3rem; line-height: 2rem;}
-    .imgArea .swiper-pagination-keyimg .bar {height: 1rem;}
-    #contents .xans-product-detail .infoArea {width: 100%; padding: 2.4rem 2rem 0; box-sizing: border-box;}
+    #contents .xans-product-detail .detailArea {grid-template-columns: minmax(0, 1fr); grid-template-rows: none;}
+    #contents .xans-product-detail .imgArea,
+    #contents .xans-product-detail .infoArea,
+    #contents .xans-product-detail .detail_rest {grid-column: 1; grid-row: auto;}
+    #contents .xans-product-detail .infoArea {position: relative; top: auto; padding: 1.6rem var(--side-pad) 0;}
+    #contents .xans-product-detail .detail_rest {margin-top: 8rem;}
 
-    .infoArea .mainArea {padding-bottom: 1.6rem;}
-    #contents .xans-product-detail .prd_name_box .prd_name {font-size: 1.8rem; line-height: 2.4rem;}
-    .infoArea .prd_price > span {font-size: 1.8rem;}
-    .infoArea .prd_price .custom {font-size: 1.4rem;}
-    #contents .xans-product-detail .spec_box {padding: 1.6rem 0;}
-    .spec_box tbody {gap: .8rem;}
-    #contents .xans-product-detail .spec_box th {width: 9.6rem;}
-    .spec_box th,
-    .spec_box th span,
+    .imgArea .swiper_keyimg {border-radius: 0;}
+    .imgArea .swiper_thumb {display: none;}
+    .imgArea .swiper-pagination-keyimg {position: absolute; left: 0; right: 0; bottom: 1.6rem; z-index: 2; display: flex; justify-content: center; gap: .8rem;}
+    .imgArea .swiper-pagination-keyimg .swiper-pagination-bullet {width: .6rem; height: .6rem; margin: 0; border-radius: 50%; background-color: var(--gray-2e); opacity: .4;}
+    .imgArea .swiper-pagination-keyimg .swiper-pagination-bullet-active {opacity: 1;}
+    .imgArea .swiper-pagination-keyimg.swiper-pagination-lock {display: none;}
+
+    .infoArea .mainArea {gap: 1.6rem;}
+    .infoArea .prd_title {padding-bottom: 1.6rem;}
+    #contents .xans-product-detail .prd_title .prd_name {font-size: 1.8rem; line-height: 2.8rem;}
+    .infoArea .prd_price > span {font-size: 1.8rem; line-height: 3.2rem;}
+    .infoArea .prd_price .through,
+    .xans-product-detail:has(.xans-product-setproduct) .infoArea .prd_price .price.through {font-size: 1.2rem; line-height: 2rem;}
+
+    .infoArea .prd_sched {margin-top: 2.4rem;}
+    .infoArea .prd_sched dl {flex-direction: column; gap: .8rem; padding: 1.2rem;}
+    #contents .xans-product-detail .spec_box th {width: 8rem;}
+    .spec_box tbody {gap: .4rem;}
     .spec_box td,
-    .spec_box td span {font-size: 1.3rem !important; line-height: 1.6rem;}
+    .spec_box td span {font-size: 1.2rem !important;}
 
     #contents .xans-product-detail #pop_option_box {margin-top: 1.6rem;}
-    #contents .xans-product-detail .pop_layer_content > table.xans-product-option {gap: 1.6rem;}
-    #wrap #contents .xans-product-detail #pop_option_box select,
+    #contents .xans-product-detail .pop_layer_content .xans-product-option th {width: 8rem;}
+    #wrap #contents .xans-product-detail #pop_option_box select {height: 4.8rem; padding: 0 4rem 0 1.2rem; background-position: right 1.2rem center;}
+    #contents .xans-product-detail #pop_option_box input[type="text"]:not(.quantity_opt, #quantity) {height: 4.8rem; padding: 0 1.2rem;}
     #contents .xans-product-detail #pop_option_box .ec-product-button li a {height: 4.2rem;}
     #contents .xans-product-detail #pop_option_box .ec-product-button.ec-product-preview li a:not(:has(img)) {height: 2.2rem;}
     #contents .xans-product-detail .pop_layer_content .add_item_box,
@@ -495,22 +562,24 @@ body > .layer_pop button {padding: 0; border: 0; background: none; font-family: 
     #contents .xans-product-detail #totalProducts {margin-top: 1.6rem;}
     #contents .xans-product-detail .pop_layer_content .productSet > .title,
     #contents .xans-product-detail .pop_layer_content .add_item_box > .title {height: 4.4rem;}
-    #contents .xans-product-detail #totalPrice {margin-top: 3.2rem;}
-    #contents .xans-product-detail .productAction {margin-top: 1.6rem;}
+    #contents .xans-product-detail .productAction {margin-top: 2.4rem;}
     #contents .xans-product-detail .productAction .action_button,
-    #wrap #orderFixArea .action_button {gap: 1.2rem;}
+    #wrap #orderFixArea .action_button {gap: .8rem;}
     #contents .xans-product-detail .productAction .action_button > *,
-    #wrap #orderFixArea .action_button > * {height: 4.8rem; border-radius: .8rem;}
+    #wrap #orderFixArea .action_button > * {height: 4.8rem; font-size: 1.5rem; line-height: 2rem; letter-spacing: -.03rem;}
+    #contents .xans-product-detail .etc_btns .btn_inquiry,
+    #contents .xans-product-detail .etc_btns .btn_restock {height: 4.8rem; margin: .8rem 0 0; font-size: 1.5rem; line-height: 2rem; letter-spacing: -.03rem;}
+    #contents .xans-product-detail .etc_btns #NaverChk_Button:not(:empty) {margin-top: 1.6rem;}
+    #contents .xans-product-detail .chart_box {gap: 1.6rem; margin-top: 1.6rem; padding: 1.6rem;}
+    #contents .xans-product-detail .chart_box p {font-size: 1.3rem; line-height: 1.8rem; letter-spacing: -.026rem;}
+    #contents .xans-product-detail .chart_box .chart_logo {gap: 1.2rem;}
+    #contents .xans-product-detail .chart_box .chart_logo img {height: 3rem;}
+    #contents .xans-product-detail .chart_box .chart_logo img + img {height: 2.8rem;}
 
     /* 고정 구매 버튼 · 옵션 시트 */
-    #wrap #orderFixArea.on {padding: 1.2rem 2rem;}
-    #pop_option_box.is_open .layer_close {position: fixed; inset: 0; z-index: 0; display: block; background-color: rgba(0,0,0,.4);}
-    #pop_option_box.is_open .pop_layer_wrap {max-height: calc(80vh - var(--fix-h, 0px)); padding: 2.4rem 2rem; border-radius: 1.6rem 1.6rem 0 0;}
-    #contents .xans-product-detail #pop_option_box.is_open #totalPrice {margin-top: 2.4rem;}
     .f_nav {display: none !important;}
-    #footer.f_type01 {padding-bottom: 1.6rem;}
+    #footer.f_type01 {padding-bottom: calc(15.2rem + env(safe-area-inset-bottom));}
 
-    #contents .xans-product-additional {margin-top: 6.4rem;}
     #contents .xans-product-additional .section + .section {margin-top: 6.4rem;}
     .xans-product-additional .detail_menu li a {padding-bottom: 1.6rem; font-size: 1.5rem; line-height: 1.5rem;}
     #prdDetail .detail_con {margin-top: 2.4rem;}
@@ -543,16 +612,26 @@ body > .layer_pop button {padding: 0; border: 0; background: none; font-family: 
     .xans-product-additional .board_list .boardComment,
     .xans-product-additional .board_list .memoCont {padding: 1.6rem;}
     .xans-product-additional .board_list .boardComment li {padding-bottom: 2.5rem;}
-    #contents .xans-product-additional .nodata {height: 14rem; background-color: #f9f9f9;}
+    #contents .xans-product-additional .nodata {height: 14rem; background-color: var(--c-bg);}
     #contents .xans-product-additional .nodata::before {font-size: 1.2rem; line-height: 1.6rem;}
     .xans-product-additional .list_paging {padding: 2.4rem 0;}
 
     #contents .xans-product-detail .product_relation {margin-top: 6.4rem;}
     .product_relation .m_title {align-items: flex-start; margin-bottom: 1.6rem; padding: 0 2rem; text-align: left;}
-    .product_relation .m_title h2 {font-size: 2rem; line-height: 2.4rem; letter-spacing: .02rem;}
+    .product_relation .m_title h2 {font-size: 2rem; line-height: 2.4rem;}
     #contents .xans-product-detail .product_relation .prd_slide.swiper {padding: 0 2rem;}
     .product_relation .prd_box .thumb .wish {top: .8rem; right: .8rem; width: 2rem; height: 2rem;}
 
-    body > .layer_pop {left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-width: 48rem; max-height: 85vh; margin: 0 auto; border-radius: 1.6rem 1.6rem 0 0; transform: none;}
-    .pop_dim {background-color: rgba(0,0,0,.4);}
+    body > .layer_pop {left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 85vh; margin: 0; padding: 2.4rem 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); border-radius: 2.4rem 2.4rem 0 0; transform: none;}
+    .layer_pop .pop_title h3 {font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.064rem;}
+    #coupon_pop.layer_pop .couponSkinArea {width: 100%;}
+    #coupon_pop.layer_pop #btn_all_coupondown {height: 5.2rem;}
+}
+
+/* 한터 안내 : 좁은 폰에서 로고를 줄여 두 줄 유지 */
+@media all and (max-width:389px) {
+    #contents .xans-product-detail .chart_box {gap: 1.2rem;}
+    #contents .xans-product-detail .chart_box .chart_logo {gap: .8rem;}
+    #contents .xans-product-detail .chart_box .chart_logo img {height: 2.4rem;}
+    #contents .xans-product-detail .chart_box .chart_logo img + img {height: 2.2rem;}
 }

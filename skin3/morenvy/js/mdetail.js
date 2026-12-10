@@ -1,27 +1,81 @@
 jQuery(function ($) {
 
     var isMo = function () { return window.innerWidth < 1025; };
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
 
-    /* 대표 이미지 슬라이드 */
+    /* 대표 이미지 슬라이드 + 썸네일 (PC) · 점 (모바일) */
     var $keyImg = $('.swiper_keyimg');
     if ($keyImg.find('.swiper-slide').length) {
-        new Swiper($keyImg[0], {
+        var thumbList = document.querySelector('.imgArea .swiper_thumb .swiper-wrapper');
+        $keyImg.find('.swiper-slide img').each(function (i) {
+            var src = this.getAttribute('src');
+            if (!thumbList || !src) return;
+            var li = document.createElement('li'), img = document.createElement('img');
+            li.className = 'swiper-slide' + (i ? '' : ' on');
+            li.setAttribute('data-i', i);
+            img.src = src;
+            img.alt = '';
+            li.appendChild(img);
+            thumbList.appendChild(li);
+        });
+        var thumbSwiper = thumbList && thumbList.children.length > 1 ? new Swiper(thumbList.parentNode, {slidesPerView: 'auto', spaceBetween: 16, watchOverflow: true}) : null;
+        var keySwiper = new Swiper($keyImg[0], {
             slidesPerView: 1,
             watchOverflow: true,
             grabCursor: true,
-            pagination: {
-                el: '.swiper-pagination-keyimg',
-                type: 'custom',
-                renderCustom: function (swiper, cur, total) {
-                    return total > 1 ? '<span class="cur">' + pad(cur) + '</span><span class="bar"></span><span>' + pad(total) + '</span>' : '';
+            pagination: {el: '.swiper-pagination-keyimg', clickable: true},
+            on: {
+                slideChange: function (sw) {
+                    if (!thumbSwiper) return;
+                    $(thumbList).children().removeClass('on').eq(sw.activeIndex).addClass('on');
+                    thumbSwiper.slideTo(Math.max(sw.activeIndex - 1, 0));
                 }
             }
         });
+        $(thumbList).on('click', 'li', function () { keySwiper.slideTo(Number(this.getAttribute('data-i')) || 0); });
     }
 
-    if (!$.trim($('.infoArea .summary_desc').text())) $('.infoArea .summary_desc').hide();
+    /* 판매 일정 · 배송 일정 : 배송 일정은 상품정보의 상품간략설명 줄을 옮겨 옴, 값이 없으면 숨김 */
+    (function () {
+        var ship = document.querySelector('.prd_sched .sched_ship dd');
+        var td = document.querySelector('.spec_box tr[rel="상품간략설명"]:not(.displaynone) td');
+        if (ship && td) while (td.firstChild) ship.appendChild(td.firstChild);
+        $('.prd_sched dl').each(function () {
+            var dd = this.querySelector('dd');
+            this.hidden = !(dd && ($.trim(dd.textContent) || dd.querySelector('img')));
+        });
+    })();
+
+    /* 가격 "원" 빼기 : 공통 할인율 계산(cal_percent)이 넣은 뒤에 */
+    function stripWon() {
+        $('.infoArea .prd_price > span, #totalProducts td.right, #totalPrice .total').each(function () {
+            var w = document.createTreeWalker(this, NodeFilter.SHOW_TEXT, null, false), n;
+            while ((n = w.nextNode())) { if (n.nodeValue.indexOf('원') > -1) n.nodeValue = n.nodeValue.replace(/\s*원/g, ''); }
+        });
+    }
+    setTimeout(stripWon, 700);
+    $(window).on('load', function () { setTimeout(stripWon, 0); });
+    /* 옵션·수량을 바꾸면 카페24가 금액을 다시 씀 */
+    (function () {
+        var box = document.getElementById('pop_option_box');
+        if (box && 'MutationObserver' in window) new MutationObserver(stripWon).observe(box, {childList: true, subtree: true, characterData: true});
+    })();
+
+    /* 오른쪽 정보 칸 고정 : 화면보다 길면 아래쪽이 화면 끝에 닿을 때 멈춤 */
+    (function () {
+        var info = document.querySelector('.detailArea .infoArea');
+        if (!info) return;
+        function setTop() {
+            if (isMo()) { info.style.removeProperty('--info-top'); return; }
+            var head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) * 10 || 72;
+            var gap = 40, top = head + gap;
+            if (info.offsetHeight + top + gap > window.innerHeight) top = window.innerHeight - info.offsetHeight - gap;
+            info.style.setProperty('--info-top', top + 'px');
+        }
+        setTop();
+        $(window).on('resize load', setTop);
+        if ('ResizeObserver' in window) new ResizeObserver(setTop).observe(info);
+    })();
 
     /* 세트상품 가격 : 상품정보 표에 판매가 줄이 없으면 공통 할인율 계산(cal_percent)이 돌지 않으므로 직접 계산 */
     function setPrice() {
@@ -158,7 +212,7 @@ jQuery(function ($) {
     }
 
 
-    /* 아래 고정 구매 버튼(#orderFixArea) */
+    /* 아래 고정 구매 버튼(#orderFixArea) : 모바일만 */
     var $fix = $('#orderFixArea');
     var $box = $('#pop_option_box');
     var $holder = $('.option_holder');
@@ -168,26 +222,21 @@ jQuery(function ($) {
         document.body.style.setProperty('--fix-h', $fix.outerHeight() + 'px');
     }
     function openOption() {
-        if (!isMo()) {
-            var $top = $('.infoArea > .mainArea').clone();
-            $top.find('.coupon_box, .hit_count, .topLogo, .layer_pop').remove();
-            var $spec = $('.infoArea > .spec_box').clone();
-            var $info = $box.find('.pop_layer_info').empty().append($top, $spec);
-            $info.find('[id]').removeAttr('id');
-        }
         $holder.css('min-height', $holder.outerHeight());
         $box.addClass('is_open');
         $('body').addClass('fix_option_open');
+        setFixH();
     }
     function closeOption() {
         if (!$box.hasClass('is_open')) return;
-        $box.removeClass('is_open').find('.pop_layer_info').empty();
+        $box.removeClass('is_open');
         $holder.css('min-height', '');
         $('body').removeClass('fix_option_open');
+        setFixH();
     }
     function checkFix() {
         if (!$fix.length || !$inBtn.length) return;
-        var past = $inBtn[0].getBoundingClientRect().bottom < 0;
+        var past = isMo() && $inBtn[0].getBoundingClientRect().bottom < 0;
         if (past === $fix.hasClass('on')) return;
         if (past) {
             $fix.addClass('on');
@@ -208,6 +257,10 @@ jQuery(function ($) {
             e.stopImmediatePropagation();
             openOption();
         }, true);
+
+        /* 손잡이 : 구매바에서 누르면 열고, 시트에서 누르면 닫음 */
+        $(document).on('click', '#orderFixArea .sheet_handle', openOption);
+        $(document).on('click', '#pop_option_box .sheet_handle', closeOption);
 
         $(document).on('click', function (e) {
             if (!$box.hasClass('is_open')) return;

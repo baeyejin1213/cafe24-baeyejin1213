@@ -24,29 +24,28 @@
     function areaReady(area) {
         return !!area && /\binit\b/.test(area.className) && area.style.display !== 'none' && !!area.querySelector('.morenvy-banner');
     }
-    /* 첫 방문 인트로 : 키비주얼 카드들이 가운데 한 묶음(부채꼴)으로 겹쳐 있다가 양옆 제자리로 펼쳐짐
-       같은 창에서 한 번만, 동작 줄이기면 안 함. 가운데 사진이 오면 시작 (늦으면 1.2초 뒤) */
-    var FAN_KEY = 'kv_intro';
-    function kvFan(sec, stage, swiper) {
-        if (!swiper) return;
-        try {
-            if (sessionStorage.getItem(FAN_KEY) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            sessionStorage.setItem(FAN_KEY, '1');
-        } catch (err) { return; }
-
-        var box = stage.getBoundingClientRect(), cx = box.left + box.width / 2;
-        var cards = [], PROPS = ['--fan-x', '--fan-r', '--fan-d', '--fan-z'];
+    /* 진입 인트로 : 처음엔 가운데 배너도 옆 카드와 같은 크기 → 옆 카드들이 양옆으로 밀리면서 가운데가 커짐
+       화면에 보이는 배너 사진이 다 그려진 뒤(늦으면 2.5초) 나타나고(.3초) 커짐(.5초) → done 에서 영상·자동 넘김 시작
+       메인 들어올 때마다, 동작 줄이기면 안 함. 돌면 true */
+    function kvGrow(sec, swiper, done) {
+        if (!swiper || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+        /* 가운데가 .8배면 양옆이 폭의 10%씩 줄어듦 → 옆 카드를 그만큼 안쪽으로 당겨 간격을 같게 (모바일은 옆 카드가 화면 밖) */
+        var act = swiper.slides[swiper.activeIndex];
+        var g = MO.matches || !act ? 0 : act.firstElementChild.getBoundingClientRect().width * 0.1;
         swiper.slides.forEach(function (el) {
-            var ap = Math.abs(el.progress || 0);
-            if (ap > 3.5) return;
-            var r = el.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), k = Math.min(ap, 3);
-            el.style.setProperty('--fan-x', dx.toFixed(1) + 'px');
-            el.style.setProperty('--fan-r', ((dx > 0 ? -1 : 1) * k * 5).toFixed(1) + 'deg');  /* 왼쪽 카드는 왼쪽으로, 오른쪽은 오른쪽으로 기울어 부채꼴 */
-            el.style.setProperty('--fan-d', (0.35 + k * 0.05).toFixed(2) + 's');
-            el.style.setProperty('--fan-z', String(10 - Math.round(ap)));  /* 가운데 카드가 맨 위 (모바일은 effect 가 z-index 를 안 줌) */
-            cards.push(el);
+            if (el !== act) el.style.setProperty('--grow-x', ((el.progress || 0) > 0 ? g : -g).toFixed(1) + 'px');
         });
-        sec.classList.add('kv_fan', 'kv_fan_from');
+
+        /* 화면 안 슬라이드의 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
+        var vw = window.innerWidth, waits = [];
+        swiper.slides.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.right <= 0 || r.left >= vw) return;
+            var imgs = $$('img', el);
+            imgs.forEach(function (img) { waits.push(imgReady(img)); });
+            if (!imgs.length) $$('video', el).forEach(function (v) { waits.push(videoReady(v)); });
+        });
+        sec.classList.add('kv_grow', 'kv_grow_from', 'kv_grow_wait');
 
         var started = false;
         function go() {
@@ -54,21 +53,40 @@
             started = true;
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () {
-                    sec.classList.remove('kv_fan_from');
+                    sec.classList.remove('kv_grow_wait');
                     setTimeout(function () {
-                        sec.classList.remove('kv_fan');
-                        cards.forEach(function (el) { PROPS.forEach(function (p) { el.style.removeProperty(p); }); });
-                    }, 1600);
+                        sec.classList.remove('kv_grow_from');
+                        setTimeout(done, 550);
+                        setTimeout(function () {
+                            sec.classList.remove('kv_grow');
+                            swiper.slides.forEach(function (el) { el.style.removeProperty('--grow-x'); });
+                        }, 900);
+                    }, 300);
                 });
             });
         }
-        var img = $('img', swiper.slides[swiper.activeIndex]);
-        if (!img || img.complete) go();
-        else {
-            img.addEventListener('load', go);
-            img.addEventListener('error', go);
-            setTimeout(go, 1200);
-        }
+        Promise.all(waits).then(go, go);
+        setTimeout(go, 2500);
+        return true;
+    }
+    function imgReady(img) {
+        return new Promise(function (ok) {
+            function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+            if (img.complete) dec();
+            else {
+                img.addEventListener('load', dec);
+                img.addEventListener('error', ok);
+            }
+        });
+    }
+    function videoReady(v) {
+        return new Promise(function (ok) {
+            if (v.readyState >= 2) ok();
+            else {
+                v.addEventListener('loadeddata', ok);
+                v.addEventListener('error', ok);
+            }
+        });
     }
 
     /* 메인 01 : 키비주얼 */
@@ -86,7 +104,7 @@
         var dotsBox = $('.kv_dots', sec);
         var btnPlay = $('.kv_play', sec);
         var btnPause = $('.kv_pause', sec);
-        var cur = 0, swiper = null;
+        var cur = 0, swiper = null, hold = false;  /* hold = 인트로 중엔 영상 재생 안 함 */
 
         /* 유튜브 : 영상 ID 로만 주소를 다시 만들고 명령은 youtube.com 으로만 보냄. loop 복제본엔 이미지만
            재생 전·멈춤엔 등록한 이미지1 (없으면 유튜브 대표 이미지) */
@@ -125,7 +143,7 @@
         function ytCmd(yt, func, args) { post(yt, {event: 'command', func: func, args: args || [], id: yt.i, channel: 'widget'}); }
         function ytApply(yt, restart) {
             if (!yt.ready) return;
-            if (yt.i === cur && !document.hidden) {
+            if (yt.i === cur && !document.hidden && !hold) {
                 if (restart) ytCmd(yt, 'seekTo', [0, true]);
                 ytCmd(yt, 'playVideo');
             } else {
@@ -144,7 +162,8 @@
             var d;
             try { d = JSON.parse(e.data); } catch (err) { return; }
             if (!d || typeof d !== 'object') return;
-            if (d.event === 'onReady' || (d.event === 'initialDelivery' && !yt.ready)) {
+            /* 첫 접속엔 onReady 가 iframe load 보다 먼저 와서, load 때 다시 물으면 alreadyInitialized 로만 답함 */
+            if (d.event === 'onReady' || d.event === 'alreadyInitialized' || (d.event === 'initialDelivery' && !yt.ready)) {
                 yt.ready = true;
                 ytApply(yt, true);
             }
@@ -224,7 +243,7 @@
         function playMedia() {
             slides.forEach(function (el, i) {
                 $$('video', el).forEach(function (v) {
-                    if (i === cur && !document.hidden) {
+                    if (i === cur && !document.hidden && !hold) {
                         try { v.currentTime = 0; } catch (err) {}
                         var p = v.play();
                         if (p && p.catch) p.catch(function () {});
@@ -315,11 +334,17 @@
         document.addEventListener('visibilitychange', function () {
             var v = activeVideo(), yt = activeYT();
             if (document.hidden) { if (v) v.pause(); if (yt) ytCmd(yt, 'pauseVideo'); }
-            else { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
+            else if (!hold) { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
         });
 
+        /* 인트로가 돌면 끝날 때까지 자동 넘김을 멈춰 둠 (일시정지 버튼이 켜져 있을 때만 다시 시작) */
+        hold = kvGrow(sec, swiper, function () {
+            hold = false;
+            if (btnPause.classList.contains('on') && swiper.autoplay) swiper.autoplay.start();
+            playMedia();
+        });
+        if (hold && autoOn()) swiper.autoplay.stop();
         onChange();
-        kvFan(sec, stage, swiper);
     }
 
 
@@ -755,12 +780,38 @@
         if (artistDone || !areaReady(area)) return;
         artistDone = true;
         sec.classList.remove('is_empty');
+        /* 사진 뒤 빛(.glow) — 색은 사진 평균색 */
+        $$('.morenvy-banner > a', area).forEach(function (a) {
+            var g = document.createElement('span');
+            g.className = 'glow';
+            a.insertBefore(g, a.firstChild);
+            glowColor(a);
+        });
         if (!window.Swiper) return;
         new Swiper($('.artist_slide', sec), {
             slidesPerView: 'auto',
             spaceBetween: 12,
             breakpoints: {1025: {spaceBetween: 24}, 1281: {spaceBetween: 28}}
         });
+    }
+    /* 사진 평균색 → --glow (다른 도메인 사진이라 못 읽으면 CSS 기본 색) */
+    function glowColor(a) {
+        var img = $('.img img', a);
+        if (!img) return;
+        function run() {
+            try {
+                var c = document.createElement('canvas'), x = c.getContext('2d'), r = 0, g = 0, b = 0;
+                c.width = c.height = 8;
+                x.drawImage(img, 0, 0, 8, 8);
+                var d = x.getImageData(0, 0, 8, 8).data, n = d.length / 4;
+                for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+                /* 검정 바탕에서 티 나게 : 가장 밝은 채널이 255 가 되도록 밝힘 */
+                var k = 255 / Math.max(r / n, g / n, b / n, 1);
+                a.style.setProperty('--glow', 'rgba(' + Math.round(r / n * k) + ',' + Math.round(g / n * k) + ',' + Math.round(b / n * k) + ',.9)');
+            } catch (err) {}
+        }
+        if (img.complete && img.naturalWidth) run();
+        else img.addEventListener('load', run);
     }
 
 
@@ -851,6 +902,10 @@
             badge.className = 'badge ' + it.type;
             badge.textContent = it.type.toUpperCase();
             imgBox.appendChild(badge);
+            var more = document.createElement('span');
+            more.className = 'more';
+            more.textContent = 'MORE';
+            imgBox.appendChild(more);
             var tit = document.createElement('strong');
             tit.className = 'tit';
             tit.textContent = it.title;

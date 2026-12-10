@@ -659,6 +659,8 @@ jQuery(function ($) {
         /* 분류 목록 */
         '.list_cate .cate_visual', '.list_cate .cate_nav', '.list_cate .cate_sort',
         '.list_cate .prd_item', '.list_cate .cate_tabs', '.list_cate .board_list > *', '.list_cate .cate_more',
+        /* 기획전 목록 */
+        '.list_project .pj_visual', '.list_project .pj_tab', '.list_project .pj_tit', '.list_project .prd_item',
         /* 페이지 제목 · 상품 목록(검색 등) */
         '#contents .titleArea', '.list_wrap .list_title', '.ec-base-product .prdList > li', '.ec-base-paginate',
         /* 게시판 */

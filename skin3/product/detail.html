@@ -20,6 +20,8 @@
                 </ul>
                 <div class="swiper-pagination swiper-pagination-keyimg"></div>
             </div>
+            <!-- 썸네일 : 위 이미지로 채움 -->
+            <div class="swiper swiper_thumb"><ul class="swiper-wrapper"></ul></div>
         </div>
 
         <div class="infoArea">
@@ -28,8 +30,14 @@
                     <span>{$supply_top_logo}</span>
                     <a href="#none" onclick="{$supply_go_action}"><img src="{$supply_go_img}" alt="공급사 바로가기"></a>
                 </div>
-                <div class="prd_name_box">
-                    <h2 class="prd_name">{$name}</h2>
+                <div class="prd_top">
+                    <!-- 아티스트 : 분류 경로 중 ARTIST 바로 아래 분류만 보임 -->
+                    <ol module="product_headcategory" class="prd_artist">
+                        <li class="{$disp_cate_1|display}"><a href="{$link_product_list_1}">{$name_1}</a></li>
+                        <li class="{$disp_cate_2|display}"><a href="{$link_product_list_2}">{$name_2}</a></li>
+                        <li class="{$disp_cate_3|display}"><a href="{$link_product_list_3}">{$name_3}</a></li>
+                        <li class="{$disp_cate_4|display}"><a href="{$link_product_list_4}">{$name_4}</a></li>
+                    </ol>
                     <div class="util_btns">
                         <div module="product_action" class="wish_btn">
                             <button type="button" class="actionWish {$wishlist_display|display}" onclick="{$action_wishlist}" id="actionWish" title="관심상품"><!--@import(/morenvyimg/detail_heart.svg)--></button>
@@ -44,15 +52,17 @@
                                 <ul class="share_list">
                                     <li><button type="button" class="share_kakao" title="카카오톡"><!--@import(/morenvyimg/detail_kakao.svg)--></button></li>
                                     <li><button type="button" class="share_facebook" title="페이스북"><!--@import(/morenvyimg/detail_facebook.svg)--></button></li>
-                                    <li><button type="button" class="share_x" title="X"><img src="/morenvyimg/detail_x.png" alt=""></button></li>
+                                    <li><button type="button" class="share_x" title="X"><!--@import(/morenvyimg/detail_x.svg)--></button></li>
                                     <li><button type="button" class="share_url" title="링크 복사">URL</button></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
                 </div>
-                <p class="summary_desc">{$summary_desc}</p>
-                <div class="hit_count">🔥 지금까지 <span>{$hit_count|numberformat}</span>명이 이 제품을 보았습니다.</div>
+                <div class="prd_title">
+                    <h2 class="prd_name">{$name}</h2>
+                    <div module="product_action" class="prd_icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
+                </div>
                 <div class="price_box">
                     <div class="prd_price">
                         <span class="custom">{$disp_product_custom|numberformat}</span>
@@ -64,6 +74,12 @@
                         <!--@import(/coupon/coupon_productdetail.html)-->
                     </div>
                 </div>
+            </div>
+
+            <!-- 판매 일정 = 상품요약정보, 배송 일정 = 상품정보의 상품간략설명 줄 (값이 없으면 숨김) -->
+            <div class="prd_sched">
+                <dl class="sched_sale"><dt>판매 일정</dt><dd>{$summary_desc}</dd></dl>
+                <dl class="sched_ship"><dt>배송 일정</dt><dd></dd></dl>
             </div>
 
             <!-- 타임세일 박스 -->
@@ -143,8 +159,8 @@
             <div class="option_holder">
             <div id="pop_option_box">
                 <div class="layer_close"></div>
+                <button type="button" class="sheet_handle" title="옵션 닫기"></button>
                 <div class="pop_layer_wrap">
-                    <div class="pop_layer_info"></div>
                     <div class="pop_layer_content">
                         <table border="1" module="product_option">
                             <!--
@@ -524,21 +540,11 @@
                             <p class="info {$limit_display|display}">(최소주문수량 {$minimum_limit}개 이상<span class="{$maximum_limit_display|display}"> / 최대주문수량 {$maximum_limit}개 이하</span>)</p>
                             <span class="sizeGuide {$size_guide_display|display}"><a href="#none" class="{$size_guide_class}" product_no="{$product_no}">사이즈 가이드</a></span>
                         </div>
-
-                        <!--@js(/morenvy/js/jquery.lineProgressbar.js)-->
-                        <!--@js(/morenvy/js/free_shipping.js)-->
-                        <!--@css(/morenvy/css/free_shipping.css)-->
-                        <div class="free_shipping">
-                            <div class="free_shipping_txt01">🚛 조금만 더 담으면 배송비가 <span>0원!</span></div>
-                            <div class="free_shipping_txt02"><span>😄 무료배송</span> 달성!</div>
-                            <div id="shipping_bar"></div>
-                            <div class="delivery_price">{$delivery_price}</div>
-                        </div>
                     </div>
 
                     <div id="{$total.total_price_id}" class="totalPrice">
                         <p class="ec-base-help txtWarn txt11 {$exclusive_purchase_olny|display}"> 단독구매상품</p>
-                        <strong class="title">총 상품금액</strong>
+                        <strong class="title">총 상품금액 <span>(수량)</span></strong>
                         <span class="{$total.total_cnt}"><strong><em>0</em></strong></span>
                     </div>
                 </div>
@@ -547,7 +553,7 @@
 
             <div module="product_action" id="{$fixed_action_button}" class="productAction">
                 <div class="action_button {$action_display|display}">
-                    <button type="button" class="btn_cart actionCart {$basket_display|display}" onclick="{$action_basket}" id="actionCart">장바구니</button>
+                    <button type="button" class="btn_cart actionCart {$basket_display|display}" onclick="{$action_basket}" id="actionCart">장바구니 담기</button>
                     <a href="#none" class="btn_buy {$buy_display|display}" onclick="{$action_buy}">
                         <span id="{$btn_buy_mobile_id}">구매하기</span>
                         <span class="{$btn_reserve_class|display}" id="{$btn_reserve_mobile_id}">예약주문</span>
@@ -563,8 +569,9 @@
 
             <!-- 스크롤하면 화면 아래에 고정되는 구매 버튼 -->
             <div module="product_action" class="ec-base-button gFixed" id="orderFixArea">
+                <button type="button" class="sheet_handle" title="옵션 열기"></button>
                 <div class="action_button {$action_display|display}">
-                    <button type="button" class="btn_cart {$basket_display|display}" id="actionCartClone">장바구니</button>
+                    <button type="button" class="btn_cart {$basket_display|display}" id="actionCartClone">장바구니 담기</button>
                     <a href="#none" class="btn_buy {$buy_display|display}" onclick="{$action_buy}">
                         <span>구매하기</span>
                         <span class="{$btn_reserve_class|display}">예약주문</span>
@@ -583,12 +590,22 @@
             <div module="product_action" class="etc_btns">
                 <a href="/board/inquiry/write.html{$inquiry_param}" class="btn_inquiry {$inquiry_display|display}">대량구매문의</a>
 
+                <!-- 재입고 알림 신청 버튼 -->
+                <a href="#none" class="btn_restock {$sms_restock_display|display}" sms_restock_login_display="{$sms_restock_login_display}" name="btn_restock" id="btn_restock" onclick="{$action_sms_restock}">재입고 알림 신청</a>
+
                 <!-- 네이버 체크아웃 구매 버튼 -->
                 <div id="NaverChk_Button"></div>
                 <div id="{$app_payment_button_box_id}"></div>
 
-                <!-- 재입고 알림 신청 버튼 -->
-                <a href="#none" class="btn_restock {$sms_restock_display|display}" sms_restock_login_display="{$sms_restock_login_display}" name="btn_restock" id="btn_restock" onclick="{$action_sms_restock}">재입고 알림 신청</a>
+                <!-- 음반 판매량 집계 안내 -->
+                <div class="chart_box">
+                    <p>YG SELECT 음반 판매량은<br>한터차트 및 서클차트에 반영됩니다.</p>
+                    <div class="chart_logo">
+                        <img src="/morenvyimg/detail_hanteo.svg" alt="HANTEO">
+                        <img src="/morenvyimg/detail_circlechart.png" alt="CIRCLE CHART">
+                    </div>
+                </div>
+
 
                 <div module="myshop_asyncbenefit" class="member_benefit {$display_benefit|display}">
                     <div class="information {$display_benefit|display}">
@@ -608,190 +625,191 @@
                 <div class="event">{$common_event_b}</div>
             </div>
         </div><!-- //infoArea -->
+
+        <div class="detail_rest">
+            <!-- 상세 02 : 상세정보 · 후기 · 문의 -->
+            <div module="product_additional">
+                <!--@css(/css/module/product/additional.css)-->
+                <!--@import(/board/report_popup.html)-->
+
+                <div id="prdDetail" class="section prdAdd">
+                    <div class="detail_fix_menu">
+                        <ul class="detail_menu">
+                            <li class="select"><a href="#prdDetail">상세정보</a></li>
+                            <li><a href="#prdReview">후기({$review_count})</a></li>
+                            <li><a href="#prdQnA">문의({$qna_count})</a></li>
+                        </ul>
+                    </div>
+                    <div class="detail_con">{$product_detail}</div>
+
+                    <div id="prdInfo" class="prdInfo_box">
+                        <div class="wrap_info_t">
+                            <div class="info_t01 info_t">
+                                <div class="info_t_title">
+                                    <p>상품 결제정보</p>
+                                    <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
+                                </div>
+                                <div class="prdInfo_text">{$payment_info}</div>
+                            </div>
+                            <div class="info_t02 info_t">
+                                <div class="info_t_title">
+                                    <p>배송정보</p>
+                                    <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
+                                </div>
+                                <div class="prdInfo_text">
+                                    배송 방법 : {$shipping_method}<br>
+                                    배송 지역 : {$shipping_area}<br>
+                                    배송 비용 : {$shipping_fee}<br>
+                                    배송 기간 : {$shipping_period}<br>
+                                    배송 안내 : {$shipping_info}
+                                </div>
+                            </div>
+                            <div class="info_t03 info_t">
+                                <div class="info_t_title">
+                                    <p>교환 및 반품정보</p>
+                                    <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
+                                </div>
+                                <div class="prdInfo_text">{$exchange_info}</div>
+                            </div>
+                            <div class="info_t04 info_t">
+                                <div class="info_t_title">
+                                    <p>서비스 문의</p>
+                                    <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
+                                </div>
+                                <div class="prdInfo_text">{$service_info}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- //prdDetail -->
+
+                <div id="prdReview" class="section prdAdd {$review_display|display}">
+                    <div class="detail_fix_menu">
+                        <ul class="detail_menu">
+                            <li><a href="#prdDetail">상세정보</a></li>
+                            <li class="select"><a href="#prdReview">후기({$review_count})</a></li>
+                            <li><a href="#prdQnA">문의({$qna_count})</a></li>
+                        </ul>
+                    </div>
+                    <div class="board">
+                        <div class="board_title">
+                            <p>후기<span class="count">({$review_count})</span></p>
+                            <ul class="board_menu">
+                                <li><a href="{$review_write}" class="write">후기 작성</a></li>
+                                <li><a href="{$review_list}" class="all">모두 보기</a></li>
+                            </ul>
+                        </div>
+                        <div module="product_review">
+                            <!--@js(/js/module/product/review.js)-->
+                            <a name="use_review"></a>
+                            <p class="noAccess {$deny_display|display}">글읽기 권한이 없습니다.</p>
+                            <div class="minor {$adult_display|display}">
+                                <p><img src="//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_under19.gif" alt="" /> <strong>"19세 미만의 미성년자"</strong>는 출입을 금합니다!</p>
+                                <p class="button"><a href="/intro/board.html{$returnParam}" class="btnEm sizeS">성인인증 하기</a></p>
+                            </div>
+                            <table border="1" summary="" class="board_list {$list_display|display}">
+                                <caption>후기</caption>
+                                <tbody>
+                                <tr>
+                                    <td class="no">{$no}</td>
+                                    <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
+                                    <td class="writer">{$member_icon} {$writer}</td>
+                                    <td class="date">{$write_date}</td>
+                                    <td class="point"><span class="star" style="--point: {$point_count};" title="{$point_count}점"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="no">{$no}</td>
+                                    <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
+                                    <td class="writer">{$member_icon} {$writer}</td>
+                                    <td class="date">{$write_date}</td>
+                                    <td class="point"><span class="star" style="--point: {$point_count};" title="{$point_count}점"></span></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div module="product_reviewpaging" class="ec-base-paginate list_paging">
+                            <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
+                            <a href="{$param_prev}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
+                            <ol>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                            </ol>
+                            <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
+                            <a href="{$param_last}" class="last"><!--@import(/morenvyimg/list_page2.svg)--><span>마지막 페이지</span></a>
+                        </div>
+                        <ul class="board_menu bottom">
+                            <li><a href="{$review_write}" class="write">후기 작성</a></li>
+                            <li><a href="{$review_list}" class="all">모두 보기</a></li>
+                        </ul>
+                    </div>
+                </div><!-- //prdReview -->
+
+                <div id="prdQnA" class="section prdAdd {$qna_display|display}">
+                    <div class="detail_fix_menu">
+                        <ul class="detail_menu">
+                            <li><a href="#prdDetail">상세정보</a></li>
+                            <li><a href="#prdReview">후기({$review_count})</a></li>
+                            <li class="select"><a href="#prdQnA">문의({$qna_count})</a></li>
+                        </ul>
+                    </div>
+                    <div class="board">
+                        <div class="board_title">
+                            <p>문의<span class="count">({$qna_count})</span></p>
+                            <ul class="board_menu">
+                                <li><a href="{$qna_write}" class="write">문의 작성</a></li>
+                                <li><a href="{$qna_list}" class="all">모두 보기</a></li>
+                            </ul>
+                        </div>
+                        <div module="product_qna">
+                            <!--@js(/js/module/product/qna.js)-->
+                            <a name="use_qna"></a>
+                            <p class="noAccess {$deny_display|display}">글읽기 권한이 없습니다.</p>
+                            <div class="minor {$adult_display|display}">
+                                <p><img src="//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_under19.gif" alt="" /> <strong>"19세 미만의 미성년자"</strong>는 출입을 금합니다!</p>
+                                <p class="button"><a href="/intro/board.html{$returnParam}" class="btnEm sizeS">성인인증 하기</a></p>
+                            </div>
+                            <table border="1" summary="" class="board_list {$list_display|display}">
+                                <caption>상품 Q&amp;A</caption>
+                                <tbody>
+                                <tr>
+                                    <td class="no">{$no}</td>
+                                    <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
+                                    <td class="writer">{$member_icon} {$writer}</td>
+                                    <td class="date">{$write_date}</td>
+                                </tr>
+                                <tr>
+                                    <td class="no">{$no}</td>
+                                    <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
+                                    <td class="writer">{$member_icon} {$writer}</td>
+                                    <td class="date">{$write_date}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div module="product_qnapaging" class="ec-base-paginate list_paging">
+                            <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
+                            <a href="{$param_before}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
+                            <ol>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                                <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
+                            </ol>
+                            <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
+                            <a href="{$param_last}" class="last"><!--@import(/morenvyimg/list_page2.svg)--><span>마지막 페이지</span></a>
+                        </div>
+                        <ul class="board_menu bottom">
+                            <li><a href="{$qna_write}" class="write">문의 작성</a></li>
+                            <li><a href="{$qna_list}" class="all">모두 보기</a></li>
+                        </ul>
+                    </div>
+                </div><!-- //prdQnA -->
+            </div>
+        </div><!-- //detail_rest -->
     </div><!-- //detailArea -->
-
-
-    <!-- 상세 02 : 상세정보 · 후기 · 문의 -->
-    <div module="product_additional">
-        <!--@css(/css/module/product/additional.css)-->
-        <!--@import(/board/report_popup.html)-->
-
-        <div id="prdDetail" class="section prdAdd">
-            <div class="detail_fix_menu">
-                <ul class="detail_menu">
-                    <li class="select"><a href="#prdDetail">상세정보</a></li>
-                    <li><a href="#prdReview">후기({$review_count})</a></li>
-                    <li><a href="#prdQnA">문의({$qna_count})</a></li>
-                </ul>
-            </div>
-            <div class="detail_con">{$product_detail}</div>
-
-            <div id="prdInfo" class="prdInfo_box">
-                <div class="wrap_info_t">
-                    <div class="info_t01 info_t">
-                        <div class="info_t_title">
-                            <p>상품 결제정보</p>
-                            <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
-                        </div>
-                        <div class="prdInfo_text">{$payment_info}</div>
-                    </div>
-                    <div class="info_t02 info_t">
-                        <div class="info_t_title">
-                            <p>배송정보</p>
-                            <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
-                        </div>
-                        <div class="prdInfo_text">
-                            배송 방법 : {$shipping_method}<br>
-                            배송 지역 : {$shipping_area}<br>
-                            배송 비용 : {$shipping_fee}<br>
-                            배송 기간 : {$shipping_period}<br>
-                            배송 안내 : {$shipping_info}
-                        </div>
-                    </div>
-                    <div class="info_t03 info_t">
-                        <div class="info_t_title">
-                            <p>교환 및 반품정보</p>
-                            <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
-                        </div>
-                        <div class="prdInfo_text">{$exchange_info}</div>
-                    </div>
-                    <div class="info_t04 info_t">
-                        <div class="info_t_title">
-                            <p>서비스 문의</p>
-                            <div class="info_t_btn"><!--@import(/morenvyimg/list_arr_d.svg)--></div>
-                        </div>
-                        <div class="prdInfo_text">{$service_info}</div>
-                    </div>
-                </div>
-            </div>
-        </div><!-- //prdDetail -->
-
-        <div id="prdReview" class="section prdAdd {$review_display|display}">
-            <div class="detail_fix_menu">
-                <ul class="detail_menu">
-                    <li><a href="#prdDetail">상세정보</a></li>
-                    <li class="select"><a href="#prdReview">후기({$review_count})</a></li>
-                    <li><a href="#prdQnA">문의({$qna_count})</a></li>
-                </ul>
-            </div>
-            <div class="board">
-                <div class="board_title">
-                    <p>후기<span class="count">({$review_count})</span></p>
-                    <ul class="board_menu">
-                        <li><a href="{$review_write}" class="write">후기 작성</a></li>
-                        <li><a href="{$review_list}" class="all">모두 보기</a></li>
-                    </ul>
-                </div>
-                <div module="product_review">
-                    <!--@js(/js/module/product/review.js)-->
-                    <a name="use_review"></a>
-                    <p class="noAccess {$deny_display|display}">글읽기 권한이 없습니다.</p>
-                    <div class="minor {$adult_display|display}">
-                        <p><img src="//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_under19.gif" alt="" /> <strong>"19세 미만의 미성년자"</strong>는 출입을 금합니다!</p>
-                        <p class="button"><a href="/intro/board.html{$returnParam}" class="btnEm sizeS">성인인증 하기</a></p>
-                    </div>
-                    <table border="1" summary="" class="board_list {$list_display|display}">
-                        <caption>후기</caption>
-                        <tbody>
-                        <tr>
-                            <td class="no">{$no}</td>
-                            <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
-                            <td class="writer">{$member_icon} {$writer}</td>
-                            <td class="date">{$write_date}</td>
-                            <td class="point"><span class="star" style="--point: {$point_count};" title="{$point_count}점"></span></td>
-                        </tr>
-                        <tr>
-                            <td class="no">{$no}</td>
-                            <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
-                            <td class="writer">{$member_icon} {$writer}</td>
-                            <td class="date">{$write_date}</td>
-                            <td class="point"><span class="star" style="--point: {$point_count};" title="{$point_count}점"></span></td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div module="product_reviewpaging" class="ec-base-paginate list_paging">
-                    <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
-                    <a href="{$param_prev}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
-                    <ol>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                    </ol>
-                    <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
-                    <a href="{$param_last}" class="last"><!--@import(/morenvyimg/list_page2.svg)--><span>마지막 페이지</span></a>
-                </div>
-                <ul class="board_menu bottom">
-                    <li><a href="{$review_write}" class="write">후기 작성</a></li>
-                    <li><a href="{$review_list}" class="all">모두 보기</a></li>
-                </ul>
-            </div>
-        </div><!-- //prdReview -->
-
-        <div id="prdQnA" class="section prdAdd {$qna_display|display}">
-            <div class="detail_fix_menu">
-                <ul class="detail_menu">
-                    <li><a href="#prdDetail">상세정보</a></li>
-                    <li><a href="#prdReview">후기({$review_count})</a></li>
-                    <li class="select"><a href="#prdQnA">문의({$qna_count})</a></li>
-                </ul>
-            </div>
-            <div class="board">
-                <div class="board_title">
-                    <p>문의<span class="count">({$qna_count})</span></p>
-                    <ul class="board_menu">
-                        <li><a href="{$qna_write}" class="write">문의 작성</a></li>
-                        <li><a href="{$qna_list}" class="all">모두 보기</a></li>
-                    </ul>
-                </div>
-                <div module="product_qna">
-                    <!--@js(/js/module/product/qna.js)-->
-                    <a name="use_qna"></a>
-                    <p class="noAccess {$deny_display|display}">글읽기 권한이 없습니다.</p>
-                    <div class="minor {$adult_display|display}">
-                        <p><img src="//img.echosting.cafe24.com/skin/base_ko_KR/product/ico_under19.gif" alt="" /> <strong>"19세 미만의 미성년자"</strong>는 출입을 금합니다!</p>
-                        <p class="button"><a href="/intro/board.html{$returnParam}" class="btnEm sizeS">성인인증 하기</a></p>
-                    </div>
-                    <table border="1" summary="" class="board_list {$list_display|display}">
-                        <caption>상품 Q&amp;A</caption>
-                        <tbody>
-                        <tr>
-                            <td class="no">{$no}</td>
-                            <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
-                            <td class="writer">{$member_icon} {$writer}</td>
-                            <td class="date">{$write_date}</td>
-                        </tr>
-                        <tr>
-                            <td class="no">{$no}</td>
-                            <td class="subject">{$icon_re}{$icon_lock} <a href="{$link_board_detail}{$param_read}">{$subject}</a> {$icon_new}{$icon_hit}{$icon_file}<span class="comment">{$comment_count}</span></td>
-                            <td class="writer">{$member_icon} {$writer}</td>
-                            <td class="date">{$write_date}</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div module="product_qnapaging" class="ec-base-paginate list_paging">
-                    <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
-                    <a href="{$param_before}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
-                    <ol>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                        <li><a href="{$param}" class="{$param_class}">{$no}</a></li>
-                    </ol>
-                    <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
-                    <a href="{$param_last}" class="last"><!--@import(/morenvyimg/list_page2.svg)--><span>마지막 페이지</span></a>
-                </div>
-                <ul class="board_menu bottom">
-                    <li><a href="{$qna_write}" class="write">문의 작성</a></li>
-                    <li><a href="{$qna_list}" class="all">모두 보기</a></li>
-                </ul>
-            </div>
-        </div><!-- //prdQnA -->
-    </div>
 
 
     <!-- 상세 03 : 관련상품 -->

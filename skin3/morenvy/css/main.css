@@ -31,17 +31,18 @@ body.is_main #wrap {background-color: #000;}
 
 /* 섹션 타이틀 */
 .main_wrap .m_title {display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; margin-bottom: 4rem;}
-.main_wrap .m_title h2 {display: flex; align-items: center; gap: 1.2rem; font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; letter-spacing: -.192rem; color: #fff;}
+.main_wrap .m_title h2 {display: flex; align-items: center; gap: 1.2rem; font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; color: #fff;}
 
 /* 버튼 : 기본은 살짝 투명, 호버하면 선명해지며 살짝 커짐 (MORE VIEW·CALENDAR·SHOP 등 같은 효과) */
-.main_wrap .m_btn {display: inline-flex; align-items: center; gap: 2.4rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 99.9rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; color: #fff; white-space: nowrap; opacity: .7; transition: opacity .3s, scale .4s cubic-bezier(.16, 1, .3, 1);}
+/* 확대 버튼 : 처음부터 레이어로 두어 확대 시작·끝에 글자가 다시 그려지며 움찔하는 것 막음 */
+.main_wrap .m_btn {display: inline-flex; align-items: center; gap: 2.4rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 99.9rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff; white-space: nowrap; opacity: .7; transition: opacity .3s, scale .4s cubic-bezier(.16, 1, .3, 1); will-change: scale, opacity; backface-visibility: hidden;}
 .main_wrap .m_btn::after {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%;}
 .main_wrap .m_btn.calendar::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; margin-right: -2rem; background: url(/morenvyimg/ico_calendar.svg) no-repeat center / 100% 100%;}
 /* 슬라이드 양옆 화살표 */
 .main_wrap .slide_wrap {position: relative;}
 .main_wrap .m_arrows {position: absolute; z-index: 2; left: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); right: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); display: flex; justify-content: space-between; pointer-events: none;}
 /* 화살표 버튼 : 원 = 테두리, 화살표 = 마스크(btn_next.svg 와 같은 모양)로 나눠 그려서 호버 때 버튼처럼 흰색이 차오르고 화살표가 검게 바뀜 */
-.main_wrap .m_arrows button {position: relative; pointer-events: auto; width: 4.8rem; height: 4.8rem; border: 1px solid #fff; border-radius: 50%; background: linear-gradient(#fff, #fff) no-repeat 50% 100% / 100% 0; transition: background-size .5s cubic-bezier(.16, 1, .3, 1);}
+.main_wrap .m_arrows button {position: relative; pointer-events: auto; width: 4.8rem; height: 4.8rem; border: 1px solid #fff; border-radius: 50%; background: linear-gradient(#fff, #fff) no-repeat 50% 100% / 100% 0 border-box; transition: background-size .5s cubic-bezier(.16, 1, .3, 1);}  /* border-box : 채움을 테두리 바깥부터 → 테두리와 채움 사이 어두운 틈 없앰 */
 .main_wrap .m_arrows button::before {content: ""; position: absolute; inset: -1px; background-color: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27 fill=%27none%27%3E%3Cpath d=%27M27 30L21 24L27 18%27 stroke=%27%23000%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27 fill=%27none%27%3E%3Cpath d=%27M27 30L21 24L27 18%27 stroke=%27%23000%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; transition: background-color .3s;}
 .main_wrap .m_arrows .next::before {transform: rotate(180deg);}  /* 버튼째 돌리면 채우기가 위에서 내려옴 → 화살표만 돌림 */
 .main_wrap .m_arrows .swiper-button-disabled {opacity: .4; cursor: default;}
@@ -108,7 +109,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_group.on {display: block;}
 .m_sec02 .morenvy-banner.on {display: block;}
 .m_sec02 .pick_tit {display: flex; flex-direction: column; gap: .8rem;}
-.m_sec02 .pick_badge {display: none; align-items: center; gap: .6rem; padding: .4rem 1.2rem; border-radius: 100rem; background-color: var(--point-red); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.028rem;}
+.m_sec02 .pick_badge {display: none; align-items: center; gap: .6rem; padding: .4rem 1.2rem; border-radius: 100rem; background-color: var(--point-red); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600;}
 .m_sec02 .pick_badge::before {content: ""; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_pick.svg) no-repeat center / 100% 100%;}
 .m_sec02 .pick_sub {display: none; font-size: 1.8rem; line-height: 2.4rem; color: var(--gray-a7);}
 .m_sec02 .pick_sub strong {font-weight: 600;}
@@ -119,11 +120,11 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_visual {position: relative; flex: 1; min-width: 0; min-height: 60rem; overflow: hidden; border-radius: 1.2rem; background-color: var(--gray-2e);}
 .m_sec02 .pick_visual img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
 .m_sec02 .pick_visual::after {content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,.18) 70%, rgba(0,0,0,.6) 100%); pointer-events: none;}
-.m_sec02 .pick_more {position: absolute; left: 50%; bottom: 4rem; z-index: 1; display: inline-flex; align-items: center; gap: .8rem; padding: 1.1rem 1.9rem 1.1rem 2.3rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; white-space: nowrap; translate: -50% 0;} /* transform 으로 옮기면 확대(scale) 기준점이 오른쪽으로 밀려서 translate 속성 사용 */
+.m_sec02 .pick_more {position: absolute; left: 50%; bottom: 4rem; z-index: 1; display: inline-flex; align-items: center; gap: .8rem; padding: 1.1rem 1.9rem 1.1rem 2.3rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; white-space: nowrap; translate: -50% 0;} /* transform 으로 옮기면 확대(scale) 기준점이 오른쪽으로 밀려서 translate 속성 사용 */
 .m_sec02 .pick_more:not([href]) {display: none;}
 .m_sec02 .pick_more .pc_txt {white-space: pre;}
 .m_sec02 .pick_more::after {content: ""; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ur.svg) no-repeat center / 100% 100%;}
-.m_sec02 .pick_more {opacity: .7; transition: opacity .3s, scale .4s cubic-bezier(.16, 1, .3, 1);}
+.m_sec02 .pick_more {opacity: .7; transition: opacity .3s, scale .4s cubic-bezier(.16, 1, .3, 1); will-change: scale, opacity; backface-visibility: hidden;}
 @media (hover: hover) and (min-width: 1025px) {
     .m_sec02 .pick_more:hover {opacity: 1; scale: 1.04;}
 }
@@ -136,6 +137,8 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_pages .pick_col {grid-template-columns: minmax(0, 1fr);}
 .m_sec02 .pick_prd .thumb,
 .m_sec02 .pick_prd .thumb a {display: block; width: 100%; height: 100%;}
+/* 썸네일 바탕 : 다른 상품은 흰색(mcss.css "썸네일 바탕")인데 MY PICK 은 모바일 투명 · PC 검정 */
+.m_sec02 .pick_prd .prd_item .thumb {background-color: transparent;}
 .m_sec02 .pick_prd .info {position: absolute; left: 0; right: 0; bottom: 0; gap: .4rem; padding: 1.2rem; background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.5)); opacity: 0; transition: opacity .25s; pointer-events: none;}
 .m_sec02 .pick_prd .prd_item:hover .info,
 .m_sec02 .pick_prd .prd_item:focus-within .info {opacity: 1;}
@@ -144,6 +147,7 @@ body.is_main #wrap {background-color: #000;}
 @media all and (min-width:1025px) {
     .m_sec02 .pick_prd .prd_item {overflow: visible;}
     .m_sec02 .pick_prd .thumb {overflow: hidden; border-radius: .8rem;}
+    .m_sec02 .pick_prd .prd_item .thumb {background-color: #000;}
     .m_sec02 .pick_prd .info {left: -1px; right: -1px; bottom: -1px; border-radius: 0 0 calc(.8rem + 1px) calc(.8rem + 1px);}
 }
 .m_sec02 .pick_prd .spec li[rel="브랜드"] {display: none !important;}
@@ -160,7 +164,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02.is_guest .pick_guest {display: flex; align-items: center; justify-content: space-between; gap: 4rem; margin-bottom: 4rem;}
 .m_sec02.is_guest .morenvy-banner .m_title {display: none;}
 .m_sec02 .pick_intro {flex: none;}
-.m_sec02 .pick_intro h2 {font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; letter-spacing: -.192rem; color: #fff;}
+.m_sec02 .pick_intro h2 {font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; color: #fff;}
 .m_sec02 .pick_intro p {margin-top: .8rem; font-size: 1.8rem; line-height: 2.4rem; color: var(--gray-a7);}
 .main_wrap .m_sec02 .pick_set {margin-top: 4rem; padding-left: 2rem; font-family: var(--font-kr); letter-spacing: -.032rem;}
 .m_sec02 .pick_tabs {display: flex; gap: 4rem; min-width: 0;}
@@ -169,7 +173,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_tab .ph {display: block; width: 12rem; height: 12rem; overflow: hidden; border-radius: 50%; background-color: #000;}
 .m_sec02 .pick_tab .ph img {width: 100%; height: 100%; object-fit: cover;}
 .m_sec02 .pick_tab .ph img.crop {object-position: 50% 20%;}  /* [공통 : 아티스트] 배너에 사진이 없어 큰 이미지를 잘라 쓸 때 */
-.m_sec02 .pick_tab .nm {font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; color: #fff; text-transform: uppercase; white-space: nowrap;}
+.m_sec02 .pick_tab .nm {font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff; text-transform: uppercase; white-space: nowrap;}
 @media (hover: hover) and (min-width: 1025px) {
     .m_sec02 .pick_tab:not(.on):hover {opacity: .8;}
 }
@@ -182,16 +186,19 @@ body.is_main #wrap {background-color: #000;}
 /* -------------------------------
     메인 03 : NOW TRENDING
 ---------------------------------- */
-.m_sec03 .trend_slide {overflow: hidden;}
+.m_sec03 .trend_slide {overflow: hidden; margin: -1rem; padding: 1rem;}  /* 호버 때 프레임이 커져도 안 잘리게 여유 (카드 간격보다 좁아 옆 카드는 안 보임) */
 .m_sec03 .m_arrows {top: calc(22.9rem / 2 - 2.4rem);}
 .m_sec03 .swiper-slide {width: calc((100% - 4.4rem) / 3); height: auto;}
 .m_sec03 .swiper-slide a {display: flex; flex-direction: column;}
-.m_sec03 .img {position: relative; display: block; height: 22.9rem; overflow: hidden; border-radius: 1.6rem; background-color: var(--gray-2e);}
+.m_sec03 .img {position: relative; display: block; height: 22.9rem; overflow: hidden; border-radius: 1.6rem; background-color: var(--gray-2e); transform-origin: 50% 100%; transition: transform .8s cubic-bezier(.16, 1, .3, 1);}
 .m_sec03 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
-.m_sec03 .artist_badge {position: absolute; top: 1.6rem; left: 1.6rem; z-index: 1; padding: .4rem .8rem; border-radius: .4rem; background-color: #202020; font-family: var(--font-en); font-size: 1rem; line-height: 1.4rem; font-weight: 600; font-style: normal; letter-spacing: -.04rem; text-transform: uppercase; color: #fff;}
+@media (hover: hover) {
+    .m_sec03 .swiper-slide a:hover .img {transform: scale(1.04) translateY(3px);}  /* FIND YOUR ARTIST 사진과 같게 : 틀째 아래 기준으로 커짐 */
+}
+.m_sec03 .artist_badge {position: absolute; top: 1.6rem; left: 1.6rem; z-index: 1; padding: .4rem .8rem; border-radius: .4rem; background-color: #202020; font-family: var(--font-en); font-size: 1rem; line-height: 1.4rem; font-weight: 600; font-style: normal; text-transform: uppercase; color: #fff;}
 .m_sec03 .artist_badge:empty {display: none;}
-.m_sec03 .tit {display: block; margin-top: 2.4rem; overflow: hidden; font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 700; letter-spacing: -.072rem; white-space: nowrap; text-overflow: ellipsis;}
-.m_sec03 .desc {display: -webkit-box; margin-top: 1.2rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.064rem; white-space: pre-line; opacity: .8;}
+.m_sec03 .tit {display: block; margin-top: 2.4rem; overflow: hidden; font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 700; white-space: nowrap; text-overflow: ellipsis;}
+.m_sec03 .desc {display: -webkit-box; margin-top: 1.2rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 1.6rem; line-height: 2.4rem; white-space: pre-line; opacity: .8;}
 .m_sec03 .desc:empty {display: none;}
 
 
@@ -201,7 +208,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec04 .m_title {margin-bottom: 3.2rem;}
 .m_sec04 .new_tabs {display: flex; align-items: center; gap: 1.6rem; margin: 0 calc(var(--side-pad) * -1) 4.8rem; padding: 0 var(--side-pad); overflow-x: auto; scrollbar-width: none;}
 .m_sec04 .new_tabs::-webkit-scrollbar {display: none;}
-.m_sec04 .m_tab {display: flex; flex: none; align-items: center; gap: .8rem; padding: .8rem 1.6rem .8rem 1.2rem; border-radius: 100rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.064rem; text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.8); opacity: .4; transition: opacity .2s, background-color .2s;}
+.m_sec04 .m_tab {display: flex; flex: none; align-items: center; gap: .8rem; padding: .8rem 1.6rem .8rem 1.2rem; border-radius: 100rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.8); opacity: .4; transition: opacity .2s, background-color .2s;}
 .m_sec04 .m_tab.on {background-color: var(--gray-2e); color: #fff; opacity: 1;}
 .m_sec04 .m_tab .img {flex: none; width: 4rem; height: 4rem; overflow: hidden; border-radius: 50%; background-color: #000;}
 .m_sec04 .m_tab .img img {width: 100%; height: 100%; object-fit: cover;}
@@ -223,17 +230,31 @@ body.is_main #wrap {background-color: #000;}
 /* -------------------------------
     메인 05 : FIND YOUR ARTIST
 ---------------------------------- */
-.m_sec05 .artist_slide {overflow: hidden; margin: -.8rem 0; padding: .8rem 0;}  /* 호버 때 카드가 내려가도 안 잘리게 위아래 여유 */
+.m_sec05 .artist_slide {overflow: hidden; margin: -.8rem 0; padding: .8rem 0;}  /* 호버 때 사진이 커져도 안 잘리게 위아래 여유 */
 .m_sec05 .swiper-slide {width: calc((100% - 14rem) / 6);}
-.m_sec05 .swiper-slide a {display: flex; flex-direction: column; gap: 2.4rem; transition: translate .4s cubic-bezier(.16, 1, .3, 1);}
+.m_sec05 .swiper-slide a {display: flex; flex-direction: column; gap: 2.4rem;}
 .m_sec05 .img {position: relative; display: block; aspect-ratio: 190 / 238; overflow: hidden; border-radius: .8rem; background-color: var(--gray-2e);}
 .m_sec05 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
-.m_sec05 .name {display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 1.2rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; text-transform: uppercase; white-space: nowrap; opacity: .7; transition: opacity .3s;}
+.m_sec05 .name {display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 1.2rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; text-transform: uppercase; white-space: nowrap; opacity: .7; transition: opacity .3s;}
 .m_sec05 .name::after {content: ""; flex: none; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ur.svg) no-repeat center / 100% 100%;}
-@media (hover: hover) {
-    .m_sec05 .swiper-slide a:hover {translate: 0 .8rem;}  /* 카드 살짝 내려감 */
-    .m_sec05 .swiper-slide a:hover .name {opacity: 1;}  /* 여기만 확대 없이 선명해지기만 */
+/* 호버 : 사진에 올리면 사진이 커지며 뒤에 빛(사진 평균색), 버튼에 올리면 아래부터 채움 */
+.m_sec05 .swiper-slide a {position: relative;}
+.m_sec05 .glow {position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 190 / 238; pointer-events: none;}
+.m_sec05 .glow::after {content: ""; position: absolute; left: 0; right: 0; bottom: 13%; width: 40%; height: 0; margin: auto; color: var(--glow, rgba(255,255,255,.5)); box-shadow: 0 0 0 0; transition: box-shadow 1s;}  /* 평소엔 빛 없음 → 사진 호버 때만 */
+.m_sec05 .img {z-index: 1; transform-origin: 50% 100%; transition: transform .8s cubic-bezier(.16, 1, .3, 1);}
+.m_sec05 .name {position: relative; z-index: 1; opacity: 1; background: linear-gradient(#fff, #fff) no-repeat 50% 100% / 100% 0 border-box; transition: color .8s cubic-bezier(.16, 1, .3, 1), background-size .8s cubic-bezier(.16, 1, .3, 1);}
+.m_sec05 .name::after {transition: filter .8s cubic-bezier(.16, 1, .3, 1);}
+/* PC : 양옆 카드 빛이 덜 잘리게 자르는 범위를 양옆 2rem 넓힘 (카드 간격보다 좁아 옆 카드는 안 보임, Swiper 는 padding 을 빼고 배치) */
+@media all and (min-width:1025px) {
+    .m_sec05 .artist_slide {margin: -.8rem -2rem; padding: .8rem 2rem;}
 }
+@media (hover: hover) {
+    .m_sec05 .img:hover {transform: scale(1.04) translateY(3px);}
+    .m_sec05 a:has(.img:hover) .glow::after {box-shadow: 0 0 50px 30px; transition: box-shadow .8s;}
+    .m_sec05 .name:hover {background-size: 100% 100%; color: #000;}
+    .m_sec05 .name:hover::after {filter: brightness(0);}
+}
+
 
 
 /* -------------------------------
@@ -242,27 +263,36 @@ body.is_main #wrap {background-color: #000;}
 .m_sec06 .m_title {margin-bottom: 3.2rem;}
 .m_sec06 .board_tabs {display: flex; margin-bottom: 4.8rem; overflow-x: auto; scrollbar-width: none;}
 .m_sec06 .board_tabs::-webkit-scrollbar {display: none;}
-.m_sec06 .m_tab {flex: none; padding: 1.2rem 4rem; border-radius: 100rem; font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.072rem; opacity: .4; transition: opacity .2s, background-color .2s;}
+.m_sec06 .m_tab {flex: none; padding: 1.2rem 4rem; border-radius: 100rem; font-family: var(--font-en); font-size: 1.8rem; line-height: 2.4rem; font-weight: 600; opacity: .4; transition: opacity .2s, background-color .2s;}
 .m_sec06 .m_tab.on {background-color: var(--point-red); opacity: 1;}
 /* 꺼진 탭 호버 : 글자 더 밝게 + NEW 탭과 같은 옅은 회색 배경 (켜진 탭 = 빨강) */
 @media (hover: hover) and (min-width: 1025px) {
     .m_sec06 .m_tab:not(.on):hover,
     .m_sec06 .m_tab:not(.on):focus-visible {opacity: .8; background-color: rgba(255,255,255,.06);}
 }
-.m_sec06 .board_slide {overflow: hidden; margin: -.8rem 0; padding: .8rem 0;}  /* 호버 때 게시글이 내려가도 안 잘리게 위아래 여유 */
-.m_sec06 .m_arrows {top: calc(.8rem + 42rem / 2 - 2.4rem);}  /* .8rem = 위 board_slide 여유만큼 */
+.m_sec06 .board_slide {overflow: hidden; margin: -1.6rem 0; padding: 1.6rem 0;}  /* 호버 배경(카드 밖 1.6rem)이 위아래로 안 잘리게 여유 */
+.m_sec06 .m_arrows {top: calc(1.6rem + 42rem / 2 - 2.4rem);}  /* 1.6rem = 위 board_slide 여유만큼 */
 .m_sec06 .swiper-slide {width: calc((100% - 7.2rem) / 4);}
-.m_sec06 .swiper-slide a {display: flex; flex-direction: column; gap: 1.6rem; transition: translate .4s cubic-bezier(.16, 1, .3, 1);}
+.m_sec06 .swiper-slide a {position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 1.6rem;}
+/* 호버 (시안 885:23044) : 카드 둘레 1.6rem 까지 배경 + 빨간 MORE 가 위에서 내려오며 나타남 */
+.m_sec06 .swiper-slide a::before {content: ""; position: absolute; inset: -1.6rem; z-index: -1; border-radius: .8rem; background-color: var(--gray-1e, #1e1e1e); opacity: 0; transition: opacity .4s;}
+.m_sec06 .more {position: absolute; right: 1.6rem; bottom: 2rem; z-index: 1; display: flex; align-items: center; gap: .2rem; height: 4rem; padding: 0 1.6rem; border-radius: 2.4rem; background-color: var(--point-red); font-family: var(--font-en); font-size: 1.2rem; line-height: 2rem; font-weight: 600; color: #fff; filter: drop-shadow(0 4px 2px rgba(0,0,0,.4)); opacity: 0; translate: 0 -1.2rem; transition: opacity .4s, translate .5s cubic-bezier(.16, 1, .3, 1);}
+.m_sec06 .more::after {content: ""; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ur.svg) no-repeat center / 100% 100%;}
+/* PC : 호버 배경(카드 밖 1.6rem)이 양옆 끝 카드에서도 안 잘리게 자르는 범위를 넓힘 (카드 간격 2.4rem 보다 좁아 옆 카드는 안 보임) */
+@media all and (min-width:1025px) {
+    .m_sec06 .board_slide {margin: -1.6rem; padding: 1.6rem;}
+}
 @media (hover: hover) {
-    .m_sec06 .swiper-slide a:hover {translate: 0 .8rem;}  /* FIND YOUR ARTIST 처럼 살짝 내려감 */
+    .m_sec06 .swiper-slide a:hover::before {opacity: 1;}
+    .m_sec06 .swiper-slide a:hover .more {opacity: 1; translate: 0 0;}
 }
 .m_sec06 .img {position: relative; display: block; height: 42rem; overflow: hidden; border-radius: .8rem; background-color: var(--gray-2e);}
 .m_sec06 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
-.m_sec06 .badge {position: absolute; top: 0; left: 0; padding: .8rem 1.2rem; border-radius: 0 0 .8rem 0; font-family: var(--font-en); font-size: 1.1rem; line-height: 1.6rem; font-weight: 600; font-style: italic; letter-spacing: -.044rem; color: #fff;}
+.m_sec06 .badge {position: absolute; top: 0; left: 0; padding: .8rem 1.2rem; border-radius: 0 0 .8rem 0; font-family: var(--font-en); font-size: 1.1rem; line-height: 1.6rem; font-weight: 600; font-style: italic; color: #fff;}
 .m_sec06 .badge.event {background-color: #2d70ff;}
 .m_sec06 .badge.news {background-color: #c2c2c2;}
 .m_sec06 .badge.story {background-color: var(--point-red);}
-.m_sec06 .tit {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; letter-spacing: -.064rem; word-break: keep-all;}
+.m_sec06 .tit {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; word-break: keep-all;}
 .m_sec06 .board_empty {padding: 8rem 0; font-size: 1.6rem; color: var(--gray-a7); text-align: center;}
 
 
@@ -299,7 +329,7 @@ body.is_main #wrap {background-color: #000;}
     .main_wrap .m_sec06 {padding-bottom: 6.4rem;}
     .main_wrap .bg_photo::before {display: none;}
     .main_wrap .m_title {margin-bottom: 2.4rem;}
-    .main_wrap .m_title h2 {font-size: 2.8rem; line-height: 4rem; letter-spacing: -.112rem;}
+    .main_wrap .m_title h2 {font-size: 2.8rem; line-height: 4rem;}
     .main_wrap .m_btn {padding: 1.1rem 1.1rem 1.1rem 1.5rem; border-radius: 2.4rem; font-size: 1.4rem; line-height: 2rem;}
     .main_wrap .m_arrows {display: none;}
 
@@ -318,14 +348,14 @@ body.is_main #wrap {background-color: #000;}
     .m_sec02 .pick_body {display: block; position: relative;}
     /* 선호 아티스트 없음 : 안내 아래 아티스트 탭 가로 스크롤 */
     .m_sec02.is_guest .pick_guest {flex-direction: column; align-items: stretch; gap: 2.4rem; margin-bottom: 2.4rem;}
-    .m_sec02 .pick_intro h2 {font-size: 2.8rem; line-height: 4rem; letter-spacing: -.112rem;}
+    .m_sec02 .pick_intro h2 {font-size: 2.8rem; line-height: 4rem;}
     .m_sec02 .pick_intro p {font-size: 1.4rem; line-height: 2rem;}
     .main_wrap .m_sec02 .pick_set {margin-top: 2.4rem; padding-left: 1.6rem; letter-spacing: -.028rem;}
     .m_sec02 .pick_tabs {gap: 1.6rem; margin: 0 calc(var(--side-pad) * -1); padding: 0 var(--side-pad); overflow-x: auto; scrollbar-width: none;}
     .m_sec02 .pick_tabs::-webkit-scrollbar {display: none;}
     .m_sec02 .pick_tab {gap: .8rem; min-width: 6.4rem;}
     .m_sec02 .pick_tab .ph {width: 6.4rem; height: 6.4rem;}
-    .m_sec02 .pick_tab .nm {font-size: 1.2rem; line-height: 1.6rem; letter-spacing: -.024rem;}
+    .m_sec02 .pick_tab .nm {font-size: 1.2rem; line-height: 1.6rem;}
     .m_sec02 .pick_visual {height: 49.2rem; min-height: 0; border-radius: .8rem;}
     .m_sec02 .pick_more {left: auto; right: 1.6rem; bottom: 12.4rem; padding: 0 .8rem 0 0; border: 0; border-radius: 0; font-size: 1.2rem; line-height: 1.8rem; translate: none;}
     .m_sec02 .pick_more .pc_txt {display: none;}
@@ -383,6 +413,7 @@ body.is_main #wrap {background-color: #000;}
     .m_sec05 .swiper-slide {width: 15.4rem;}
     .m_sec05 .swiper-slide a {gap: 1.2rem;}
     .m_sec05 .img {aspect-ratio: auto; height: 19.2rem;}
+    .m_sec05 .glow {aspect-ratio: auto; height: 19.2rem;}
     .m_sec05 .name {padding: .9rem 1.1rem .9rem 1.5rem; border-radius: .8rem; font-size: 1.2rem; line-height: 2rem;}
 
     /* EVENT & NEWS */
@@ -411,21 +442,17 @@ body.is_main #wrap {background-color: #000;}
 
 
 /* --------------------------------------------------------------
-    첫 방문 인트로 : 키비주얼 카드 펼치기 (main.js kvFan)
-    .kv_fan_from = 모든 카드가 가운데로 모여 부채꼴로 기운 상태 (--fan-x 이동, --fan-r 기울기)
-    → 클래스를 빼면 묶음이 나타난 뒤(.35초) 가까운 카드부터 제자리로 펼쳐짐
-    Swiper 가 슬라이드에 transition-duration 을 직접 넣어서 여기선 !important
+    진입 인트로 : 가운데 배너 커지기 (main.js kvGrow)
+    .kv_grow_from = 가운데 배너가 옆 카드 크기 (PC 는 JS 가 1.25배 하므로 .8), 옆 카드는 --grow-x 만큼 안쪽
+    .kv_grow_wait = 사진 그려지는 중 → 빼면 .3초 나타남 → .kv_grow_from 빼면 옆 카드가 양옆으로 밀리면서 가운데가 커짐
+    scale·translate 개별 속성이라 Swiper·effect 의 transform 과 안 부딪힘
 ----------------------------------------------------------------- */
-.m_sec01.kv_fan .kv_stage {transition: opacity .35s, scale 1s cubic-bezier(.16, 1, .3, 1) .35s;}  /* 묶음이 먼저 나타나고, 펼쳐질 때 같이 커짐 */
-.m_sec01.kv_fan_from .kv_stage {opacity: 0; scale: .92;}
-.m_sec01.kv_fan .morenvy-banner {
-    z-index: var(--fan-z) !important; transform-origin: 50% 140%;
-    transition-property: translate, rotate !important; transition-duration: 1s !important;
-    transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important; transition-delay: var(--fan-d, .35s) !important;
-}
-.m_sec01.kv_fan_from .morenvy-banner {translate: var(--fan-x, 0) 0; rotate: var(--fan-r, 0deg); transition: none !important;}
+.m_sec01.kv_grow .kv_stage {transition: opacity .3s;}
+.m_sec01.kv_grow_wait .kv_stage {opacity: 0; transition: none;}  /* 사진이 다 그려질 때까지 숨김 (숨길 땐 바로) */
+.m_sec01.kv_grow .morenvy-banner {transition: translate .5s cubic-bezier(.4, .9, .3, 1) !important;}
+.m_sec01.kv_grow .swiper-slide-active > a {transition: scale .5s cubic-bezier(.4, .9, .3, 1) !important;}
+.m_sec01.kv_grow_from .morenvy-banner {translate: var(--grow-x, 0) 0; transition: none !important;}
+.m_sec01.kv_grow_from .swiper-slide-active > a {scale: .8; transition: none !important;}
 @media all and (max-width:1024px) {
-    .m_sec01.kv_fan_from .kv_stage {scale: .6;}  /* 모바일은 카드가 화면 가득이라 작게 모인 묶음에서 시작 */
-    .m_sec01.kv_fan {overflow: hidden;}
-    .m_sec01.kv_fan .kv_stage {overflow: visible;}  /* 무대가 카드 한 장 너비라 기운 옆 카드가 잘림 → 인트로 동안만 섹션(화면 너비)에서 자름 */
+    .m_sec01.kv_grow_from .swiper-slide-active > a {scale: .875;}
 }

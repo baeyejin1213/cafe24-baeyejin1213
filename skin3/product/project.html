@@ -1,22 +1,27 @@
 <!--@layout(/layout/basic/layout.html)-->
 <!--@js(/morenvy/js/mproject.js)-->
-<!--@js(/morenvy/js/product_hover.js)-->
 
 <div module="Project_Package" class="list_wrap list_project">
     <!--@css(/css/module/product/project_package.css)-->
 
-    <div class="list_title" module="product_headcategory">
-        <div class="title_wrap">
-            <div module="Layout_MobileAction">
-                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/list_back.svg)--><span>뒤로가기</span></a>
+    <!-- 기획전 01 : 타이틀 (모바일 헤더 자리에 복사해서 씀) -->
+    <div class="pj_head" module="product_headcategory">
+        <div class="cate_title">
+            <div module="Layout_MobileAction" class="cate_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
             </div>
-            <h2>{$title_text_or_image}</h2>
+            <h2 class="cate_name">{$title_text_or_image}</h2>
         </div>
     </div>
 
-    <div class="fixTab">
-        <div class="swiper swiper_title_tab swiper_project default">
-            <ul class="title_tab swiper-wrapper">
+    <!-- 기획전 02 : 상단 비주얼 -->
+    <!-- 기획전 관리 상단 이미지 : 이미지1 = PC, 이미지2 = 모바일 (없으면 이미지1) -->
+    <div class="pj_visual" module="product_headcategory">{$top_image1_tag}{$top_image2_tag}</div>
+
+    <!-- 기획전 03 : 구역 이동 탭 -->
+    <div class="pj_tab">
+        <div class="swiper">
+            <ul class="swiper-wrapper">
                 <li module="product_projectcategory" style="display:{$display};" class="swiper-slide">
                     <a href="#{$cate_id}">{$category_name}</a>
                 </li>
@@ -24,71 +29,45 @@
         </div>
     </div>
 
-    <div class="list_ban">
-        <div module="product_headcategory" class="product_top_image">{$top_image1_tag}{$top_image2_tag}{$top_image3_tag}</div>
-    </div>
-
-    <div module="project_list" class="list_prd">
+    <!-- 기획전 04 : 상품 목록 -->
+    <div module="project_list" class="pj_sec l_inner">
         <!--
             $basket_result = /product/add_basket.html
             $basket_option = /product/basket_option.html
         -->
-        <h3 id="{$cate_id}">{$category_name}</h3>
-
+        <h3 class="pj_tit" id="{$cate_id}">{$category_name}</h3>
         <div module="project_productlist" class="ec-base-product">
-            <ul class="prdList prdList_normal">
-                <li id="anchorBoxId_{$product_no}" class="swiper-slide">
-                	<div class="prd_box">
-                		<div class="thumb">
-                			<a href="{$link_product_detail}" class="img hover_thumb" data-prd-no="{$product_no}">
-                				<img src="/morenvyimg/dummy.png" ec-data-src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" loading="lazy" class="img_main">
-                				<span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span>
-                			</a>
-                			<div class="wish {$list_wish_icon|display}">{$list_wish_icon}</div>
-                			<div class="cart {$basket_icon|display}"><span>CART</span><!--@import(/morenvyimg/list_plus.svg)-->{$basket_icon}</div>
-                			<div class="soldout {$soldout_icon|display}"><span>SOLD OUT</span></div>
-                		</div>
-                		<div class="info">
-                			<div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$today_arrival_icon} {$benefit_icons}</div>
-                			<p class="name"><a href="{$link_product_detail}" class="{$product_name_display|display}">{$product_name}</a></p>
-                			<ul module="project_ListItem" class="spec">
-                				<li class="{$item_display|display}" rel="{$item_title|striptag}">
-                					<strong class="title {$item_title_display|display}">{$item_title} :</strong> <span class="m_item">{$item_content}</span>
-                				</li>
-                				<li class="{$item_display|display}" rel="{$item_title|striptag}">
-                					<strong class="title {$item_title_display|display}">{$item_title} :</strong> <span class="m_item">{$item_content}</span>
-                				</li>
-                			</ul>
-                		</div>
-                	</div>
+            <ul class="prd_list">
+                <li id="anchorBoxId_{$product_no}" class="prd_item">
+                    <div class="thumb">
+                        <a href="{$link_product_detail}" name="anchorBoxName_{$product_no}"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" loading="lazy" /><span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span></a>
+                        <span class="soldout {$soldout_icon|display}">SOLD OUT</span>
+                    </div>
+                    <div class="info">
+                        <ul module="project_ListItem" class="spec">
+                            <li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+                            <li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+                        </ul>
+                        <p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
+                        <div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
+                    </div>
                 </li>
-
-                <li id="anchorBoxId_{$product_no}" class="swiper-slide">
-                	<div class="prd_box">
-                		<div class="thumb">
-                			<a href="{$link_product_detail}" class="img hover_thumb" data-prd-no="{$product_no}">
-                				<img src="/morenvyimg/dummy.png" ec-data-src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" loading="lazy" class="img_main">
-                				<span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span>
-                			</a>
-                			<div class="wish {$list_wish_icon|display}">{$list_wish_icon}</div>
-                			<div class="cart {$basket_icon|display}"><span>CART</span><!--@import(/morenvyimg/list_plus.svg)-->{$basket_icon}</div>
-                			<div class="soldout {$soldout_icon|display}"><span>SOLD OUT</span></div>
-                		</div>
-                		<div class="info">
-                			<div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$today_arrival_icon} {$benefit_icons}</div>
-                			<p class="name"><a href="{$link_product_detail}" class="{$product_name_display|display}">{$product_name}</a></p>
-                			<ul module="project_ListItem" class="spec">
-                				<li class="{$item_display|display}" rel="{$item_title|striptag}">
-                					<strong class="title {$item_title_display|display}">{$item_title} :</strong> <span class="m_item">{$item_content}</span>
-                				</li>
-                				<li class="{$item_display|display}" rel="{$item_title|striptag}">
-                					<strong class="title {$item_title_display|display}">{$item_title} :</strong> <span class="m_item">{$item_content}</span>
-                				</li>
-                			</ul>
-                		</div>
-                	</div>
+                <li id="anchorBoxId_{$product_no}" class="prd_item">
+                    <div class="thumb">
+                        <a href="{$link_product_detail}" name="anchorBoxName_{$product_no}"><img src="{$image_medium}" id="{$image_medium_id}" alt="{$seo_alt_tag}" loading="lazy" /><span module="product_Imagestyle"><span class="prdIcon {$icon_class_name}" style="background-image:url('{$icon_url}');"></span></span></a>
+                        <span class="soldout {$soldout_icon|display}">SOLD OUT</span>
+                    </div>
+                    <div class="info">
+                        <ul module="project_ListItem" class="spec">
+                            <li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+                            <li class="{$item_display|display}" rel="{$item_title|striptag}"><span class="m_item">{$item_content}</span></li>
+                        </ul>
+                        <p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
+                        <div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
+                    </div>
                 </li>
             </ul>
         </div>
     </div>
 </div>
+<!-- //list_wrap -->

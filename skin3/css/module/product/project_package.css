@@ -1,5 +1,1 @@
-#wrap .list_project .fixTab {position: sticky; top: 8.8rem; z-index: 20; background-color: #fff;}
-
-@media all and (max-width:1024px) {
-    #wrap .list_project .fixTab {top: 5.6rem;}
-}
+/* 기획전 목록 스타일은 /morenvy/css/mcss.css "상품 : 기획전 목록" */

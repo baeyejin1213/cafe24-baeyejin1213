@@ -4,6 +4,12 @@
 .couponDownResult .content .ec-base-box ul { margin:0 0 10px; padding:0; }
 .couponDownResult .content .ec-base-box ul li { list-style:none; margin:0; padding:0; }
 
+/* 닫기 : X 아이콘 */
+#couponDownLayer .btnClose { top:16px; right:20px; width:24px; height:24px; padding:0; border:0; background:none; transform:none; }
+#couponDownLayer .btnClose::before,
+#couponDownLayer .btnClose::after { display:none; }
+#couponDownLayer .btnClose svg { display:block; width:100%; height:100%; }
+
 /********************* PC *********************/
 @media all and (min-width:1025px) {
 	.couponDownResult { width:563px; }

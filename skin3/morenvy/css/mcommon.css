@@ -189,7 +189,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 
 /* ec-base-prdInfo */
 .ec-base-prdInfo {border-color: var(--c-line);}
-.ec-base-prdInfo .thumbnail {width: 8.8rem; height: auto; margin-right: 2.4rem; border: 0; border-radius: 0; background-color: var(--c-bg); overflow: hidden;}
+.ec-base-prdInfo .thumbnail {width: 8.8rem; height: auto; margin-right: 2.4rem; border: 0; border-radius: 0; background-color: #fff; overflow: hidden;}
 .ec-base-prdInfo .thumbnail a,
 .ec-base-prdInfo .thumbnail a img {display: block; width: 100%; height: auto; border-radius: 0;}
 .ec-base-prdInfo .description .prdName a {font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: var(--c-black);}
@@ -661,7 +661,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 /* 게시판 : 상품 후기·문의 (board/product) */
 #contents .xans-board-listpackage-4 tr td.thumb {width: 8.8rem; padding: 1.2rem 0 1.2rem 1.6rem;}
 #contents .xans-board-listpackage-4 tr td.thumb a {display: block; width: 7.2rem;}
-#contents .xans-board-listpackage-4 tr td.thumb img {display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background-color: var(--c-bg);}
+#contents .xans-board-listpackage-4 tr td.thumb img {display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background-color: #fff;}
 #contents .xans-board-listpackage-4 tr td.subject {flex-wrap: wrap; align-content: center; gap: .4rem;}
 #contents .xans-board-listpackage-4 tr td.subject .product:empty {display: none;}
 #contents .xans-board-listpackage-4 tr:has(td.count:not(.displaynone)) td.hit {display: none;}
@@ -1199,7 +1199,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo ~ .ec-base-prdInfo {margin: 0; border-top: 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .prdBox {display: flex; align-items: flex-start; gap: 1.6rem; padding: 3.2rem 0; min-height: 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .prdBox > .check {position: static; flex: none; margin: 0;}
-#wrap #contents .xans-order-basketpackage .ec-base-prdInfo .thumbnail {position: static; flex: none; width: 12rem; height: auto; margin: 0; border: 0; border-radius: 0; background-color: var(--c-bg);}
+#wrap #contents .xans-order-basketpackage .ec-base-prdInfo .thumbnail {position: static; flex: none; width: 12rem; height: auto; margin: 0; border: 0; border-radius: 0; background-color: #fff;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .thumbnail img {width: 100%; height: auto; border: 0; border-radius: 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .description {flex: 1; min-width: 0; margin: 0; padding: 0 3.2rem 0 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .description .prdName a {font-size: 1.5rem; line-height: 2.2rem; font-weight: 500; color: var(--c-black);}
@@ -1381,7 +1381,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #contents .xans-myshop-likeproductlist .ec-base-table td.left > .button {display:none;}
 #contents .xans-myshop-likeproductlist .ec-base-table td.left > .icon img {height: 20px;}
 #contents .xans-myshop-likeproductlist .ec-base-table td.thumb {padding: 2.4rem 0;}
-#contents .xans-myshop-likeproductlist .ec-base-table td.thumb a {display: block; overflow: hidden; width:8rem;}
+#contents .xans-myshop-likeproductlist .ec-base-table td.thumb a {display: block; overflow: hidden; width:8rem; background-color: #fff;}
 #contents .xans-myshop-likeproductlist .ec-base-table td.thumb a img {width:100% !important;}
 #contents .xans-myshop-likeproductcontrol .text {margin-left:0; font-weight: 400;}
 
