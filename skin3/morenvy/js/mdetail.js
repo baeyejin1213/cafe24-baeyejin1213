@@ -370,20 +370,17 @@ jQuery(function ($) {
 
     /* 관련상품 */
     var $rel = $('.product_relation');
-    if (!$rel.find('.prdList > li').length) {
+    if (!$rel.find('.prd_item').length) {
         $rel.hide();
     } else {
+        if (window.mStripWon) window.mStripWon($rel[0]);
         new Swiper($rel.find('.prd_slide')[0], {
-            slidesPerView: 2.5,
+            slidesPerView: 'auto',
             spaceBetween: 12,
+            watchOverflow: true,
             grabCursor: true,
-            observer: true,
-            observeParents: true,
-            breakpoints: {
-                600: {slidesPerView: 3.5, spaceBetween: 12},
-                1025: {slidesPerView: 3.4, spaceBetween: 20},
-                1440: {slidesPerView: 4.4, spaceBetween: 20}
-            }
+            navigation: {prevEl: $rel.find('.prev')[0], nextEl: $rel.find('.next')[0]},
+            breakpoints: {1025: {spaceBetween: 24}}
         });
     }
 

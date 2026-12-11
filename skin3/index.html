@@ -4,6 +4,71 @@
 
 <div class="main_wrap">
 
+	<!-- 첫 화면 빨리 : 배너관리자가 사진을 끼우는 순간 주소를 잠깐 떼어 두고(data-later-src) 순서대로 받게 함
+	     ① 키비주얼에서 처음 가운데 오는 사진 한 장 → ② 나머지 키비주얼 → ③ 아래 섹션 사진 (스크롤하면 바로 전부)
+	     배너보다 먼저 실행돼야 해서 main.js 가 아니라 여기에 둠 -->
+	<script>
+	(function () {
+		var KV = '.m_sec01 .morenvy-banner-area', first = null;
+		function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+		function hold(img) {
+			if (!img.getAttribute('src')) return;
+			img.setAttribute('data-later-src', img.getAttribute('src'));
+			img.removeAttribute('src');
+		}
+		function give(area) {
+			each(document.querySelectorAll(area + ' img[data-later-src]'), function (img) {
+				img.setAttribute('src', img.getAttribute('data-later-src'));
+				img.removeAttribute('data-later-src');
+			});
+		}
+		function all() { ob.disconnect(); give('.main_wrap'); }
+		/* ① 이 오면 ② 를, ② 가 다 오면 ③ 을 */
+		function rest() {
+			give(KV);
+			var left = 0;
+			each(document.querySelectorAll(KV + ' img'), function (img) {
+				if (img.complete) return;
+				left++;
+				function end() { if (--left === 0) all(); }
+				img.addEventListener('load', end);
+				img.addEventListener('error', end);
+			});
+			if (!left) all();
+		}
+		function kvOrder() {
+			var cards = document.querySelectorAll(KV + ' .morenvy-banner'), n = cards.length;
+			if (!n || !document.querySelector(KV + ' img[src]')) return;
+			/* 처음 가운데 오는 자리 = 4칸 전 (main.js kvIntro 와 같게) */
+			first = cards[((n - 4) % n + n) % n].querySelector('img') || document.querySelector(KV + ' img');
+			each(document.querySelectorAll(KV + ' img'), function (img) { if (img !== first) hold(img); });
+			first.addEventListener('load', rest);
+			first.addEventListener('error', rest);
+			if (first.complete) rest();
+		}
+		var ob = new MutationObserver(function (list) {
+			if (!first) kvOrder();
+			list.forEach(function (m) {
+				each(m.addedNodes, function (n) {
+					if (n.nodeType !== 1 || !n.closest('.main_wrap')) return;
+					each(n.tagName === 'IMG' ? [n] : n.querySelectorAll('img'), function (img) {
+						/* .pick_artist 는 main.js 가 주소를 읽어 탭을 만들어서 그대로 둠 */
+						if (!img.closest('.morenvy-banner-area') || img.closest('.m_sec01, .pick_artist')) return;
+						img.loading = 'lazy';
+						hold(img);
+					});
+				});
+			});
+		});
+		ob.observe(document.documentElement, {childList: true, subtree: true});
+		window.addEventListener('scroll', function () { if (window.pageYOffset > 50) all(); }, {passive: true});
+		setTimeout(all, 5000);  /* 키비주얼이 없거나 늦어도 여기까지만 */
+		window.addEventListener('load', function () {
+			setTimeout(function () { each(document.querySelectorAll('.main_wrap .morenvy-banner-area img'), function (img) { img.loading = 'eager'; }); }, 3000);
+		});
+	})();
+	</script>
+
 	<!-- 메인 01 : 키비주얼 -->
 	<!-- 앱스토어 - 배너관리자 - [메인 : 키비주얼] 에서 수정가능합니다 -->
 	<section class="m_sec01">

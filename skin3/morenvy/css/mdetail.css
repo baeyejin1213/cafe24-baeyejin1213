@@ -445,13 +445,24 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 #contents #prdInfo .prdInfo_text td {padding: 1.6rem 0 1.6rem 2.4rem; border: 0; text-align: left; vertical-align: top;}
 
 
-/* 상세 03 : 관련상품 */
-#contents .xans-product-detail .product_relation {margin-top: 16rem;}
-.product_relation .m_title {display: flex; flex-direction: column; align-items: center; margin-bottom: 4rem; padding: 0 4rem; text-align: center;}
-.product_relation .m_title h2 {font-family: var(--font-en); font-size: 3.6rem; line-height: 4.8rem; font-weight: 700; text-transform: capitalize; color: var(--c-black);}
-#contents .xans-product-detail .product_relation .prd_slide.swiper {padding: 0 4rem; overflow: hidden;}
-.product_relation .prd_slide .prdList {display: flex; margin: 0; padding: 0; border: 0;}
-.product_relation .prd_slide .prdList > li {flex-shrink: 0; height: auto; margin: 0; border: 0;}
+/* 상세 03 : 관련상품 (카드는 mcss.css "공통 : 상품 카드") */
+#contents .xans-product-detail .product_relation {box-sizing: border-box; max-width: calc(128rem + var(--side-pad) * 2); margin: 16rem auto 0; padding: 0 var(--side-pad);}
+.product_relation .m_title {margin-bottom: 4rem;}
+.product_relation .m_title h2 {font-family: var(--font-en); font-size: 2.8rem; line-height: 4rem; font-weight: 700; color: #fff;}
+.product_relation .slide_wrap {position: relative;}
+/* 여백 1rem = 호버로 커진 카드가 안 잘리게 */
+.product_relation .prd_slide.swiper {margin: -1rem; padding: 1rem; overflow: hidden;}
+.product_relation .swiper-wrapper {margin: 0; padding: 0;}
+.product_relation .prd_item.swiper-slide {box-sizing: border-box; width: calc((100% - 7.2rem) / 4); height: auto; margin: 0;}
+.product_relation .m_arrows {position: absolute; top: calc(50% - 2.4rem); left: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); right: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); z-index: 2; display: flex; justify-content: space-between; pointer-events: none;}
+#contents .xans-product-detail .product_relation .m_arrows button {position: relative; width: 4.8rem; height: 4.8rem; border: 1px solid #fff; border-radius: 50%; opacity: .4; pointer-events: auto; transition: opacity .3s, visibility .3s;}
+.product_relation .m_arrows button::before {content: ""; position: absolute; inset: -1px; background-color: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27 fill=%27none%27%3E%3Cpath d=%27M27 30L21 24L27 18%27 stroke=%27%23000%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27 fill=%27none%27%3E%3Cpath d=%27M27 30L21 24L27 18%27 stroke=%27%23000%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat center / 100% 100%;}
+.product_relation .m_arrows .next::before {transform: rotate(180deg);}
+#contents .xans-product-detail .product_relation .m_arrows button:focus-visible {opacity: 1;}
+#contents .xans-product-detail .product_relation .m_arrows button.swiper-button-disabled {opacity: 0; visibility: hidden;}
+@media (hover: hover) {
+    #contents .xans-product-detail .product_relation .m_arrows button:not(.swiper-button-disabled):hover {opacity: 1;}
+}
 
 
 /* 공통 배너 */
@@ -588,13 +599,15 @@ body #couponDownLayer {z-index: 1600;}
     .detail_ban .ban_mo:has(img) {display: block;}
     .detail_ban .ban_pc:has(+ .ban_mo img) {display: none;}
     .xans-product-additional .detail_menu li a {padding-bottom: 2.3rem; font-size: 1.5rem; line-height: 2rem;}
-    #prdDetail .detail_view {--view-h: 169rem; margin: 6.4rem var(--side-pad) 0;}
+    #prdDetail .detail_view {--view-h: 169rem; margin: 6.4rem 0 0;}
     #contents .xans-product-detail .view_more {bottom: 2rem; height: 4.6rem; font-size: 1.5rem; line-height: 2rem; letter-spacing: -.03rem;}
-    #prdDetail .notice_box {gap: 4rem; padding: 1.6rem; border-radius: .8rem;}
+    #prdDetail .notice_box {gap: 4rem; margin: 0 var(--side-pad); padding: 1.6rem; border-radius: .8rem;}
     .notice_con {font-size: 1.4rem; line-height: 2rem;}
     #prdDetail .notice_con .n_tit {margin-bottom: 2rem; font-size: 1.4rem; line-height: 2rem;}
     .notice_con .n_sub {margin-top: 2.4rem;}
-    #prdDetail .detail_con {border-radius: .8rem;}
+    /* 이미지는 화면 너비에 꽉 차게, 글은 좌우 여백 */
+    #prdDetail .detail_con {padding: 0 var(--side-pad); border-radius: 0;}
+    #prdDetail .detail_con img {max-width: calc(100% + var(--side-pad) * 2); margin-left: calc(var(--side-pad) * -1); margin-right: calc(var(--side-pad) * -1);}
     #prdDetail .notice_box:not([hidden]) + .detail_con {margin-top: 6.4rem;}
     #prdInfo.prdInfo_box {margin: 6.4rem var(--side-pad) 0;}
     #contents .xans-product-detail #prdInfo .info_t_title {padding: 1.6rem .8rem 1.6rem 0; font-size: 1.4rem; line-height: 2rem;}
@@ -604,11 +617,12 @@ body #couponDownLayer {z-index: 1600;}
     #contents #prdInfo .prdInfo_text th {width: 11.2rem; padding: 1.2rem;}
     #contents #prdInfo .prdInfo_text td {padding: 1.2rem 0 1.2rem 1.6rem;}
 
-    #contents .xans-product-detail .product_relation {margin-top: 6.4rem;}
-    .product_relation .m_title {align-items: flex-start; margin-bottom: 1.6rem; padding: 0 2rem; text-align: left;}
-    .product_relation .m_title h2 {font-size: 2rem; line-height: 2.4rem;}
-    #contents .xans-product-detail .product_relation .prd_slide.swiper {padding: 0 2rem;}
-    .product_relation .prd_box .thumb .wish {top: .8rem; right: .8rem; width: 2rem; height: 2rem;}
+    #contents .xans-product-detail .product_relation {margin-top: 2.4rem;}
+    .product_relation .m_title {margin-bottom: 2.4rem;}
+    .product_relation .m_title h2 {font-size: 2rem; line-height: 3.6rem;}
+    .product_relation .prd_slide.swiper {margin: -1rem calc(var(--side-pad) * -1); padding: 1rem var(--side-pad);}
+    .product_relation .prd_item.swiper-slide {width: clamp(14.8rem, 45.8%, 24rem);}
+    .product_relation .m_arrows {display: none;}
 
     body > .layer_pop {left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 85vh; margin: 0; padding: 2.4rem 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); border-radius: 2.4rem 2.4rem 0 0;}
     /* 아래에서 올라오고, 닫으면 내려감 */

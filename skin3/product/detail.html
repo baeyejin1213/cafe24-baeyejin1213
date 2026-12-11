@@ -69,7 +69,7 @@
                 </div>
                 <div class="price_box">
                     <div class="prd_price">
-                        <span class="custom">{$disp_product_custom|numberformat}</span>
+                        <span class="custom">{$product_custom|numberformat}</span>
                         <span class="sale_box"></span>
                         <span class="sale {$product_sale_price_display|display}">{$product_sale_price|numberformat}원</span>
                         <span class="price" id="span_product_price_text">{$product_price|numberformat}</span>
@@ -712,47 +712,40 @@
             <!-- 상세 : 관련상품 타이틀 -->
             <!--@import(/section/detail_relation_title.html)-->
         </div>
-        <div module="product_relationlist" class="prd_slide swiper">
-            <ul class="prdList swiper-wrapper">
-                <li class="swiper-slide">
-                    <div class="prd_box">
+        <div class="slide_wrap">
+            <div module="product_relationlist" class="prd_slide swiper">
+                <ul class="swiper-wrapper">
+                    <li class="swiper-slide prd_item">
                         <div class="thumb">
-                            <a href="{$link_product_detail}" class="img"><img src="{$img_medium}" alt="{$seo_alt_tag}"></a>
-                            <div class="wish {$list_wish_icon|display}">{$list_wish_icon}</div>
-                            <div class="soldout {$soldout_icon|display}"><span>SOLD OUT</span></div>
+                            <a href="{$link_product_detail}"><img src="{$img_medium}" alt="{$seo_alt_tag}" loading="lazy"></a>
+                            <span class="soldout {$soldout_icon|display}">SOLD OUT</span>
                         </div>
                         <div class="info">
-                            <div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$today_arrival_icon} {$benefit_icons}</div>
-                            <p class="name"><a href="{$link_product_detail}">{$name}</a></p>
                             <ul class="spec">
-                                <li rel="상품요약정보"><span class="m_item">{$summary_description}</span></li>
-                                <li rel="판매가"><span class="m_item {$product_sale_strike}">{$disp_product_price}{$product_tax_type_text}</span></li>
-                                <span class="sale_box"></span>
+                                <li rel="판매가"><span class="m_item">{$disp_product_price}</span></li>
                                 <li class="{$sale_price_display|display}" rel="할인판매가"><span class="m_item">{$disp_sale_price}</span></li>
                             </ul>
+                            <p class="name"><a href="{$link_product_detail}">{$name}</a></p>
+                            <div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
                         </div>
-                    </div>
-                </li>
-                <li class="swiper-slide">
-                    <div class="prd_box">
+                    </li>
+                    <li class="swiper-slide prd_item">
                         <div class="thumb">
-                            <a href="{$link_product_detail}" class="img"><img src="{$img_medium}" alt="{$seo_alt_tag}"></a>
-                            <div class="wish {$list_wish_icon|display}">{$list_wish_icon}</div>
-                            <div class="soldout {$soldout_icon|display}"><span>SOLD OUT</span></div>
+                            <a href="{$link_product_detail}"><img src="{$img_medium}" alt="{$seo_alt_tag}" loading="lazy"></a>
+                            <span class="soldout {$soldout_icon|display}">SOLD OUT</span>
                         </div>
                         <div class="info">
-                            <div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$today_arrival_icon} {$benefit_icons}</div>
-                            <p class="name"><a href="{$link_product_detail}">{$name}</a></p>
                             <ul class="spec">
-                                <li rel="상품요약정보"><span class="m_item">{$summary_description}</span></li>
-                                <li rel="판매가"><span class="m_item {$product_sale_strike}">{$disp_product_price}{$product_tax_type_text}</span></li>
-                                <span class="sale_box"></span>
+                                <li rel="판매가"><span class="m_item">{$disp_product_price}</span></li>
                                 <li class="{$sale_price_display|display}" rel="할인판매가"><span class="m_item">{$disp_sale_price}</span></li>
                             </ul>
+                            <p class="name"><a href="{$link_product_detail}">{$name}</a></p>
+                            <div class="icon">{$recommend_icon} {$new_icon} {$product_icons} {$benefit_icons}</div>
                         </div>
-                    </div>
-                </li>
-            </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="m_arrows"><button type="button" class="prev" title="이전"></button><button type="button" class="next" title="다음"></button></div>
         </div>
     </div><!-- //product_relation -->
 </div>

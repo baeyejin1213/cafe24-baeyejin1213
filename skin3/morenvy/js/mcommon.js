@@ -284,51 +284,47 @@ function cal_percent() {
         if (that_m_sale.find('#span_product_price_sale').length != 0 ){
             m_sale =  that_m_sale.find('#span_product_price_sale').html().split('<')[0].replace(/[^0-9]/g,''); //상세페이지 할인판매가
         } else {
-            m_sale = that_m_sale.find('.m_item').text().replace(/[^0-9]/g,''); //상품목록 할인판매가
+            m_sale = (that_m_sale.find('.m_item').html() || '').replace(/^(\s*<[^>]+>)+/, '').split('<')[0].split('(')[0].replace(/[^0-9]/g,''); //상품목록 할인판매가 (뒤에 붙는 할인율 제외)
         }
         if( typeof m_sale == "undefined" || m_sale == "" || m_sale == null ) { //할인판매가가 공백일 때
             m_sale = m_price
         }
+
+        /* 상세페이지 : 상품정보 표에 소비자가 줄이 없으면 가격 칸의 소비자가 사용 (판매가보다 낮거나 0이면 숨김) */
+        if (that_product_detail.length != 0 && !that.parent().hasClass('spec') && that_m_custom.length == 0) {
+            var that_price_custom = that_product_detail.find('.prd_price .custom');
+            var m_price_custom = that_price_custom.text().replace(/[^0-9]/g,'');
+            if (m_price_custom != '' && Number(m_price_custom) >= Number(m_price)) {
+                that_m_custom = that_price_custom;
+                m_custom = m_price_custom;
+            } else {
+                that_price_custom.hide();
+            }
+        }
+
         /* 할인율 계산 */
         if(that_m_sale.length != 0 && m_price != m_sale){
-            /* 할인판매가 O */
-            var c_sale = Math.round(( m_custom - m_sale ) / m_custom * 100 );  //소비자가와 할인판매가
+            /* 할인판매가 O : 소비자가가 있어도 판매가에 취소선, 할인율도 판매가 기준 */
             var p_sale = Math.round(( m_price - m_sale ) / m_price * 100 ); //판매가와 할인판매가
             var p_sale_detail = Math.round(( m_price_detail - m_sale ) / m_price_detail * 100 ); //판매가와 할인판매가(상세페이지)
+            that_m_custom.not(that).hide();
             if(that.parent().hasClass('spec')){
-                if (that_m_custom.length != 0){
-                    /* 상품목록 */
-                    that_sale_box.text(c_sale + '%').insertBefore(jQuery(this).siblings("[rel='할인판매가']")).css('display','inline-block'); // 상품목록 할인율 출력
-                    that.hide();
-                    that_m_custom.addClass('through');
-                    that_m_sale.addClass('msale');
-                } else { // 소비자가가 없을때
-                    /* 상품목록 */
-                    that_sale_box.text(p_sale + '%').insertBefore(jQuery(this).siblings("[rel='할인판매가']")).css('display','inline-block'); // 상품목록 할인율 출력
-                    that.addClass('through');
-                    that_m_sale.addClass('msale');
-                }
+                /* 상품목록 */
+                that_sale_box.text(p_sale + '%').insertBefore(jQuery(this).siblings("[rel='할인판매가']")).css('display','inline-block'); // 상품목록 할인율 출력
+                that.addClass('through');
+                that_m_sale.addClass('msale').find('span').filter(function(){ return /^[0-9]+%$/.test(jQuery.trim(jQuery(this).text())); }).hide(); // 카페24가 붙인 할인율은 중복이라 숨김
             } else {
-                if (that_m_custom.length != 0){
-                    /* 상세페이지 */
-                    that_product_detail.find('.prd_price .sale_box').text(c_sale + '%').css('display','inline-block'); // 상세페이지 할인율 출력
-                    var m_salea = numberWithCommas(m_sale) + "원";
-                    that_product_detail.find('.prd_price .sale').addClass('msale').text(m_salea);
-                    that_product_detail.find('.prd_price .custom').addClass('through').text(numberWithCommas(m_price_detail) + "원");
-                    that_product_detail.find('.prd_price .price').hide();
-                } else { // 소비자가가 없을때
-                    /* 상세페이지 */
-                    that_product_detail.find('.prd_price .sale_box').text(p_sale_detail + '%').css('display','inline-block'); // 상세페이지 할인율 출력
-                    var m_salea = numberWithCommas(m_sale) + "원";
-                    that_product_detail.find('.prd_price .sale').addClass('msale').text(m_salea);
-                    that_product_detail.find('.prd_price .price').addClass('through').text(numberWithCommas(m_price_detail) + "원");
-                }
+                /* 상세페이지 */
+                that_product_detail.find('.prd_price .sale_box').text(p_sale_detail + '%').css('display','inline-block'); // 상세페이지 할인율 출력
+                that_product_detail.find('.prd_price .custom').hide();
+                that_product_detail.find('.prd_price .sale').addClass('msale').text(numberWithCommas(m_sale) + "원");
+                that_product_detail.find('.prd_price .price').addClass('through').text(numberWithCommas(m_price_detail) + "원");
             }
 
         } else if (that_m_custom.length != 0){
             /* 할인판매가 X & 소비자가 O */
-            if (m_custom != m_price){
-                /* 소비자가 != 판매가 */
+            if (that.parent().hasClass('spec') ? Number(m_custom) > Number(m_price) : m_custom != m_price){
+                /* 소비자가 != 판매가 (상품목록은 소비자가가 더 높을 때만) */
                 var sale_cnt = Math.round( ( m_custom - m_price ) / m_custom * 100 ); //소비자가와 판매가
 
                 if(that.parent().hasClass('spec')){

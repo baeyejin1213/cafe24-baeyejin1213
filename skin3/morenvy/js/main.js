@@ -25,61 +25,76 @@
     function areaReady(area) {
         return !!area && /\binit\b/.test(area.className) && area.style.display !== 'none' && !!area.querySelector('.morenvy-banner');
     }
-    /* 진입 인트로 : 4칸 전 슬라이드가 보이다가 휘리릭(카드가 오른쪽 → 왼쪽) 첫 슬라이드로 → 옆 카드들이 밀리면서 가운데가 커짐 → done 에서 영상·자동 넘김 시작
-       커지기 전까진 모두 같은 크기(swiper.kvFlat → effect). 화면에 보일 사진이 다 그려진 뒤(늦으면 2.5초) 시작, 메인 들어올 때마다 */
-    function kvIntro(sec, swiper, N, effect, speed, done) {
+    /* 진입 인트로 : 4칸 전 슬라이드가 보이다가 휘리릭(카드가 오른쪽 → 왼쪽) 첫 슬라이드로. 지나가는 슬라이드마다 가운데에서 커졌다 작아짐 → done 에서 영상·자동 넘김 시작
+       가운데 사진 한 장만 뜨면 바로 보여 주고(늦으면 1.5초), 지나갈 사진이 다 뜨면(늦으면 3초) 움직임. 아직 안 뜬 카드는 어두운 칸(.kv_late)이다가 뜨는 대로 나타남. look(p) = 가운데에서 p칸 떨어진 슬라이드의 모양 */
+    function kvIntro(sec, swiper, N, look, done) {
         var first = swiper.activeIndex;
         var end = first + N;  /* 첫 슬라이드의 복제본. 왼쪽 카드가 모자라지 않게 여기까지 간 뒤 원본으로 바꿈 */
         var start = end - Math.min(4, 2 * N - 2);
         var wrap = swiper.wrapperEl;
-        swiper.kvFlat = true;
         swiper.allowTouchMove = false;
         swiper.slideTo(start, 0, false);
-        effect(swiper);
+
+        sec.classList.add('kv_intro', 'kv_intro_wait');
+
+        var shown = 0, started = false;
+        function show() {
+            if (shown) return;
+            shown = performance.now();
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { sec.classList.remove('kv_intro_wait'); });
+            });
+        }
+        function go() {
+            if (started) return;
+            started = true;
+            show();
+            setTimeout(function () { calm(run); }, Math.max(0, 650 - (performance.now() - shown)));
+        }
 
         /* 지나갈 슬라이드의 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
         var waits = [];
         swiper.slides.forEach(function (el, i) {
             if (i < Math.min(first, start) - 2 || i > end + 2) return;
-            var imgs = $$('img', el);
-            imgs.forEach(function (img) { img.loading = 'eager'; waits.push(imgReady(img)); });
-            if (!imgs.length) $$('video', el).forEach(function (v) { waits.push(videoReady(v)); });
+            var imgs = $$('img', el), one;
+            if (imgs.length) {
+                el.classList.add('kv_late');
+                imgs.forEach(function (img) { img.loading = 'eager'; });
+                one = Promise.all(imgs.map(imgReady)).then(function () { el.classList.remove('kv_late'); });
+            } else {
+                one = Promise.all($$('video', el).map(videoReady));
+            }
+            if (i === start) one.then(show);
+            waits.push(one);
         });
-        sec.classList.add('kv_intro', 'kv_intro_wait');
-
-        var started = false;
-        function go() {
-            if (started) return;
-            started = true;
-            requestAnimationFrame(function () {
-                requestAnimationFrame(function () {
-                    sec.classList.remove('kv_intro_wait');
-                    setTimeout(function () { calm(run); }, 600);
-                });
-            });
-        }
+        /* 매 프레임 계산하지 않고, 한 칸마다의 모양을 미리 정해 브라우저에 맡김 (페이지가 바빠도 안 끊김) */
         function run() {
-            wrap.style.transitionTimingFunction = 'cubic-bezier(.6, 0, .15, 1)';
-            swiper.slideTo(end, 1200);
-            setTimeout(grow, 1230);
-        }
-        function grow() {
-            wrap.style.transitionTimingFunction = '';
-            swiper.slideTo(first, 0, false);
-            effect(swiper);
-            void wrap.offsetWidth;  /* 원본으로 바뀐 자리를 먼저 그린 뒤 커지게 */
-            speed(swiper, swiper.params.speed);
-            swiper.kvFlat = false;
-            effect(swiper);
+            var n = end - start, anis = [], opt = {duration: 1600, easing: 'cubic-bezier(.6, 0, .15, 1)', fill: 'both'};
+            function move(el, frame) {
+                var frames = [];
+                for (var j = 0; j <= n; j++) frames.push(frame(start + j));
+                anis.push(el.animate(frames, opt));
+            }
+            if (wrap.animate) {
+                move(wrap, function (at) { return {transform: 'translate3d(' + -swiper.snapGrid[at] + 'px, 0, 0)'}; });
+                swiper.slides.forEach(function (el, i) {
+                    if (i < start - 4 || i > end + 4) return;
+                    move(el, function (at) { return {opacity: look(at - i).o}; });
+                    if (el.firstElementChild) move(el.firstElementChild, function (at) { return {transform: look(at - i).t}; });
+                });
+                swiper.slideTo(end, 0, false);  /* 아래 점은 처음부터 첫 칸으로 (움직임이 덮고 있어 슬라이드는 안 튐) */
+            }
             setTimeout(function () {
-                speed(swiper, 0);
+                swiper.slideTo(first, 0, false);
+                anis.forEach(function (ani) { ani.cancel(); });
                 sec.classList.remove('kv_intro');
                 swiper.allowTouchMove = true;
                 done();
-            }, 550);
+            }, anis.length ? opt.duration + 30 : 0);
         }
         Promise.all(waits).then(go, go);
-        setTimeout(go, 2500);
+        setTimeout(show, 1500);
+        setTimeout(go, 3000);
     }
     /* 화면이 한가해지면(끊김 없이 10프레임) fn 실행, 늦어도 1.5초 — 페이지가 준비되느라 바쁠 때 움직이면 끊겨 보임 */
     function calm(fn) {
@@ -107,7 +122,7 @@
     function imgReady(img) {
         return new Promise(function (ok) {
             function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
-            if (img.complete) dec();
+            if (img.complete && !img.hasAttribute('data-later-src')) dec();  /* data-later-src = 아직 안 받는 사진 (index.html) */
             else {
                 img.addEventListener('load', dec);
                 img.addEventListener('error', ok);
@@ -268,21 +283,23 @@
         }
         function gap() { return MO.matches ? 0 : Math.round(4.8 * px); }
 
-        /* 칸은 모두 36rem, 가운데만 안쪽(a)을 1.25배 */
+        /* 칸은 모두 36rem, 가운데만 안쪽(a)을 1.25배. p = 가운데에서 떨어진 칸 수(지나간 쪽이 +), t 안쪽 모양 · o 진하기
+           모바일은 한 장씩 꽉 차게 보여서 인트로 때만 씀 */
+        function look(p) {
+            var ap = Math.abs(p), t = Math.min(ap, 1);
+            if (MO.matches) return {t: 'scale(' + (1 - 0.125 * t).toFixed(4) + ')', o: 1};
+            return {
+                t: 'translateX(' + ((p > 0 ? -1 : 1) * 4.5 * px * t).toFixed(1) + 'px) scale(' + (1.25 - 0.25 * t).toFixed(4) + ')',
+                o: ap <= 1 ? (1 - 0.6 * t).toFixed(3) : (ap <= 3 ? 0.4 : Math.max(0, 0.4 * (4 - ap)).toFixed(3))
+            };
+        }
         function effect(sw) {
-            var mo = MO.matches, shift = 4.5 * px;
+            var mo = MO.matches;
             for (var k = 0; k < sw.slides.length; k++) {
-                var el = sw.slides[k], a = el.firstElementChild;
-                var p = el.progress || 0, ap = Math.abs(p), t = Math.min(ap, 1);
-                if (mo || sw.kvFlat) {
-                    el.style.opacity = '';
-                    el.style.zIndex = '';
-                    if (a) a.style.transform = mo && sw.kvFlat ? 'scale(.875)' : '';
-                    continue;
-                }
-                if (a) a.style.transform = 'translateX(' + ((p > 0 ? -1 : 1) * shift * t).toFixed(1) + 'px) scale(' + (1.25 - 0.25 * t).toFixed(4) + ')';
-                el.style.opacity = ap <= 1 ? (1 - 0.6 * t).toFixed(3) : (ap <= 3 ? 0.4 : Math.max(0, 0.4 * (4 - ap)).toFixed(3));
-                el.style.zIndex = 10 - Math.round(ap);
+                var el = sw.slides[k], a = el.firstElementChild, p = el.progress || 0, l = look(p);
+                if (a) a.style.transform = mo ? '' : l.t;
+                el.style.opacity = mo ? '' : l.o;
+                el.style.zIndex = mo ? '' : 10 - Math.round(Math.abs(p));
             }
         }
         /* 이동은 .7초, 커지고 작아지는 건 .5초 (easing 은 main.css) */
@@ -365,21 +382,21 @@
             /* 한 바퀴 돌면 복제본에 멈춤(복제본 영상은 재생 안 됨) → 같은 모양의 원본으로 바로 옮김 */
             swiper.on('transitionEnd', function () {
                 var el = swiper.slides[swiper.activeIndex];
-                if (!swiper.kvFlat && el && /\bswiper-slide-duplicate\b/.test(el.className)) swiper.loopFix();
+                if (!hold && el && /\bswiper-slide-duplicate\b/.test(el.className)) swiper.loopFix();
                 if (!hold) ytNear();
             });
             stage.addEventListener('click', function (e) {
                 var el = closest(e.target, '.swiper-slide');
                 if (!el || /\bswiper-slide-active\b/.test(el.className)) return;
                 e.preventDefault();
-                if (swiper.kvFlat) return;
+                if (hold) return;
                 swiper.slideToLoop(Number(el.getAttribute('data-swiper-slide-index')) || 0);
             }, true);
         } else {
             stage.classList.add('kv_single');
         }
-        /* 앞의 6장은 인트로 전에 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊김 (더 많으면 나머지는 ytNear) */
-        yts.forEach(function (yt) { if (yt.i < 6) ytMount(yt); });
+        /* 앞의 10장은 인트로 전에 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊김 (더 많으면 나머지는 ytNear) */
+        yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); });
 
         btnPlay.addEventListener('click', function () { setPlaying(true); });
         btnPause.addEventListener('click', function () { setPlaying(false); });
@@ -407,7 +424,7 @@
         hold = !!swiper && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (hold) {
             if (autoOn()) swiper.autoplay.stop();
-            kvIntro(sec, swiper, N, effect, speed, function () {
+            kvIntro(sec, swiper, N, look, function () {
                 hold = false;
                 if (btnPause.classList.contains('on') && swiper.autoplay) swiper.autoplay.start();
                 playMedia();
@@ -619,7 +636,7 @@
             b.setAttribute('role', 'tab');
             var ph = document.createElement('span');
             ph.className = 'ph';
-            var src = art && art.src ? art.src : (vis ? vis.currentSrc || vis.src : '');
+            var src = art && art.src ? art.src : (vis ? vis.getAttribute('data-later-src') || vis.currentSrc || vis.src : '');
             if (src) {
                 var img = document.createElement('img');
                 img.src = src;

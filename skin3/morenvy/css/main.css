@@ -440,7 +440,9 @@ body.is_main #wrap {background-color: #000;}
     진입 인트로 (순서·시간은 main.js kvIntro)
 ----------------------------------------------------------------- */
 .m_sec01.kv_intro .kv_stage {transition: opacity .3s;}
-.m_sec01.kv_intro_wait .kv_stage {opacity: 0; transition: none;}  /* 사진이 다 그려질 때까지 숨김 (숨길 땐 바로) */
+.m_sec01.kv_intro_wait .kv_stage {opacity: 0; transition: none;}  /* 가운데 사진이 뜰 때까지 숨김 (숨길 땐 바로) */
+.m_sec01.kv_intro .morenvy-banner img {transition: opacity .4s;}
+.m_sec01 .kv_late img {opacity: 0;}  /* 아직 안 뜬 카드 */
 
 /* 띠배너 : 메인에선 위에 숨어 있다가 키비주얼이 다 커지면(.on) 내려옴. 움직임은 main.js banDown */
 body:has(.main_wrap) .txt_ban2 {margin-top: calc(var(--ban-h) * -1);}

@@ -654,6 +654,8 @@ html.fade_ready .fade_rv.fade_in {opacity: 1; translate: none;}
 #header.h_type02 .h_util > li {position: relative;}
 #header.h_type02 .h_util > li > a {position: relative; display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem;}
 #header.h_type02 .h_util svg {display: block; max-width: none;}
+#header.h_type02 .h_util > .logout > a {width: auto; padding: 0 .7rem; border: 1px solid var(--gray-45); border-radius: .8rem; font-family: var(--font-kr); font-size: 1.2rem; line-height: 2.2rem; font-weight: 400; white-space: nowrap; color: #fff; transition: border-color .2s;}
+#header.h_type02 .h_util > .logout > a:hover {border-color: #fff;}
 /* 브랜드앱 전용 (html.is_app ← mcommon.js) */
 .app_only {display: none !important;}
 html.is_app .app_only {display: block !important;}
@@ -841,7 +843,8 @@ body.searchOn .quick_top {visibility: hidden; opacity: 0;}
     #header.h_type02 .h_gnb,
     #header.h_type02 .h_util .search,
     #header.h_type02 .h_util .wish,
-    #header.h_type02 .h_util .user {display: none;}
+    #header.h_type02 .h_util .user,
+    #header.h_type02 .h_util .logout {display: none;}
     #header.h_type02 .h_util {gap: .8rem;}
     #header.h_type02 .h_util .count {display: block;}
     #header.h_type02 .h_util .count.displaynone {display: none;}
@@ -1021,99 +1024,99 @@ body.searchOn .quick_top {visibility: hidden; opacity: 0;}
 
 
 /* -------------------------------------------------------------------
-    공통 : 상품 카드 (메인 NEW · MY PICK · 분류 목록 · 기획전)
+    공통 : 상품 카드 (메인 NEW · MY PICK · 분류 목록 · 기획전 · 상세 관련상품)
 ---------------------------------------------------------------------- */
 /* 썸네일 바탕 : 상품 사진은 모두 흰 바탕 — MY PICK 만 PC 검정 · 모바일 투명 (main.css "MY PICK") */
-:is(.main_wrap, .list_cate, .list_project) .prd_item .thumb {position: relative; overflow: hidden; background-color: #fff;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .thumb a {position: relative; display: block;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .thumb img {width: 100%; height: 100%; object-fit: cover;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .prdIcon {position: absolute; inset: 0; background-repeat: no-repeat; background-position: 0 0; pointer-events: none;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .soldout {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(0,0,0,.4); font-family: var(--font-en); font-size: 1.6rem; font-weight: 600; pointer-events: none;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .soldout.displaynone {display: none;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .thumb {position: relative; overflow: hidden; background-color: #fff;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .thumb a {position: relative; display: block;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .thumb img {width: 100%; height: 100%; object-fit: cover;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .prdIcon {position: absolute; inset: 0; background-repeat: no-repeat; background-position: 0 0; pointer-events: none;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .soldout {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(0,0,0,.4); font-family: var(--font-en); font-size: 1.6rem; font-weight: 600; pointer-events: none;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .soldout.displaynone {display: none;}
 /* 자리가 모자라면 지운 가격만 아랫줄로 */
-:is(.main_wrap, .list_cate, .list_project) .prd_item .info {display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; column-gap: .4rem;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .info > *,
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"],
-:is(.main_wrap, .list_cate, .list_project) .prd_item .info::after {flex: 0 0 100%;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .info > .spec {flex: none;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .name {order: 1; margin: 0;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .name a,
-:is(.main_wrap, .list_cate, .list_project) .prd_item .name a span {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-kr) !important; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 400 !important; color: #fff !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .name a span {display: inline;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec {display: contents;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li {display: none; margin: 0; padding: 0;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li.displaynone {display: none !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"] {display: block; order: -1; opacity: .8;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"] span {font-family: var(--font-en) !important; font-size: 1.4rem !important; line-height: 1.4rem !important; font-weight: 600 !important; color: #fff !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"] .m_item::before {content: "[";}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"] .m_item::after {content: "]";}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .info {display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; column-gap: .4rem;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .info > *,
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"],
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .info::after {flex: 0 0 100%;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .info > .spec {flex: none;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .name {order: 1; margin: 0;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .name a,
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .name a span {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-kr) !important; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 400 !important; color: #fff !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .name a span {display: inline;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec {display: contents;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li {display: none; margin: 0; padding: 0;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li.displaynone {display: none !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"] {display: block; order: -1; opacity: .8;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"] span {font-family: var(--font-en) !important; font-size: 1.4rem !important; line-height: 1.4rem !important; font-weight: 600 !important; color: #fff !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"] .m_item::before {content: "[";}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"] .m_item::after {content: "]";}
 /* 가격 : 할인율 .sale_box · 최종가 .msale · 지운 가격 .through (mcommon.js cal_percent) */
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="판매가"],
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="할인판매가"] {display: block; order: 3;}
-/* 지운 가격 숨김 */
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li.through {display: none !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel$="가"],
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel$="가"] span {white-space: nowrap;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li.m_off {display: none !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="판매가"] span,
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="할인판매가"] span,
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="소비자가"] span {font-family: var(--font-en) !important; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 600 !important; text-decoration: none !important; color: #fff !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="할인판매가"] span span:not([id]) {font-size: 1.2rem !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec li.through span {font-size: 1.2rem !important; font-weight: 400 !important; letter-spacing: -.048rem; text-decoration: line-through !important; color: var(--gray-a7) !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec .sale_box {order: 2; margin: 0; padding: 0; border: 0; background: none; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: var(--point-red);}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec .sale_box:empty,
-:is(.main_wrap, .list_cate, .list_project) .prd_item .spec .sale_box.m_off {display: none !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="판매가"],
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="할인판매가"] {display: block; order: 3;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel].through {order: 4;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li.through:not(.displaynone) {display: block !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel$="가"],
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel$="가"] span {white-space: nowrap;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li.m_off {display: none !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="판매가"] span,
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="할인판매가"] span,
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="소비자가"] span {font-family: var(--font-en) !important; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 600 !important; text-decoration: none !important; color: #fff !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="할인판매가"] span span span:not([id]) {font-size: 1.2rem !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li.through span {font-size: 1.2rem !important; font-weight: 400 !important; letter-spacing: -.048rem; text-decoration: line-through !important; color: var(--gray-a7) !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec .sale_box {order: 2; margin: 0; padding: 0; border: 0; background: none; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: var(--point-red);}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec .sale_box:empty,
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec .sale_box.m_off {display: none !important;}
 /* 품절 : 가격 자리에 SOLD OUT */
-:is(.main_wrap, .list_cate, .list_project) .prd_item .thumb .soldout {display: none !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item:has(.thumb .soldout:not(.displaynone)) .spec li[rel$="가"],
-:is(.main_wrap, .list_cate, .list_project) .prd_item:has(.thumb .soldout:not(.displaynone)) .spec .sale_box {display: none !important;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {content: "SOLD OUT"; order: 3; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: var(--gray-75);}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .icon {display: flex; flex-wrap: wrap; order: 5; gap: .4rem 1rem; margin-top: .8rem;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .icon:not(:has(img)) {display: none;}
-:is(.main_wrap, .list_cate, .list_project) .prd_item .icon img {width: auto; height: 2.4rem;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .thumb .soldout {display: none !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item:has(.thumb .soldout:not(.displaynone)) .spec li[rel$="가"],
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item:has(.thumb .soldout:not(.displaynone)) .spec .sale_box {display: none !important;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {content: "SOLD OUT"; order: 3; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: var(--gray-75);}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .icon {display: flex; flex-wrap: wrap; order: 5; gap: .4rem 1rem; margin-top: .8rem;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .icon:not(:has(img)) {display: none;}
+:is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .icon img {width: auto; height: 2.4rem;}
 /* 유리 카드 : 피그마 GLASS(굴절·분산)는 CSS로 안 돼서 테두리 빛으로 흉내 (시안 샘플 738:4553, 빛 0°)
    1px 선 = 위·아래 가운데가 가장 밝고 꼭짓점·좌우로 갈수록 연하게 (타원 빛 + 좌우 기본색)
    안쪽 빛 = 테두리에서 가운데로 갈수록 연해지는 inset 그림자 (둥근 모양을 따라가서 꼭짓점도 부드러움, 위·아래가 조금 더 강함)
    --g-top · --g-bot = 위·아래 가운데 밝기, --g-side = 좌우 테두리 밝기, --g-r = border-radius */
-:is(.m_sec04, .list_cate, .list_project) .prd_item {
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item {
     --g-top: rgba(255,255,255,.6); --g-bot: rgba(255,255,255,.5); --g-side: rgba(255,255,255,.16); --g-r: 1.2rem;
     position: relative; display: flex; flex-direction: column; gap: 2.4rem; padding: clamp(2rem, 2.1vw, 4rem); border-radius: var(--g-r); isolation: isolate;
 }
 /* 유리판 = ::after, 테두리 = ::before
    테두리 : 흰 선을 긋고 빛 모양은 마스크로 — 선을 마스크로 오려 내면 커질 때 픽셀에 맞춰 끊김 */
-:is(.m_sec04, .list_cate, .list_project) .prd_item::after {
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item::after {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: rgba(46,46,46,.2); pointer-events: none;
     box-shadow: inset 0 0 6px rgba(255,255,255,.06), inset 0 4px 8px -4px rgba(255,255,255,.22), inset 0 -4px 8px -4px rgba(255,255,255,.18);
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
-:is(.m_sec04, .list_cate, .list_project) .prd_item::before {
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item::before {
     --g-light: radial-gradient(75% 30% at 50% 0, var(--g-top), transparent), radial-gradient(75% 30% at 50% 100%, var(--g-bot), transparent), linear-gradient(var(--g-side), var(--g-side));
     content: ""; position: absolute; inset: 0; border: 1px solid #fff; border-radius: inherit; pointer-events: none;
     -webkit-mask: var(--g-light); mask: var(--g-light);
 }
-:is(.m_sec04, .list_cate, .list_project) .prd_item .thumb {aspect-ratio: 1; border-radius: .8rem;}
-:is(.m_sec04, .list_cate, .list_project) .prd_item .thumb a {height: 100%;}
-:is(.m_sec04, .list_cate, .list_project) .prd_item .info {gap: .4rem;}
-:is(.m_sec04, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"] {margin-bottom: .8rem;}
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item .thumb {aspect-ratio: 1; border-radius: .8rem;}
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item .thumb a {height: 100%;}
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item .info {gap: .4rem;}
+:is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"] {margin-bottom: .8rem;}
 /* 호버 : 카드째 커짐. will-change = 시작할 때 글자가 반 픽셀 툭 옮겨지는 것 막기,
    기준점 80% = 글자 높이쯤 (가운데면 글자가 많이 움직여 흐려졌다 또렷해졌다 함) — 둘 중 하나라도 빼면 떨려 보임 */
 @media (hover: hover) {
-    :is(.m_sec04, .list_cate, .list_project) .prd_item {transform-origin: 50% 80%; transition: transform .3s cubic-bezier(0, 0, .5, 1); will-change: transform;}
-    :is(.m_sec04, .list_cate, .list_project) .prd_item:hover {transform: scale(1.02);}
+    :is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item {transform-origin: 50% 80%; transition: transform .3s cubic-bezier(0, 0, .5, 1); will-change: transform;}
+    :is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item:hover {transform: scale(1.02);}
 }
 @media all and (max-width:1024px) {
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .name a,
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .name a span {font-size: 1.4rem !important; line-height: 2rem !important;}
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="브랜드"] span {font-size: 1.2rem !important;}
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="판매가"] span,
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="할인판매가"] span,
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .spec li[rel="소비자가"] span {font-size: 1.4rem !important; line-height: 2rem !important;}
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .spec li.through span {font-family: var(--font-kr) !important; font-size: 1.2rem !important; letter-spacing: 0;}
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .spec .sale_box,
-    :is(.main_wrap, .list_cate, .list_project) .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {font-size: 1.4rem; line-height: 2rem;}
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .icon {margin-top: .4rem;}
-    :is(.main_wrap, .list_cate, .list_project) .prd_item .icon img {height: 2.2rem;}
-    :is(.m_sec04, .list_cate, .list_project) .prd_item {--g-r: .8rem; gap: 1.6rem; padding: 1.2rem;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .name a,
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .name a span {font-size: 1.4rem !important; line-height: 2rem !important;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="브랜드"] span {font-size: 1.2rem !important;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="판매가"] span,
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="할인판매가"] span,
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li[rel="소비자가"] span {font-size: 1.4rem !important; line-height: 2rem !important;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec li.through span {font-family: var(--font-kr) !important; font-size: 1.2rem !important; letter-spacing: 0;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .spec .sale_box,
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item:has(.thumb .soldout:not(.displaynone)) .info::after {font-size: 1.4rem; line-height: 2rem;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .icon {margin-top: .4rem;}
+    :is(.main_wrap, .list_cate, .list_project, .product_relation) .prd_item .icon img {height: 2.2rem;}
+    :is(.m_sec04, .list_cate, .list_project, .product_relation) .prd_item {--g-r: .8rem; gap: 1.6rem; padding: 1.2rem;}
 }
 
 /* -------------------------------------------------------------------
@@ -1280,8 +1283,8 @@ body:has(.list_cate) #wrap {background-color: #000;}
 
 /* 분류 01 : 상단 비주얼 (좌표는 시안 1920 기준 → --u 로 화면 폭에 맞춤) */
 .list_cate .cate_top {position: relative; container-type: inline-size;}
-/* --u = 시안 1px. 화면 높이에도 맞춰 누끼 세 줄이 첫 화면에 다 들어오게 (9.6rem = 타이틀 자리) */
-.list_cate .cate_visual {--u: max(.26px, min(100cqw / 1920, (100vh - var(--ban-h) - var(--head-h) - 9.6rem) / 1440)); position: relative; height: calc(9.6rem + (var(--rows, 1) * 460 + 60) * var(--u)); overflow: hidden; background-color: #000;}
+/* --u = 시안 1px. 화면 높이에도 맞춰 누끼 세 줄이 첫 화면에 다 들어오게 (13.6rem = 타이틀 자리) */
+.list_cate .cate_visual {--u: max(.26px, min(100cqw / 1920, (100vh - var(--ban-h) - var(--head-h) - 13.6rem) / 1410)); position: relative; height: calc(13.6rem + (var(--rows, 1) * 460 + 30) * var(--u)); overflow: hidden; background-color: #000;}
 .list_cate .cv_bg {position: absolute; inset: 0; background: var(--bg-pc, none) 50% 50% / cover no-repeat fixed; opacity: .2;}
 .list_cate .cv_mo {display: none;}
 @supports (-webkit-touch-callout: none) {.list_cate .cv_bg {background-attachment: scroll;}}  /* 아이폰은 fixed 를 지원하지 않아 크게 확대돼 보일 수 있음 */
@@ -1292,7 +1295,7 @@ html.fade_ready .list_cate .cate_visual.fade_in > :is(.cv_pc, .cv_mo) {translate
 .list_cate .cv_pc {position: absolute; inset: 0;}
 .list_cate .cv_pc .swiper {height: 100%;}
 .list_cate .cv_track {position: relative; width: max(100%, calc(var(--w, 1920) * var(--u))); height: 100%;}
-.list_cate .cv_item {position: absolute; left: calc(50% + var(--x) * var(--u)); top: calc(9.6rem + var(--y) * var(--u)); display: block; width: calc(460 * var(--u)); aspect-ratio: 1; animation: cvFloat var(--d, 5s) ease-in-out var(--delay, 0s) infinite;}
+.list_cate .cv_item {position: absolute; left: calc(50% + var(--x) * var(--u)); top: calc(13.6rem + var(--y) * var(--u)); display: block; width: calc(460 * var(--u)); aspect-ratio: 1; animation: cvFloat var(--d, 5s) ease-in-out var(--delay, 0s) infinite;}
 .list_cate .cv_item > img {display: block; width: 100%; height: 100%; object-fit: contain; transform: translate(var(--mx, 0), var(--my, 0)) scale(var(--s, 1)); transition: transform .6s cubic-bezier(.2, .7, .3, 1), opacity .4s;}
 /* 상품명 : 반투명 알약, 아래에서 8px 올라오며 나타남 */
 .list_cate .cv_txt {position: absolute; left: 50%; bottom: 4%; max-width: 100%; padding: .6rem 1.4rem; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 99.9rem; background-color: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-family: var(--font-en); font-size: 1.2rem; line-height: 1.8rem; font-weight: 600; color: #fff; white-space: nowrap; text-overflow: ellipsis; opacity: 0; transform: translate(calc(-50% + var(--mx, 0px)), calc(var(--my, 0px) + .8rem)); transition: opacity .35s, transform .6s cubic-bezier(.2, .7, .3, 1); pointer-events: none;}
