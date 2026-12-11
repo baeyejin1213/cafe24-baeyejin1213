@@ -1,0 +1,465 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@css(/morenvy/css/main.css)-->
+<!--@js(/morenvy/js/main.js)-->
+
+<div class="main_wrap">
+
+	<!-- 첫 화면 빨리 : 배너관리자가 사진을 끼우는 순간 주소를 잠깐 떼어 두고(data-later-src) 순서대로 받게 함
+	     ① 키비주얼 사진을 처음 화면에 보이는 왼쪽 카드부터 3장씩 → ② 아래 섹션 사진 (스크롤하면 바로 전부)
+	     배너보다 먼저 실행돼야 해서 main.js 가 아니라 여기에 둠 -->
+	<script>
+	(function () {
+		var KV = '.m_sec01 .morenvy-banner-area', kv = false, frames = false;
+		function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+		function hold(img) {
+			if (!img.getAttribute('src')) return;
+			img.setAttribute('data-later-src', img.getAttribute('src'));
+			img.removeAttribute('src');
+		}
+		function give(img) {
+			var src = img.getAttribute('data-later-src');
+			if (!src) return;
+			img.setAttribute('src', src);
+			img.removeAttribute('data-later-src');
+		}
+		function all() { ob.disconnect(); each(document.querySelectorAll('.main_wrap img[data-later-src]'), give); }
+		function kvOrder() {
+			var cards = document.querySelectorAll(KV + ' .morenvy-banner'), n = cards.length;
+			/* 영상 플레이어(iframe)는 main.js 가 다시 만들어서, 그 전에 미리 로딩되지 않게 주소를 떼어 둠 */
+			if (!frames) each(document.querySelectorAll(KV + ' iframe[src]'), function (f) { frames = true; hold(f); f.setAttribute('src', 'about:blank'); });
+			if (!n || !document.querySelector(KV + ' img[src]')) return;
+			kv = true;
+			/* 처음 보이는 왼쪽 카드 = 가운데(4칸 전)에서 PC 2칸, 모바일 0칸 왼쪽 (main.js kvIntro 와 같게) */
+			var from = n * 2 - 4 - (window.innerWidth > 1024 ? 2 : 0), list = [], left = 0;
+			var order = [];
+			for (var k = 0; k < n; k++) order.push(((from + k) % n + n) % n);
+			/* 휘리릭 끝에 가운데로 올 첫 슬라이드는 늦어도 네 번째로 */
+			if (order.indexOf(0) > 3) order.splice(3, 0, order.splice(order.indexOf(0), 1)[0]);
+			order.forEach(function (i) { each(cards[i].querySelectorAll('img'), function (img) { list.push(img); }); });
+			left = list.length;
+			list.forEach(hold);
+			function next() {
+				var img = list.shift();
+				if (!img) return;
+				function end() {
+					img.removeEventListener('load', end);
+					img.removeEventListener('error', end);
+					if (--left === 0) all(); else next();
+				}
+				img.addEventListener('load', end);
+				img.addEventListener('error', end);
+				var src = img.getAttribute('data-later-src');
+				/* 슬라이드 복제본에 있는 같은 사진도 같이 */
+				each(document.querySelectorAll(KV + ' img[data-later-src]'), function (el) { if (el.getAttribute('data-later-src') === src) give(el); });
+			}
+			next(); next(); next();
+		}
+		var ob = new MutationObserver(function (list) {
+			if (!kv) kvOrder();
+			list.forEach(function (m) {
+				each(m.addedNodes, function (n) {
+					if (n.nodeType !== 1 || !n.closest('.main_wrap')) return;
+					each(n.tagName === 'IMG' ? [n] : n.querySelectorAll('img'), function (img) {
+						/* .pick_artist 는 main.js 가 주소를 읽어 탭을 만들어서 그대로 둠 */
+						if (!img.closest('.morenvy-banner-area') || img.closest('.m_sec01, .pick_artist')) return;
+						img.loading = 'lazy';
+						hold(img);
+					});
+				});
+			});
+		});
+		ob.observe(document.documentElement, {childList: true, subtree: true});
+		window.addEventListener('scroll', function () { if (window.pageYOffset > 50) all(); }, {passive: true});
+		setTimeout(all, 5000);  /* 키비주얼이 없거나 늦어도 여기까지만 */
+		window.addEventListener('load', function () {
+			setTimeout(function () { each(document.querySelectorAll('.main_wrap .morenvy-banner-area img'), function (img) { img.loading = 'eager'; }); }, 3000);
+		});
+	})();
+	</script>
+
+	<!-- 메인 01 : 키비주얼 -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : 키비주얼] 에서 수정가능합니다 -->
+	<section class="m_sec01">
+		<div class="kv_stage swiper">
+			<div class="swiper-wrapper morenvy-banner-area" area_id="ed2b">
+				<div class="swiper-slide morenvy-banner"><a href="{#link_1}" target="{#target_1}">{#imgTag_1}{#video_1}</a></div>
+			</div>
+		</div>
+		<div class="kv_navi">
+			<button type="button" class="kv_play" title="재생"></button>
+			<div class="kv_dots"></div>
+			<button type="button" class="kv_pause on" title="일시정지"></button>
+		</div>
+	</section>
+	<!-- //m_sec01 -->
+
+
+	<!-- 메인 02 : MY PICK -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : 아티스트명] 에서 수정가능합니다 -->
+	<section class="m_sec m_sec02" data-field="add1">
+		<div class="m_inner">
+			<!-- 선호 아티스트가 없을 때 (비회원 · 선호 아티스트 미설정) : 안내 + 아티스트 탭 (탭은 main.js 가 배너로 만듦) -->
+			<div class="pick_guest">
+				<div class="pick_intro">
+					<h2>MY PICK!</h2>
+					<p>최애 아티스트를 선택하고<br />상품과 소식을 한눈에 만나보세요.</p>
+					<a href="/member/modify.html" class="m_btn pick_set">관심 아티스트 설정하기</a>
+				</div>
+				<div class="pick_tabs" role="tablist" aria-label="아티스트"></div>
+			</div>
+			<!-- 아티스트 탭 사진·이름 : 사이드바·아티스트 선택 팝업과 같은 배너 -->
+			<!-- 앱스토어 - 배너관리자 - [공통 : 아티스트] 에서 수정가능합니다. (타이틀 = 위 MY PICK 아티스트명과 같게, 순서 = 탭 순서) -->
+			<ul class="pick_artist morenvy-banner-area" area_id="18aa" hidden>
+				<li class="morenvy-banner" data-name="{#title}">{#imgTag_1}</li>
+			</ul>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="f5b6">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_376">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="631d">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_377">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="b554">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_378">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="d98a">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_379">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="8a04">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_380">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<div class="pick_group">
+				<div class="morenvy-banner-area" area_id="d8ad">
+					<div class="morenvy-banner">
+						<div class="m_title">
+							<div class="pick_tit">
+								<h2><span class="name">{#title}</span><span class="pick_badge">MY PICK</span></h2>
+								<p class="pick_sub"></p>
+							</div>
+							<div class="pick_btns">
+								<a href="{#link_1}" target="{#target_1}" class="m_btn">SHOP</a>
+								<a href="{#link_2}" target="{#target_2}" class="m_btn calendar">CALENDAR</a>
+							</div>
+						</div>
+						<div class="pick_body">
+							<div class="pick_visual">
+								{#imgTag_1}
+								<a href="{#link_3}" target="{#target_3}" class="pick_more">MORE<span class="pc_txt"> VIEW</span></a>
+							</div>
+							<ul class="pick_prd"></ul>
+						</div>
+					</div>
+				</div>
+				<div class="pick_src" module="product_listmain_381">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<p class="member_name" module="Layout_statelogon" hidden><span class="xans-member-var-name"></span></p>
+		</div>
+	</section>
+	<!-- //m_sec02 -->
+
+
+	<!-- 메인 03 : NOW TRENDING -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : NOW TRENDING] 에서 수정가능합니다 -->
+	<section class="m_sec m_sec03 bg_photo">
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 03 : 타이틀 -->
+				<!--@import(/section/m_sec03_title.html)-->
+			</div>
+			<div class="slide_wrap">
+			<div class="swiper trend_slide">
+				<div class="swiper-wrapper morenvy-banner-area" area_id="e872">
+					<div class="swiper-slide morenvy-banner">
+						<a href="{#link_2}" target="{#target_2}">
+							<span class="img">{#imgTag_1}<em class="artist_badge" style="color: {#text_3}; background-color: {#link_1};">{#text_2}</em></span>
+							<strong class="tit">{#title}</strong>
+							<span class="desc">{#text_1}</span>
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="m_arrows"><button type="button" class="prev" title="이전"></button><button type="button" class="next" title="다음"></button></div>
+			</div>
+		</div>
+	</section>
+	<!-- //m_sec03 -->
+
+
+	<!-- 메인 04 : NEW -->
+	<!-- [비교용] 배경 사진 고정 : 스크롤해도 사진은 화면에 멈춰 있고 상품만 지나감. index.html 과 다른 곳은 이 style 과 section 의 new_fixed 클래스뿐
+	     사진은 /morenvyimg/bg_concert.jpg, 어두운 정도는 .6 (0 = 원본 밝기, 1 = 검정) -->
+	<style>
+	.m_sec04.new_fixed {position: relative; padding-bottom: 3.6rem; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 24rem), url(/morenvyimg/bg_concert.jpg) no-repeat center / cover; background-attachment: scroll, fixed;}
+	@media all and (min-width:1025px) {
+		.m_sec04.new_fixed + .m_sec05 {padding-top: 12.4rem;}
+	}
+	/* 모바일 : 아이폰은 background-attachment: fixed 가 안 돼서, 화면에 고정한 사진을 섹션 모양으로 오려서 같은 모습을 냄 */
+	@media all and (max-width:1024px) {
+		.m_sec04.new_fixed {background: none; clip-path: inset(0);}
+		.m_sec04.new_fixed::before {content: ""; position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: url(/morenvyimg/bg_concert.jpg) no-repeat center / cover; pointer-events: none;}
+		.m_sec04.new_fixed::after {content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 16rem); pointer-events: none;}
+	}
+	</style>
+	<div class="m_grad">
+	<section class="m_sec m_sec04 new_fixed">
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 04 : 타이틀 -->
+				<!--@import(/section/m_sec04_title.html)-->
+			</div>
+			<!-- 앱스토어 - 배너관리자 - [메인 : NEW 탭] 에서 수정가능합니다 -->
+			<div class="new_tabs morenvy-banner-area" area_id="1460">
+				<div class="morenvy-banner"><button type="button" class="m_tab"><span class="img">{#imgTag_1}</span>{#title}</button></div>
+			</div>
+
+			<!-- 메인 04 : 상품진열 (탭 순서대로) -->
+			<div class="new_lists">
+				<div class="prd_display on" module="product_listmain_382">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_383">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_384">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_385">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_386">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_387">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+				<div class="prd_display" module="product_listmain_388">
+					<!--
+						$count = 40
+					-->
+					<ul class="prd_list">
+						<!--@import(/product/product_list3.html)-->
+					</ul>
+				</div>
+			</div>
+			<button type="button" class="m_btn more_btn" hidden>MORE VIEW</button>
+		</div>
+	</section>
+	<!-- //m_sec04 -->
+
+
+	<!-- 메인 05 : FIND YOUR ARTIST -->
+	<!-- 앱스토어 - 배너관리자 - [메인 : FIND] 에서 수정가능합니다 -->
+	<section class="m_sec m_sec05">
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 05 : 타이틀 -->
+				<!--@import(/section/m_sec05_title.html)-->
+			</div>
+			<div class="swiper artist_slide">
+				<div class="swiper-wrapper morenvy-banner-area" area_id="24e2">
+					<div class="swiper-slide morenvy-banner"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span><span class="name">{#title}</span></a></div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- //m_sec05 -->
+
+
+	<!-- 메인 06 : EVENT & NEWS -->
+	<section class="m_sec m_sec06">
+		<div class="m_inner">
+			<div class="m_title">
+				<!-- 메인 06 : 타이틀 -->
+				<!--@import(/section/m_sec06_title.html)-->
+			</div>
+			<!-- 메인 06 : 탭 이름 · 게시판 주소 -->
+			<!--@import(/section/m_sec06_tab.html)-->
+			<div class="slide_wrap">
+			<div class="swiper board_slide">
+				<ul class="swiper-wrapper"></ul>
+			</div>
+			<div class="m_arrows"><button type="button" class="prev" title="이전"></button><button type="button" class="next" title="다음"></button></div>
+			</div>
+			<p class="board_empty" hidden>등록된 게시글이 없습니다.</p>
+		</div>
+	</section>
+	<!-- //m_sec06 -->
+	</div>
+
+</div>
