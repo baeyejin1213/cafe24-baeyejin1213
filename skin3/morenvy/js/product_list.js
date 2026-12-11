@@ -804,7 +804,20 @@ $(document).ready(function () { // 시작 코드블럭
             img.src = pc || mo;
             pic.appendChild(src);
             pic.appendChild(img);
-            box.querySelector('.ci_bg').appendChild(pic);
+            var bgEl = box.querySelector('.ci_bg'), blur = document.createElement('div');
+            bgEl.appendChild(pic);
+            /* 이미지(최대 1900)보다 넓은 화면의 양옆 : 같은 이미지를 흐리게 깖. 1900 이하는 빈 그림을 골라 사진을 안 받음 */
+            var blurPic = document.createElement('picture'), blurSrc = document.createElement('source'), blurImg = document.createElement('img');
+            blurSrc.media = '(max-width: 1900px)';
+            blurSrc.srcset = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+            blurPic.appendChild(blurSrc);
+            blurPic.appendChild(blurImg);
+            blurImg.alt = '';
+            blurImg.src = pc || mo;
+            blur.className = 'ci_blur';
+            blur.setAttribute('aria-hidden', 'true');
+            blur.appendChild(blurPic);
+            box.insertBefore(blur, bgEl);
             var nameEl = wrap.querySelector('.cate_name');
             box.querySelector('.ci_name').textContent = (nameEl && nameEl.textContent.trim()) || plain(b.getAttribute('data-name'));
 

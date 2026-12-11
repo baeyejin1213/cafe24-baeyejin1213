@@ -147,7 +147,7 @@
         #morenvy-catedeco .fs_wrap li {list-style: none;}
         #morenvy-catedeco .fs_wrap img {display: block; max-width: none;}
         #morenvy-catedeco .fs_wrap a, #morenvy-catedeco .fs_wrap a:hover {color: inherit; text-decoration: none;}
-        #morenvy-catedeco .fs_wrap button {margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
+        #morenvy-catedeco :where(.fs_wrap button) {margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
         #morenvy-catedeco .fs_wrap .pc_only {display: block;}
         #morenvy-catedeco .fs_wrap .mo_only {display: none;}
 
@@ -183,7 +183,7 @@
         /* 유의사항 */
         #morenvy-catedeco .fs_notice {display: flex; align-items: flex-start; gap: 20px; margin-top: 40px;}
         #morenvy-catedeco .fs_notice_item {flex: 1 1 0; min-width: 0;}
-        #morenvy-catedeco .fs_notice_btn {display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0; border-bottom: 1px solid #e0e0e0; text-align: left;}
+        #morenvy-catedeco .fs_notice_btn {display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0 15px; border-bottom: 1px solid #e0e0e0; text-align: left;}
         #morenvy-catedeco .fs_notice_tit {font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; color: #323952;}
         #morenvy-catedeco .fs_notice_btn svg {flex: none; display: block; width: 20px; height: 20px; transform: rotate(180deg); transition: transform 0.3s;}
         #morenvy-catedeco .fs_notice_item.on .fs_notice_btn svg {transform: rotate(0deg);}
@@ -225,8 +225,10 @@
             #morenvy-catedeco .fs_name_ko {font-size: 11px;}
 
             #morenvy-catedeco .fs_notice {flex-direction: column; align-items: stretch; gap: 0; padding: 0 16px;}
+            #morenvy-catedeco .fs_notice_item {flex: none;}
             #morenvy-catedeco .fs_notice_item:first-child .fs_notice_btn {padding-top: 0;}
             #morenvy-catedeco .fs_notice_tit {font-size: 12px;}
+            #morenvy-catedeco .fs_notice_btn path {transform: scale(0.8333); transform-origin: 10px 10px; vector-effect: non-scaling-stroke;}
         }
     </style>
 

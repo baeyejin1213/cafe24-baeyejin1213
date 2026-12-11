@@ -5,49 +5,55 @@
 <div class="main_wrap">
 
 	<!-- 첫 화면 빨리 : 배너관리자가 사진을 끼우는 순간 주소를 잠깐 떼어 두고(data-later-src) 순서대로 받게 함
-	     ① 키비주얼에서 처음 가운데 오는 사진 한 장 → ② 나머지 키비주얼 → ③ 아래 섹션 사진 (스크롤하면 바로 전부)
+	     ① 키비주얼 사진을 처음 화면에 보이는 왼쪽 카드부터 3장씩 → ② 아래 섹션 사진 (스크롤하면 바로 전부)
 	     배너보다 먼저 실행돼야 해서 main.js 가 아니라 여기에 둠 -->
 	<script>
 	(function () {
-		var KV = '.m_sec01 .morenvy-banner-area', first = null;
+		var KV = '.m_sec01 .morenvy-banner-area', kv = false;
 		function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 		function hold(img) {
 			if (!img.getAttribute('src')) return;
 			img.setAttribute('data-later-src', img.getAttribute('src'));
 			img.removeAttribute('src');
 		}
-		function give(area) {
-			each(document.querySelectorAll(area + ' img[data-later-src]'), function (img) {
-				img.setAttribute('src', img.getAttribute('data-later-src'));
-				img.removeAttribute('data-later-src');
-			});
+		function give(img) {
+			var src = img.getAttribute('data-later-src');
+			if (!src) return;
+			img.setAttribute('src', src);
+			img.removeAttribute('data-later-src');
 		}
-		function all() { ob.disconnect(); give('.main_wrap'); }
-		/* ① 이 오면 ② 를, ② 가 다 오면 ③ 을 */
-		function rest() {
-			give(KV);
-			var left = 0;
-			each(document.querySelectorAll(KV + ' img'), function (img) {
-				if (img.complete) return;
-				left++;
-				function end() { if (--left === 0) all(); }
-				img.addEventListener('load', end);
-				img.addEventListener('error', end);
-			});
-			if (!left) all();
-		}
+		function all() { ob.disconnect(); each(document.querySelectorAll('.main_wrap img[data-later-src]'), give); }
 		function kvOrder() {
 			var cards = document.querySelectorAll(KV + ' .morenvy-banner'), n = cards.length;
 			if (!n || !document.querySelector(KV + ' img[src]')) return;
-			/* 처음 가운데 오는 자리 = 4칸 전 (main.js kvIntro 와 같게) */
-			first = cards[((n - 4) % n + n) % n].querySelector('img') || document.querySelector(KV + ' img');
-			each(document.querySelectorAll(KV + ' img'), function (img) { if (img !== first) hold(img); });
-			first.addEventListener('load', rest);
-			first.addEventListener('error', rest);
-			if (first.complete) rest();
+			kv = true;
+			/* 처음 보이는 왼쪽 카드 = 가운데(4칸 전)에서 PC 2칸, 모바일 0칸 왼쪽 (main.js kvIntro 와 같게) */
+			var from = n * 2 - 4 - (window.innerWidth > 1024 ? 2 : 0), list = [], left = 0;
+			var order = [];
+			for (var k = 0; k < n; k++) order.push(((from + k) % n + n) % n);
+			/* 휘리릭 끝에 가운데로 올 첫 슬라이드는 늦어도 네 번째로 */
+			if (order.indexOf(0) > 3) order.splice(3, 0, order.splice(order.indexOf(0), 1)[0]);
+			order.forEach(function (i) { each(cards[i].querySelectorAll('img'), function (img) { list.push(img); }); });
+			left = list.length;
+			list.forEach(hold);
+			function next() {
+				var img = list.shift();
+				if (!img) return;
+				function end() {
+					img.removeEventListener('load', end);
+					img.removeEventListener('error', end);
+					if (--left === 0) all(); else next();
+				}
+				img.addEventListener('load', end);
+				img.addEventListener('error', end);
+				var src = img.getAttribute('data-later-src');
+				/* 슬라이드 복제본에 있는 같은 사진도 같이 */
+				each(document.querySelectorAll(KV + ' img[data-later-src]'), function (el) { if (el.getAttribute('data-later-src') === src) give(el); });
+			}
+			next(); next(); next();
 		}
 		var ob = new MutationObserver(function (list) {
-			if (!first) kvOrder();
+			if (!kv) kvOrder();
 			list.forEach(function (m) {
 				each(m.addedNodes, function (n) {
 					if (n.nodeType !== 1 || !n.closest('.main_wrap')) return;

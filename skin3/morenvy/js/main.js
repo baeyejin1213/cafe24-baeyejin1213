@@ -25,99 +25,106 @@
     function areaReady(area) {
         return !!area && /\binit\b/.test(area.className) && area.style.display !== 'none' && !!area.querySelector('.morenvy-banner');
     }
-    /* 진입 인트로 : 4칸 전 슬라이드가 보이다가 휘리릭(카드가 오른쪽 → 왼쪽) 첫 슬라이드로. 지나가는 슬라이드마다 가운데에서 커졌다 작아짐 → done 에서 영상·자동 넘김 시작
-       가운데 사진 한 장만 뜨면 바로 보여 주고(늦으면 1.5초), 지나갈 사진이 다 뜨면(늦으면 3초) 움직임. 아직 안 뜬 카드는 어두운 칸(.kv_late)이다가 뜨는 대로 나타남. look(p) = 가운데에서 p칸 떨어진 슬라이드의 모양 */
-    function kvIntro(sec, swiper, N, look, done) {
+    /* 진입 인트로 : 크기가 모두 같은 카드가 왼쪽부터 차례로 나타남 → 바로 4칸 휘리릭(오른쪽 → 왼쪽), 그동안 가운데로 오는 첫 슬라이드만 커짐 → done 에서 영상·자동 넘김 시작
+       중간에 멈추지 않게, 남은 사진이 나타나는 사이에 다 올 것 같을 때 시작함. 출발까지 예약되면 sent. look(p) = 가운데에서 p칸 떨어진 슬라이드의 모양, flat = 모두 같은 크기일 때 모양 */
+    function kvIntro(sec, swiper, N, look, flat, sent, done) {
+        var FADE = 300, STEP = 70, MOVE = 1600, EASE = 'cubic-bezier(.45, 0, .15, 1)';
         var first = swiper.activeIndex;
         var end = first + N;  /* 첫 슬라이드의 복제본. 왼쪽 카드가 모자라지 않게 여기까지 간 뒤 원본으로 바꿈 */
         var start = end - Math.min(4, 2 * N - 2);
-        var wrap = swiper.wrapperEl;
+        var wrap = swiper.wrapperEl, anis = [];
+        if (!wrap.animate) { sent(); done(); return; }
         swiper.allowTouchMove = false;
         swiper.slideTo(start, 0, false);
+        sec.classList.add('kv_intro');
 
-        sec.classList.add('kv_intro', 'kv_intro_wait');
-
-        var shown = 0, started = false;
-        function show() {
-            if (shown) return;
-            shown = performance.now();
-            requestAnimationFrame(function () {
-                requestAnimationFrame(function () { sec.classList.remove('kv_intro_wait'); });
-            });
+        function play(el, frames, opt) {
+            opt.fill = 'both';
+            anis.push(el.animate(frames, opt));
         }
-        function go() {
-            if (started) return;
-            started = true;
-            show();
-            setTimeout(function () { calm(run); }, Math.max(0, 650 - (performance.now() - shown)));
-        }
+        /* 화면에 보이는 카드(view) = 가운데 양옆으로 half 칸 */
+        var cell = swiper.snapGrid[1] - swiper.snapGrid[0];
+        var half = Math.max(0, Math.ceil((swiper.width - cell) / 2 / cell - 0.05));
+        var view = [], waits = 0, came = 0, all = 0, got = 0;
+        var t0 = performance.now(), begun = false, late = false, forced = false, ran = false, n = 0, at = 0;
+        var cards = [], goal = null, soon = false;  /* goal = 가운데로 올 첫 슬라이드 */
 
-        /* 지나갈 슬라이드의 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
-        var waits = [];
         swiper.slides.forEach(function (el, i) {
-            if (i < Math.min(first, start) - 2 || i > end + 2) return;
-            var imgs = $$('img', el), one;
-            if (imgs.length) {
-                el.classList.add('kv_late');
-                imgs.forEach(function (img) { img.loading = 'eager'; });
-                one = Promise.all(imgs.map(imgReady)).then(function () { el.classList.remove('kv_late'); });
-            } else {
-                one = Promise.all($$('video', el).map(videoReady));
-            }
-            if (i === start) one.then(show);
-            waits.push(one);
+            var a = el.firstElementChild;
+            if (a) play(a, [{transform: flat()}, {transform: flat()}], {duration: 1});
+            play(el, [{opacity: 1}, {opacity: 1}], {duration: 1});
+            if (i < start - half || i > end + half) return;
+            /* 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
+            var imgs = $$('img', el), card = {el: el, ok: false, img: imgs[0]}, one = i < start - half + N;  /* one = 복제본이 아닌 장 */
+            if (one) all++;
+            imgs.forEach(function (img) { img.loading = 'eager'; });
+            if (i <= start + half) { view.push(card); el.classList.add('kv_wait'); }
+            waits++;
+            cards.push(card);
+            if (i === end) goal = card;
+            Promise.all(imgs.length ? imgs.map(imgReady) : $$('video', el).map(videoReady)).then(function () {
+                card.ok = true;
+                came++;
+                if (one) got++;
+                el.classList.remove('kv_late');
+                check();
+            });
+            setTimeout(function () { if (!card.ok) el.classList.add('kv_late'); }, 4000);
         });
-        /* 매 프레임 계산하지 않고, 한 칸마다의 모양을 미리 정해 브라우저에 맡김 (페이지가 바빠도 안 끊김) */
-        function run() {
-            var n = end - start, anis = [], opt = {duration: 1600, easing: 'cubic-bezier(.6, 0, .15, 1)', fill: 'both'};
-            function move(el, frame) {
-                var frames = [];
-                for (var j = 0; j <= n; j++) frames.push(frame(start + j));
-                anis.push(el.animate(frames, opt));
+
+        function check() {
+            if (!begun && (view[0].ok || forced)) {
+                /* 지금까지 온 속도로 남은 시간을 어림 (받는 중인 3장은 반쯤 온 것으로). 느리면 카드 간격을 늘려 그만큼 일찍 시작 */
+                var net = view[0].img && performance.getEntriesByName(view[0].img.src)[0];
+                if (net) t0 = Math.min(t0, net.startTime);
+                var rest = all - got, half3 = Math.min(3, rest) / 2;
+                var left = (performance.now() - t0) * (rest - half3) / (got + half3 || 1);
+                /* 한꺼번에 여러 장 보일 땐 2장까지 남았을 때, 한 장씩 보일 땐(모바일) 다 왔을 때 */
+                if ((rest > (view.length > 1 ? 2 : 0) || left > (view.length - 1) * 200) && !late && !forced) return;
+                begun = true;
+                STEP = Math.max(STEP, Math.min(200, left / Math.max(1, view.length - 1)));
             }
-            if (wrap.animate) {
-                move(wrap, function (at) { return {transform: 'translate3d(' + -swiper.snapGrid[at] + 'px, 0, 0)'}; });
-                swiper.slides.forEach(function (el, i) {
-                    if (i < start - 4 || i > end + 4) return;
-                    move(el, function (at) { return {opacity: look(at - i).o}; });
-                    if (el.firstElementChild) move(el.firstElementChild, function (at) { return {transform: look(at - i).t}; });
-                });
-                swiper.slideTo(end, 0, false);  /* 아래 점은 처음부터 첫 칸으로 (움직임이 덮고 있어 슬라이드는 안 튐) */
+            if (begun) fill();
+        }
+        /* 사진이 온 카드부터, 왼쪽에서 차례로. 시간표를 미리 브라우저에 맡겨 페이지가 바빠도 안 끊김 */
+        function fill() {
+            var now = performance.now();
+            for (; n < view.length && (view[n].ok || forced); n++) {
+                at = n ? Math.max(now, at + STEP) : now;
+                var el = view[n].el;
+                if (el.firstElementChild) play(el.firstElementChild, [{opacity: 0}, {opacity: 1}], {duration: FADE, delay: at - now, easing: 'ease-out'});
+                el.classList.remove('kv_wait');
             }
+            if (n < view.length || ran) return;
+            if (came < waits && !forced) {
+                /* 지나갈 사진이 아직이면 0.2초만 더 기다리고 출발 (늦은 카드는 움직이는 동안 나타남). 첫 슬라이드 사진은 꼭 기다림 */
+                if (!soon) { soon = true; setTimeout(function () { late = 'go'; fill(); }, Math.max(0, at - now) + 200); }
+                if (late !== 'go' || !goal.ok) return;
+                cards.forEach(function (c) { if (!c.ok) c.el.classList.add('kv_late'); });
+            }
+            ran = true;
+            run(Math.max(0, at + FADE * 0.4 - now));  /* 마지막 카드가 나타나는 중에 출발 (처음엔 천천히 움직여서, 다 나타날 때쯤 움직임이 보임) */
+        }
+        function run(delay) {
+            function opt() { return {duration: MOVE, delay: delay, easing: EASE}; }
+            play(wrap, [start, end].map(function (i) { return {transform: 'translate3d(' + -swiper.snapGrid[i] + 'px, 0, 0)'}; }), opt());
+            swiper.slides.forEach(function (el, i) {
+                var l = look(end - i);
+                play(el, [{opacity: 1}, {opacity: l.o}], opt());
+                if (el.firstElementChild) play(el.firstElementChild, [{transform: flat()}, {transform: l.t}], opt());
+            });
+            swiper.slideTo(end, 0, false);  /* 아래 점은 처음부터 첫 칸으로 (움직임이 덮고 있어 슬라이드는 안 튐) */
+            setTimeout(sent, 50);
             setTimeout(function () {
                 swiper.slideTo(first, 0, false);
                 anis.forEach(function (ani) { ani.cancel(); });
                 sec.classList.remove('kv_intro');
                 swiper.allowTouchMove = true;
                 done();
-            }, anis.length ? opt.duration + 30 : 0);
+            }, delay + MOVE + 30);
         }
-        Promise.all(waits).then(go, go);
-        setTimeout(show, 1500);
-        setTimeout(go, 3000);
-    }
-    /* 화면이 한가해지면(끊김 없이 10프레임) fn 실행, 늦어도 1.5초 — 페이지가 준비되느라 바쁠 때 움직이면 끊겨 보임 */
-    function calm(fn) {
-        var t0 = performance.now(), last = t0, n = 0;
-        requestAnimationFrame(function tick(now) {
-            n = now - last < 25 ? n + 1 : 0;
-            last = now;
-            if (n >= 10 || now - t0 > 1500) fn();
-            else requestAnimationFrame(tick);
-        });
-    }
-    /* 띠배너 : 키비주얼이 다 커진 뒤 위에서 내려옴
-       자리는 한 번에 만들고(.on, main.css) 첫 화면에 보이는 것만 그만큼 올려 뒀다가 내림 — 페이지 전체를 매 프레임 다시 배치하지 않아 안 끊김 */
-    function banDown() {
-        var ban = $('.txt_ban2');
-        if (!ban || ban.classList.contains('on') || !$('.morenvy-banner-area.init .morenvy-banner', ban)) return;
-        var still = window.pageYOffset > 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        ban.classList.add('on');
-        if (still || !ban.animate) return;
-        var up = 'translateY(-' + ban.offsetHeight + 'px)';
-        [ban, $('#header'), $('#container')].forEach(function (el) {
-            if (el) el.animate([{transform: up}, {transform: 'none'}], {duration: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)'});
-        });
+        setTimeout(function () { late = late || true; check(); }, 2500);
+        setTimeout(function () { forced = true; check(); }, 4000);  /* 사진이 아주 늦어도 여기까지만 */
     }
     function imgReady(img) {
         return new Promise(function (ok) {
@@ -293,6 +300,8 @@
                 o: ap <= 1 ? (1 - 0.6 * t).toFixed(3) : (ap <= 3 ? 0.4 : Math.max(0, 0.4 * (4 - ap)).toFixed(3))
             };
         }
+        /* 인트로에서 모두 같은 크기일 때 */
+        function flat() { return MO.matches ? 'scale(.875)' : 'translateX(0px) scale(1)'; }
         function effect(sw) {
             var mo = MO.matches;
             for (var k = 0; k < sw.slides.length; k++) {
@@ -395,8 +404,8 @@
         } else {
             stage.classList.add('kv_single');
         }
-        /* 앞의 10장은 인트로 전에 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊김 (더 많으면 나머지는 ytNear) */
-        yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); });
+        /* 앞의 10장은 인트로가 도는 동안 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊기고, 더 일찍 만들면 사진이 늦게 옴 (더 많으면 나머지는 ytNear) */
+        function ytFirst() { yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); }); }
 
         btnPlay.addEventListener('click', function () { setPlaying(true); });
         btnPause.addEventListener('click', function () { setPlaying(false); });
@@ -424,15 +433,14 @@
         hold = !!swiper && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (hold) {
             if (autoOn()) swiper.autoplay.stop();
-            kvIntro(sec, swiper, N, look, function () {
+            kvIntro(sec, swiper, N, look, flat, ytFirst, function () {
                 hold = false;
                 if (btnPause.classList.contains('on') && swiper.autoplay) swiper.autoplay.start();
                 playMedia();
-                setTimeout(banDown, 300);
-                setTimeout(function () { if (!swiper.animating) ytNear(); }, 1400);  /* 띠배너가 다 내려온 뒤 */
+                setTimeout(function () { if (!swiper.animating) ytNear(); }, 600);
             });
         } else {
-            setTimeout(banDown, 1000);
+            ytFirst();
             ytNear();
         }
         onChange();
@@ -525,9 +533,25 @@
         if (!groups.length) return;
         pickDone = true;
         sec.classList.remove('is_empty');
-
+        var read = startPickRead(), pick = Math.random(), copy = copyPick(sec);
+        fillPick(sec, read, pick);
+        if (copy) fillPick(copy, read, pick);
+    }
+    /* [비교용] MY PICK 을 그대로 복사해 바로 아래에 둠. 새 효과(상품 호버)는 복사본(.pick_new)에만
+       고른 뒤엔 이 함수를 지우고, 새 효과를 쓰려면 원본에 .pick_new 를 붙이면 됨 */
+    function copyPick(sec) {
+        var copy = sec.cloneNode(true);
+        copy.classList.add('pick_new');
+        $$('[id]', copy).forEach(function (el) { el.removeAttribute('id'); });
+        $$('.fade_rv, .fade_in', copy).forEach(function (el) { el.classList.remove('fade_rv', 'fade_in'); });
+        sec.parentNode.insertBefore(copy, sec.nextSibling);
+        return copy;
+    }
+    /* pick = 0~1 : 여러 명 중 누구를 보여 줄지 (원본·복사본이 같은 아티스트로 시작하게 밖에서 정함) */
+    function fillPick(sec, read, pick) {
+        var groups = $$('.pick_group', sec).filter(function (g) { return areaReady($('.morenvy-banner-area', g)); });
         var name = '';
-        startPickRead().then(function (res) {
+        read.then(function (res) {
             name = res.name;
             var mine = res.mine;
             var matched = groups.filter(function (g) {
@@ -535,7 +559,7 @@
                 return t && mine.indexOf(norm(t.textContent)) > -1;
             });
             var pool = matched.length ? matched : groups;
-            var group = pool[Math.floor(Math.random() * pool.length)];
+            var group = pool[Math.floor(pick * pool.length)];
             var banner = $('.morenvy-banner', group);
 
             /* 선호 아티스트 없음(비회원 포함) : 아티스트 탭 + 좌우 화살표로 바꿔 보기 */
@@ -565,8 +589,8 @@
     /* 아티스트 하나 보이기 : 상품은 처음 보일 때 한 번만 옮겨 담음 (숨긴 채로 Swiper 를 만들면 크기가 0) */
     function showPickGroup(group) {
         var sec = closest(group, '.m_sec02');
-        $$('.pick_group.on, .pick_group .morenvy-banner.on', sec).forEach(function (el) { el.classList.remove('on'); });
         var banner = $('.morenvy-banner', group);
+        $$('.pick_group.on, .pick_group .morenvy-banner.on', sec).forEach(function (el) { el.classList.remove('on'); });
         group.classList.add('on');
         banner.classList.add('on');
         if (group.getAttribute('data-built')) return;
@@ -1075,6 +1099,5 @@
         stripWon();
         runBanners();
         setTimeout(function () { runBanners(true); hideEmpty(); }, 1500);
-        setTimeout(banDown, 6000);  /* 키비주얼이 없거나 못 떴을 때 */
     });
 })();
