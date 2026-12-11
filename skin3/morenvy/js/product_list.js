@@ -133,7 +133,7 @@ $(document).ready(function () { // 시작 코드블럭
     }
 
     /* 하위 분류 두 줄 : 카페24 분류 데이터에서 지금 분류의 자리를 찾아 그림 */
-    function row(el, list, sel, gap) {
+    function row(el, list, sel, gap) {  // gap = PC 간격, 모바일은 20
         var ul = el.querySelector('ul'), on = -1;
         list.forEach(function (c, i) {
             var li = document.createElement('li'), a = document.createElement('a');
@@ -147,7 +147,7 @@ $(document).ready(function () { // 시작 코드블럭
         el.hidden = !list.length;
         if (!list.length || !window.Swiper) return;
         noDrag(el);
-        var sw = new Swiper(el.querySelector('.swiper'), {slidesPerView: 'auto', spaceBetween: gap, freeMode: true, watchOverflow: true, grabCursor: true});
+        var sw = new Swiper(el.querySelector('.swiper'), {slidesPerView: 'auto', spaceBetween: 20, breakpoints: {1025: {spaceBetween: gap}}, freeMode: true, watchOverflow: true, grabCursor: true});
         if (on > 0) sw.slideTo(on - 1, 0);
     }
     /* 분류 정보(제목 분류·하위 목록)를 다른 기능이 같이 씀 */
@@ -185,8 +185,8 @@ $(document).ready(function () { // 시작 코드블럭
                 var d1 = kids[root] || [];
                 if (!d1.length) return;
                 nav.hidden = false;
-                row(nav.querySelector('.cate_d1'), d1, s1, 16);
-                row(nav.querySelector('.cate_d2'), s1 ? (kids[s1] || []) : [], s2, 12);
+                row(nav.querySelector('.cate_d1'), d1, s1, 24);
+                row(nav.querySelector('.cate_d2'), s1 ? (kids[s1] || []) : [], s2, 20);
             })['catch'](function () { if (!info) setInfo(fallback); });
     }
 
@@ -210,7 +210,7 @@ $(document).ready(function () { // 시작 코드블럭
     function safeUrl(v) { v = String(v || '').trim(); return SAFE_URL.test(v) ? v : ''; }
     function norm(t) { return String(t || '').replace(/\s+/g, ' ').trim().toUpperCase(); }
 
-    /* 상단 비주얼 PC 커서 : 원이 마우스를 따라감 — 끌 수 있으면 ‹ DRAG ›, 링크 있는 누끼 위에선 흰 원 VIEW, 누르면 작아짐
+    /* 상단 비주얼 PC 커서 : 원이 마우스를 따라감 — 끌 수 있으면 ‹ DRAG ›, 링크 있는 누끼 위에선 VIEW, 누르면 작아짐
        마우스 쓰는 PC 만. 원 위치는 매 프레임 비주얼 기준으로 다시 재서 휠로 스크롤해도 마우스 자리에 붙어 있음 */
     function initCursor(vis, box) {
         if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return function () {};
@@ -818,6 +818,7 @@ $(document).ready(function () { // 시작 코드블럭
             blur.setAttribute('aria-hidden', 'true');
             blur.appendChild(blurPic);
             box.insertBefore(blur, bgEl);
+            box.classList.toggle('pos_top', area.getAttribute('data-pos') === 'top');
             var nameEl = wrap.querySelector('.cate_name');
             box.querySelector('.ci_name').textContent = (nameEl && nameEl.textContent.trim()) || plain(b.getAttribute('data-name'));
 

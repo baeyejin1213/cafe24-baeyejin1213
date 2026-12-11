@@ -8,18 +8,19 @@
          배너관리자 배너그룹 이름 = "분류 : {아티스트명} 인트로", 아티스트마다 영역 1개 (data-cate_no = 그 아티스트 분류 번호)
          첫 번째 배너만 씀 : 이미지1 = PC 배경, 이미지2 = 모바일 배경 (둘 다 없으면 안 뜸)
          배너를 모두 "사용안함"으로 하면 안 뜸 / 배너 내용(이미지·타이틀·텍스트)을 고치면 24시간이 안 지났어도 모두에게 다시 뜸
-         하위 분류 페이지에서는 안 뜸 (아티스트 분류 자체로 들어올 때만) -->
+         하위 분류 페이지에서는 안 뜸 (아티스트 분류 자체로 들어올 때만)
+         PC 이미지는 화면 가운데에 맞춤 (높이가 짧으면 위아래가 같이 잘림). 얼굴이 이미지 위쪽에 있으면 data-pos="top" → 위에 맞춰 아래만 잘림 -->
     <div class="ci_src" hidden>
         <!-- 앱스토어 - 배너관리자 - [분류 : BIGBANG 인트로] 에서 수정가능합니다 -->
-        <ul class="morenvy-banner-area" area_id="bea7" data-cate_no="29">
+        <ul class="morenvy-banner-area" area_id="bea7" data-cate_no="29" data-pos="top">
             <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
         </ul>
         <!-- 앱스토어 - 배너관리자 - [분류 : WINNER 인트로] 에서 수정가능합니다 -->
-        <ul class="morenvy-banner-area" area_id="74ad" data-cate_no="31">
+        <ul class="morenvy-banner-area" area_id="74ad" data-cate_no="31" data-pos="top">
             <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
         </ul>
         <!-- 앱스토어 - 배너관리자 - [분류 : BLACKPINK 인트로] 에서 수정가능합니다 -->
-        <ul class="morenvy-banner-area" area_id="220c" data-cate_no="43">
+        <ul class="morenvy-banner-area" area_id="220c" data-cate_no="43" data-pos="top">
             <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
         </ul>
         <!-- 앱스토어 - 배너관리자 - [분류 : TREASURE 인트로] 에서 수정가능합니다 -->
@@ -27,7 +28,7 @@
             <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
         </ul>
         <!-- 앱스토어 - 배너관리자 - [분류 : BABYMONSTER 인트로] 에서 수정가능합니다 -->
-        <ul class="morenvy-banner-area" area_id="3c17" data-cate_no="1116">
+        <ul class="morenvy-banner-area" area_id="3c17" data-cate_no="1116" data-pos="top">
             <li class="morenvy-banner" data-name="{#title}" data-pc="{#imgSrc_1}" data-mo="{#imgSrc_2}">{#text_1}</li>
         </ul>
         <!-- 앱스토어 - 배너관리자 - [분류 : EUN JIWON 인트로] 에서 수정가능합니다 -->

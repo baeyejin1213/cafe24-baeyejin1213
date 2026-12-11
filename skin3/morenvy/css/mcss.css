@@ -533,27 +533,29 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
 
 /* --------------------------------------------------------------
     공통 : 양옆이 둥근 테두리 버튼 호버
-    살짝 떠오르면서 은은한 빛이 위 가운데에서 시계방향으로 테두리를 계속 돎. 떼면 그 자리에서 사라지고, 다시 올리면 이어서 돎
+    살짝 떠오르면서 은은한 빛이 위 가운데에서 시계방향으로 테두리를 한 바퀴 돌고 조금 더(120%) 가면서 서서히 사라짐. 다시 올리면 처음부터
     빛(.btn_orb > i)은 mcommon.js 가 넣고 도는 길을 버튼 크기에 맞춤. 버튼을 늘릴 땐 아래 목록과 mcommon.js 의 BTN 에 같이 추가
-    --orb-dur 한 바퀴 시간 / --orb-size 빛 크기 / --orb-blur 번짐
+    --orb-speed 빛 속도(1초에 가는 px, 버튼 너비와 상관없이 같음) / --orb-size 빛 크기 / --orb-blur 번짐
     자리를 translate 로 잡는 버튼은 자기 규칙에 translate: X var(--btn-y, 0) 로 씀
 ----------------------------------------------------------------- */
-:where(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn) {position: relative; translate: 0 var(--btn-y, 0);}
-:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn) {--btn-line: rgba(255,255,255,.55); transition: border-color .4s, translate .45s cubic-bezier(.22, 1, .36, 1); will-change: translate;}
-.btn_orb {--orb-dur: 1.5s; --orb-size: 8px; --orb-blur: 2.5px; position: absolute; inset: 0 0 -6px; pointer-events: none;}
-.btn_orb i {position: absolute; left: 0; top: 0; width: var(--orb-size); height: var(--orb-size); border-radius: 50%; background: radial-gradient(circle, #fff 0 28%, rgba(255,255,255,.8) 42%, rgba(225,238,255,.35) 62%, transparent 72%); box-shadow: 0 0 calc(var(--orb-size) * 1.2) calc(var(--orb-size) * .3) rgba(220,235,255,.45); filter: blur(var(--orb-blur)); offset-anchor: 50% 50%; offset-rotate: 0deg; offset-distance: 0%; opacity: 0; transition: opacity .4s; animation: btn_orb var(--orb-dur) linear infinite paused; pointer-events: none;}
+:where(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn) {position: relative; translate: 0 var(--btn-y, 0);}
+:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn) {--btn-line: rgba(255,255,255,.55); transition: border-color .4s, translate .45s cubic-bezier(.22, 1, .36, 1); will-change: translate;}
+.btn_orb {--orb-speed: 330; --orb-size: 8px; --orb-blur: 2.5px; position: absolute; inset: 0 0 -6px; opacity: 0; transition: opacity .4s; pointer-events: none;}
+.btn_orb i {position: absolute; left: 0; top: 0; width: var(--orb-size); height: var(--orb-size); border-radius: 50%; background: radial-gradient(circle, #fff 0 28%, rgba(255,255,255,.8) 42%, rgba(225,238,255,.35) 62%, transparent 72%); box-shadow: 0 0 calc(var(--orb-size) * 1.2) calc(var(--orb-size) * .3) rgba(220,235,255,.45); filter: blur(var(--orb-blur)); offset-anchor: 50% 50%; offset-rotate: 0deg; offset-distance: 0%; opacity: 0; pointer-events: none;}
+.btn_orb i.run {animation: btn_orb calc(var(--orb-len) * 1.2 / var(--orb-speed) * 1s) linear;}  /* --orb-len = 도는 길이 (mcommon.js) */
 @keyframes btn_orb {
-    to {offset-distance: 100%;}
+    10%, 75% {opacity: 1;}  /* 75% = 한 바퀴의 90% 지점 */
+    to {offset-distance: 120%; opacity: 0;}
 }
-:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn):focus-visible {--btn-line: rgba(255,255,255,.35); --btn-y: -.4rem; outline: none;}
-:focus-visible > .btn_orb i {opacity: 1; animation-play-state: running;}
+:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn):focus-visible {--btn-line: #fff; --btn-y: -.4rem; outline: none;}  /* 키보드로 고른 표시 */
+:focus-visible > .btn_orb {opacity: 1;}
 @media (hover: hover) {
-    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn):not(:disabled):hover {--btn-line: rgba(255,255,255,.35); --btn-y: -.4rem;}
-    :not(:disabled):hover > .btn_orb i {opacity: 1; animation-play-state: running;}
+    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn):not(:disabled):hover {--btn-y: -.4rem;}
+    :not(:disabled):hover > .btn_orb {opacity: 1;}
     :hover > .btn_orb {pointer-events: auto;}  /* 떠오른 만큼 아래로 넓힌 투명 칸 : 아래쪽 끝에서 오르락내리락하는 것 막음 */
 }
 @media (prefers-reduced-motion: reduce) {
-    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn) {transition: none;}
+    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn) {transition: none;}
     .btn_orb i {display: none;}
 }
 
@@ -749,10 +751,13 @@ body.searchOn {overflow: hidden;}
 
 /* 해외몰 · SNS */
 #footer.f_type02 .f_btns {display: flex; align-items: center; gap: 1.2rem;}
-#footer.f_type02 .lang_btn {display: flex; align-items: center; gap: .4rem; padding: .7rem 1.5rem; border: 1px solid var(--btn-line); border-radius: 10rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 1.6rem; color: #fff; cursor: pointer;}
+#footer.f_type02 .lang_btn {display: flex; align-items: center; gap: .4rem; padding: .7rem 1.5rem; border: 1px solid #fff; border-radius: 2.5rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 1.6rem; color: #fff; cursor: pointer;}
 #footer.f_type02 .lang_btn svg {flex: none; width: 1.2rem; height: 1.2rem; transition: transform .2s;}
 #footer.f_type02 .lang.open .lang_btn svg {transform: rotate(180deg);}
 #footer.f_type02 .lang .lang_list {bottom: calc(100% + .8rem); left: 0;}
+@media all and (min-width:1025px) {
+    #footer.f_type02 .lang .lang_list {top: calc(100% + .8rem); bottom: auto;}  /* PC 는 버튼 아래로 */
+}
 #footer.f_type02 .f_sns {display: flex; align-items: center; gap: .8rem; padding: .7rem 1.5rem; border: 1px solid #fff; border-radius: 2.5rem;}
 #footer.f_type02 .f_sns a {display: block; width: 1.6rem; height: 1.6rem;}
 #footer.f_type02 .f_sns svg {display: block; width: 100%; height: 100%;}
@@ -1311,7 +1316,8 @@ html.fade_ready .list_cate .cate_visual.fade_in > :is(.cv_pc, .cv_mo) {translate
 .list_cate .cv_ring {position: absolute; left: -4.4rem; top: -4.4rem; display: grid; place-items: center; width: 8.8rem; height: 8.8rem; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background-color: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: var(--font-en); font-size: 1.2rem; line-height: 1; font-weight: 700; color: #fff; white-space: nowrap; opacity: 0; transform: scale(.6); transition: opacity .3s, transform .35s cubic-bezier(.2, .7, .2, 1), background-color .3s, color .3s;}
 .list_cate .cv_cursor.on .cv_ring {opacity: 1; transform: scale(1);}
 .list_cate .cv_cursor.on:not(.drag):not(.view) .cv_ring {transform: scale(.35);}  /* 끌 수 없는 비주얼 : 글자 없이 작은 원 */
-.list_cate .cv_cursor.on.view .cv_ring {background-color: #fff; color: #000; transform: scale(.85);}
+.list_cate .cv_cursor.on.view .cv_ring {transform: scale(.62);}  /* 링크 있는 누끼 : 반투명 그대로 조금만 커지고 흰 VIEW */
+.list_cate .cv_cursor.view .cv_ring span {transform: scale(1.6); text-shadow: 0 0 .4rem rgba(0,0,0,.6);}  /* 원이 줄어든 만큼 글자는 되키워 12px, 흰 상품 위에서도 읽히게 그림자 */
 .list_cate .cv_cursor.on.down .cv_ring {transform: scale(.75);}
 .list_cate .cv_cursor.drag:not(.view) .cv_ring span::before,
 .list_cate .cv_cursor.drag:not(.view) .cv_ring span::after {content: "\2039"; margin-right: .8rem; opacity: .7;}
@@ -1383,6 +1389,26 @@ body.h_hide:has(.list_cate) #header.h_type02 {top: calc(var(--head-h) * -1);}
 .list_cate .cate_sort .sort::after {content: ""; position: absolute; top: 50%; right: 0; width: 1.6rem; height: 1.6rem; margin-top: -.8rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%; transform: rotate(90deg); pointer-events: none;}
 #wrap .list_cate .cate_sort .sort select {width: auto; height: 2.4rem; padding: 0 3.2rem 0 0; border: 0; border-radius: 0; background: none; font-family: var(--font-kr); font-size: 1.4rem; line-height: 2.4rem; color: #fff; -webkit-appearance: none; appearance: none; cursor: pointer;}
 #wrap .list_cate .cate_sort .sort option {background-color: #000; color: #fff;}
+/* 정렬 펼침 목록 : 진짜 select 그대로 두고 모양만 (언어 선택 메뉴와 같은 모양). 지원 안 하는 브라우저(옛 크롬·파이어폭스 등)는 위 기본 목록 */
+@supports (appearance: base-select) {
+    #wrap .list_cate .cate_sort .sort select,
+    #wrap .list_cate .cate_sort .sort select::picker(select) {appearance: base-select;}
+    #wrap .list_cate .cate_sort .sort select {min-height: 0; outline-offset: .4rem;}
+    #wrap .list_cate .cate_sort .sort select::picker-icon,
+    #wrap .list_cate .cate_sort .sort option::checkmark {display: none;}
+    #wrap .list_cate .cate_sort .sort select::picker(select) {position-area: block-end span-inline-start; min-width: 12rem; margin: .8rem 0; padding: .8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: #000; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; overscroll-behavior: contain; opacity: 0; transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete;}
+    #wrap .list_cate .cate_sort .sort select:open::picker(select) {opacity: 1;}
+    @starting-style {
+        #wrap .list_cate .cate_sort .sort select:open::picker(select) {opacity: 0;}
+    }
+    #wrap .list_cate .cate_sort .sort option {min-height: 0; padding: .6rem .8rem; border-radius: .8rem; background-color: transparent; font-size: 1.4rem; line-height: 2rem; color: rgba(255,255,255,.6); cursor: pointer; transition: background-color .2s, color .2s;}
+    #wrap .list_cate .cate_sort .sort option:is(:hover, :focus-visible, :checked) {background-color: var(--gray-1e); color: #fff; outline: 0;}
+    @media all and (max-width:1024px) {
+        #wrap .list_cate .cate_sort .sort option {padding: 1rem .8rem;}  /* 손가락으로 누르기 쉽게 */
+    }
+    .list_cate .cate_sort .sort::after {transition: transform .2s;}
+    .list_cate .cate_sort .sort:has(select:open)::after {transform: rotate(-90deg);}
+}
 .list_cate .cate_list {margin-top: 4rem; padding: 0;}
 .list_cate .prd_list {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem;}
 .list_cate .cate_empty {margin: 0; padding: 12rem 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
@@ -1501,15 +1527,16 @@ body.intro_open {overflow: hidden;}
 .cate_intro .ci_name {font-size: 3.6rem; line-height: 4.8rem; font-weight: 600; letter-spacing: var(--en-ls);}
 .cate_intro .ci_txt {display: flex; align-items: center; gap: .4rem; font-size: 1.8rem; line-height: 2rem; font-weight: 600;}
 .cate_intro .ci_txt svg {display: block; flex: none; width: 1.6rem; height: 1.6rem;}
-/* PC : 이미지는 콘텐츠 줄(상품 목록 1280)보다 넓게(최대 1900, 좁은 화면은 화면 폭) 위에 붙여 가운데, 원형 버튼은 아래가 화면 밖으로 조금 잘리게 (얼굴 안 가리게) */
+/* PC : 이미지는 최대 1900 폭(좁은 화면은 화면 폭)으로 꽉 채우고, 원형 버튼은 안 잘리게 */
 @media all and (min-width:1025px) {
     .cate_intro .ci_bg {--ci-w: min(190rem, 100%); left: 50%; right: auto; width: var(--ci-w); margin-left: calc(var(--ci-w) / -2);}
-    .cate_intro .ci_bg picture {width: 100%; height: auto;}
-    .cate_intro .ci_bg img {height: auto; object-fit: initial;}
+    .cate_intro .ci_bg img {object-position: 50% 50%;}  /* 높이가 줄면 위아래가 똑같이 잘려 이미지 가운데가 화면 가운데에 */
+    .cate_intro.pos_top .ci_bg img {object-position: 50% 0;}  /* 얼굴이 위쪽에 있는 이미지 (list.html 의 data-pos="top") */
     /* 버튼 : 크기·글자·여백이 화면 폭에 비례 (--ci-u = 폭 1900 일 때 1px, 그보다 넓으면 이미지처럼 그대로)
-       위치 : 얼굴이 끝나는 곳(이미지 폭 × --ci-face, 이미지가 바뀌면 이 값만 조절) 아래. 높이가 짧으면 아래가 안 잘리는 데까지 올라오고, 길면 아래에서 80 자리 */
-    .cate_intro {--ci-u: calc(min(190rem, 100vw) / 1900); --ci-d: max(18rem, calc(var(--ci-u) * 300)); --ci-face: .38;
-        --ci-go-top: max(calc(100% - var(--ci-d) - var(--ci-u) * 80), min(calc(min(190rem, 100vw) * var(--ci-face)), calc(100% - var(--ci-d) - var(--ci-u) * 30)));}
+       위치 : 아래에서 80. 높이가 짧으면 얼굴이 끝나는 곳(--ci-face)까지 내려가되 아래 30 은 남김 */
+    .cate_intro {--ci-u: calc(min(190rem, 100vw) / 1900); --ci-d: max(18rem, calc(var(--ci-u) * 300)); --ci-face: calc(50% - var(--ci-u) * 64);
+        --ci-go-top: max(calc(100% - var(--ci-d) - var(--ci-u) * 80), min(var(--ci-face), calc(100% - var(--ci-d) - var(--ci-u) * 30)));}
+    .cate_intro.pos_top {--ci-face: calc(var(--ci-u) * 722);}
     .cate_intro .ci_go {top: var(--ci-go-top); bottom: auto; z-index: 3; gap: calc(var(--ci-u) * 8); width: var(--ci-d); height: var(--ci-d); margin-left: calc(var(--ci-d) / -2);}
     .cate_intro .ci_name {font-size: max(2.2rem, calc(var(--ci-u) * 36)); line-height: 1.33;}
     .cate_intro .ci_txt {font-size: max(1.3rem, calc(var(--ci-u) * 18)); line-height: 1.1;}

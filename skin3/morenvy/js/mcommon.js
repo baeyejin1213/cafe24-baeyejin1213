@@ -758,15 +758,35 @@ jQuery(function ($) {
     else mark();
 })();
 
-/* 공통 : 양옆이 둥근 테두리 버튼 호버 — 테두리를 도는 빛을 넣고, 도는 길을 버튼 크기에 맞춤 (모양·움직임은 mcss.css)
+/* 목록·검색 : 정렬 목록(꾸민 select)을 연 채 스크롤하면 닫음 — 그대로 두면 따라다니다 화면 끝에서 찌그러짐
+   select 를 닫는 명령이 없어서, 빈 popover 를 열었다 닫아 열려 있던 목록이 함께 닫히게 함 (popover 는 한 번에 하나만 열림) */
+(function () {
+    if (!window.CSS || !CSS.supports('appearance', 'base-select') || !CSS.supports('selector(:open)') || !HTMLElement.prototype.showPopover) return;
+    var base = 0, mark = function () { base = window.pageYOffset; };  /* 누르는 순간의 위치 */
+    document.addEventListener('pointerdown', mark, true);
+    document.addEventListener('keydown', mark, true);
+    window.addEventListener('scroll', function () {
+        var y = window.pageYOffset;
+        if (!document.querySelector('.cate_sort .sort select:open')) return;
+        if (Math.abs(y - base) < 10) return;  /* 손가락으로 누를 때 살짝 밀린 건 무시 */
+        var d = document.createElement('div');
+        d.setAttribute('popover', 'auto');
+        document.body.appendChild(d);
+        d.showPopover();
+        d.hidePopover();
+        d.parentNode.removeChild(d);
+    }, {passive: true});
+})();
+
+/* 공통 : 양옆이 둥근 테두리 버튼 호버 — 테두리를 도는 빛을 넣고, 도는 길을 버튼 크기에 맞춘 뒤 한 바퀴 돌림 (모양·움직임은 mcss.css)
    나중에 생기는 버튼도 되게, 처음 올리거나 키보드로 고를 때 넣음 */
 (function () {
-    var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn';
+    var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn';
     function fit(btn) {
         var w = btn.clientWidth, h = btn.clientHeight;
         if (!w || !h) return;
-        var orb = btn.querySelector('.btn_orb'), isNew = !orb;
-        if (isNew) {
+        var orb = btn.querySelector('.btn_orb');
+        if (!orb) {
             orb = document.createElement('span');
             orb.className = 'btn_orb';
             orb.setAttribute('aria-hidden', 'true');
@@ -776,16 +796,16 @@ jQuery(function ($) {
         /* 테두리(1px) 한가운데를 지나는 길 : 위 가운데에서 시계방향 */
         var dot = orb.firstChild, T = -.5, B = h + .5, r = (h + 1) / 2, L = r - .5, R = w + .5 - r, arc = 'A' + r + ' ' + r + ' 0 0 1 ';
         dot.style.offsetPath = 'path("M' + w / 2 + ' ' + T + 'H' + R + arc + R + ' ' + B + 'H' + L + arc + L + ' ' + T + 'Z")';
-        if (isNew) {
-            /* 넣자마자 호버 상태라 바로 켜진 채 나옴 → 꺼진 모습을 먼저 잡아 두고 풀어 서서히 켜지게 */
-            dot.style.opacity = '0';
-            void getComputedStyle(dot).opacity;
-            dot.style.opacity = '';
-        }
+        dot.style.setProperty('--orb-len', (2 * (R - L) + 2 * Math.PI * r).toFixed(1));
+        dot.classList.remove('run');
+        void dot.offsetWidth;  /* 돌던 중이어도 처음부터 다시 돌게 */
+        dot.classList.add('run');
     }
     function on(e) {
         var btn = e.target && e.target.closest ? e.target.closest(BTN) : null;
-        if (btn && !(e.relatedTarget && btn.contains(e.relatedTarget))) fit(btn);
+        if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+        if (e.type === 'focusin' && !btn.matches(':focus-visible')) return;  /* 마우스로 누를 때 또 돌지 않게 */
+        fit(btn);
     }
     document.addEventListener('mouseover', on);
     document.addEventListener('focusin', on);

@@ -163,13 +163,48 @@
         var btnPause = $('.kv_pause', sec);
         var cur = 0, swiper = null, hold = false, moving = false, playT = null;  /* hold = 인트로 중, moving = 막 넘긴 순간 : 영상 재생 안 함 */
 
+        /* 찰나 : 배너의 플레이어(iframe) 대신 같은 영상 파일을 <video> 로 — 넘기면 멈추고 끝나면 다음으로 넘어가게.
+           주소에서 영상 ID 만 꺼내 다시 만듦. 영상이 커서(장당 8MB 안팎) 지금 것 → 다음 것 순서로 하나씩 받음 */
+        var CHARLLA = 'https://player-api.charlla.io/mp4/';
+        var vdGo = false;  /* 인트로가 출발하기 전엔 사진 먼저 받게 기다림 */
+        function frameSrc(f) { return f.getAttribute('data-later-src') || f.getAttribute('src') || ''; }  /* data-later-src = index.html 이 떼어 둔 주소 */
+        function chPrep(f, slide) {
+            var m = frameSrc(f).match(/^(?:https?:)?\/\/player\.charlla\.io\/([A-Za-z0-9_-]+)(?:[?\/#]|$)/);
+            if (!m) return;
+            var v = document.createElement('video');
+            v.setAttribute('data-charlla', m[1]);
+            v.disablePictureInPicture = true;
+            v.disableRemotePlayback = true;
+            f.parentNode.replaceChild(v, f);
+            if (!slide.classList.contains('has_poster')) vdLoad(v);  /* 이미지1 이 없으면 영상 첫 화면을 보여 줌 */
+        }
+        function vdLoad(v) {
+            var id = v && v.getAttribute('data-charlla');
+            if (!id || v.getAttribute('src')) return;
+            v.setAttribute('preload', 'auto');
+            v.setAttribute('src', CHARLLA + id);
+        }
+        /* 지금 영상을 다 준비하면 다음 1장(모바일) · 2장(PC)을 차례로 미리 받음 */
+        function vdNear() {
+            if (!vdGo) return;
+            for (var k = 0; k <= (MO.matches ? 1 : 2) && k < N; k++) {
+                var v = $('video', slides[(cur + k) % N]);
+                if (!v || v.error) continue;
+                vdLoad(v);
+                if (v.readyState < 4) return;  /* 준비되면 canplaythrough 에서 다시 부름 */
+            }
+        }
+
         /* 유튜브 : 영상 ID 로만 주소를 다시 만들고 명령은 youtube.com 으로만 보냄. loop 복제본엔 이미지만
            재생 전·멈춤엔 등록한 이미지1 (없으면 유튜브 대표 이미지) */
         var YT = 'https://www.youtube.com';
         var yts = [];
         function ytPrep(f, slide, i) {
-            var m = (f.getAttribute('src') || '').match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})(?:[?\/#]|$)/);
-            if (!m) return;
+            var m = frameSrc(f).match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})(?:[?\/#]|$)/);
+            if (!m) {  /* 찰나·유튜브가 아닌 플레이어는 원래 주소 그대로 */
+                if (f.getAttribute('data-later-src')) f.setAttribute('src', f.getAttribute('data-later-src'));
+                return;
+            }
             var id = m[1], box = f.parentNode;
             if (!slide.classList.contains('has_poster')) {
                 var poster = document.createElement('img');
@@ -251,6 +286,7 @@
         slides.forEach(function (s, i) {
             /* 이미지1 + 영상 주소 둘 다 있으면 이미지 = 재생 전·멈춤 화면 */
             if ($('a > img', s) && $('video, iframe', s)) s.classList.add('has_poster');
+            $$('iframe', s).forEach(function (f) { chPrep(f, s); });
             $$('video', s).forEach(function (v) {
                 v.loop = false;
                 v.removeAttribute('loop');
@@ -258,8 +294,15 @@
                 v.muted = true;
                 v.setAttribute('muted', '');
                 v.setAttribute('playsinline', '');
-                v.setAttribute('preload', i === 0 ? 'auto' : 'metadata');
+                if (!v.getAttribute('data-charlla')) v.setAttribute('preload', i === 0 ? 'auto' : 'metadata');
                 v.pause();
+                v.addEventListener('canplaythrough', vdNear);
+                /* 못 받은 영상은 이미지처럼 5초 뒤 넘김 */
+                v.addEventListener('error', function () {
+                    s.setAttribute('data-swiper-autoplay', '5000');
+                    if (i === cur && autoOn()) { swiper.autoplay.stop(); swiper.autoplay.start(); }
+                    vdNear();
+                });
                 v.addEventListener('playing', function () { s.classList.add('vd_on'); });
                 v.addEventListener('pause', function () { s.classList.remove('vd_on'); });
                 v.addEventListener('ended', function () {
@@ -326,6 +369,7 @@
             slides.forEach(function (el, i) {
                 $$('video', el).forEach(function (v) {
                     if (i === cur && !document.hidden && !hold && !moving) {
+                        vdLoad(v);
                         try { v.currentTime = 0; } catch (err) {}
                         var p = v.play();
                         if (p && p.catch) p.catch(function () {});
@@ -348,11 +392,11 @@
                 el.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
                 $$('a', el).forEach(function (a) { a.setAttribute('tabindex', i === cur ? '0' : '-1'); });
             });
-            /* 이전 영상은 바로 멈추고, 새 영상은 거의 다 넘어간 0.4초 뒤 재생 (연달아 넘기면 마지막 것만) */
+            /* 이전 영상은 바로 멈추고, 새 영상은 넘어가는 중(0.2초 뒤)에 재생. 유튜브는 만들 때 끊겨서 거의 다 넘어간 0.4초 뒤 (연달아 넘기면 마지막 것만) */
             clearTimeout(playT);
             moving = !!swiper && !hold;
             playMedia();
-            if (moving) playT = setTimeout(function () { moving = false; playMedia(); }, 400);
+            if (moving) playT = setTimeout(function () { moving = false; playMedia(); vdNear(); }, activeVideo() ? 200 : 400);
         }
         /* 밝은 버튼(.on) = 지금 누를 수 있는 쪽 */
         function setPlaying(on) {
@@ -405,7 +449,7 @@
             stage.classList.add('kv_single');
         }
         /* 앞의 10장은 인트로가 도는 동안 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊기고, 더 일찍 만들면 사진이 늦게 옴 (더 많으면 나머지는 ytNear) */
-        function ytFirst() { yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); }); }
+        function ytFirst() { vdGo = true; vdNear(); yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); }); }
 
         btnPlay.addEventListener('click', function () { setPlaying(true); });
         btnPause.addEventListener('click', function () { setPlaying(false); });
