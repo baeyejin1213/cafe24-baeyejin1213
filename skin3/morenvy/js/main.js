@@ -533,25 +533,9 @@
         if (!groups.length) return;
         pickDone = true;
         sec.classList.remove('is_empty');
-        var read = startPickRead(), pick = Math.random(), copy = copyPick(sec);
-        fillPick(sec, read, pick);
-        if (copy) fillPick(copy, read, pick);
-    }
-    /* [비교용] MY PICK 을 그대로 복사해 바로 아래에 둠. 새 효과(상품 호버)는 복사본(.pick_new)에만
-       고른 뒤엔 이 함수를 지우고, 새 효과를 쓰려면 원본에 .pick_new 를 붙이면 됨 */
-    function copyPick(sec) {
-        var copy = sec.cloneNode(true);
-        copy.classList.add('pick_new');
-        $$('[id]', copy).forEach(function (el) { el.removeAttribute('id'); });
-        $$('.fade_rv, .fade_in', copy).forEach(function (el) { el.classList.remove('fade_rv', 'fade_in'); });
-        sec.parentNode.insertBefore(copy, sec.nextSibling);
-        return copy;
-    }
-    /* pick = 0~1 : 여러 명 중 누구를 보여 줄지 (원본·복사본이 같은 아티스트로 시작하게 밖에서 정함) */
-    function fillPick(sec, read, pick) {
-        var groups = $$('.pick_group', sec).filter(function (g) { return areaReady($('.morenvy-banner-area', g)); });
+
         var name = '';
-        read.then(function (res) {
+        startPickRead().then(function (res) {
             name = res.name;
             var mine = res.mine;
             var matched = groups.filter(function (g) {
@@ -559,7 +543,7 @@
                 return t && mine.indexOf(norm(t.textContent)) > -1;
             });
             var pool = matched.length ? matched : groups;
-            var group = pool[Math.floor(pick * pool.length)];
+            var group = pool[Math.floor(Math.random() * pool.length)];
             var banner = $('.morenvy-banner', group);
 
             /* 선호 아티스트 없음(비회원 포함) : 아티스트 탭 + 좌우 화살표로 바꿔 보기 */

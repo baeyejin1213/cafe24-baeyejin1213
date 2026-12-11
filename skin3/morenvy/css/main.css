@@ -144,17 +144,6 @@ body.is_main #wrap {background-color: #000;}
     .m_sec02 .pick_prd .prd_item .thumb {background-color: #000;}
     .m_sec02 .pick_prd .info {left: -1px; right: -1px; bottom: -1px; border-radius: 0 0 calc(.8rem + 1px) calc(.8rem + 1px);}
 }
-/* [비교용 복사본 .pick_new] PC 호버 : 올린 상품은 칸 밖으로 살짝 커지고, 나머지는 작아지면서 흑백으로 흐려짐. 상품명은 아래에서 올라옴 */
-@media (hover: hover) and (min-width: 1025px) {
-    /* 커진 카드가 안 잘리게 자르는 범위를 카드 간격만큼 넓힘 (자리는 그대로) */
-    .pick_new .pick_pages {box-sizing: content-box; margin: -1.2rem; padding: 1.2rem;}
-    .pick_new .pick_prd .prd_item {filter: drop-shadow(0 .4rem .2rem rgba(0,0,0,.25)) grayscale(0); transition: transform .75s cubic-bezier(.2, .7, .2, 1), opacity .5s, filter .5s;}
-    .pick_new .pick_prd .prd_item:hover {z-index: 3; transform: scale(1.06);}
-    .pick_new .pick_body:has(.prd_item:hover) .prd_item:not(:hover) {transform: scale(.95); opacity: .4; filter: drop-shadow(0 .4rem .2rem rgba(0,0,0,.25)) grayscale(.8);}
-    .pick_new .pick_prd .info {transition: opacity .45s;}
-    .pick_new .pick_prd .info > * {transform: translateY(.6rem); transition: transform .45s;}
-    .pick_new .pick_prd .prd_item:is(:hover, :focus-within) .info > * {transform: none;}
-}
 .m_sec02 .pick_prd .spec li[rel="브랜드"] {display: none !important;}
 .m_sec02 .pick_prd .name a,
 .m_sec02 .pick_prd .name a span,
