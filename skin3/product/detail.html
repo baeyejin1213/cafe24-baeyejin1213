@@ -80,6 +80,9 @@
                 </div>
             </div>
 
+            <!-- 게시판 URL 값 (이벤트 안내 박스가 읽음) -->
+            <div id="detailEventLink" hidden>{$custom_option7}</div>
+
             <!-- 판매 일정 = 상품간략설명, 배송 일정 = 상품 추가설명 번역정보 (값이 없으면 숨김) -->
             <div class="prd_sched">
                 <dl class="sched_sale"><dt>판매 일정</dt><dd>{$simple_desc}</dd></dl>
@@ -669,7 +672,7 @@
                             <div class="info_t01 info_t active">
                                 <button type="button" class="info_t_title"><span>상품고시정보</span></button>
                                 <div class="prdInfo_text">
-                                    {$payment_info}
+                                    <div class="payment_info">{$payment_info}</div>
                                     <!-- 상품고시정보 기본폼 : 시작 -->
                                     <table class="info_table">
                                         <tbody>

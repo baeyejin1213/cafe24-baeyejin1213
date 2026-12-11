@@ -212,14 +212,13 @@ $(document).ready(function () { // 시작 코드블럭
 
     /* 상단 비주얼 PC 커서 : 원이 마우스를 따라감 — 끌 수 있으면 ‹ DRAG ›, 링크 있는 누끼 위에선 흰 원 VIEW, 누르면 작아짐
        마우스 쓰는 PC 만. 원 위치는 매 프레임 비주얼 기준으로 다시 재서 휠로 스크롤해도 마우스 자리에 붙어 있음 */
-    function initCursor(vis, box, canDrag) {
-        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    function initCursor(vis, box) {
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return function () {};
         var cur = document.createElement('div'), ring = document.createElement('div'), label = document.createElement('span');
-        var base = canDrag ? 'DRAG' : '';
-        cur.className = 'cv_cursor' + (canDrag ? ' drag' : '');
+        var base = '';
+        cur.className = 'cv_cursor';
         cur.setAttribute('aria-hidden', 'true');
         ring.className = 'cv_ring';
-        label.textContent = base;
         ring.appendChild(label);
         cur.appendChild(ring);
         vis.appendChild(cur);
@@ -260,6 +259,12 @@ $(document).ready(function () { // 시작 코드블럭
         window.addEventListener('pointerup', up);
         window.addEventListener('pointercancel', up);
         window.addEventListener('scroll', go, {passive: true});
+        /* 끌 수 있는지는 화면 크기에 따라 바뀌어서 밖에서 알려 줌 */
+        return function (can) {
+            base = can ? 'DRAG' : '';
+            cur.classList.toggle('drag', can);
+            setView(cur.classList.contains('view'));
+        };
     }
 
     /* 상단 비주얼 : 지금 아티스트 영역(data-cate_no)만 — 타이틀 "배경" 배너 = 배경, 나머지 = 누끼 */
@@ -285,15 +290,10 @@ $(document).ready(function () { // 시작 코드블럭
             var pc = bg ? safeUrl(bg.getAttribute('data-pc')) : '', mo = bg ? (safeUrl(bg.getAttribute('data-mo')) || pc) : '';
             if (!pc && !items.length) return;
 
+            /* 배경은 CSS 가 고정(fixed)으로 그림 — 주소만 변수로 넘겨 PC·모바일 중 쓰는 것만 내려받음 */
             var bgBox = vis.querySelector('.cv_bg');
-            [[pc, mo === pc ? '' : 'pc'], [mo !== pc ? mo : '', 'mo']].forEach(function (b) {
-                if (!b[0]) return;
-                var img = document.createElement('img');
-                /* 안 보이는 쪽(PC·모바일)은 받지 않게 */
-                if (b[1]) { img.className = b[1]; img.loading = 'lazy'; }
-                img.src = b[0];
-                img.alt = '';
-                bgBox.appendChild(img);
+            [['--bg-pc', pc], ['--bg-mo', mo]].forEach(function (b) {
+                if (b[1]) bgBox.style.setProperty(b[0], 'url("' + b[1] + '")');
             });
 
             function itemEl(it, i) {
@@ -320,7 +320,7 @@ $(document).ready(function () { // 시작 코드블럭
             }
 
             /* PC : 1~4개는 한 줄, 5~10개는 3·4·3 (줄마다 가운데), 11개부터는 같은 엇갈림을 옆으로 이어 붙임 (시안 1920 기준 좌표)
-               화면 밖으로 나간 누끼가 다 보이는 곳(양끝 30)까지 Swiper 로 끌 수 있고, 처음엔 시안 화면(0~1920) */
+               가로 좌표는 가운데 기준. 화면보다 넓으면 양끝 30 까지 Swiper 로 끌 수 있고, 처음엔 가운데 */
             var pcBox = vis.querySelector('.cv_pc'), holder = pcBox, rows = 1, pos = [];
             if (items.length > 10) {
                 var m = Math.ceil((items.length - 1) / 3), n = 0;
@@ -337,14 +337,14 @@ $(document).ready(function () { // 시작 코드블럭
                 });
                 rows = counts.length || 1;
             }
-            var minX = 0, maxX = 1920;
-            pos.forEach(function (p) { minX = Math.min(minX, p[0] - 30); maxX = Math.max(maxX, p[0] + 460 + 30); });
-            if (minX < 0 || maxX > 1920) {
+            var xs = pos.map(function (p) { return p[0]; });
+            var minX = Math.min.apply(null, xs) - 30, maxX = Math.max.apply(null, xs) + 490, midX = (minX + maxX) / 2;
+            if (maxX - minX > 1920) {
                 var sw = document.createElement('div'), wr = document.createElement('div'), track = document.createElement('div');
                 sw.className = 'swiper';
                 wr.className = 'swiper-wrapper';
                 track.className = 'swiper-slide cv_track';
-                track.style.setProperty('--pan', String(maxX - minX - 1920));
+                track.style.setProperty('--w', String(maxX - minX));
                 wr.appendChild(track);
                 sw.appendChild(wr);
                 pcBox.appendChild(sw);
@@ -352,7 +352,7 @@ $(document).ready(function () { // 시작 코드블럭
             }
             pos.forEach(function (p, i) {
                 var el = itemEl(items[i], i);
-                el.style.setProperty('--x', String(p[0] - minX));
+                el.style.setProperty('--x', String(p[0] - midX));
                 el.style.setProperty('--y', String(p[1]));
                 holder.appendChild(el);
             });
@@ -402,13 +402,18 @@ $(document).ready(function () { // 시작 코드블럭
             noDrag(vis);
             vis.hidden = false;
             wrap.classList.add('has_visual');
-            initCursor(vis, pcBox, holder !== pcBox && !!window.Swiper);
+            var setDrag = initCursor(vis, pcBox);
             if (!window.Swiper) return;
             if (holder !== pcBox) {
-                /* 처음 위치 = 시안 화면 (왼쪽으로 나간 만큼 당겨 둠)
+                /* 처음 위치 = 가운데. 화면이 넓어 다 보이면 Swiper 가 스스로 잠김(isLocked) → 커서의 DRAG 도 끔
                    observer 를 켜면 호버로 바뀌는 style 에도 다시 계산해 맨 왼쪽으로 돌아가서 끔 */
-                var start = function (s) { if (s.width) { s.setTranslate(minX * s.width / 1920); s.updateProgress(); } };
-                new Swiper(pcBox.querySelector('.swiper'), {slidesPerView: 'auto', freeMode: {enabled: true}, grabCursor: true, on: {init: start, resize: start}});
+                var start = function (s) {
+                    if (!s.width) return;
+                    s.setTranslate(Math.min(0, (s.width - holder.offsetWidth) / 2));
+                    s.updateProgress();
+                    setDrag(!s.isLocked);
+                };
+                new Swiper(pcBox.querySelector('.swiper'), {slidesPerView: 'auto', freeMode: {enabled: true}, grabCursor: true, on: {init: start, resize: start, lock: start, unlock: start}});
             }
             if (pages.length > 1) {
                 new Swiper(moBox.querySelector('.swiper'), {spaceBetween: 16, grabCursor: true, observer: true, observeParents: true});

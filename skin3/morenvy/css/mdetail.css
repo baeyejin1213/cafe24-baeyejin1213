@@ -84,7 +84,7 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 .xans-product-detail:has(.xans-product-setproduct) .infoArea .prd_price .price.through {order: 3; font-size: 1.4rem; line-height: 2.4rem; font-weight: 400; text-decoration: line-through; color: var(--gray-a7);}
 
 .infoArea .coupon_box {flex: none; margin: 0;}
-#contents .xans-product-detail .infoArea .coupon_btn {display: flex; align-items: center; justify-content: space-between; width: 12rem; height: 4rem; padding: 0 1.6rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; color: #fff; box-sizing: border-box;}
+#contents .xans-product-detail .infoArea .coupon_btn {display: flex; align-items: center; justify-content: space-between; width: 12rem; height: 4rem; padding: 0 1.5rem; border: 1px solid #fff; border-radius: .8rem; background: none; font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; color: #fff; box-sizing: border-box;}
 .infoArea .coupon_btn svg {width: 1.6rem; height: 1.6rem;}
 
 /* 판매 일정 · 배송 일정 */
@@ -398,8 +398,9 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 #prdDetail .view_con {max-height: var(--view-h); overflow: hidden;}
 #prdDetail .detail_view.cut .view_con {-webkit-mask-image: linear-gradient(to top, transparent, #000 40rem); mask-image: linear-gradient(to top, transparent, #000 40rem);}
 #prdDetail .detail_view.open .view_con {max-height: none;}
-#contents .xans-product-detail .view_more {position: absolute; left: 50%; bottom: 8.7rem; display: flex; align-items: center; justify-content: center; gap: .8rem; width: 24rem; height: 5rem; padding: 0 2rem 0 2.4rem; border: 1px solid #fff; border-radius: 10rem; box-sizing: border-box; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; color: #fff; transform: translateX(-50%);}
+#contents .xans-product-detail .view_more {position: absolute; left: 50%; bottom: 8.7rem; display: flex; align-items: center; justify-content: center; gap: .8rem; width: 24rem; height: 5rem; padding: 0 2rem 0 2.4rem; border: 1px solid var(--btn-line); border-radius: 10rem; box-sizing: border-box; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; color: #fff; translate: -50% var(--btn-y, 0);}
 #contents .xans-product-detail .view_more[hidden] {display: none;}
+/* 버튼 호버 : mcss.css "양옆이 둥근 테두리 버튼 호버" */
 .view_more::after,
 .notice_go::after {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat 50% 50% / 100%;}
 .view_more::after {transform: rotate(90deg);}
@@ -416,7 +417,7 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 .notice_con table {width: 100%; border-collapse: collapse;}
 .notice_con th,
 .notice_con td {padding: .8rem; border: 1px solid var(--gray-45);}
-.notice_go {display: flex; align-items: center; gap: .8rem; height: 5rem; padding: 0 2rem 0 2.4rem; border: 1px solid #fff; border-radius: 10rem; box-sizing: border-box; font-family: var(--font-en); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.028rem; color: #fff;}
+.notice_go {display: flex; align-items: center; gap: .8rem; height: 5rem; padding: 0 2rem 0 2.4rem; border: 1px solid var(--btn-line); border-radius: 10rem; box-sizing: border-box; font-family: var(--font-en); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.028rem; color: #fff;}
 
 /* 상세정보 */
 #prdDetail .detail_con {border-radius: 1.6rem; text-align: center; overflow: hidden;}

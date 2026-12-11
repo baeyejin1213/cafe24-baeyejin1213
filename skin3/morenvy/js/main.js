@@ -7,6 +7,7 @@
     var BOARD_TIME = 5 * 60 * 1000;
     var BOARD_MAX = 6;
 
+
     function $(sel, root) { return (root || document).querySelector(sel); }
     function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
     function closest(el, sel) {
@@ -24,28 +25,27 @@
     function areaReady(area) {
         return !!area && /\binit\b/.test(area.className) && area.style.display !== 'none' && !!area.querySelector('.morenvy-banner');
     }
-    /* 진입 인트로 : 처음엔 가운데 배너도 옆 카드와 같은 크기 → 옆 카드들이 양옆으로 밀리면서 가운데가 커짐
-       화면에 보이는 배너 사진이 다 그려진 뒤(늦으면 2.5초) 나타나고(.3초) 커짐(.5초) → done 에서 영상·자동 넘김 시작
-       메인 들어올 때마다, 동작 줄이기면 안 함. 돌면 true */
-    function kvGrow(sec, swiper, done) {
-        if (!swiper || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-        /* 가운데가 .8배면 양옆이 폭의 10%씩 줄어듦 → 옆 카드를 그만큼 안쪽으로 당겨 간격을 같게 (모바일은 옆 카드가 화면 밖) */
-        var act = swiper.slides[swiper.activeIndex];
-        var g = MO.matches || !act ? 0 : act.firstElementChild.getBoundingClientRect().width * 0.1;
-        swiper.slides.forEach(function (el) {
-            if (el !== act) el.style.setProperty('--grow-x', ((el.progress || 0) > 0 ? g : -g).toFixed(1) + 'px');
-        });
+    /* 진입 인트로 : 4칸 전 슬라이드가 보이다가 휘리릭(카드가 오른쪽 → 왼쪽) 첫 슬라이드로 → 옆 카드들이 밀리면서 가운데가 커짐 → done 에서 영상·자동 넘김 시작
+       커지기 전까진 모두 같은 크기(swiper.kvFlat → effect). 화면에 보일 사진이 다 그려진 뒤(늦으면 2.5초) 시작, 메인 들어올 때마다 */
+    function kvIntro(sec, swiper, N, effect, speed, done) {
+        var first = swiper.activeIndex;
+        var end = first + N;  /* 첫 슬라이드의 복제본. 왼쪽 카드가 모자라지 않게 여기까지 간 뒤 원본으로 바꿈 */
+        var start = end - Math.min(4, 2 * N - 2);
+        var wrap = swiper.wrapperEl;
+        swiper.kvFlat = true;
+        swiper.allowTouchMove = false;
+        swiper.slideTo(start, 0, false);
+        effect(swiper);
 
-        /* 화면 안 슬라이드의 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
-        var vw = window.innerWidth, waits = [];
-        swiper.slides.forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.right <= 0 || r.left >= vw) return;
+        /* 지나갈 슬라이드의 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
+        var waits = [];
+        swiper.slides.forEach(function (el, i) {
+            if (i < Math.min(first, start) - 2 || i > end + 2) return;
             var imgs = $$('img', el);
-            imgs.forEach(function (img) { waits.push(imgReady(img)); });
+            imgs.forEach(function (img) { img.loading = 'eager'; waits.push(imgReady(img)); });
             if (!imgs.length) $$('video', el).forEach(function (v) { waits.push(videoReady(v)); });
         });
-        sec.classList.add('kv_grow', 'kv_grow_from', 'kv_grow_wait');
+        sec.classList.add('kv_intro', 'kv_intro_wait');
 
         var started = false;
         function go() {
@@ -53,21 +53,56 @@
             started = true;
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () {
-                    sec.classList.remove('kv_grow_wait');
-                    setTimeout(function () {
-                        sec.classList.remove('kv_grow_from');
-                        setTimeout(done, 550);
-                        setTimeout(function () {
-                            sec.classList.remove('kv_grow');
-                            swiper.slides.forEach(function (el) { el.style.removeProperty('--grow-x'); });
-                        }, 900);
-                    }, 300);
+                    sec.classList.remove('kv_intro_wait');
+                    setTimeout(function () { calm(run); }, 600);
                 });
             });
         }
+        function run() {
+            wrap.style.transitionTimingFunction = 'cubic-bezier(.6, 0, .15, 1)';
+            swiper.slideTo(end, 1200);
+            setTimeout(grow, 1230);
+        }
+        function grow() {
+            wrap.style.transitionTimingFunction = '';
+            swiper.slideTo(first, 0, false);
+            effect(swiper);
+            void wrap.offsetWidth;  /* 원본으로 바뀐 자리를 먼저 그린 뒤 커지게 */
+            speed(swiper, swiper.params.speed);
+            swiper.kvFlat = false;
+            effect(swiper);
+            setTimeout(function () {
+                speed(swiper, 0);
+                sec.classList.remove('kv_intro');
+                swiper.allowTouchMove = true;
+                done();
+            }, 550);
+        }
         Promise.all(waits).then(go, go);
         setTimeout(go, 2500);
-        return true;
+    }
+    /* 화면이 한가해지면(끊김 없이 10프레임) fn 실행, 늦어도 1.5초 — 페이지가 준비되느라 바쁠 때 움직이면 끊겨 보임 */
+    function calm(fn) {
+        var t0 = performance.now(), last = t0, n = 0;
+        requestAnimationFrame(function tick(now) {
+            n = now - last < 25 ? n + 1 : 0;
+            last = now;
+            if (n >= 10 || now - t0 > 1500) fn();
+            else requestAnimationFrame(tick);
+        });
+    }
+    /* 띠배너 : 키비주얼이 다 커진 뒤 위에서 내려옴
+       자리는 한 번에 만들고(.on, main.css) 첫 화면에 보이는 것만 그만큼 올려 뒀다가 내림 — 페이지 전체를 매 프레임 다시 배치하지 않아 안 끊김 */
+    function banDown() {
+        var ban = $('.txt_ban2');
+        if (!ban || ban.classList.contains('on') || !$('.morenvy-banner-area.init .morenvy-banner', ban)) return;
+        var still = window.pageYOffset > 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        ban.classList.add('on');
+        if (still || !ban.animate) return;
+        var up = 'translateY(-' + ban.offsetHeight + 'px)';
+        [ban, $('#header'), $('#container')].forEach(function (el) {
+            if (el) el.animate([{transform: up}, {transform: 'none'}], {duration: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)'});
+        });
     }
     function imgReady(img) {
         return new Promise(function (ok) {
@@ -104,7 +139,7 @@
         var dotsBox = $('.kv_dots', sec);
         var btnPlay = $('.kv_play', sec);
         var btnPause = $('.kv_pause', sec);
-        var cur = 0, swiper = null, hold = false;  /* hold = 인트로 중엔 영상 재생 안 함 */
+        var cur = 0, swiper = null, hold = false, moving = false, playT = null;  /* hold = 인트로 중, moving = 막 넘긴 순간 : 영상 재생 안 함 */
 
         /* 유튜브 : 영상 ID 로만 주소를 다시 만들고 명령은 youtube.com 으로만 보냄. loop 복제본엔 이미지만
            재생 전·멈춤엔 등록한 이미지1 (없으면 유튜브 대표 이미지) */
@@ -125,6 +160,8 @@
             yts.push({f: f, box: box, id: id, slide: slide, i: i, ready: false});
         }
         function ytMount(yt) {
+            if (yt.on) return;
+            yt.on = true;
             var f = yt.f;
             f.setAttribute('src', YT + '/embed/' + yt.id + '?enablejsapi=1&autoplay=0&mute=1&controls=0&playsinline=1&rel=0&fs=0&disablekb=1&iv_load_policy=3&origin=' + encodeURIComponent(location.origin));
             f.className = 'kv_yt';
@@ -141,15 +178,29 @@
             try { yt.f.contentWindow.postMessage(JSON.stringify(msg), YT); } catch (err) {}
         }
         function ytCmd(yt, func, args) { post(yt, {event: 'command', func: func, args: args || [], id: yt.i, channel: 'widget'}); }
+        function ytWant(yt) { return yt.i === cur && !document.hidden && !hold && !moving; }
         function ytApply(yt, restart) {
             if (!yt.ready) return;
-            if (yt.i === cur && !document.hidden && !hold) {
+            if (ytWant(yt)) {
                 if (restart) ytCmd(yt, 'seekTo', [0, true]);
+                ytCmd(yt, 'playVideo');
+            } else if (!yt.warm) {
+                yt.warm = true;  /* 앞부분을 받아 두려고 안 보이게 한 번 틀었다가, 나오기 시작하면 멈춤(아래 message) → 넘겼을 때 바로 나옴 */
                 ytCmd(yt, 'playVideo');
             } else {
                 ytCmd(yt, 'pauseVideo');
             }
         }
+        /* 유튜브 플레이어는 만들 때 화면이 잠깐 멈춤 → 넘기는 손이 멎은 동안에만 하나씩. 지금 슬라이드는 바로, 나머지는 다음 순서대로 미리 만들어 둠 (그 전엔 사진) */
+        var ytT = null;
+        function ytNear() {
+            clearTimeout(ytT);
+            var left = yts.filter(function (yt) { return !yt.on; });
+            if (!left.length) return;
+            left.sort(function (a, b) { return (a.i - cur + N) % N - (b.i - cur + N) % N; });
+            ytT = setTimeout(function () { ytMount(left[0]); ytNear(); }, left[0].i === cur ? 150 : 600);
+        }
+        function ytStop() { clearTimeout(ytT); }
         function activeYT() {
             for (var k = 0; k < yts.length; k++) if (yts[k].i === cur) return yts[k];
             return null;
@@ -170,7 +221,8 @@
             var st = d.info && typeof d.info.playerState === 'number' ? d.info.playerState : (d.event === 'onStateChange' && typeof d.info === 'number' ? d.info : null);
             if (st === null) return;
             /* playerState : 1 재생, 3 버퍼링, 0 끝남 */
-            yt.slide.classList.toggle('yt_on', st === 1 || st === 3);
+            if (st === 1) { yt.warm = true; if (!ytWant(yt)) ytCmd(yt, 'pauseVideo'); }
+            yt.slide.classList.toggle('yt_on', (st === 1 || st === 3) && ytWant(yt));
             if (st === 0 && yt.i === cur) mediaEnded(function () { ytApply(yt, true); });
         });
 
@@ -200,30 +252,32 @@
         });
         if (N < 2) $('.kv_navi', sec).classList.add('hide');
 
+        var px = 10;  /* 1rem 의 화면 크기(--kv-s 반영). 끄는 동안 매번 재면 느려서 크기가 바뀔 때만 잼 */
         function scale() {
             if (MO.matches) { sec.style.removeProperty('--kv-s'); return; }
             var head = document.getElementById('header');
             var hh = head ? head.getBoundingClientRect().height : 72;
             var s = (window.innerHeight - hh - 24 - 16 - 104) / 800;
             sec.style.setProperty('--kv-s', Math.max(0.6, Math.min(1, s)).toFixed(3));
+            px = unit();
         }
         function unit() {
             var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
             var s = parseFloat(getComputedStyle(sec).getPropertyValue('--kv-s')) || 1;
             return rem * s;
         }
-        function gap() { return MO.matches ? 0 : Math.round(4.8 * unit()); }
+        function gap() { return MO.matches ? 0 : Math.round(4.8 * px); }
 
         /* 칸은 모두 36rem, 가운데만 안쪽(a)을 1.25배 */
         function effect(sw) {
-            var mo = MO.matches, shift = 4.5 * unit();
+            var mo = MO.matches, shift = 4.5 * px;
             for (var k = 0; k < sw.slides.length; k++) {
                 var el = sw.slides[k], a = el.firstElementChild;
                 var p = el.progress || 0, ap = Math.abs(p), t = Math.min(ap, 1);
-                if (mo) {
+                if (mo || sw.kvFlat) {
                     el.style.opacity = '';
                     el.style.zIndex = '';
-                    if (a) a.style.transform = '';
+                    if (a) a.style.transform = mo && sw.kvFlat ? 'scale(.875)' : '';
                     continue;
                 }
                 if (a) a.style.transform = 'translateX(' + ((p > 0 ? -1 : 1) * shift * t).toFixed(1) + 'px) scale(' + (1.25 - 0.25 * t).toFixed(4) + ')';
@@ -231,7 +285,9 @@
                 el.style.zIndex = 10 - Math.round(ap);
             }
         }
+        /* 이동은 .7초, 커지고 작아지는 건 .5초 (easing 은 main.css) */
         function speed(sw, ms) {
+            ms = Math.min(ms, 500);
             for (var k = 0; k < sw.slides.length; k++) {
                 var el = sw.slides[k], a = el.firstElementChild;
                 el.style.transitionDuration = ms + 'ms';
@@ -243,7 +299,7 @@
         function playMedia() {
             slides.forEach(function (el, i) {
                 $$('video', el).forEach(function (v) {
-                    if (i === cur && !document.hidden && !hold) {
+                    if (i === cur && !document.hidden && !hold && !moving) {
                         try { v.currentTime = 0; } catch (err) {}
                         var p = v.play();
                         if (p && p.catch) p.catch(function () {});
@@ -266,7 +322,11 @@
                 el.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
                 $$('a', el).forEach(function (a) { a.setAttribute('tabindex', i === cur ? '0' : '-1'); });
             });
+            /* 이전 영상은 바로 멈추고, 새 영상은 거의 다 넘어간 0.4초 뒤 재생 (연달아 넘기면 마지막 것만) */
+            clearTimeout(playT);
+            moving = !!swiper && !hold;
             playMedia();
+            if (moving) playT = setTimeout(function () { moving = false; playMedia(); }, 400);
         }
         /* 밝은 버튼(.on) = 지금 누를 수 있는 쪽 */
         function setPlaying(on) {
@@ -284,7 +344,7 @@
                 loop: true,
                 loopedSlides: N,
                 spaceBetween: gap(),
-                speed: 600,
+                speed: 700,
                 watchSlidesProgress: true,
                 grabCursor: true,
                 autoplay: {delay: 5000, disableOnInteraction: false},
@@ -299,21 +359,27 @@
             });
             $$('.swiper-slide-duplicate video', stage).forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
             swiper.on('realIndexChange', onChange);
+            swiper.on('touchStart', ytStop);
+            swiper.on('touchEnd', function () { if (!hold) ytNear(); });
+            swiper.on('transitionStart', ytStop);
             /* 한 바퀴 돌면 복제본에 멈춤(복제본 영상은 재생 안 됨) → 같은 모양의 원본으로 바로 옮김 */
             swiper.on('transitionEnd', function () {
                 var el = swiper.slides[swiper.activeIndex];
-                if (el && /\bswiper-slide-duplicate\b/.test(el.className)) swiper.loopFix();
+                if (!swiper.kvFlat && el && /\bswiper-slide-duplicate\b/.test(el.className)) swiper.loopFix();
+                if (!hold) ytNear();
             });
             stage.addEventListener('click', function (e) {
                 var el = closest(e.target, '.swiper-slide');
                 if (!el || /\bswiper-slide-active\b/.test(el.className)) return;
                 e.preventDefault();
+                if (swiper.kvFlat) return;
                 swiper.slideToLoop(Number(el.getAttribute('data-swiper-slide-index')) || 0);
             }, true);
         } else {
             stage.classList.add('kv_single');
         }
-        yts.forEach(ytMount);
+        /* 앞의 6장은 인트로 전에 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊김 (더 많으면 나머지는 ytNear) */
+        yts.forEach(function (yt) { if (yt.i < 6) ytMount(yt); });
 
         btnPlay.addEventListener('click', function () { setPlaying(true); });
         btnPause.addEventListener('click', function () { setPlaying(false); });
@@ -334,16 +400,24 @@
         document.addEventListener('visibilitychange', function () {
             var v = activeVideo(), yt = activeYT();
             if (document.hidden) { if (v) v.pause(); if (yt) ytCmd(yt, 'pauseVideo'); }
-            else if (!hold) { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
+            else if (!hold && !moving) { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
         });
 
         /* 인트로가 돌면 끝날 때까지 자동 넘김을 멈춰 둠 (일시정지 버튼이 켜져 있을 때만 다시 시작) */
-        hold = kvGrow(sec, swiper, function () {
-            hold = false;
-            if (btnPause.classList.contains('on') && swiper.autoplay) swiper.autoplay.start();
-            playMedia();
-        });
-        if (hold && autoOn()) swiper.autoplay.stop();
+        hold = !!swiper && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (hold) {
+            if (autoOn()) swiper.autoplay.stop();
+            kvIntro(sec, swiper, N, effect, speed, function () {
+                hold = false;
+                if (btnPause.classList.contains('on') && swiper.autoplay) swiper.autoplay.start();
+                playMedia();
+                setTimeout(banDown, 300);
+                setTimeout(function () { if (!swiper.animating) ytNear(); }, 1400);  /* 띠배너가 다 내려온 뒤 */
+            });
+        } else {
+            setTimeout(banDown, 1000);
+            ytNear();
+        }
         onChange();
     }
 
@@ -984,5 +1058,6 @@
         stripWon();
         runBanners();
         setTimeout(function () { runBanners(true); hideEmpty(); }, 1500);
+        setTimeout(banDown, 6000);  /* 키비주얼이 없거나 못 떴을 때 */
     });
 })();

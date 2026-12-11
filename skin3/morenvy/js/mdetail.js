@@ -214,7 +214,9 @@ jQuery(function ($) {
     /* 이벤트 안내 : 상품의 "게시판 URL" 글을 가져와 허용한 태그만 새로 그림 */
     (function () {
         var box = document.querySelector('#prdDetail .notice_box');
-        var $url = $('.xans-product-detaildesign tr').filter(function () {
+        var $url = $('#detailEventLink');
+        /* 값이 비면 상품정보 표의 "게시판 URL" 줄 */
+        if (!$.trim($url.text())) $url = $('.xans-product-detaildesign tr').filter(function () {
             return (this.getAttribute('rel') || '').replace(/\s/g, '').toUpperCase() === '게시판URL';
         }).find('td').first();
         if (!box || !$url.length || !window.fetch || !window.DOMParser || !window.URL) return;
@@ -327,6 +329,22 @@ jQuery(function ($) {
         var gap = isMo() ? 16 : 24;
         $('html, body').stop().animate({scrollTop: $target.offset().top - ($('#header').outerHeight() || 0) - gap}, 400);
     });
+
+    /* 상품고시정보 : <hr> 로 나뉜 한·영·일·중 중 이 몰의 언어만 남김 (몰 번호 1~4 순서) */
+    (function () {
+        var info = document.querySelector('#prdInfo .payment_info');
+        var hr = info ? info.querySelectorAll('hr') : [];
+        var no = Number(window.CAFE24 && CAFE24.SDE_SHOP_NUM) || 1;
+        if (hr.length !== 3 || no > 4) return;
+        function cut(from, to) {
+            var r = document.createRange();
+            if (from) r.setStartBefore(from); else r.setStart(info, 0);
+            if (to) r.setEndAfter(to); else r.setEnd(info, info.childNodes.length);
+            r.deleteContents();
+        }
+        if (no < 4) cut(hr[no - 1], null);
+        if (no > 1) cut(null, hr[no - 2]);
+    })();
 
     /* 안내 펼침 */
     $('#prdInfo .info_t').each(function () {

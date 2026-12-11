@@ -518,6 +518,8 @@ jQuery(function ($) {
     }
     document.addEventListener('after-morenvy-banner', afterBanner);
     $(window).on('load', function () { setTimeout(afterBanner, 300); });
+    /* 신호가 이미 지나갔으면 load 까지 안 기다리고 바로 */
+    if ($('.txt_ban2 .morenvy-banner-area').hasClass('init')) afterBanner();
 
 
     /* 검색 */
@@ -570,6 +572,8 @@ jQuery(function ($) {
     $(document).on('click', '.lang .lang_btn', function (e) {
         e.preventDefault();
         var $lang = $(this).closest('.lang');
+        /* 상단은 마우스면 호버로 열림 (CSS). 터치에서만 눌러서 열기 */
+        if ($lang.closest('#header').length && window.matchMedia('(hover: hover)').matches) return;
         $('.lang.open').not($lang).removeClass('open');
         $lang.toggleClass('open');
     });
@@ -756,4 +760,37 @@ jQuery(function ($) {
     });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
     else mark();
+})();
+
+/* 공통 : 양옆이 둥근 테두리 버튼 호버 — 테두리를 도는 빛을 넣고, 도는 길을 버튼 크기에 맞춤 (모양·움직임은 mcss.css)
+   나중에 생기는 버튼도 되게, 처음 올리거나 키보드로 고를 때 넣음 */
+(function () {
+    var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .f_btns .lang_btn';
+    function fit(btn) {
+        var w = btn.clientWidth, h = btn.clientHeight;
+        if (!w || !h) return;
+        var orb = btn.querySelector('.btn_orb'), isNew = !orb;
+        if (isNew) {
+            orb = document.createElement('span');
+            orb.className = 'btn_orb';
+            orb.setAttribute('aria-hidden', 'true');
+            orb.appendChild(document.createElement('i'));
+            btn.appendChild(orb);
+        }
+        /* 테두리(1px) 한가운데를 지나는 길 : 위 가운데에서 시계방향 */
+        var dot = orb.firstChild, T = -.5, B = h + .5, r = (h + 1) / 2, L = r - .5, R = w + .5 - r, arc = 'A' + r + ' ' + r + ' 0 0 1 ';
+        dot.style.offsetPath = 'path("M' + w / 2 + ' ' + T + 'H' + R + arc + R + ' ' + B + 'H' + L + arc + L + ' ' + T + 'Z")';
+        if (isNew) {
+            /* 넣자마자 호버 상태라 바로 켜진 채 나옴 → 꺼진 모습을 먼저 잡아 두고 풀어 서서히 켜지게 */
+            dot.style.opacity = '0';
+            void getComputedStyle(dot).opacity;
+            dot.style.opacity = '';
+        }
+    }
+    function on(e) {
+        var btn = e.target && e.target.closest ? e.target.closest(BTN) : null;
+        if (btn && !(e.relatedTarget && btn.contains(e.relatedTarget))) fit(btn);
+    }
+    document.addEventListener('mouseover', on);
+    document.addEventListener('focusin', on);
 })();

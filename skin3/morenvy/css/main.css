@@ -33,23 +33,22 @@ body.is_main #wrap {background-color: #000;}
 .main_wrap .m_title {display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; margin-bottom: 4rem;}
 .main_wrap .m_title h2 {display: flex; align-items: center; gap: 1.2rem; font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; color: #fff;}
 
-/* 버튼 : 기본은 살짝 투명, 호버하면 선명해지며 살짝 커짐 (MORE VIEW·CALENDAR·SHOP 등 같은 효과) */
-/* 확대 버튼 : 처음부터 레이어로 두어 확대 시작·끝에 글자가 다시 그려지며 움찔하는 것 막음 */
-.main_wrap .m_btn {display: inline-flex; align-items: center; gap: 2.4rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid #fff; border-radius: 99.9rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff; white-space: nowrap; opacity: .7; transition: opacity .3s, scale .4s cubic-bezier(.16, 1, .3, 1); will-change: scale, opacity; backface-visibility: hidden; letter-spacing: var(--en-ls);}
+/* 버튼 (호버는 mcss.css "양옆이 둥근 테두리 버튼 호버") */
+.main_wrap .m_btn {display: inline-flex; align-items: center; gap: 2.4rem; padding: 1.1rem 1.5rem 1.1rem 1.9rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff; white-space: nowrap; letter-spacing: var(--en-ls);}
 .main_wrap .m_btn::after {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%;}
 .main_wrap .m_btn.calendar::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; margin-right: -2rem; background: url(/morenvyimg/ico_calendar.svg) no-repeat center / 100% 100%;}
 /* 슬라이드 양옆 화살표 */
 .main_wrap .slide_wrap {position: relative;}
 .main_wrap .m_arrows {position: absolute; z-index: 2; left: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); right: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); display: flex; justify-content: space-between; pointer-events: none;}
-/* 화살표 버튼 : 원 = 테두리, 화살표 = 마스크(btn_next.svg 와 같은 모양)로 나눠 그림. 호버 때 살짝 커짐 */
-.main_wrap .m_arrows button {position: relative; pointer-events: auto; width: 4.8rem; height: 4.8rem; border: 1px solid #fff; border-radius: 50%; background: none; transition: scale .14s; will-change: scale;}  /* will-change : 확대 시작·끝에 움찔하는 것 막음 */
+/* 화살표 버튼 : 원 = 테두리, 화살표 = 마스크(btn_next.svg 와 같은 모양). 기본은 연하게, 호버하면 선명하게. 더 넘길 게 없으면 숨김 */
+.main_wrap .m_arrows button {position: relative; pointer-events: auto; width: 4.8rem; height: 4.8rem; border: 1px solid #fff; border-radius: 50%; background: none; opacity: .4; transition: opacity .3s;}
 .main_wrap .m_arrows button::before {content: ""; position: absolute; inset: -1px; background-color: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27 fill=%27none%27%3E%3Cpath d=%27M27 30L21 24L27 18%27 stroke=%27%23000%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27 fill=%27none%27%3E%3Cpath d=%27M27 30L21 24L27 18%27 stroke=%27%23000%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; transition: background-color .3s;}
 .main_wrap .m_arrows .next::before {transform: rotate(180deg);}
-.main_wrap .m_arrows .swiper-button-disabled {opacity: .4; cursor: default;}
+.main_wrap .m_arrows button:focus-visible {opacity: 1;}
+.main_wrap .m_arrows button.swiper-button-disabled {opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;}
 .main_wrap .m_arrows.hide {visibility: hidden;}
 @media (hover: hover) {
-    .main_wrap .m_arrows button:not(.swiper-button-disabled):hover {scale: 1.04;}
-    .main_wrap .m_btn:hover {opacity: 1; scale: 1.04;}
+    .main_wrap .m_arrows button:not(.swiper-button-disabled):hover {opacity: 1;}
 }
 
 
@@ -61,8 +60,8 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01 .kv_stage:not(.swiper-initialized):not(.kv_single) {visibility: hidden;}
 .m_sec01 .kv_stage .swiper-wrapper {align-items: center;}
 /* 가운데 크기는 JS 가 1.25배로 */
-.m_sec01 .morenvy-banner {width: calc(36rem * var(--kv-s)); height: calc(64rem * var(--kv-s)); transition-property: opacity;}
-.m_sec01 .morenvy-banner > a {position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background-color: #111; transition-property: transform; will-change: transform;}
+.m_sec01 .morenvy-banner {width: calc(36rem * var(--kv-s)); height: calc(64rem * var(--kv-s)); transition-property: opacity; transition-timing-function: cubic-bezier(.4, .9, .3, 1);}
+.m_sec01 .morenvy-banner > a {position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background-color: #111; transition-property: transform; transition-timing-function: cubic-bezier(.4, .9, .3, 1); will-change: transform;}
 .m_sec01 .kv_single .morenvy-banner {width: calc(45rem * var(--kv-s)); height: calc(80rem * var(--kv-s)); margin: 0 auto;}
 .m_sec01 .morenvy-banner img,
 .m_sec01 .morenvy-banner video,
@@ -119,14 +118,10 @@ body.is_main #wrap {background-color: #000;}
 .m_sec02 .pick_visual {position: relative; flex: 1; min-width: 0; min-height: 60rem; overflow: hidden; border-radius: 1.2rem; background-color: var(--gray-2e);}
 .m_sec02 .pick_visual img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
 .m_sec02 .pick_visual::after {content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,.18) 70%, rgba(0,0,0,.6) 100%); pointer-events: none;}
-.m_sec02 .pick_more {position: absolute; left: 50%; bottom: 4rem; z-index: 1; display: inline-flex; align-items: center; gap: .8rem; padding: 1.1rem 1.9rem 1.1rem 2.3rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; white-space: nowrap; translate: -50% 0; letter-spacing: var(--en-ls);} /* transform 으로 옮기면 확대(scale) 기준점이 오른쪽으로 밀려서 translate 속성 사용 */
+.m_sec02 .pick_more {position: absolute; left: 50%; bottom: 4rem; z-index: 1; display: inline-flex; align-items: center; gap: .8rem; padding: 1.1rem 1.9rem 1.1rem 2.3rem; border: 1px solid var(--btn-line); border-radius: 10rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; white-space: nowrap; translate: -50% var(--btn-y, 0); letter-spacing: var(--en-ls);}
 .m_sec02 .pick_more:not([href]) {display: none;}
 .m_sec02 .pick_more .pc_txt {white-space: pre;}
 .m_sec02 .pick_more::after {content: ""; width: 1.4rem; height: 1.4rem; background: url(/morenvyimg/ico_arrow_ur.svg) no-repeat center / 100% 100%;}
-.m_sec02 .pick_more {opacity: .7; transition: opacity .3s, scale .4s cubic-bezier(.16, 1, .3, 1); will-change: scale, opacity; backface-visibility: hidden;}
-@media (hover: hover) and (min-width: 1025px) {
-    .m_sec02 .pick_more:hover {opacity: 1; scale: 1.04;}
-}
 .m_sec02 .pick_prd {display: grid; flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; align-content: start; gap: 1.2rem; width: 58rem;}
 .m_sec02 .pick_prd .prd_item {position: relative; aspect-ratio: 1; overflow: hidden; border-radius: .8rem; filter: drop-shadow(0 .4rem .2rem rgba(0,0,0,.25));}
 .m_sec02 .pick_prd .prd_item:nth-child(n+7) {display: none;}
@@ -357,7 +352,8 @@ body.is_main #wrap {background-color: #000;}
     .m_sec02 .pick_tab .nm {font-size: 1.2rem; line-height: 1.6rem;}
     .m_sec02 .pick_visual {height: 49.2rem; min-height: 0; border-radius: .8rem;}
     .m_sec02 .pick_more {left: auto; right: 1.6rem; bottom: 12.4rem; padding: 0 .8rem 0 0; border: 0; border-radius: 0; font-size: 1.2rem; line-height: 1.8rem; translate: none;}
-    .m_sec02 .pick_more .pc_txt {display: none;}
+    .m_sec02 .pick_more .pc_txt,
+    .m_sec02 .pick_more .btn_orb {display: none;}
     .m_sec02 .pick_body:not(:has(.prd_item)) .pick_more {bottom: 1.6rem;}
     .m_sec02 .pick_prd {position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 0; width: auto; height: 11.2rem; padding: 1.6rem 3.2rem 1.6rem 1.6rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 3.2rem 0 1.6rem;}
     .m_sec02 .pick_prd::-webkit-scrollbar {display: none;}
@@ -441,17 +437,13 @@ body.is_main #wrap {background-color: #000;}
 
 
 /* --------------------------------------------------------------
-    진입 인트로 : 가운데 배너 커지기 (main.js kvGrow)
-    .kv_grow_from = 가운데 배너가 옆 카드 크기 (PC 는 JS 가 1.25배 하므로 .8), 옆 카드는 --grow-x 만큼 안쪽
-    .kv_grow_wait = 사진 그려지는 중 → 빼면 .3초 나타남 → .kv_grow_from 빼면 옆 카드가 양옆으로 밀리면서 가운데가 커짐
-    scale·translate 개별 속성이라 Swiper·effect 의 transform 과 안 부딪힘
+    진입 인트로 (순서·시간은 main.js kvIntro)
 ----------------------------------------------------------------- */
-.m_sec01.kv_grow .kv_stage {transition: opacity .3s;}
-.m_sec01.kv_grow_wait .kv_stage {opacity: 0; transition: none;}  /* 사진이 다 그려질 때까지 숨김 (숨길 땐 바로) */
-.m_sec01.kv_grow .morenvy-banner {transition: translate .5s cubic-bezier(.4, .9, .3, 1) !important;}
-.m_sec01.kv_grow .swiper-slide-active > a {transition: scale .5s cubic-bezier(.4, .9, .3, 1) !important;}
-.m_sec01.kv_grow_from .morenvy-banner {translate: var(--grow-x, 0) 0; transition: none !important;}
-.m_sec01.kv_grow_from .swiper-slide-active > a {scale: .8; transition: none !important;}
-@media all and (max-width:1024px) {
-    .m_sec01.kv_grow_from .swiper-slide-active > a {scale: .875;}
-}
+.m_sec01.kv_intro .kv_stage {transition: opacity .3s;}
+.m_sec01.kv_intro_wait .kv_stage {opacity: 0; transition: none;}  /* 사진이 다 그려질 때까지 숨김 (숨길 땐 바로) */
+
+/* 띠배너 : 메인에선 위에 숨어 있다가 키비주얼이 다 커지면(.on) 내려옴. 움직임은 main.js banDown */
+body:has(.main_wrap) .txt_ban2 {margin-top: calc(var(--ban-h) * -1);}
+body:has(.main_wrap) .txt_ban2.on {margin-top: 0;}
+body:has(.main_wrap) #wrap {background-color: #000;}  /* 내려오는 동안 조각 사이로 흰 바탕이 비치지 않게 */
+

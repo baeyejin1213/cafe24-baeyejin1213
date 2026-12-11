@@ -19,6 +19,11 @@
  *   - 하위 분류 번호를 다 적지 못한 경우를 위해, 목록의 경로(브레드크럼)에 패밀리세일 분류가 있으면 같이 막는다.
  *
  * 사이트마다 바꿀 값은 아래 "설정"에만 있다. 그 아래는 고치지 않는다.
+ *
+ * 2026-12-10 공통 수정 (오덴세·브룩스브라더스·레고트·락포트 같은 내용)
+ *   - 쿠키를 www / m / 대표 도메인이 같이 쓴다.
+ *   - 주문서에 패밀리세일 상품이 있는데 입장코드가 없으면 알럿 후 입장 화면으로 보낸다.
+ *   - 주소 앞에 /skin-skin33/, /shop1/ 같은 폴더가 붙어도 상품 상세·주문서를 알아본다.
  */
 (function () {
 	'use strict';
@@ -88,9 +93,16 @@
 	}
 
 	/* ---------- 쿠키 ---------- */
+	/* www.쇼핑몰.com, m.쇼핑몰.com, 쇼핑몰.com이 쿠키를 같이 쓰게 한다. 카페24 기본 주소(*.cafe24.com)는 그 주소에만 저장한다. */
+	function cookieDomain() {
+		var host = location.hostname;
+		if (/(^|\.)cafe24\.com$/.test(host) || !/\.[a-z]+$/i.test(host)) return '';
+		return '; domain=' + host.replace(/^(www|m)\./, '');
+	}
+
 	function setCookie(name, value) {
 		var until = Math.min(Date.now() + SET.cookieDays * 24 * 60 * 60 * 1000, kst(SET.saleEnd));
-		document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; expires=' + new Date(until).toUTCString();
+		document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; expires=' + new Date(until).toUTCString() + cookieDomain();
 	}
 
 	function getCookie(name) {
@@ -163,7 +175,7 @@
 
 	function isDetailPage() {
 		var path = location.pathname;
-		return /\/product\/detail\.html$/.test(path) || /^\/product\/[^\/]+\/\d+/.test(path);
+		return /\/product\/detail\.html$/.test(path) || /\/product\/[^\/]+\/\d+/.test(path);
 	}
 
 	/* ---------- 2) 프로모션, 3) 상품 상세 ---------- */
@@ -179,10 +191,23 @@
 	}
 
 	/* ---------- 4) 주문서 ---------- */
+	/* 주문서(주문 완료 화면 제외)에 패밀리세일 상품이 있는지 */
+	function hasSaleProductInOrder() {
+		if (!/\/order\/orderform/.test(location.pathname) || !SET.productNameKeyword) return false;
+		var names = document.querySelectorAll('#mCafe24Order .prdName, #sPrdName');
+		for (var i = 0; i < names.length; i++) {
+			if ((names[i].value || names[i].textContent || '').indexOf(SET.productNameKeyword) !== -1) return true;
+		}
+		return false;
+	}
+
 	function fillOrderForm() {
-		if (location.pathname.indexOf('/order/') !== 0) return;
+		if (location.pathname.indexOf('/order/') === -1) return;
 		var code = hasCode() ? getCookie(SET.cookieName) : null;
-		if (!code) return;
+		if (!code) {
+			if (hasSaleProductInOrder()) goIntro(); /* 다른 기기에서 담았거나 쿠키가 끝난 경우 */
+			return;
+		}
 
 		var tries = 0;
 		var timer = setInterval(function () {
