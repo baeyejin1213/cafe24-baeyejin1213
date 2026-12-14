@@ -21,6 +21,9 @@
  *   - 쿠키를 www / m / 대표 도메인이 같이 쓴다.
  *   - 주문서에 패밀리세일 상품이 있는데 입장코드가 없으면 알럿 후 입장 화면으로 보낸다.
  *   - 주소 앞에 /skin-skin33/, /shop1/ 같은 폴더가 붙어도 상품 상세·주문서를 알아본다.
+ *
+ * 2026-12-14 오덴세만
+ *   - 상품 검색 결과에서 패밀리세일 상품을 숨긴다. 이 쇼핑몰 검색은 except_keyword(제외검색어)를 처리하지 않아서 스크립트로 한다.
  */
 (function () {
 	'use strict';
@@ -173,6 +176,41 @@
 			guarded = productName().indexOf(SET.productNameKeyword) !== -1;
 		}
 		if (guarded) goIntro();
+	}
+
+	/* ---------- 5) 검색 결과에서 숨기기 ---------- */
+	/* 상품명에 productNameKeyword가 있는 상품을 검색 결과에서 빼고, "총 N 개" 숫자도 그만큼 줄인다. 코드가 있어도 숨긴다. */
+	function hideFromSearch() {
+		if (!/\/product\/search\.html/.test(location.pathname) || !SET.productNameKeyword) return;
+		var list = document.querySelector('.xans-search-result .prdList') || document.querySelector('.prdList');
+		var count = document.querySelector('.searchResult .record strong');
+		var total = count ? parseInt(count.textContent.replace(/[^\d]/g, ''), 10) : NaN;
+
+		function sweep() {
+			var items = document.querySelectorAll('li[id^="anchorBoxId"]');
+			var removed = 0;
+			for (var i = 0; i < items.length; i++) {
+				if ((items[i].textContent || '').indexOf(SET.productNameKeyword) !== -1) {
+					items[i].parentNode.removeChild(items[i]);
+					removed++;
+				}
+			}
+			if (!removed) return;
+			if (!isNaN(total)) {
+				total = Math.max(total - removed, 0);
+				count.textContent = total;
+			}
+			if (!document.querySelector('li[id^="anchorBoxId"]')) {
+				var empty = document.querySelector('.noData, .empty');
+				if (empty) empty.classList.remove('displaynone');
+			}
+		}
+
+		sweep();
+		/* 더보기 등으로 나중에 붙는 상품도 숨긴다 */
+		if (list && window.MutationObserver) {
+			new MutationObserver(sweep).observe(list, { childList: true });
+		}
 	}
 
 	/* ---------- 4) 주문서 ---------- */
@@ -361,5 +399,6 @@
 		initIntro();
 		guardPages();
 		fillOrderForm();
+		hideFromSearch();
 	});
 })();
