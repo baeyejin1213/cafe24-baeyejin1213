@@ -669,6 +669,7 @@ $(document).ready(function () { // 시작 코드블럭
                 return c ? boardFetch(st, c) : [];
             }
             var ing = cateNo(st, '진행중'), end = cateNo(st, '종료');
+            link = ing;  /* 전체 MORE VIEW 도 게시판은 진행중 분류로 */
             var rank = function (it) { return it.status === '진행중' ? 0 : it.status === '종료' ? 1 : 2; };
             if (!ing) return all.slice().sort(function (a, b) { return rank(a) - rank(b); });
             return boardFetch(st, ing).then(function (a) {

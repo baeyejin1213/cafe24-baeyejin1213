@@ -695,40 +695,6 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 }
 
 
-/* 게시판 : 이벤트 (board/gallery) */
-#contents .xans-board-listpackage-8 {max-width: 128rem; margin: 0 auto;}
-#contents .xans-board-listpackage-8 .boardList {margin: 0; padding: 0; border: 0; overflow: visible !important;}
-#contents .xans-board-listpackage-8 .boardList ul {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6.4rem 2.4rem; margin: 0; padding: 0;}
-#contents .xans-board-listpackage-8 .boardList ul li {width: auto; margin: 0; padding: 0;}
-#contents .xans-board-listpackage-8 .boardList ul li a {display: block;}
-#contents .xans-board-listpackage-8 .boardList ul li a .thumbnail {position: relative; display: block; overflow: hidden; background-color: var(--c-bg); font-size: 0; line-height: 0;}
-#contents .xans-board-listpackage-8 .boardList ul li a .thumbnail img {display: block; width: 100%; height: auto;}
-#contents .xans-board-listpackage-8 .boardList ul li a[data-status="종료된 이벤트"] {cursor: default;}
-#contents .xans-board-listpackage-8 .boardList ul li a[data-status="종료된 이벤트"] .thumbnail::after {content: "종료된 이벤트"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(26,26,26,.4); font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; color: #fff;}
-#contents .xans-board-listpackage-8 .boardList ul li:hover a[data-status="종료된 이벤트"] .thumbnail img {transform: none;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary {display: block; margin-top: 2rem;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .subject {position: relative; display: flex; align-items: center; gap: .4rem; margin: 0 0 .8rem; padding: 0; font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; color: var(--c-black); text-decoration: none !important;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .subject .subject_txt {flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .subject em:empty,
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .subject .comment:empty {display: none;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .subject .boardChk {flex: none; margin: 0;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .txt_wrap {display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .txt_wrap span {display: flex; align-items: center; gap: .8rem; margin: 0; font-size: 1.3rem; line-height: 2rem; color: var(--c-grey2);}
-#contents .xans-board-listpackage-8 .boardList ul li a .summary .txt_wrap span ~ span::before {content: ""; display: block; width: 1px; height: 1rem; background-color: var(--c-line);}
-#contents .xans-board-listpackage-8 .ec-base-button.gBottom {margin-top: 6.4rem;}
-
-#contents .xans-board-readpackage-8 .xans-board-read .ec-base-table .attach {display: none !important;}
-#contents .xans-board-readpackage-8 .xans-board-read .ec-base-table .detail > img {width: 100%;}
-
-@media all and (max-width: 1024px) {
-	#contents .xans-board-listpackage-8 .boardList ul {grid-template-columns: 1fr; gap: 4rem;}
-	#contents .xans-board-listpackage-8 .boardList ul li a .summary {margin-top: 1.6rem;}
-	#contents .xans-board-listpackage-8 .boardList ul li a .summary .subject {font-size: 1.5rem; line-height: 2.2rem;}
-	#contents .xans-board-listpackage-8 .boardList ul li a .summary .txt_wrap span {font-size: 1.2rem; line-height: 1.8rem;}
-	#contents .xans-board-listpackage-8 .ec-base-button.gBottom {margin-top: 4rem;}
-}
-
-
 /* 게시판 : 자주 묻는 질문 (board/faq) */
 #contents .xans-board-listpackage-3 tr {display: block; min-height: 0; cursor: pointer;}
 #contents .xans-board-listpackage-3 tr td {display: block; width: 100% !important; padding: 0; text-align: left; color: var(--c-black) !important;}

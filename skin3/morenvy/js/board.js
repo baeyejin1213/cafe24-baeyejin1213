@@ -11,8 +11,14 @@ $(document).ready(function () { // 시작 코드블럭
         // console.log(sortIndex); // 값 확인
         // console.log(sortValue); // 값 확인
 
-        /* 카테고리 만큼 자동 추가 */
-        jQuery('.board_cate_wrap').append('<li class="swiper-slide"><button value="' + sortValue + '">' + sortText + '</button></li>');
+        /* 카테고리 만큼 자동 추가 : 분류 이름은 관리자 입력값이라 글자로만 넣음 */
+        var li = document.createElement('li'), btn = document.createElement('button');
+        li.className = 'swiper-slide';
+        btn.type = 'button';
+        btn.value = sortValue;
+        btn.textContent = sortText;
+        li.appendChild(btn);
+        jQuery('.board_cate_wrap').append(li);
 
         if (jQuery(this).attr('selected') == 'selected') {
             jQuery('.board_cate_wrap li').eq(sortIndex).addClass('selected');

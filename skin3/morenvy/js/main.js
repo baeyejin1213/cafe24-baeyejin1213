@@ -56,6 +56,7 @@
             if (i < start - half || i > end + half) return;
             /* 사진(유튜브 대표 이미지 포함). 사진 없는 영상 슬라이드는 첫 화면 */
             var imgs = $$('img', el), card = {el: el, ok: false, img: imgs[0]}, one = i < start - half + N;  /* one = 복제본이 아닌 장 */
+            if (!imgs.length) $$('video', el).forEach(vdPeek);
             if (one) all++;
             imgs.forEach(function (img) { img.loading = 'eager'; });
             if (i <= start + half) { view.push(card); el.classList.add('kv_wait'); }
@@ -128,22 +129,37 @@
     }
     function imgReady(img) {
         return new Promise(function (ok) {
-            function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+            var done = false;
+            function fin() { if (!done) { done = true; ok(); } }
+            /* complete 가 아니면 = 유튜브 대표 이미지를 작은 것으로 바꿔 끼우는 중 → 다음 load 를 기다림 */
+            function dec() { if (!done && img.complete) { if (img.decode) img.decode().then(fin, fin); else fin(); } }
+            function err() { if (img.complete) fin(); }
+            img.addEventListener('load', dec);
+            img.addEventListener('error', err);
             if (img.complete && !img.hasAttribute('data-later-src')) dec();  /* data-later-src = 아직 안 받는 사진 (index.html) */
-            else {
-                img.addEventListener('load', dec);
-                img.addEventListener('error', ok);
-            }
         });
     }
+    /* 영상 첫 화면 : loadeddata 만으론 아직 안 그려져(회색 빈칸) 보일 때가 있어서, 그려진 프레임 신호(requestVideoFrameCallback)까지 기다림 */
     function videoReady(v) {
         return new Promise(function (ok) {
-            if (v.readyState >= 2) ok();
-            else {
-                v.addEventListener('loadeddata', ok);
-                v.addEventListener('error', ok);
+            var done = false;
+            function fin() { if (!done) { done = true; ok(); } }
+            function drawn() {
+                if (v.requestVideoFrameCallback) { v.requestVideoFrameCallback(fin); setTimeout(fin, 500); }
+                else fin();
             }
+            v.addEventListener('error', fin);
+            if (v.readyState >= 2) drawn();
+            else v.addEventListener('loadeddata', drawn);
         });
+    }
+    /* 찰나 영상 첫 화면만 받기 (metadata). #t = 아이폰도 첫 화면을 그리게. 이미지1 이 있는 슬라이드는 그게 첫 화면이라 안 받음 */
+    var CHARLLA = 'https://player-api.charlla.io/mp4/';
+    function vdPeek(v) {
+        var id = v && v.getAttribute('data-charlla');
+        if (!id || v.getAttribute('src') || closest(v, '.has_poster')) return;
+        v.setAttribute('preload', 'metadata');
+        v.setAttribute('src', CHARLLA + id + '#t=0.001');
     }
 
     /* 메인 01 : 키비주얼 */
@@ -165,7 +181,6 @@
 
         /* 찰나 : 배너의 플레이어(iframe) 대신 같은 영상 파일을 <video> 로 — 넘기면 멈추고 끝나면 다음으로 넘어가게.
            주소에서 영상 ID 만 꺼내 다시 만듦. 영상이 커서(장당 8MB 안팎) 지금 것 → 다음 것 순서로 하나씩 받음 */
-        var CHARLLA = 'https://player-api.charlla.io/mp4/';
         var vdGo = false;  /* 인트로가 출발하기 전엔 사진 먼저 받게 기다림 */
         function frameSrc(f) { return f.getAttribute('data-later-src') || f.getAttribute('src') || ''; }  /* data-later-src = index.html 이 떼어 둔 주소 */
         function chPrep(f, slide) {
@@ -175,14 +190,22 @@
             v.setAttribute('data-charlla', m[1]);
             v.disablePictureInPicture = true;
             v.disableRemotePlayback = true;
-            f.parentNode.replaceChild(v, f);
-            if (!slide.classList.contains('has_poster')) vdLoad(v);  /* 이미지1 이 없으면 영상 첫 화면을 보여 줌 */
+            f.parentNode.replaceChild(v, f);  /* 이미지1 이 없으면 화면에 보일 때 첫 화면만 받음 (vdView) */
         }
         function vdLoad(v) {
             var id = v && v.getAttribute('data-charlla');
-            if (!id || v.getAttribute('src')) return;
-            v.setAttribute('preload', 'auto');
-            v.setAttribute('src', CHARLLA + id);
+            if (!id || v.getAttribute('preload') === 'auto') return;
+            if (!v.getAttribute('src')) v.setAttribute('src', CHARLLA + id);
+            v.setAttribute('preload', 'auto');  /* 첫 화면만 받던 것도 이어서 다 받음 (load() 는 재생 중이면 끊겨서 안 씀) */
+        }
+        /* 화면에 보이는 카드(+ 양옆 1장)의 첫 화면. loop 복제본도 같이 */
+        function vdView() {
+            if (!swiper) { slides.forEach(function (s) { $$('video', s).forEach(vdPeek); }); return; }
+            var cell = swiper.snapGrid[1] - swiper.snapGrid[0] || 1;
+            var near = Math.ceil(swiper.width / cell / 2) + 1;
+            swiper.slides.forEach(function (el) {
+                if (Math.abs(el.progress) <= near) $$('video', el).forEach(vdPeek);
+            });
         }
         /* 지금 영상을 다 준비하면 다음 1장(모바일) · 2장(PC)을 차례로 미리 받음 */
         function vdNear() {
@@ -210,7 +233,15 @@
                 var poster = document.createElement('img');
                 poster.className = 'kv_poster';
                 poster.setAttribute('alt', '');
-                poster.setAttribute('src', 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+                /* 큰 대표 이미지(1280px)부터. 없으면 유튜브가 120px 회색 그림이나 오류를 줘서 그때 hqdefault(480px)로 */
+                var small = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+                var swap = function () {
+                    if (poster.getAttribute('src') === small || (poster.naturalWidth > 120 && poster.complete)) return;
+                    poster.setAttribute('src', small);
+                };
+                poster.addEventListener('load', swap);
+                poster.addEventListener('error', swap);
+                poster.setAttribute('src', 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg');
                 box.insertBefore(poster, f);
             }
             box.removeChild(f);
@@ -285,6 +316,8 @@
 
         slides.forEach(function (s, i) {
             /* 이미지1 + 영상 주소 둘 다 있으면 이미지 = 재생 전·멈춤 화면 */
+            /* 이미지1 을 비워 두면 배너관리자가 주소 없는 <img> 를 남김 → 빼야 "영상 링크만" 슬라이드로 봄 */
+            $$('a > img', s).forEach(function (im) { if (!im.getAttribute('src') && !im.getAttribute('data-later-src')) im.parentNode.removeChild(im); });
             if ($('a > img', s) && $('video, iframe', s)) s.classList.add('has_poster');
             $$('iframe', s).forEach(function (f) { chPrep(f, s); });
             $$('video', s).forEach(function (v) {
@@ -296,6 +329,7 @@
                 v.setAttribute('playsinline', '');
                 if (!v.getAttribute('data-charlla')) v.setAttribute('preload', i === 0 ? 'auto' : 'metadata');
                 v.pause();
+                videoReady(v).then(function () { v.classList.add('vd_ready'); });  /* 첫 화면이 그려지면 나타남 (main.css) */
                 v.addEventListener('canplaythrough', vdNear);
                 /* 못 받은 영상은 이미지처럼 5초 뒤 넘김 */
                 v.addEventListener('error', function () {
@@ -427,8 +461,13 @@
                 },
                 on: {progress: effect, setTransition: speed}
             });
-            $$('.swiper-slide-duplicate video', stage).forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+            $$('.swiper-slide-duplicate video', stage).forEach(function (v) {
+                v.removeAttribute('autoplay');
+                v.pause();
+                videoReady(v).then(function () { v.classList.add('vd_ready'); });  /* 복제본도 첫 화면이 그려지면 나타남 */
+            });
             swiper.on('realIndexChange', onChange);
+            swiper.on('slideChangeTransitionStart', vdView);
             swiper.on('touchStart', ytStop);
             swiper.on('touchEnd', function () { if (!hold) ytNear(); });
             swiper.on('transitionStart', ytStop);
@@ -449,7 +488,7 @@
             stage.classList.add('kv_single');
         }
         /* 앞의 10장은 인트로가 도는 동안 한꺼번에 만들어 둠 — 넘기는 사이에 만들면 끊기고, 더 일찍 만들면 사진이 늦게 옴 (더 많으면 나머지는 ytNear) */
-        function ytFirst() { vdGo = true; vdNear(); yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); }); }
+        function ytFirst() { vdGo = true; vdView(); vdNear(); yts.forEach(function (yt) { if (yt.i < 10) ytMount(yt); }); }
 
         btnPlay.addEventListener('click', function () { setPlaying(true); });
         btnPause.addEventListener('click', function () { setPlaying(false); });

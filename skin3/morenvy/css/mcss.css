@@ -1431,10 +1431,10 @@ body.h_hide:has(.list_cate) #header.h_type02 {top: calc(var(--head-h) * -1);}
 /* 분류 05 : 페이지 번호 (MORE VIEW 를 못 쓸 때만) */
 .list_cate.is_more .list_paging,
 .list_cate.is_empty .list_paging {display: none;}
-.list_cate .list_paging > a {color: var(--gray-75);}
-.list_cate .list_paging > a:hover {color: #fff;}
-.list_cate .list_paging ol li a {color: var(--gray-a7);}
-.list_cate .list_paging ol li a.this {background-color: var(--gray-1e); color: #fff;}
+:is(.list_cate, .bd_wrap) .list_paging > a {color: var(--gray-75);}
+:is(.list_cate, .bd_wrap) .list_paging > a:hover {color: #fff;}
+:is(.list_cate, .bd_wrap) .list_paging ol li a {color: var(--gray-a7);}
+:is(.list_cate, .bd_wrap) .list_paging ol li a.this {background-color: var(--gray-1e); color: #fff;}
 
 /* 분류 04 : SHOP · NEWS · EVENT */
 .list_cate .cate_tabs {display: flex; width: max-content; margin: 6.4rem auto 0; border-radius: 10rem; background-color: var(--gray-1e);}
@@ -1463,8 +1463,8 @@ body.h_hide:has(.list_cate) #header.h_type02 {top: calc(var(--head-h) * -1);}
 .list_cate [data-panel="news"] .b_img {width: 12rem;}
 .list_cate .b_img img {display: block; width: 100%; height: 100%; object-fit: cover;}
 .list_cate .b_txt {display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .4rem; min-width: 0;}
-.list_cate .b_st {margin-bottom: 1.2rem; padding: .3rem .7rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-kr); font-size: 1.2rem; line-height: 1.6rem; font-weight: 500; font-style: normal; letter-spacing: -.048rem; color: #fff;}
-.list_cate .b_st.end {border-color: var(--gray-75); background-color: var(--gray-75);}
+:is(.list_cate, .bd_wrap) .b_st {margin-bottom: 1.2rem; padding: .3rem .7rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-kr); font-size: 1.2rem; line-height: 1.6rem; font-weight: 500; font-style: normal; letter-spacing: -.048rem; color: #fff;}
+:is(.list_cate, .bd_wrap) .b_st.end {border-color: var(--gray-75); background-color: var(--gray-75);}
 .list_cate .b_tit {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-kr); font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; letter-spacing: -.032rem;}
 .list_cate .b_date {font-family: var(--font-kr); font-size: 1.4rem; line-height: 2.4rem; font-weight: 500; letter-spacing: -.028rem; color: var(--gray-a7);}
 .list_cate .board_more {width: max-content;}
@@ -1611,7 +1611,7 @@ body.intro_open {overflow: hidden;}
     .list_cate .board_list a {gap: 1.6rem; padding: 1.2rem;}
     .list_cate .b_img {width: 12rem; border-radius: .4rem;}
     .list_cate [data-panel="news"] .b_img {width: 8rem;}
-    .list_cate .b_st {margin-bottom: .8rem; font-size: 1.1rem; letter-spacing: -.044rem;}
+    :is(.list_cate, .bd_wrap) .b_st {margin-bottom: .8rem; font-size: 1.1rem; letter-spacing: -.044rem;}
     .list_cate .b_tit {font-size: 1.2rem; line-height: 2rem; letter-spacing: -.024rem;}
     .list_cate .b_date {font-size: 1.1rem; line-height: 2rem; font-weight: 400; letter-spacing: -.022rem;}
     .list_cate .board_more {margin-top: 4rem;}
@@ -1877,4 +1877,271 @@ body:has(.terms_wrap) #wrap {background-color: #000;}
     .terms_body .terms_card .terms_cont :is(h1, h2, h3, h4, h5, h6) {font-size: 1.3rem; line-height: 1.8rem; color: var(--gray-2e);}
     /* 표 : 칸 폭을 똑같이 나눠 화면 안에 */
     .terms_card .terms_cont :is(td, th) {width: auto !important;}
+}
+
+
+/* -------------------------------------------------------------------
+    게시판 : 갤러리 (EVENT · NEWS · STORY)
+---------------------------------------------------------------------- */
+body:has(.bd_wrap),
+body:has(.bd_wrap) #wrap {background-color: #000;}
+#container #contents:has(.bd_wrap) {max-width: none !important; padding: 0 0 12rem !important;}
+.bd_wrap {--bd-w: calc(128rem + var(--side-pad) * 2); font-family: var(--font-kr); color: #fff;}
+.bd_wrap :is(a, button) {font-family: var(--font-kr);}
+.bd_wrap ul {margin: 0; padding: 0; list-style: none;}
+
+/* 제목 : 묶음 탭에 있는 게시판은 묶음 이름으로 바뀐 뒤 보임 (mcommon.js .is_named — 스크립트가 멈춰도 2초 뒤엔 보임) */
+.bd_head {border-bottom: 1px solid var(--gray-45);}
+.bd_head .page_title {display: flex; align-items: center; max-width: var(--bd-w); margin: 0 auto; padding: 4rem var(--side-pad);}
+.bd_head .page_back {display: none;}
+.bd_head .page_name {margin: 0; font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; color: #fff;}
+.bd_wrap:not(.is_named) .bd_head .page_name {visibility: hidden; animation: bdNameShow 0s 2s forwards;}
+@keyframes bdNameShow {to {visibility: visible;}}
+.bd_head .page_name font,
+#header.h_type02 .h_page .page_name font {color: inherit;}
+
+/* 게시판 탭 */
+.bd_group[hidden],
+.bd_read .bd_group {display: none;}
+.bd_group ul {position: relative; display: flex; gap: 1.6rem; max-width: var(--bd-w); margin: 0 auto; padding: 2.4rem var(--side-pad); overflow-x: auto; scrollbar-width: none;}
+.bd_group ul::-webkit-scrollbar {display: none;}
+.bd_group li {flex: none;}
+.bd_group a {display: block; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; color: #898989; white-space: nowrap; transition: color .2s;}
+.bd_group li.on a {font-weight: 600; color: #fff;}
+
+/* 분류 : board.js 가 만든 버튼, 전체는 숨김 (메뉴·탭 링크가 진행중 category_no=1 로 들어옴) */
+.bd_cate {background-color: var(--gray-1e);}
+.bd_cate:not(:has(button:not([value=""]))) {display: none;}
+#contents .bd_gallery .bd_cate .swiper_board_cate {max-width: var(--bd-w); margin: 0 auto; padding: 1.6rem var(--side-pad);}
+#contents .bd_gallery .bd_cate .board_cate_wrap {justify-content: flex-start; gap: 1.2rem;}
+#contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide {margin: 0 !important;}
+#contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide:has(> button[value=""]) {display: none;}
+#contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide button {font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.04em; color: #898989;}
+#contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide.selected button {font-weight: 600; color: #fff;}
+@media (hover: hover) {
+    .bd_group a:hover,
+    #contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide button:hover {color: #fff;}
+}
+
+/* 목록 : 카드 (당첨자 발표 분류는 줄 목록) */
+.bd_list {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8rem 4rem; max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
+.bd_list > div:not(.displaynone),
+.bd_list > div > ul {display: contents;}
+.bd_list li {min-width: 0; margin: 0;}
+.bd_list li > a {display: flex; flex-direction: column; gap: 2.4rem; color: #fff;}
+.bd_list .thumbnail {display: block; overflow: hidden; aspect-ratio: 1; border-radius: .8rem; background-color: var(--gray-45);}
+.bd_list .thumbnail img {display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .4s;}
+.bd_list .thumbnail img[src=""] {visibility: hidden;}
+.bd_list a[data-status="종료"] .thumbnail img {opacity: .4;}
+@media (hover: hover) {
+    .bd_list li > a:hover .thumbnail img {scale: 1.04;}
+}
+.bd_list .summary {position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem;}
+.bd_list .b_st {margin: 0;}
+.bd_list .b_st:empty {display: none;}
+.bd_list a[data-status="종료"] .b_st {border-color: #939393; background-color: #939393;}
+.bd_list .subject {display: flex; align-items: flex-start; gap: .8rem; width: 100%; font-weight: 500;}
+.bd_list .subject > :not(.subject_txt) {flex: none; margin: .4rem 0 0;}  /* 관리자 선택 체크박스 : 제목 맨 앞 */
+.bd_list .subject_txt {flex: 1; min-width: 0; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere;}
+.bd_list .subject .comment {margin-left: .4rem; color: var(--point-red);}
+.bd_list .subject .comment:empty,
+.bd_list .summary .date {display: none;}
+/* 기간 : 관리자가 제목 끝에 넣은 <span>기간</span> 을 두 줄 자르기에서 빼서 제목 아래로 */
+.bd_list a:not([data-status="당첨자 발표"]) .summary:has(.subject_txt > span:not(.comment)) {padding-bottom: 3.2rem;}
+.bd_list .subject_txt > span:not(.comment) {position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: .8rem; max-width: 100%; font-size: 1.4rem; line-height: 2rem; font-weight: 400; letter-spacing: -.02em; color: var(--gray-75); white-space: nowrap;}
+.bd_list .subject_txt > span:not(.comment)::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_calendar_blank.svg) no-repeat center / 100%;}
+
+/* 당첨자 발표 : 제목 · 날짜 (날짜는 게시판 설정의 작성일 표시를 따름) */
+.bd_list li:has(> a[data-status="당첨자 발표"]) {grid-column: 1 / -1;}
+.bd_list:not(:has(li > a:not([data-status="당첨자 발표"]))) {row-gap: 0;}
+.bd_list a[data-status="당첨자 발표"] {padding: 3.2rem 0; border-bottom: 1px solid var(--gray-45);}
+.bd_list a[data-status="당첨자 발표"] :is(.thumbnail, .b_st, .subject_txt > span:not(.comment)) {display: none;}
+.bd_list a[data-status="당첨자 발표"] .summary {flex-direction: row; align-items: center; justify-content: space-between; gap: 4rem;}
+.bd_list a[data-status="당첨자 발표"] .subject {flex: 1; min-width: 0; font-weight: 400;}
+.bd_list a[data-status="당첨자 발표"] .summary .date {display: block; flex: none; width: 14.4rem; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
+
+.bd_list .bd_empty {grid-column: 1 / -1; margin: 0; padding: 12rem 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
+
+/* 목록 : 줄 */
+.bd_rows {max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
+.bd_rows li {position: relative; display: flex; align-items: center; gap: 4rem; margin: 0; padding: 3.2rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
+.bd_rows li:not(.is_top) {padding-bottom: 3.1rem;}
+.bd_rows li.is_top {margin-bottom: .8rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
+#contents .bd_free .xans-board-listpackage {margin-bottom: 0;}
+.bd_rows :is(.bd_no, .bd_ctg, .bd_hit) {flex: none; width: 9.6rem; text-align: center; overflow-wrap: anywhere;}
+.bd_rows .bd_no {display: flex; align-items: center; justify-content: center; gap: .4rem;}
+.bd_rows .bd_no input {position: relative; z-index: 2; margin: 0;}  /* 관리자 선택 체크박스 : 줄 링크보다 위 */
+.bd_rows .bd_subj {flex: 1; min-width: 0; display: flex; align-items: center; gap: .4rem; color: #fff;}
+.bd_rows .bd_subj a {overflow: hidden; min-width: 0; color: #fff; white-space: nowrap; text-overflow: ellipsis; transition: color .2s;}
+.bd_rows .bd_subj a::after {content: ""; position: absolute; inset: 0; z-index: 1;}  /* 줄 전체를 글 링크로 */
+.bd_rows .bd_subj img {flex: none; max-height: 1.6rem;}
+.bd_rows .bd_subj .comment {flex: none; color: var(--point-red);}
+.bd_rows .bd_subj .comment:empty {display: none;}
+.bd_rows .bd_date {flex: none; width: 14.4rem; text-align: center;}
+.bd_rows .bd_empty {margin: 0; padding: 12rem 0; border: 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
+@media (hover: hover) {
+    .bd_rows li:hover .bd_subj a {color: var(--gray-a7);}
+}
+
+#contents :is(.bd_gallery, .bd_free) .xans-board-buttonlist.ec-base-button.gBottom {max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
+#contents :is(.bd_gallery, .bd_free) .xans-board-search {display: none;}
+:is(.bd_gallery, .bd_free) .board_move {max-width: var(--bd-w); margin: 0 auto; padding: 0 var(--side-pad);}
+
+/* 페이지 번호 : 분류 목록과 같은 .list_paging (켜진 번호만 #454545) */
+.bd_wrap .list_paging {padding-top: 12rem;}
+.bd_free .list_paging {padding-top: 8rem;}
+.bd_wrap .list_paging > a {color: var(--gray-a7);}
+.bd_wrap .list_paging ol li a {transition: color .3s, background-color .3s;}
+.bd_wrap .list_paging ol li a.this {background-color: var(--gray-45);}
+@media (hover: hover) {
+    .bd_wrap .list_paging ol li a:not(.this):hover {background-color: var(--gray-1e); color: #fff;}
+}
+
+/* 상세 : 글 제목 */
+.bd_view {max-width: var(--bd-w); margin: 0 auto; padding: 0 var(--side-pad);}
+.bd_view_head {padding: 4rem 0; border-bottom: 1px solid var(--gray-45); text-align: center;}
+.bd_view_head h3 {margin: 0; font-size: 2.8rem; line-height: 4rem; font-weight: 600; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
+.bd_view_head h3 span {display: none;}
+.bd_view_head .bd_info {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1rem; margin-top: 1.6rem;}
+.bd_info li:not(.displaynone) {display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
+.bd_info li:not(.displaynone) ~ li:not(.displaynone)::before {content: ""; width: 1px; height: 1rem; background-color: var(--gray-45);}
+.bd_info img {max-height: 1.6rem;}
+.bd_free .bd_info li.name:not(.displaynone) {color: #fff;}
+.bd_pw:not(.displaynone) {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; padding: 2.4rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.3rem; color: var(--gray-a7);}
+.bd_pw input {height: 4rem; padding: 0 1.2rem; border: 1px solid var(--gray-45); border-radius: .4rem; background-color: var(--gray-1e); color: #fff;}
+.bd_view .attach {display: none;}
+/* 상세 : 첨부파일 */
+.bd_free .bd_view .attach:not(.displaynone):not(:empty) {display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; padding: 2.4rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.4rem; line-height: 2rem;}
+.bd_free .bd_view .attach a {color: var(--gray-a7); text-decoration: underline; overflow-wrap: anywhere;}
+@media (hover: hover) {
+    .bd_free .bd_view .attach a:hover {color: #fff;}
+}
+
+/* 상세 : 본문 (관리자 입력 HTML) — 관리자가 정한 색은 두고 검정 글자만 흰색, 넓은 이미지·표·영상·긴 주소는 화면 안에 */
+.bd_view .detail {margin-top: 8rem; font-size: 1.6rem; line-height: 2.4rem; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
+.bd_view .detail .fr-view {color: inherit;}
+.bd_view .detail * {max-width: 100%;}
+.bd_view .detail :is(img, video) {height: auto;}
+.bd_view .detail iframe:is([src*="youtube"], [src*="youtu.be"], [src*="vimeo"]) {height: auto; aspect-ratio: 16 / 9;}
+.bd_view .detail pre {white-space: pre-wrap;}
+.bd_view .detail table {width: 100% !important; table-layout: auto;}
+.bd_view .detail :is(td, th) {overflow-wrap: anywhere;}
+/* 관리자 검정·#222 글자 → 흰색. 카페24 묶음 CSS 가 [style*="…"] 안의 띄어쓰기까지 지워서 공백은 \000020 으로 씀 */
+.bd_view .detail :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: #fff !important;}
+/* 관리자가 배경색(흰색·형광 등)을 깐 글자는 원래 색 그대로 */
+.bd_view .detail [style*="background"]:not([style*="transparent"]) {color: #000 !important;}
+.bd_view .detail [style*="background"]:not([style*="transparent"]) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: inherit !important;}
+.bd_view .detail a:not([style*="color"]) {color: inherit; text-decoration: underline;}
+/* 관리자 본문 버튼 이미지 : PC 는 showPc, 모바일은 showMo (대표디자인과 같게) */
+.bd_view .detail a.showPc {display: block !important;}
+.bd_view .detail a.showMo {display: none !important;}
+.bd_view .report-button:not(:has(> a:not(.displaynone))) {display: none;}
+.bd_view .report-button {display: flex; justify-content: flex-end; gap: .8rem;}
+
+/* 상세 : 버튼 */
+.bd_btns {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 8rem;}
+.bd_btns .bd_list_btn {display: flex; align-items: center; justify-content: center; width: 12rem; height: 4.8rem; border-radius: .8rem; background-color: #fff; font-size: 1.4rem; line-height: 2rem; color: var(--gray-1e); transition: opacity .2s;}
+.bd_btns_r,
+.bd_btns_r > span:not(.displaynone) {display: flex; flex-wrap: wrap; gap: .8rem;}
+.bd_btns_r a:not(.displaynone) {display: flex; align-items: center; justify-content: center; min-width: 12rem; height: 4.8rem; margin: 0; padding: 0 1.6rem; border: 1px solid var(--gray-45); border-radius: .8rem; background: none; font-size: 1.4rem; color: #fff; transition: border-color .2s;}
+@media (hover: hover) {
+    .bd_btns .bd_list_btn:hover {opacity: .8;}
+    .bd_btns_r a:not(.displaynone):hover {border-color: #fff;}  /* 공통 btnNormal 호버(검정 테두리)보다 우선 */
+}
+
+/* 상세 : 댓글 */
+#contents .bd_read .xans-board-commentpackage {max-width: var(--bd-w); margin: 6.4rem auto 0; padding: 0 var(--side-pad); font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#contents .bd_read .xans-board-commentlist ul {border-top-color: var(--gray-45);}
+#contents .bd_read .xans-board-commentlist ul li {border-bottom-color: var(--gray-45);}
+#contents .bd_read .xans-board-commentlist ul li > div.commentTop strong,
+#contents .bd_read .xans-board-commentlist ul li > div.commentTop strong a,
+#contents .bd_read .xans-board-commentlist ul li > div.comment {color: #fff;}
+#contents .bd_read .xans-board-commentpackage :is(textarea, input[type="text"], input[type="password"]) {border-color: var(--gray-45); background-color: var(--gray-1e); color: #fff;}
+#contents .bd_read .xans-board-commentwrite h4,
+#contents .bd_read .xans-board-commentwrite > .displaynone + div::before {color: #fff;}
+#contents .bd_read .xans-board-commentwrite > .displaynone + div p {background-color: var(--gray-1e); color: var(--gray-a7);}
+#contents .bd_read .xans-board-commentpackage .btnSubmit {border-color: var(--gray-45);}
+
+/* 상세 : 이전글 · 다음글 */
+#contents .bd_read .xans-board-movement {max-width: var(--bd-w); margin: 6.4rem auto 0; padding: 0 var(--side-pad); border: 0;}
+#contents .bd_read .xans-board-movement ul {border-top: 1px solid var(--gray-45);}
+#contents .bd_read .xans-board-movement li {display: flex; align-items: center; gap: .8rem; height: auto; padding: 2.4rem; border: 0; border-bottom: 1px solid var(--gray-45);}
+#contents .bd_read .xans-board-movement li.displaynone {display: none;}
+#contents .bd_read .xans-board-movement li:not(.displaynone) + li {border-top: 0;}
+#contents .bd_read .xans-board-movement li strong {display: flex; align-items: center; gap: 1.6rem; width: auto; padding: 0; font-size: 1.5rem; line-height: 2rem; font-weight: 400; color: var(--gray-a7); white-space: nowrap;}
+#contents .bd_read .xans-board-movement li strong::after {content: ""; display: block; width: 2.4rem; height: 2.4rem; background: url(/morenvyimg/ico_arrow_r24.svg) no-repeat center / 100%; rotate: -90deg;}
+#contents .bd_read .xans-board-movement li.next strong::after {rotate: 90deg;}
+#contents .bd_read .xans-board-movement li::after {content: ""; order: 1; flex: none; width: 2.4rem; height: 1rem; background: linear-gradient(var(--gray-45), var(--gray-45)) no-repeat center / 1px 100%;}
+#contents .bd_read .xans-board-movement li a {order: 2; flex: 1; min-width: 0; padding: 0; font-size: 1.5rem; line-height: 2rem; color: #fff;}
+#contents .bd_read .xans-board-movement li a span {display: none;}
+#contents .bd_read .xans-board-movement li:hover a {color: var(--gray-a7);}
+#contents .bd_read .xans-board-function {max-width: var(--bd-w); margin-left: auto; margin-right: auto;}
+
+@media all and (max-width:1024px) {
+    /* 제목은 상단 헤더 자리에 (mcommon.js 가 .page_title 을 복사해 넣음) */
+    body:has(.bd_wrap) {--head-h: 7.2rem;}
+    body:has(.bd_wrap) #header.h_type02 .h_left {min-width: 0;}
+    body:has(.bd_wrap) #header.h_type02 .h_logo {display: none;}
+    body:has(.bd_wrap) #header.h_type02 .h_page .page_name {font-family: var(--font-en); font-size: 2.2rem; letter-spacing: 0;}
+    #container #contents:has(.bd_wrap) {padding-bottom: 4rem !important;}
+    .bd_head {display: none;}
+
+    .bd_group ul {padding: 1.6rem var(--side-pad);}
+    .bd_group a {font-size: 1.5rem; line-height: 2rem;}
+    #contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide button {font-size: 1.3rem; line-height: 2rem;}
+
+    .bd_list {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6.4rem 1.6rem; margin-top: 2.4rem;}
+    .bd_list li > a {gap: 1.6rem;}
+    .bd_list .summary {gap: 1.2rem;}
+    .bd_list .subject_txt {font-size: 1.5rem;}
+    .bd_list .subject_txt > span:not(.comment) {font-size: 1.3rem;}
+    .bd_list:not(:has(li > a:not([data-status="당첨자 발표"]))) {margin-top: 1.6rem;}
+    .bd_list a[data-status="당첨자 발표"] {padding: 1.6rem;}
+    .bd_list a[data-status="당첨자 발표"] .summary {flex-direction: column; align-items: flex-start; gap: .8rem;}
+    .bd_list a[data-status="당첨자 발표"] .subject_txt {font-size: 1.4rem; line-height: 2rem;}
+    .bd_list a[data-status="당첨자 발표"] .summary .date {width: auto; font-size: 1.3rem; line-height: 1.8rem; text-align: left;}
+    .bd_list .bd_empty {padding: 8rem 0; font-size: 1.4rem;}
+
+    /* 목록 : 줄 */
+    .bd_rows {margin-top: 1.6rem;}
+    .bd_rows li {flex-wrap: wrap; gap: .8rem; padding: 1.6rem; font-size: 1.3rem; line-height: 1.8rem;}
+    .bd_rows li:not(.is_top) {padding-bottom: 1.5rem;}
+    .bd_rows li.is_top {border-radius: 1.2rem;}
+    .bd_rows .bd_no {width: auto; font-size: 0;}
+    .bd_rows .bd_no:not(:has(input)) {display: none;}
+    .bd_rows .bd_label {display: none;}
+    .bd_rows .bd_ctg {width: 100%; text-align: left;}
+    .bd_rows .bd_subj {flex: none; width: 100%; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 1.4rem; line-height: 2rem; word-break: keep-all; overflow-wrap: anywhere;}
+    .bd_rows .bd_subj a {white-space: normal;}
+    .bd_rows .bd_subj :is(img, .comment) {margin-left: .4rem; vertical-align: -.2rem;}
+    .bd_rows :is(.bd_date, .bd_hit) {width: auto; text-align: left;}
+    .bd_rows .bd_empty {padding: 8rem 0; font-size: 1.4rem;}
+
+    .bd_wrap .list_paging {padding-top: 4rem;}
+    .bd_wrap .list_paging > a,
+    .bd_wrap .list_paging ol li a {width: 3.2rem; height: 3.2rem; font-size: 1.3rem;}
+    .bd_wrap .list_paging ol {gap: .4rem; margin: 0 .8rem;}
+    /* 번호가 8개 이상이면 360 화면에 들어가게 줄임 */
+    .bd_wrap .list_paging:has(li:nth-child(8)) > a,
+    .bd_wrap .list_paging:has(li:nth-child(8)) ol li a {width: 2.4rem;}
+    .bd_wrap .list_paging:has(li:nth-child(8)) ol {gap: 0;}
+
+    .bd_view_head {padding: 2.4rem 0;}
+    .bd_view_head h3 {font-size: 1.8rem; line-height: 2.6rem;}
+    .bd_view_head .bd_info {margin-top: .8rem;}
+    .bd_info li:not(.displaynone) {gap: .8rem; font-size: 1.3rem; line-height: 1.8rem;}
+    .bd_view .detail {margin-top: 4rem; font-size: 1.4rem; line-height: 2.2rem;}
+    .bd_view .detail a.showPc {display: none !important;}
+    .bd_view .detail a.showMo {display: block !important;}
+    .bd_btns {margin-top: 4rem;}
+    .bd_btns .bd_list_btn {width: 10rem; height: 4.4rem; font-size: 1.3rem;}
+    .bd_btns_r a:not(.displaynone) {min-width: 0; height: 4.4rem; font-size: 1.3rem;}
+    #contents .bd_read .xans-board-commentpackage {margin-top: 4rem;}
+    #contents .bd_read .xans-board-movement {margin-top: 4rem;}
+    #contents .bd_read .xans-board-movement li {padding: 1.6rem 0;}
+    #contents .bd_read .xans-board-movement li strong {gap: .4rem; font-size: 1.3rem;}
+    #contents .bd_read .xans-board-movement li a {font-size: 1.3rem;}
+}
+@media all and (max-width:599px) {
+    .bd_list {grid-template-columns: minmax(0, 1fr);}
 }

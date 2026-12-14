@@ -74,6 +74,10 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01 .kv_poster {pointer-events: none;}
 .m_sec01 .has_poster video {opacity: 0; transition: opacity .4s;}
 .m_sec01 .has_poster.vd_on video {opacity: 1;}
+/* 이미지1 없는 찰나 : 첫 화면이 그려지기 전엔 빈 회색 칸으로 보여서, 칸 배경 없이 숨겨 두고 그려지면(.vd_ready) 나타남 */
+.m_sec01 .morenvy-banner:not(.has_poster) > a:has(video) {background-color: transparent;}
+.m_sec01 .morenvy-banner:not(.has_poster) video {opacity: 0; transition: opacity .4s;}
+.m_sec01 .morenvy-banner:not(.has_poster) video.vd_ready {opacity: 1;}
 /* 확대된 칸에서 영상 가장자리로 이미지가 1px 비침 → 영상이 다 나타난 뒤(.4s) 이미지를 숨김, 멈추면 바로 다시 */
 .m_sec01 .has_poster > a > img,
 .m_sec01 .kv_poster {transition: opacity 0s;}

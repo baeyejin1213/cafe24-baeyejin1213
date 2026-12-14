@@ -578,9 +578,27 @@ jQuery(function ($) {
     });
 
 
-    /* 모바일 : 약관 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
+    /* 게시판 : 묶음 탭(section/bd_event_tab.html)에 있는 게시판이면 탭을 보이고 제목을 묶음 이름으로 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title'), left = $header[0].querySelector('.h_left');
+        var wrap = document.querySelector('.bd_wrap');
+        if (!wrap) return;
+        var nav = wrap.querySelector('.bd_group'), name = wrap.querySelector('.bd_head .page_name');
+        var m = location.search.match(/[?&]board_no=(\d+)/) || location.pathname.match(/\/(?:article|board)\/[^\/]+\/(\d+)(?:\/|$)/);
+        var on = nav && m ? nav.querySelector('a[data-board="' + m[1] + '"]') : null;
+        if (on) {
+            on.parentNode.classList.add('on');
+            on.setAttribute('aria-current', 'page');
+            nav.hidden = false;
+            if (name && nav.getAttribute('data-title')) name.textContent = nav.getAttribute('data-title');
+            var ul = on.parentNode.parentNode, li = on.parentNode;
+            ul.scrollLeft = li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2;
+        }
+        wrap.classList.add('is_named');
+    })();
+
+    /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
+    (function () {
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
@@ -749,8 +767,25 @@ jQuery(function ($) {
         return m ? m[1] : '';
     }
     function dir(path) { return path.replace(/[^\/]*$/, ''); }
+    /* CALENDAR 메뉴 : 배너관리자 [공통 : 수동 카테고리] 링크가 비어 있으면(#none) 캘린더 페이지로. 관리자에 주소를 넣으면 그게 우선 */
+    var CAL_URL = '/calendar/calendar.html';
+    function calLink() {
+        Array.prototype.forEach.call(document.querySelectorAll('[area_id="5a97"] a'), function (a) {
+            var raw = a.getAttribute('href') || '';
+            if ((raw && raw.charAt(0) !== '#') || a.textContent.trim().toUpperCase() !== 'CALENDAR') return;
+            /* 미리보기(/skin-skin○○○/)에서는 카페24가 JS 안의 '/calendar/...' 글자에도 스킨 경로를 붙여 줌 — 여기서 또 붙이면 두 번 붙음 */
+            a.setAttribute('href', CAL_URL);
+            a.removeAttribute('target');
+        });
+    }
+    /* 게시판 묶음 탭(section/bd_event_tab.html)에 같이 있는 게시판은 같은 메뉴로 봄 (EVENT = 12 · 27~32) */
+    function sameGroup(a, b) {
+        var nav = document.querySelector('.bd_group');
+        return !!(nav && nav.querySelector('a[data-board="' + a + '"]') && nav.querySelector('a[data-board="' + b + '"]'));
+    }
     function mark() {
         var here = location, hb = boardNo(here);
+        calLink();
         Array.prototype.forEach.call(document.querySelectorAll('#header .h_add > li > a[href]'), function (a) {
             var u, raw = a.getAttribute('href') || '';
             /* #none 처럼 주소 없는 링크는 지금 페이지로 읽혀 늘 켜지므로 건너뜀 */
@@ -758,7 +793,7 @@ jQuery(function ($) {
             try { u = new URL(a.href, here.href); } catch (e) { return; }
             if (u.origin !== here.origin) return;
             var ab = boardNo(u);
-            if (ab ? ab === hb : dir(u.pathname) === dir(here.pathname)) a.parentNode.classList.add('on');
+            if (ab ? (ab === hb || (hb && sameGroup(ab, hb))) : dir(u.pathname) === dir(here.pathname)) a.parentNode.classList.add('on');
         });
     }
     document.addEventListener('after-morenvy-banner-area', function (e) {
