@@ -578,6 +578,16 @@ jQuery(function ($) {
     });
 
 
+    /* 모바일 : 약관 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
+    (function () {
+        var t = document.querySelector('.terms_wrap .page_title'), left = $header[0].querySelector('.h_left');
+        if (!t || !left || left.querySelector('.h_page')) return;
+        var c = t.cloneNode(true);
+        c.className = 'h_page';
+        left.insertBefore(c, left.firstChild);
+    })();
+
+
     /* 푸터 : 모바일 메뉴 접기 (열린 모양은 CSS .on, 움직임만 jQuery) */
     $(document).on('click', '#footer .f_col h3 button', function () {
         if (!MO.matches) return;

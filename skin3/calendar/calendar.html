@@ -1,0 +1,65 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@css(/calendar/yg/yg_calendar.css)-->
+
+<div class="ygCalPage">
+<div id="ygCal" class="ygCal">
+    <!-- 위: 제목 + 아티스트(캘린더 그룹) 탭 -->
+    <div class="ygCal-top">
+        <div class="ygCal-inner">
+            <div class="ygCal-head">
+                <h2>CALENDAR</h2>
+                <p>아티스트별 발매 · MV · 이벤트 · MD 일정을 한눈에 확인하세요</p>
+            </div>
+            <div id="ygCalArtists" class="ygCal-artists"></div>
+        </div>
+    </div>
+
+    <!-- 유형 (일정 제목 머리말 [MD] [MV] …) -->
+    <div class="ygCal-typesBar">
+        <div class="ygCal-inner"><div id="ygCalTypes" class="ygCal-types"></div></div>
+    </div>
+
+    <div class="ygCal-body">
+        <div class="ygCal-inner">
+            <div id="ygCalMain" class="ygCal-main">
+                <div class="ygCal-calCol">
+                    <div id="ygCalBar" class="ygCal-bar">
+                        <div class="ygCal-nav">
+                            <button type="button" class="ygCal-arrow is-prev" data-nav="prev"><span class="blind">이전</span></button>
+                            <strong id="ygCalTitle" class="ygCal-title"></strong>
+                            <button type="button" class="ygCal-arrow is-next" data-nav="next"><span class="blind">다음</span></button>
+                            <button type="button" class="ygCal-today" data-nav="today">오늘</button>
+                        </div>
+                        <div class="ygCal-tools">
+                            <form id="ygCalSearchForm" class="ygCal-search" onsubmit="return false;">
+                                <input type="search" id="ygCalSearch" placeholder="일정,상품 검색" autocomplete="off">
+                                <button type="submit"><span class="blind">검색</span></button>
+                            </form>
+                            <span id="ygCalCount" class="ygCal-count"></span>
+                            <div id="ygCalViews" class="ygCal-views"></div>
+                        </div>
+                    </div>
+
+                    <!-- 카페24 공식 캘린더 (수정 금지 영역) -->
+                    <cafe24-app-calendar>
+                    <!--@import(/calendar/app/template/imports.html)-->
+                    </cafe24-app-calendar>
+                </div>
+
+                <!-- 오른쪽(모바일은 아래): 아티스트 + 날짜별 일정 -->
+                <aside class="ygCal-side">
+                    <div id="ygCalArtistHead" class="ygCal-artistHead"></div>
+                    <section id="ygCalDay" class="ygCal-day" aria-live="polite"></section>
+                </aside>
+            </div>
+
+            <!-- 비로그인 등으로 달력이 안 나올 때 -->
+            <div id="ygCalLogin" class="ygCal-login" hidden></div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 아티스트 정보(그룹 ↔ 이미지·SNS). 지금은 시험용 파일, 앱이 만들면 앱이 올린 파일로 바꿈 -->
+<script>(function(w,d){if(w.__ygcalArtists)return;w.__ygcalArtists=1;var s=d.createElement('script');s.async=true;s.src="https://ygselect.com/web/upload/appfiles/d4WePcDBPKWXzfhbI4BxKI/62ac45286ebf50b0177c9db0809ef7d8.js?v="+Math.floor(Date.now()/60000);d.head.appendChild(s);})(window,document);</script>
+<!--@js(/calendar/yg/yg_calendar.js)-->

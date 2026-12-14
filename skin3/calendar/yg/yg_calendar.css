@@ -1,0 +1,206 @@
+/* YG 캘린더 — 피그마 "YG캘린더" PC 31:260 · MO 31:729 (반응형, 1024px 아래가 모바일)
+ * 어느 스킨에 옮겨도 같게: 크기는 px, 색·글꼴은 스킨 변수(--point-red·--gray-*·--font-en·--font-kr)가 있으면 그것, 없으면 시안 값.
+ * 카페24 달력 안쪽(그림자 영역)은 yg_calendar.js의 SHADOW_CSS가 꾸민다. 아이콘은 아래 변수에 그림을 직접 넣어 경로 문제가 없게 했다. */
+.ygCalPage{
+  /* 아이콘 (피그마에서 받은 그림을 그대로 넣음, 원본 calendar/yg/img/) */
+  --ic-prev:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%231E1E1E%22%2F%3E%3Cpath%20d%3D%22M20.25%2022.5L15.75%2018L20.25%2013.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-next:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2218%22%20fill%3D%22%231E1E1E%22%2F%3E%3Cpath%20d%3D%22M15.75%2013.5L20.25%2018L15.75%2022.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-search:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M10.3161%2010.4304L12.6667%2012.7748M11.6324%207.3747C11.6324%209.66642%209.77457%2011.5242%207.48285%2011.5242C5.19114%2011.5242%203.33333%209.66642%203.33333%207.3747C3.33333%205.08299%205.19114%203.22518%207.48285%203.22518C9.77457%203.22518%2011.6324%205.08299%2011.6324%207.3747Z%22%20stroke-linecap%3D%22round%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-heart:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M10.0874%202.55688C9.85258%202.32167%209.57371%202.13506%209.26673%202.00774C8.95975%201.88042%208.63068%201.81489%208.29834%201.81489C7.966%201.81489%207.63693%201.88042%207.32995%202.00774C7.02297%202.13506%206.7441%202.32167%206.50932%202.55688L6.02228%203.04463L5.53452%202.55688C5.30035%202.31853%205.02129%202.12893%204.71344%201.99902C4.40559%201.86912%204.07505%201.80148%203.74092%201.80002C3.40679%201.79856%203.07568%201.86331%202.76671%201.99052C2.45773%202.11772%202.17702%202.30488%201.94077%202.54117C1.70453%202.77746%201.51743%203.05821%201.39028%203.36721C1.26314%203.67621%201.19846%204.00733%201.19999%204.34147C1.20151%204.6756%201.26921%205.00612%201.39918%205.31394C1.52914%205.62176%201.7188%205.90079%201.95719%206.13492L2.44424%206.62196L6.02228%2010.2L9.59961%206.62196L10.0874%206.13492C10.5617%205.66037%2010.8282%205.01686%2010.8282%204.3459C10.8282%203.67493%2010.5617%203.03143%2010.0874%202.55688Z%22%20fill%3D%22white%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22square%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-yglogo:url("data:image/png;base64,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");
+  --ic-facebook:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%228.20991%22%20height%3D%2214.4044%22%20viewBox%3D%220%200%208.20991%2014.4044%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M5.07202%205.07003C5.00348%204.37605%205.17912%203.67779%205.56466%203.09734C5.8988%202.69466%206.41071%202.48261%206.93119%202.52973C7.35957%202.52973%207.78795%202.579%208.20562%202.67753V0.261462C7.68728%200.0836839%207.14324%20-0.00413434%206.59491%200.000149461C3.6755%200.000149461%202.29826%201.73509%202.29826%205.0379V5.93322H0V8.37712H2.3004V14.4044H5.07202V8.37712H7.366L8.20991%205.93322H5.07202V5.07003Z%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-instagram:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2215.0554%22%20height%3D%2215.0554%22%20viewBox%3D%220%200%2015.0554%2015.0554%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M11.335%202.57245C10.7909%202.57245%2010.3475%203.01582%2010.3475%203.55987C10.3475%204.10391%2010.7909%204.54728%2011.335%204.54728C11.879%204.54728%2012.3224%204.10391%2012.3224%203.55987C12.3224%203.01582%2011.879%202.57245%2011.335%202.57245Z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M4.71431%204.69291L4.70788%204.69933C3.96036%205.45971%203.55126%206.4664%203.55982%207.53307C3.56839%208.59974%203.99249%209.6%204.75072%2010.3475C5.52181%2011.1058%206.53492%2011.487%207.55019%2011.487C8.56331%2011.487%209.57857%2011.1079%2010.3539%2010.3475C11.0929%209.57859%2011.4891%208.56761%2011.4677%207.4988C11.4463%206.43213%2011.0094%205.43615%2010.2404%204.69719C8.69396%203.21071%206.26504%203.20857%204.71431%204.69291ZM10.1847%207.52664C10.1847%208.9917%208.99383%2010.1826%207.52662%2010.1826C6.06156%2010.1826%204.87067%208.9917%204.87067%207.52664C4.87067%206.06158%206.06156%204.86855%207.52662%204.86855C8.99383%204.86855%2010.1847%206.06158%2010.1847%207.52664Z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M12.3588%200H2.6988C1.21232%200.0021419%200.0021419%201.21017%200%202.69665V12.3566C0.0021419%2013.8431%201.21232%2015.0533%202.6988%2015.0554H12.3588C13.8452%2015.0533%2015.0554%2013.8431%2015.0554%2012.3566V2.69665C15.0554%201.21232%2013.8452%200.0021419%2012.3588%200ZM13.7189%202.69665V12.3566C13.7189%2013.1063%2013.1084%2013.7167%2012.3588%2013.7167H2.6988C1.94913%2013.7167%201.33869%2013.1063%201.33869%2012.3566V2.69665C1.33869%201.94699%201.94913%201.33655%202.6988%201.33655H12.3588C13.1084%201.33869%2013.7189%201.94699%2013.7189%202.69665Z%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-youtube:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2216.3191%22%20height%3D%2210.0798%22%20viewBox%3D%220%200%2016.3191%2010.0798%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M13.6589%202.87956e-06H2.66024C1.1909%202.87956e-06%200%201.1909%200%202.66024V7.41955C0%208.88889%201.1909%2010.0798%202.66024%2010.0798H13.6589C15.1282%2010.0798%2016.3191%208.88889%2016.3191%207.41955V2.66024C16.3191%201.1909%2015.1282%20-0.00213902%2013.6589%202.87956e-06ZM6.72985%207.48381V2.59384L10.9644%205.04204L6.72985%207.48381Z%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-x:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20clip-path%3D%22url%28%23clip0_0_41%29%22%3E%3Cpath%20d%3D%22M7.14163%205.07857L11.6089%200H10.5503L6.67137%204.40965L3.57328%200H0L4.68492%206.66817L0%2011.9938H1.05866L5.15491%207.33709L8.42672%2011.9938H12L7.14137%205.07857H7.14163ZM5.69165%206.72692L5.21697%206.06292L1.44011%200.779407H3.06615L6.11412%205.04337L6.5888%205.70737L10.5508%2011.2499H8.92476L5.69165%206.72718V6.72692Z%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3CclipPath%3E%3Crect%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22white%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E");
+  --ic-down:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M9.5%204L6%207.5L2.5%204%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23A7A8AA%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-down-w:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M9.5%204L6%207.5L2.5%204%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-close:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%2010%2010%22%3E%3Cpath%20d%3D%22M1%201l8%208M9%201L1%209%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --ic-insta-d:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2212.5462%22%20height%3D%2212.5462%22%20viewBox%3D%220%200%2012.5462%2012.5462%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M9.44579%202.14371C8.99242%202.14371%208.62294%202.51319%208.62294%202.96655C8.62294%203.41992%208.99242%203.7894%209.44579%203.7894C9.89916%203.7894%2010.2686%203.41992%2010.2686%202.96655C10.2686%202.51319%209.89916%202.14371%209.44579%202.14371Z%22%20fill%3D%22%232E2E2E%22%2F%3E%3Cpath%20d%3D%22M3.92859%203.91076L3.92324%203.91611C3.3003%204.54976%202.95938%205.38867%202.96652%206.27756C2.97366%207.16645%203.32707%208%203.95893%208.62294C4.6015%209.2548%205.44577%209.57252%206.29182%209.57252C7.13609%209.57252%207.98214%209.25659%208.62828%208.62294C9.24407%207.98215%209.57428%207.13967%209.55643%206.249C9.53859%205.36011%209.17446%204.53012%208.53368%203.91433C7.24497%202.67559%205.22087%202.67381%203.92859%203.91076ZM8.48727%206.2722C8.48727%207.49309%207.49486%208.4855%206.27219%208.4855C5.0513%208.4855%204.05889%207.49309%204.05889%206.2722C4.05889%205.05132%205.0513%204.05712%206.27219%204.05712C7.49486%204.05712%208.48727%205.05132%208.48727%206.2722Z%22%20fill%3D%22%232E2E2E%22%2F%3E%3Cpath%20d%3D%22M10.299%200H2.249C1.01026%200.00178492%200.00178492%201.00848%200%202.24721V10.2972C0.00178492%2011.5359%201.01026%2012.5444%202.249%2012.5462H10.299C11.5377%2012.5444%2012.5462%2011.5359%2012.5462%2010.2972V2.24721C12.5462%201.01026%2011.5377%200.00178492%2010.299%200ZM11.4324%202.24721V10.2972C11.4324%2010.9219%2010.9237%2011.4306%2010.299%2011.4306H2.249C1.62427%2011.4306%201.11557%2010.9219%201.11557%2010.2972V2.24721C1.11557%201.62249%201.62427%201.11379%202.249%201.11379H10.299C10.9237%201.11557%2011.4324%201.62249%2011.4324%202.24721Z%22%20fill%3D%22%232E2E2E%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-youtube-d:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%2216.3191%22%20height%3D%2210.0798%22%20viewBox%3D%220%200%2016.3191%2010.0798%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M13.6589%202.87956e-06H2.66024C1.1909%202.87956e-06%200%201.1909%200%202.66024V7.41955C0%208.88889%201.1909%2010.0798%202.66024%2010.0798H13.6589C15.1282%2010.0798%2016.3191%208.88889%2016.3191%207.41955V2.66024C16.3191%201.1909%2015.1282%20-0.00213902%2013.6589%202.87956e-06ZM6.72985%207.48381V2.59384L10.9644%205.04204L6.72985%207.48381Z%22%20fill%3D%22%232E2E2E%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-facebook-d:url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20width%3D%228.20991%22%20height%3D%2214.4044%22%20viewBox%3D%220%200%208.20991%2014.4044%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%3E%3Cpath%20d%3D%22M5.07202%205.07003C5.00348%204.37605%205.17912%203.67779%205.56466%203.09734C5.8988%202.69466%206.41071%202.48261%206.93119%202.52973C7.35957%202.52973%207.78795%202.579%208.20562%202.67753V0.261462C7.68728%200.0836839%207.14324%20-0.00413434%206.59491%200.000149461C3.6755%200.000149461%202.29826%201.73509%202.29826%205.0379V5.93322H0V8.37712H2.3004V14.4044H5.07202V8.37712H7.366L8.20991%205.93322H5.07202V5.07003Z%22%20fill%3D%22%232E2E2E%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-link-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6.6%209.4l2.8-2.8M7%204.6l1.2-1.2a2.6%202.6%200%200%201%203.7%203.7L10.7%208.3M9%2011.4l-1.2%201.2a2.6%202.6%200%200%201-3.7-3.7L5.3%207.7%22%20stroke%3D%22%232E2E2E%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --yc-red:var(--point-red,#e0270b);
+  --yc-blue:#2d70ff;
+  --yc-g1e:var(--gray-1e,#1e1e1e);
+  --yc-g2e:var(--gray-2e,#2e2e2e);
+  --yc-g45:var(--gray-45,#454545);
+  --yc-g89:#898989;
+  --yc-ga7:var(--gray-a7,#a7a8aa);
+  --yc-ge5:var(--gray-e5,#e5e5e5);
+  --yc-en:var(--font-en,'Saira','Pretendard Variable',Pretendard,sans-serif);
+  --yc-kr:var(--font-kr,'Pretendard Variable',Pretendard,sans-serif);
+  --yc-ls:var(--en-ls,-.04em);
+  width:100%;background:#000;color:#fff;
+  /* 스킨 본문에 좌우 여백이 있어도 검정 바탕이 화면 끝까지 (자리는 그대로, 그림만 옆으로) */
+  box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);
+  font-family:var(--yc-kr);font-size:14px;line-height:1.4;
+}
+.ygCal *{box-sizing:border-box}
+/* 스킨 공통 CSS의 button·a 규칙(글자색·글꼴)을 이기면서, 아래 .ygCal-xxx 규칙에는 지게: 점수는 클래스 하나(.ygCal)와 같고 앞에 있음 */
+.ygCal :where(button){font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0;margin:0}
+.ygCal :where(a){color:inherit;font-family:inherit}
+.ygCal .blind{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ygCal [hidden]{display:none!important}
+.ygCal-inner{max-width:1280px;margin:0 auto}
+
+/* ── 위: 제목 + 아티스트 탭 ── */
+.ygCal-top{padding:40px 0}
+.ygCal-head h2{margin:0;font-family:var(--yc-en);font-weight:700;font-size:48px;line-height:64px;letter-spacing:-.04em;color:#fff}
+.ygCal-head p{margin:8px 0 0;font-size:18px;line-height:24px;color:var(--yc-ga7)}
+.ygCal-artists{display:flex;gap:16px;margin-top:40px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ygCal-artists::-webkit-scrollbar,.ygCal-types::-webkit-scrollbar{display:none}
+.ygCal-artist{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:1000px;opacity:.4;transition:opacity .2s,background-color .2s}
+.ygCal-artist:hover{opacity:.7}
+.ygCal-artist.is-on{opacity:1;background:var(--yc-g2e)}
+.ygCal-artist:not(:has(.ygCal-thumb)){min-height:56px;padding:8px 20px} /* 앱 만료로 동그라미가 없을 때: 이름만, 높이는 그대로 */
+.ygCal-thumb{flex:0 0 auto;position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#000}
+.ygCal-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.ygCal-thumb.is-all{background:var(--yc-red) var(--ic-yglogo) center/23px auto no-repeat}
+.ygCal-thumb.is-empty::after{content:attr(data-initial);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--yc-en);font-weight:600;font-size:15px;color:#fff;background:var(--yc-g45)}
+.ygCal-name{font-family:var(--yc-en);font-weight:600;font-size:16px;line-height:24px;letter-spacing:var(--yc-ls);color:rgba(255,255,255,.8);white-space:nowrap}
+.ygCal-artist.is-all .ygCal-name,.ygCal-artist.is-on .ygCal-name{color:#fff}
+.ygCal-pick{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:1000px;background:var(--yc-red);font-family:var(--yc-en);font-weight:600;font-size:11px;line-height:16px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.ygCal-pick::before{content:'';width:12px;height:12px;background:var(--ic-heart) center/contain no-repeat}
+
+/* ── 유형 ── */
+.ygCal-typesBar{background:var(--yc-g1e);padding:16px 0;box-shadow:0 0 0 100vmax var(--yc-g1e);clip-path:inset(0 -100vmax)}
+.ygCal-types{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}
+.ygCal-type{flex:0 0 auto;font-size:16px;line-height:24px;letter-spacing:-.02em;color:var(--yc-g89);white-space:nowrap}
+.ygCal-type:hover{color:#fff}
+.ygCal-type.is-on{color:#fff;font-weight:600}
+
+/* ── 본문: 달력 + 오른쪽 ── */
+.ygCal-body{padding:40px 0 120px}
+.ygCal-main{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:24px;align-items:start}
+.ygCal-calCol{min-width:0}
+/* 카페24 달력이 우리 색을 입기 전 흰 화면이 번쩍이지 않게: 꾸밈이 끝나면(is-calReady) 보임. JS가 안 돌아도 4초 뒤엔 보임 */
+.ygCal-calCol cafe24-app-calendar{display:block;visibility:hidden;animation:ygCalShow 0s 4s forwards}
+.ygCal.is-calReady .ygCal-calCol cafe24-app-calendar{visibility:visible;animation:none}
+@keyframes ygCalShow{to{visibility:visible}}
+
+.ygCal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:48px;margin-bottom:24px}
+.ygCal-nav{display:flex;align-items:center;gap:16px}
+.ygCal-arrow{width:36px;height:36px;background:var(--ic-prev) center/100% 100% no-repeat}
+.ygCal-arrow.is-next{background-image:var(--ic-next)}
+.ygCal-title{font-family:var(--yc-en);font-weight:700;font-size:20px;line-height:32px;letter-spacing:-.02em;white-space:nowrap}
+.ygCal-today{height:36px;padding:0 20px;border-radius:100px;background:var(--yc-g1e)!important;font-size:12px;line-height:20px;letter-spacing:-.04em}
+.ygCal-tools{display:flex;align-items:center;gap:16px}
+.ygCal-search{position:relative;display:flex;align-items:center;width:180px;height:36px;margin:0;padding:0 12px 0 16px;border-radius:100px;background:var(--yc-g2e)}
+.ygCal-search input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:transparent;color:#fff;font-family:var(--yc-kr);font-size:12px;line-height:20px;letter-spacing:-.04em;-webkit-appearance:none;appearance:none}
+.ygCal-search input::placeholder{color:#fff;opacity:1}
+.ygCal-search input::-webkit-search-cancel-button{-webkit-appearance:none;width:12px;height:12px;background:var(--ic-close) center/10px no-repeat;cursor:pointer}
+.ygCal-search button{flex:0 0 16px;width:16px;height:16px;background:var(--ic-search) center/contain no-repeat}
+.ygCal-count{font-size:14px;line-height:20px;letter-spacing:-.04em;white-space:nowrap}
+.ygCal-count b{font-family:var(--yc-en);font-weight:500;color:var(--yc-red)}
+.ygCal-views{display:flex;border-radius:24px;background:var(--yc-g45)}
+.ygCal-view{padding:8px 20px;border-radius:24px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.ygCal-view.is-on{background:var(--yc-g2e);font-weight:600}
+
+/* 오른쪽 */
+.ygCal-side{display:flex;flex-direction:column;gap:24px;min-width:0}
+.ygCal-artistHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;border-radius:16px;background:var(--yc-g1e)}
+.ygCal-artistHead:empty{display:none}
+.ygCal-ahName{display:flex;align-items:center;gap:4px;min-width:0;font-family:var(--yc-en);font-weight:600;font-size:16px;line-height:24px;letter-spacing:var(--yc-ls)}
+.ygCal-ahName .ygCal-thumb{width:32px;height:32px}
+.ygCal-ahName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px}
+.ygCal-sns{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.ygCal-sns a{display:block;width:24px;height:24px;background:center no-repeat;font-size:0}
+.ygCal-sns .is-facebook{background-image:var(--ic-facebook);background-size:34.2% 60.02%}
+.ygCal-sns .is-instagram{background-image:var(--ic-instagram);background-size:62.74% 62.74%}
+.ygCal-sns .is-youtube{background-image:var(--ic-youtube);background-size:68% 42%}
+.ygCal-sns .is-x{background-image:var(--ic-x);background-size:12px 12px}
+
+.ygCal-day{display:flex;flex-direction:column;gap:40px;padding:16px;border-radius:16px;background:var(--yc-g1e)}
+.ygCal-dayTitle{margin:0;font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.02em;color:#fff}
+.ygCal-dayList{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
+.ygCal-empty{margin:0;padding:8px 0 24px;font-size:13px;color:var(--yc-ga7);text-align:center}
+
+/* 일정 카드 */
+.ygCal-card{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--yc-g2e)}
+.ygCal-card.is-focus{box-shadow:inset 0 0 0 1px var(--yc-g89)}
+.ygCal-cardHead{display:flex;align-items:center;gap:8px;min-width:0}
+.ygCal-status{flex:0 0 auto;padding:4px 8px;border-radius:10px;background:var(--yc-g45);font-size:11px;line-height:12px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.ygCal-status.is-now{background:var(--yc-red)}
+.ygCal-status.is-end{background:transparent;box-shadow:inset 0 0 0 1px var(--yc-g45);color:var(--yc-ga7)}
+.ygCal-cardArtist{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--yc-en);font-weight:600;font-size:14px;line-height:14px;letter-spacing:-.02em}
+.ygCal-typeBadge{flex:0 0 auto;padding:4px 8px;border-radius:4px;background:var(--yc-g89);font-size:11px;line-height:12px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.ygCal-cardInfo{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.ygCal-cardTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.ygCal-cardTitle strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:18px;font-weight:500;letter-spacing:-.02em}
+.ygCal-cardTitle i{flex:0 0 12px;width:12px;height:12px;background:var(--ic-down) center/contain no-repeat}
+.ygCal-card.is-open .ygCal-cardTitle strong{white-space:normal}
+.ygCal-card.is-open .ygCal-cardTitle i{background-image:var(--ic-down-w);transform:rotate(180deg)}
+.ygCal-cardDate{font-size:12px;line-height:14px;letter-spacing:-.02em;color:var(--yc-ga7)}
+.ygCal-card.is-open .ygCal-cardInfo{padding-bottom:16px;border-bottom:1px solid var(--yc-g45)}
+.ygCal-cardBody{display:none;flex-direction:column;gap:16px}
+.ygCal-card.is-open .ygCal-cardBody{display:flex}
+.ygCal-desc{font-size:13px;line-height:18px;letter-spacing:-.02em;color:#fff;word-break:break-all}
+.ygCal-desc p{margin:0}
+.ygCal-desc img{max-width:100%;height:auto}
+.ygCal-desc a{color:inherit;text-decoration:underline}
+.ygCal-prds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.ygCal-prds a{display:flex;flex-direction:column;gap:8px;color:#fff;text-decoration:none}
+.ygCal-prdThumb{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#fff}
+.ygCal-prdThumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ygCal-prdThumb .soldout{position:absolute;left:8px;top:8px;padding:2px 6px;border-radius:4px;background:#000;font-size:10px;color:#fff}
+.ygCal-prdName{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:18px}
+.ygCal-prdPrice{margin-top:-4px;font-family:var(--yc-en);font-weight:600;font-size:14px;line-height:20px;letter-spacing:var(--yc-ls)}
+.ygCal-links{display:flex;flex-wrap:wrap;gap:8px}
+.ygCal-links a{display:block;width:32px;height:32px;border-radius:100px;background:var(--ic-link-d) center/16px no-repeat #f5f5f5;font-size:0}
+.ygCal-links .is-instagram{background-image:var(--ic-insta-d);background-size:12.55px}
+.ygCal-links .is-youtube{background-image:var(--ic-youtube-d);background-size:13.6px 8.4px}
+.ygCal-links .is-facebook{background-image:var(--ic-facebook-d);background-size:6.8px 12px}
+.ygCal-more{display:flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:100px;background:var(--yc-g45);font-family:var(--yc-en);font-weight:500;font-size:12px;line-height:20px;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.ygCal-loading{font-size:12px;color:var(--yc-ga7)}
+
+/* 비로그인 안내 */
+.ygCal-login{padding:80px 16px;text-align:center}
+.ygCal-login p{margin:0 0 16px;font-size:15px;color:#fff}
+.ygCal-loginBtn{display:inline-flex;align-items:center;height:40px;padding:0 28px;border-radius:100px;background:var(--yc-red);font-size:14px;font-weight:600;color:#fff;text-decoration:none}
+
+/* PC: 오른쪽이 스크롤해도 보이게 */
+@media (min-width:1024px){
+  .ygCal-side{position:sticky;top:var(--yc-sticky,96px)}
+  .ygCal-day{max-height:calc(100vh - var(--yc-sticky,96px) - 104px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--yc-g45) transparent}
+}
+/* 1280 안 되는 PC 폭: 양옆 여백 */
+@media (min-width:1024px) and (max-width:1343px){
+  .ygCal-inner{margin:0 32px}
+}
+
+/* ── 모바일 (1024 아래) ── */
+@media (max-width:1023px){
+  .ygCalPage{border-top:1px solid var(--yc-g45)}
+  .ygCal-inner{padding:0 16px}
+  .ygCal-top{padding:16px 0 12px}
+  .ygCal-head{display:none}
+  .ygCal-artists{gap:8px;margin:0 -16px;padding:0 16px}
+  .ygCal-artist{gap:6px;padding:4px 8px 4px 4px}
+  .ygCal-artist:not(:has(.ygCal-thumb)){min-height:44px;padding:4px 14px}
+  .ygCal-thumb{width:36px;height:36px}
+  .ygCal-thumb.is-all{background-size:16px auto}
+  .ygCal-name{font-size:14px;line-height:20px}
+  .ygCal-artist.is-all .ygCal-name{font-size:15px}
+  .ygCal-pick{width:20px;height:20px;padding:0;justify-content:center;font-size:0;gap:0;margin-left:-2px}
+  .ygCal-typesBar{background:var(--yc-g2e);padding:12px 0;box-shadow:0 0 0 100vmax var(--yc-g2e)}
+  .ygCal-types{margin:0 -16px;padding:0 16px}
+  .ygCal-type{font-size:13px;line-height:20px}
+
+  .ygCal-body{padding:24px 0 60px}
+  .ygCal-main{display:block}
+  .ygCal-bar{flex-wrap:wrap;height:auto;row-gap:24px;margin-bottom:16px}
+  .ygCal-nav{flex:1 0 100%;gap:8px}
+  .ygCal-arrow{width:30px;height:30px}
+  .ygCal-title{font-size:18px;line-height:30px}
+  .ygCal-today{height:28px;padding:0 16px;margin-left:auto}
+  .ygCal-tools{flex:1 0 100%;justify-content:space-between;gap:8px}
+  .ygCal-search{width:156px;background:var(--yc-g1e)}
+  .ygCal-tools .ygCal-count{margin-left:auto;font-size:13px}
+  .ygCal-views{background:var(--yc-g2e)}
+  .ygCal-view{padding:8px 12px;font-size:13px}
+  .ygCal-view.is-on{background:var(--yc-g1e)}
+
+  .ygCal-side{margin-top:40px;gap:10px}
+  .ygCal-artistHead{padding:8px 16px}
+  .ygCal-ahName .ygCal-thumb{width:40px;height:40px}
+}

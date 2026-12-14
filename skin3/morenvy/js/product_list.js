@@ -93,10 +93,14 @@ $(document).ready(function () { // 시작 코드블럭
         el.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('a, img')) e.preventDefault(); });
     }
 
-    /* 상단 이미지 : 2장 이상이면 자동 넘김 + 점 */
+    /* 상단 이미지 : 2장 이상이면 자동 넘김 + 점
+       BAN_OFF = 카페24 분류 관리에 상단 이미지가 있어도 숨길 분류 번호 (29 = BIGBANG. 하위 분류는 따로 적어야 함) */
+    var BAN_OFF = ['29'];
     function initBan() {
         var ban = wrap.querySelector('.cate_ban'), box = ban && ban.querySelector('.swiper-wrapper');
         if (!box) return;
+        var no = location.search.match(/[?&]cate_no=(\d+)/) || location.pathname.match(/\/category\/[^\/]+\/(\d+)/);
+        if (no && BAN_OFF.indexOf(no[1]) > -1) { ban.hidden = true; return; }
         var items = Array.prototype.filter.call(box.children, function (el) { return el.tagName === 'IMG' || el.querySelector('img'); });
         if (!items.length) { ban.hidden = true; return; }
         items.forEach(function (el) {

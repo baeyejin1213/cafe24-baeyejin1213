@@ -8,17 +8,21 @@
     </ol>
 </div>
 
-<div class="titleArea">
-    <h2>이용약관</h2>
-	<div module="Layout_MobileAction">
-		<a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
-	</div>
-</div>
+<div class="terms_wrap">
+    <!-- 약관 01 : 제목 -->
+    <div class="terms_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <h2 class="page_name">이용약관</h2>
+        </div>
+    </div>
 
-<div module="mall_term" class="gInnerMargin">
-    <div class="ec-base-box typeThin">
-        <div class="agree">
-            {$mall_agreement}
+    <!-- 약관 02 : 본문 -->
+    <div module="mall_term" class="terms_body">
+        <div class="terms_card">
+            <div class="terms_cont">{$mall_agreement}</div>
         </div>
     </div>
 </div>
