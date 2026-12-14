@@ -333,17 +333,28 @@
 
 	<!-- 메인 04 : NEW -->
 	<!-- [비교용] 배경 사진 고정 : 스크롤해도 사진은 화면에 멈춰 있고 상품만 지나감. index.html 과 다른 곳은 이 style 과 section 의 new_fixed 클래스뿐
-	     사진은 /morenvyimg/bg_concert.jpg, 어두운 정도는 .6 (0 = 원본 밝기, 1 = 검정) -->
+	     사진은 /morenvyimg/bg_galaxy.jpg, 어두운 정도는 .6 (0 = 원본 밝기, 1 = 검정) -->
 	<style>
-	.m_sec04.new_fixed {position: relative; padding-bottom: 3.6rem; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 24rem), url(/morenvyimg/bg_concert.jpg) no-repeat center / cover; background-attachment: scroll, fixed;}
+	/* 아래쪽도 위쪽처럼 서서히 어두워짐(12-11): 끝 색은 아래 영역(.m_grad 그라데이션)의 그 자리 색 — PC #0e0e0e, 모바일 #0a0a0a
+	   어두워질 자리를 두려고 아래 여백을 늘리고(3.6rem → PC 12rem·모바일 8rem), PC 다음 영역 위 여백은 그만큼 줄임(12.4rem → 4rem) */
+	.m_sec04.new_fixed {position: relative; padding-bottom: 12rem; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 24rem, rgba(0,0,0,.6) calc(100% - 28rem), #0e0e0e), url(/morenvyimg/bg_galaxy.jpg) no-repeat center / cover; background-attachment: scroll, fixed;}
 	@media all and (min-width:1025px) {
-		.m_sec04.new_fixed + .m_sec05 {padding-top: 12.4rem;}
+		.m_sec04.new_fixed + .m_sec05 {padding-top: 4rem;}
+	}
+	/* 아티스트 탭: 배경 사진 위에서 안 보여서, 선택 안 된 탭에도 검정 배경을 깜(선택된 탭은 그대로 회색).
+	   버튼 전체 투명도(.4)를 빼고 글자·사진만 흐리게 해서 검정 배경은 진하게 보이게 */
+	.m_sec04.new_fixed .m_tab:not(.on) {background-color: #000; opacity: 1; color: rgba(255,255,255,.4);}
+	.m_sec04.new_fixed .m_tab:not(.on) .img {opacity: .5; transition: opacity .2s;}
+	@media (hover:hover) {
+		.m_sec04.new_fixed .m_tab:not(.on):hover,
+		.m_sec04.new_fixed .m_tab:not(.on):focus-visible {background-color: #1a1a1a; opacity: 1; color: rgba(255,255,255,.8);}
+		.m_sec04.new_fixed .m_tab:not(.on):hover .img {opacity: .9;}
 	}
 	/* 모바일 : 아이폰은 background-attachment: fixed 가 안 돼서, 화면에 고정한 사진을 섹션 모양으로 오려서 같은 모습을 냄 */
 	@media all and (max-width:1024px) {
-		.m_sec04.new_fixed {background: none; clip-path: inset(0);}
-		.m_sec04.new_fixed::before {content: ""; position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: url(/morenvyimg/bg_concert.jpg) no-repeat center / cover; pointer-events: none;}
-		.m_sec04.new_fixed::after {content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 16rem); pointer-events: none;}
+		.m_sec04.new_fixed {background: none; clip-path: inset(0); padding-bottom: 8rem;}
+		.m_sec04.new_fixed::before {content: ""; position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: url(/morenvyimg/bg_galaxy.jpg) no-repeat center / cover; pointer-events: none;}
+		.m_sec04.new_fixed::after {content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 16rem, rgba(0,0,0,.6) calc(100% - 18rem), #0a0a0a); pointer-events: none;}
 	}
 	</style>
 	<div class="m_grad">
