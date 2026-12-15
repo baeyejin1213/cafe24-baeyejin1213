@@ -538,8 +538,8 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
     --orb-speed 빛 속도(1초에 가는 px, 버튼 너비와 상관없이 같음) / --orb-size 빛 크기 / --orb-blur 번짐
     자리를 translate 로 잡는 버튼은 자기 규칙에 translate: X var(--btn-y, 0) 로 씀
 ----------------------------------------------------------------- */
-:where(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn) {position: relative; translate: 0 var(--btn-y, 0);}
-:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn) {--btn-line: rgba(255,255,255,.55); transition: border-color .4s, translate .45s cubic-bezier(.22, 1, .36, 1); will-change: translate;}
+:where(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn) {position: relative; translate: 0 var(--btn-y, 0);}
+:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn) {--btn-line: rgba(255,255,255,.55); transition: border-color .4s, translate .45s cubic-bezier(.22, 1, .36, 1); will-change: translate;}
 .btn_orb {--orb-speed: 330; --orb-size: 8px; --orb-blur: 2.5px; position: absolute; inset: 0 0 -6px; opacity: 0; transition: opacity .4s; pointer-events: none;}
 .btn_orb i {position: absolute; left: 0; top: 0; width: var(--orb-size); height: var(--orb-size); border-radius: 50%; background: radial-gradient(circle, #fff 0 28%, rgba(255,255,255,.8) 42%, rgba(225,238,255,.35) 62%, transparent 72%); box-shadow: 0 0 calc(var(--orb-size) * 1.2) calc(var(--orb-size) * .3) rgba(220,235,255,.45); filter: blur(var(--orb-blur)); offset-anchor: 50% 50%; offset-rotate: 0deg; offset-distance: 0%; opacity: 0; pointer-events: none;}
 .btn_orb i.run {animation: btn_orb calc(var(--orb-len) * 1.2 / var(--orb-speed) * 1s) linear;}  /* --orb-len = 도는 길이 (mcommon.js) */
@@ -547,15 +547,15 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
     10%, 75% {opacity: 1;}  /* 75% = 한 바퀴의 90% 지점 */
     to {offset-distance: 120%; opacity: 0;}
 }
-:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn):focus-visible {--btn-line: #fff; --btn-y: -.4rem; outline: none;}  /* 키보드로 고른 표시 */
+:is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn):focus-visible {--btn-line: #fff; --btn-y: -.4rem; outline: none;}  /* 키보드로 고른 표시 */
 :focus-visible > .btn_orb {opacity: 1;}
 @media (hover: hover) {
-    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn):not(:disabled):hover {--btn-y: -.4rem;}
+    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn):not(:disabled):hover {--btn-y: -.4rem;}
     :not(:disabled):hover > .btn_orb {opacity: 1;}
     :hover > .btn_orb {pointer-events: auto;}  /* 떠오른 만큼 아래로 넓힌 투명 칸 : 아래쪽 끝에서 오르락내리락하는 것 막음 */
 }
 @media (prefers-reduced-motion: reduce) {
-    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn) {transition: none;}
+    :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn) {transition: none;}
     .btn_orb i {display: none;}
 }
 
@@ -1967,7 +1967,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_rows li {position: relative; display: flex; align-items: center; gap: 4rem; margin: 0; padding: 3.2rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
 .bd_rows li:not(.is_top) {padding-bottom: 3.1rem;}
 .bd_rows li.is_top {margin-bottom: .8rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
-#contents .bd_free .xans-board-listpackage {margin-bottom: 0;}
+#contents :is(.bd_free, .bd_faq) .xans-board-listpackage {margin-bottom: 0;}
 .bd_rows :is(.bd_no, .bd_ctg, .bd_hit) {flex: none; width: 9.6rem; text-align: center; overflow-wrap: anywhere;}
 .bd_rows .bd_no {display: flex; align-items: center; justify-content: center; gap: .4rem;}
 .bd_rows .bd_no input {position: relative; z-index: 2; margin: 0;}  /* 관리자 선택 체크박스 : 줄 링크보다 위 */
@@ -1978,18 +1978,65 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_rows .bd_subj .comment {flex: none; color: var(--point-red);}
 .bd_rows .bd_subj .comment:empty {display: none;}
 .bd_rows .bd_date {flex: none; width: 14.4rem; text-align: center;}
-.bd_rows .bd_empty {margin: 0; padding: 12rem 0; border: 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
+:is(.bd_rows, .bd_qa) .bd_empty {margin: 0; padding: 12rem 0; border: 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
 @media (hover: hover) {
     .bd_rows li:hover .bd_subj a {color: var(--gray-a7);}
 }
 
-#contents :is(.bd_gallery, .bd_free) .xans-board-buttonlist.ec-base-button.gBottom {max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
+/* FAQ : 검색 · 1:1 문의 (검색 폼은 카페24가 form 으로 감싸서 form 이 칸을 차지) */
+.bd_tools {display: flex; align-items: center; gap: 2.4rem; max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
+.bd_tools > form,
+.bd_tools > .bd_sch {flex: 1; min-width: 0; margin: 0;}
+#contents .bd_faq .xans-board-search {margin: 0;}
+#contents .bd_faq .bd_sch fieldset {display: flex; align-items: center; min-width: 0; gap: 1.2rem; margin: 0; padding: 1.6rem 2.4rem; border: 0; border-radius: 10rem; background-color: var(--gray-1e); transition: box-shadow .2s;}
+#contents .bd_faq .bd_sch fieldset:focus-within {box-shadow: inset 0 0 0 1px var(--gray-75);}
+.bd_sch .bd_sch_opt {display: none;}
+#wrap .bd_sch input[name="search"] {flex: 1; min-width: 0; width: auto; height: 3.6rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-family: var(--font-kr); font-size: 1.8rem; line-height: 2.4rem; color: #fff;}
+#wrap .bd_sch input[name="search"]::placeholder {color: var(--gray-a7);}
+.bd_sch .bd_sch_btn {display: flex; flex: none; width: 3.6rem; height: 3.6rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;}
+:is(.bd_sch_btn, .bd_q_btn) svg {display: block; max-width: none;}
+:is(.bd_sch_btn, .bd_q_btn) svg path {vector-effect: non-scaling-stroke;}  /* 아이콘을 키워도 선 굵기는 1.2 */
+.bd_sch .bd_sch_btn svg {width: 100%; height: 100%;}
+.bd_ask {display: flex; flex: none; align-items: center; justify-content: center; width: 16rem; height: 6.8rem; border-radius: 10rem; background-color: #fff; font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: var(--gray-2e); transition: opacity .2s;}
+.bd_ask .mo_txt {display: none;}
+
+/* FAQ : 분류 (board.js 가 select 의 분류로 버튼을 만듦, 누르면 그 분류 페이지로) */
+.bd_faq .bd_cate {max-width: var(--bd-w); margin: 2.4rem auto 0; padding: 0 var(--side-pad); background: none;}
+#contents .bd_faq .bd_cate .board_cate_wrap {display: flex; justify-content: flex-start; gap: 1.6rem; max-width: none; margin: 0; padding: 2.4rem 0; overflow-x: auto; scrollbar-width: none;}
+#contents .bd_faq .bd_cate .board_cate_wrap::-webkit-scrollbar {display: none;}
+#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide {flex: none; width: auto; height: auto; margin: 0 !important;}
+#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button {padding: 0; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; color: #898989; white-space: nowrap; transition: color .2s; cursor: pointer;}
+#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide.selected button {font-weight: 600; color: #fff;}
+
+/* FAQ : 질문 · 답 */
+.bd_qa {max-width: var(--bd-w); margin: 2.4rem auto 0; padding: 0 var(--side-pad);}
+.bd_qa li {position: relative; margin: 0;}
+.bd_qa li > input {position: absolute; top: 3.4rem; left: 0; z-index: 1; margin: 0;}  /* 관리자 선택 체크박스 */
+.bd_q {margin: 0; border-bottom: 1px solid var(--gray-45); font-size: inherit; font-weight: inherit;}
+.bd_q_btn {display: flex; align-items: flex-start; gap: 4rem; width: 100%; height: auto; margin: 0; padding: 3.2rem 1.6rem 3.1rem 0; border: 0; border-radius: 0; background: none; font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; color: #fff; text-align: left; cursor: pointer; transition: padding .25s;}
+.bd_q_btn .bd_ctg {flex: none; width: 16rem; color: var(--gray-a7); text-align: center; overflow-wrap: anywhere;}
+.bd_q_btn .bd_q_txt {flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; transition: color .2s;}
+.bd_q_btn svg {flex: none; width: 2.4rem; height: 2.4rem; opacity: .4; transition: rotate .25s, opacity .25s;}
+.bd_q_btn:focus-visible {outline: 1px solid #fff; outline-offset: -1px;}
+.bd_qa li.on .bd_q {border-bottom-color: transparent;}
+.bd_qa li.on .bd_q_btn {padding-left: 1.6rem;}
+.bd_qa li.on .bd_q_btn svg {rotate: 180deg; opacity: 1;}
+.bd_a {margin-bottom: 2.4rem;}
+.bd_a_cont {padding: 4rem 4rem 4rem 21.6rem; border-radius: 1.6rem; background-color: var(--gray-1e); font-size: 1.6rem; line-height: 2.4rem; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
+.bd_faq .bd_a_cont :not(h1, h2, h3, h4, h5, h6) {font-family: inherit !important; font-size: inherit !important; line-height: inherit !important;}  /* 관리자 인라인 글꼴·크기만 덮음 */
+@media (hover: hover) {
+    .bd_ask:hover {opacity: .8;}
+    #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button:hover {color: #fff;}
+    .bd_q_btn:hover .bd_q_txt {color: var(--gray-a7);}
+}
+
+#contents :is(.bd_gallery, .bd_free, .bd_faq) .xans-board-buttonlist.ec-base-button.gBottom {max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
 #contents :is(.bd_gallery, .bd_free) .xans-board-search {display: none;}
-:is(.bd_gallery, .bd_free) .board_move {max-width: var(--bd-w); margin: 0 auto; padding: 0 var(--side-pad);}
+:is(.bd_gallery, .bd_free, .bd_faq) .board_move {max-width: var(--bd-w); margin: 0 auto; padding: 0 var(--side-pad);}
 
 /* 페이지 번호 : 분류 목록과 같은 .list_paging (켜진 번호만 #454545) */
 .bd_wrap .list_paging {padding-top: 12rem;}
-.bd_free .list_paging {padding-top: 8rem;}
+:is(.bd_free, .bd_faq) .list_paging {padding-top: 8rem;}
 .bd_wrap .list_paging > a {color: var(--gray-a7);}
 .bd_wrap .list_paging ol li a {transition: color .3s, background-color .3s;}
 .bd_wrap .list_paging ol li a.this {background-color: var(--gray-45);}
@@ -2006,7 +2053,8 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_info li:not(.displaynone) {display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
 .bd_info li:not(.displaynone) ~ li:not(.displaynone)::before {content: ""; width: 1px; height: 1rem; background-color: var(--gray-45);}
 .bd_info img {max-height: 1.6rem;}
-.bd_free .bd_info li.name:not(.displaynone) {color: #fff;}
+.bd_free .bd_info li.name:not(.displaynone),
+.bd_free .bd_info li.name a {color: #fff;}  /* 관리자로 로그인하면 작성자가 링크로 나옴 */
 .bd_pw:not(.displaynone) {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; padding: 2.4rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.3rem; color: var(--gray-a7);}
 .bd_pw input {height: 4rem; padding: 0 1.2rem; border: 1px solid var(--gray-45); border-radius: .4rem; background-color: var(--gray-1e); color: #fff;}
 .bd_view .attach {display: none;}
@@ -2017,21 +2065,21 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_free .bd_view .attach a:hover {color: #fff;}
 }
 
-/* 상세 : 본문 (관리자 입력 HTML) — 관리자가 정한 색은 두고 검정 글자만 흰색, 넓은 이미지·표·영상·긴 주소는 화면 안에 */
+/* 상세 : 본문 · FAQ 답 (관리자 입력 HTML) —관리자가 정한 색은 두고 검정 글자만 흰색, 넓은 이미지·표·영상·긴 주소는 화면 안에 */
 .bd_view .detail {margin-top: 8rem; font-size: 1.6rem; line-height: 2.4rem; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
 .bd_view .detail .fr-view {color: inherit;}
-.bd_view .detail * {max-width: 100%;}
-.bd_view .detail :is(img, video) {height: auto;}
-.bd_view .detail iframe:is([src*="youtube"], [src*="youtu.be"], [src*="vimeo"]) {height: auto; aspect-ratio: 16 / 9;}
-.bd_view .detail pre {white-space: pre-wrap;}
-.bd_view .detail table {width: 100% !important; table-layout: auto;}
-.bd_view .detail :is(td, th) {overflow-wrap: anywhere;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) * {max-width: 100%;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) :is(img, video) {height: auto;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) iframe:is([src*="youtube"], [src*="youtu.be"], [src*="vimeo"]) {height: auto; aspect-ratio: 16 / 9;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) pre {white-space: pre-wrap;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) table {width: 100% !important; table-layout: auto;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) :is(td, th) {overflow-wrap: anywhere;}
 /* 관리자 검정·#222 글자 → 흰색. 카페24 묶음 CSS 가 [style*="…"] 안의 띄어쓰기까지 지워서 공백은 \000020 으로 씀 */
-.bd_view .detail :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: #fff !important;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: #fff !important;}
 /* 관리자가 배경색(흰색·형광 등)을 깐 글자는 원래 색 그대로 */
-.bd_view .detail [style*="background"]:not([style*="transparent"]) {color: #000 !important;}
-.bd_view .detail [style*="background"]:not([style*="transparent"]) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: inherit !important;}
-.bd_view .detail a:not([style*="color"]) {color: inherit; text-decoration: underline;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]) {color: #000 !important;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: inherit !important;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) a:not([style*="color"]) {color: inherit; text-decoration: underline;}
 /* 관리자 본문 버튼 이미지 : PC 는 showPc, 모바일은 showMo (대표디자인과 같게) */
 .bd_view .detail a.showPc {display: block !important;}
 .bd_view .detail a.showMo {display: none !important;}
@@ -2115,7 +2163,31 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_rows .bd_subj a {white-space: normal;}
     .bd_rows .bd_subj :is(img, .comment) {margin-left: .4rem; vertical-align: -.2rem;}
     .bd_rows :is(.bd_date, .bd_hit) {width: auto; text-align: left;}
-    .bd_rows .bd_empty {padding: 8rem 0; font-size: 1.4rem;}
+    :is(.bd_rows, .bd_qa) .bd_empty {padding: 8rem 0; font-size: 1.4rem;}
+
+    /* FAQ */
+    .bd_tools {gap: 1.6rem; margin-top: 1.6rem;}
+    #contents .bd_faq .bd_sch fieldset {gap: .8rem; padding: 1.2rem 1.6rem;}
+    #wrap .bd_sch input[name="search"] {height: 2.4rem; font-size: 1.3rem;}
+    .bd_sch .bd_sch_btn {width: 2.4rem; height: 2.4rem;}
+    .bd_ask {width: 8rem; height: 4.8rem; font-size: 1.3rem; line-height: 2rem;}
+    .bd_ask .pc_txt {display: none;}
+    .bd_ask .mo_txt {display: inline;}
+    /* 분류 : 화면 끝까지 밀어 보기 */
+    .bd_faq .bd_cate {padding: 0;}
+    #contents .bd_faq .bd_cate .board_cate_wrap {padding: 0 var(--side-pad);}
+    #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button {font-size: 1.5rem; line-height: 2rem;}
+    .bd_qa:has(li)::before {content: ""; display: block; border-top: 1px solid var(--gray-45);}
+    .bd_qa li > input {top: 1.6rem;}
+    .bd_qa li:has(> input) .bd_ctg {padding-left: 2.8rem;}
+    .bd_q_btn {flex-wrap: wrap; gap: .8rem 1.6rem; padding: 1.6rem 0 1.5rem; font-size: 1.4rem; line-height: 2rem;}
+    .bd_q_btn .bd_ctg {width: 100%; font-size: 1.3rem; line-height: 1.8rem; text-align: left;}
+    .bd_q_btn svg {width: 1.6rem; height: 1.6rem; margin-top: .2rem;}
+    .bd_qa li.on .bd_q {border-bottom-color: var(--gray-45);}
+    .bd_qa li.on .bd_q_btn {padding-left: 0;}
+    .bd_a {margin: 2.4rem 0;}
+    .bd_a_cont {padding: 2.4rem 1.6rem; border-radius: .8rem; font-size: 1.3rem; line-height: 1.8rem;}
+    .bd_wrap.bd_faq .list_paging {padding-top: 2.4rem;}
 
     .bd_wrap .list_paging {padding-top: 4rem;}
     .bd_wrap .list_paging > a,
@@ -2144,4 +2216,143 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 }
 @media all and (max-width:599px) {
     .bd_list {grid-template-columns: minmax(0, 1fr);}
+}
+
+
+/* -------------------------------------------------------------------
+    로그인
+    mcommon.css 의 #contents .login_wrap 규칙보다 뒤에 불려도 이기게 #container #contents 로 씀
+---------------------------------------------------------------------- */
+body:has(.login_wrap),
+body:has(.login_wrap) #wrap {background-color: #000;}
+#container #contents:has(.login_wrap) {max-width: none !important; padding: 0 !important;}
+#container #contents .login_wrap {--lg-in: 5.6rem; --lg-btn: 5.6rem; --lg-sns: 6.4rem; --lg-ico: 3.2rem; display: flex; align-items: stretch; min-height: 100vh; font-family: var(--font-kr); color: #fff;}
+#container #contents .login_wrap :is(a, button, input, label) {font-family: var(--font-kr);}
+#container #contents .login_wrap :is(a, button, input):focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+
+/* 좌측 배너 */
+.login_wrap .login_visual {position: sticky; top: 0; flex: 0 0 50%; height: 100vh; overflow: hidden; background-color: #000;}
+.login_wrap .login_visual .morenvy-banner,
+.login_wrap .login_visual :is(a, img) {display: block; width: 100%; height: 100%;}
+.login_wrap .login_visual img {object-fit: cover;}
+
+#container #contents .login_wrap .left {flex: 1 1 50%; justify-content: center; width: auto; min-width: 0; margin: 0; padding: 8rem 2rem;}
+#container #contents .login_wrap .left .login_inner {display: flex; flex-direction: column; width: 100%; max-width: 44rem;}
+
+/* 제목 */
+.login_wrap .login_head .page_title {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+.login_wrap .login_logo {display: block; width: 19rem; height: 2rem; margin: 0 auto; line-height: 0;}
+.login_wrap .login_logo svg {width: 100%; height: 100%;}
+.login_wrap .login_msg {margin: 1.6rem 0 0; font-size: 1.8rem; line-height: 2rem; text-align: center; color: #fff;}
+
+/* 입력 · 상태 유지 · 찾기 · 버튼 · SNS : 탭 순서와 보이는 순서가 달라서 grid 줄로 자리를 정함 */
+#container #contents .login_wrap .xans-member-login .form {display: grid; grid-template-columns: auto 1fr; min-width: 0; margin: 4rem 0 0; padding: 0; border: 0;}
+#container #contents .login_wrap .xans-member-login .form legend {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+#container #contents .login_wrap .xans-member-login .form > :is(label, .login__button, .login__sns) {grid-column: 1 / -1;}
+#container #contents .login_wrap .xans-member-login .form > label.id {grid-row: 1;}
+#container #contents .login_wrap .xans-member-login .form > label.password {grid-row: 2; margin-top: 1.2rem;}
+#container #contents .login_wrap .xans-member-login .option {grid-row: 3; grid-column: 1; margin: 2.4rem 0 0;}
+#container #contents .login_wrap .xans-member-login .wrap_find {grid-row: 3; grid-column: 2; justify-content: flex-end; margin: 2.4rem 0 0;}
+#container #contents .login_wrap .xans-member-login .login__button {grid-row: 4; margin: 2.4rem 0 0;}
+#container #contents .login_wrap .xans-member-login .login__sns {grid-row: 5; margin: 8rem 0 0;}
+/* 상태 유지 칸은 카페24가 모바일 기기에서만 그림 : 없으면 찾기만 가운데 */
+#container #contents .login_wrap .xans-member-login .option:not(:has(.auto input)) {display: none;}
+#container #contents .login_wrap .xans-member-login .option:not(:has(.auto input)) + .wrap_find {grid-column: 1 / -1; justify-content: center;}
+
+/* 입력칸 */
+#container #contents .login_wrap .login input:is([type="text"], [type="password"]) {height: var(--lg-in); margin: 0; padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff; caret-color: #fff; scroll-margin-bottom: 16rem;}
+#container #contents .login_wrap .login input:is([type="text"], [type="password"]):is(:hover, :focus) {background-color: var(--gray-2e);}
+#container #contents .login_wrap .login input:is([type="text"], [type="password"]):focus {outline: 1px solid #fff; outline-offset: -1px;}
+#container #contents .login_wrap .login input:is([type="text"], [type="password"])::placeholder {color: #fff; opacity: 1;}
+#container #contents .login_wrap .login input:is([type="text"], [type="password"]):-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff;}
+#container #contents .login_wrap .xans-myshop-orderhistorynologin .form input + input {margin-top: 1.2rem;}
+
+/* 상태 유지 · 찾기 */
+#container #contents .login_wrap .option > span {margin: 0; gap: .4rem;}
+#container #contents .login_wrap .option .save,
+#container #contents .login_wrap .option .setIpSecurity {display: none !important;}
+#container #contents .login_wrap .option input[type="checkbox"] {flex: none; width: 2.4rem; height: 2.4rem; margin: 0; border-radius: 0; background: url('/morenvyimg/login_check_off.svg') no-repeat center / 100%;}
+#container #contents .login_wrap .option input[type="checkbox"]:checked {background-image: url('/morenvyimg/login_check_on.svg');}
+#container #contents .login_wrap .option > span label {font-size: 1.2rem; line-height: 2rem; color: #fff; cursor: pointer;}
+#container #contents .login_wrap .wrap_find {gap: 1.2rem;}
+#container #contents .login_wrap .wrap_find li.line {background-color: var(--gray-45);}
+#container #contents .login_wrap .wrap_find li a {font-size: 1.4rem; line-height: 2rem; color: #fff;}
+
+/* 버튼 */
+#container #contents .login_wrap .login__button > a {height: var(--lg-btn); margin: 0; border-radius: 99.9rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
+#container #contents .login_wrap .login__button > .btnSubmit {border: 0; background-color: #fff; color: var(--gray-2e);}
+@media (hover: hover) {
+    #container #contents .login_wrap .login__button > .btnSubmit:hover {color: var(--gray-2e);}
+}
+#container #contents .login_wrap .login__button > .line_btn:not(.displaynone) {margin-top: 1.2rem;}
+#container #contents .login_wrap .login__button > div {margin-top: .8rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7); opacity: 1;}
+
+/* 둥근 테두리 버튼 : 일반 회원 가입하기 · 비회원 구매 */
+#container #contents .login_wrap .line_btn {--btn-line: #fff; display: flex; align-items: center; justify-content: center; width: 100%; height: var(--lg-btn); padding: 0 .8rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; background: none; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700; color: #fff;}
+
+/* SNS : 관리자에서 켠 것만 나오고, 하나도 없으면 문구까지 숨김 */
+#container #contents .login_wrap .login__sns:not(:has(.wrap_sns_log > a:not(.displaynone))) {display: none;}
+#container #contents .login_wrap .login__sns .sns_h::before {display: none;}
+#container #contents .login_wrap .login__sns .sns_h span {padding: 0; background: none; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
+#container #contents .login_wrap .login__sns .wrap_sns_log {display: flex; justify-content: center; gap: 1.2rem; margin: 2.4rem 0 0;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a {position: relative; flex: 0 1 var(--lg-sns); min-width: 0; height: auto; aspect-ratio: 1; margin: 0; gap: 0; border-radius: 50%; background: #fff; font-size: 0; color: transparent;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a.displaynone {display: none;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a::before {content: none;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a svg {width: var(--lg-ico); height: var(--lg-ico);}
+#container #contents .login_wrap .login__sns .wrap_sns_log a.btnNaver {background: #03c75a;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a.btnKakao {background: #fee500;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a.btnFacebook {background: #1877f2;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a.btnLine {background: #06c755;}
+/* 최근 로그인 : 마지막에 누른 SNS (mcommon.js 가 .is_recent) */
+#container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::before {content: ""; position: absolute; left: 50%; top: calc(100% + .7rem); z-index: 2; width: 0; height: 0; border: solid transparent; border-width: 0 .55rem .5rem; border-bottom-color: var(--point-red); translate: -50% 0;}
+#container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::after {content: "최근 로그인"; position: absolute; left: 50%; top: calc(100% + 1.1rem); z-index: 1; padding: .8rem; border-radius: .8rem; background-color: var(--point-red); font-size: 1.4rem; line-height: 1.6rem; font-weight: 500; color: #fff; white-space: nowrap; translate: -50% 0;}
+
+/* 회원가입 · 비회원 주문조회 */
+.login_wrap .login_foot {display: flex; flex-direction: column; align-items: center; gap: 2.4rem; margin-top: 16rem;}
+.login_wrap .login_guest {font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-decoration: underline; text-underline-position: from-font;}
+.login_wrap.noLogin .login_head .login_msg,
+.login_wrap.noLogin .login_foot {display: none;}
+
+/* 호버 */
+#container #contents .login_wrap :is(.login__button > .btnSubmit, .login__sns .wrap_sns_log a) {transition: translate .45s cubic-bezier(.22, 1, .36, 1);}
+#container #contents .login_wrap .wrap_find li a,
+.login_wrap .login_guest {transition: color .3s;}
+@media (hover: hover) {
+    #container #contents .login_wrap :is(.login__button > .btnSubmit, .login__sns .wrap_sns_log a):hover {translate: 0 -.4rem;}
+    #container #contents .login_wrap .wrap_find li a:hover {color: var(--gray-a7);}
+    .login_wrap .login_guest:hover {color: #fff;}
+}
+@media (prefers-reduced-motion: reduce) {
+    #container #contents .login_wrap :is(.login__button > .btnSubmit, .login__sns .wrap_sns_log a) {transition: none;}
+}
+
+/* PC : 상단 · 하단 없이 화면 전체 */
+@media all and (min-width:1025px) {
+    body:has(.login_wrap) :is(.txt_ban2, #header, #footer, .f_fixed) {display: none !important;}
+    body:has(.login_wrap) #wrap {min-height: 0;}
+}
+
+/* 모바일 : 제목은 상단 헤더 자리에 뒤로만 (mcommon.js 가 .page_title 을 복사해 넣음) */
+@media all and (max-width:1024px) {
+    body:has(.login_wrap) #header.h_type02 .h_left {min-width: 0;}
+    body:has(.login_wrap) #header.h_type02 .h_logo,
+    body:has(.login_wrap) #header.h_type02 .h_page .page_name {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+    /* 키보드가 올라오면 하단 메뉴가 버튼을 가리지 않게 */
+    body:has(.login_wrap input:focus) .f_fixed {display: none;}
+
+    #container #contents .login_wrap {--lg-in: 4.8rem; --lg-btn: 4.8rem; --lg-sns: 5.6rem; --lg-ico: 2.4rem; min-height: calc(100svh - var(--ban-h) - var(--head-h) - var(--nav-h));}
+    .login_wrap .login_visual {display: none;}
+    #container #contents .login_wrap .left {padding: 4rem var(--side-pad);}
+    #container #contents .login_wrap .left .login_inner {flex: 1; max-width: 44rem; margin: 0 auto;}
+    .login_wrap .login_logo {width: 15.1rem; height: 1.6rem;}
+    .login_wrap .login_msg {font-size: 1.4rem;}
+    #container #contents .login_wrap .login input:is([type="text"], [type="password"]) {padding: 0 1.6rem; font-size: 1.3rem; line-height: 2rem;}
+    #container #contents .login_wrap .wrap_find li a {font-size: 1.3rem; line-height: 1.8rem;}
+    #container #contents .login_wrap .login__button > a,
+    #container #contents .login_wrap .line_btn {font-size: 1.5rem !important; line-height: 2rem;}
+    #container #contents .login_wrap .xans-member-login .login__sns {margin-top: 4rem;}
+    #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::after {top: calc(100% + 1.2rem);}
+    #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::before {top: calc(100% + .8rem);}
+    .login_wrap .login_foot {margin-top: auto; padding-top: 8rem;}
+    .login_wrap .login_guest {font-size: 1.4rem; line-height: 2rem; text-decoration: none;}
 }

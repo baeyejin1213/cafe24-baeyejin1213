@@ -9,15 +9,27 @@
 </div>
 
 <div class="login_wrap">
+    <!-- 로그인 01 : 좌측 배너 -->
+    <!-- 앱스토어 - 배너관리자 - [로그인 : 좌측 배너] 에서 수정가능합니다 -->
+    <div class="login_visual morenvy-banner-area" area_id="1701">
+        <div class="morenvy-banner">{#imgTag_1}</div>
+    </div>
+
     <div class="left">
         <div class="login_inner">
-            <div class="titleArea login_title">
-                <h2>로그인</h2>
-                <div module="Layout_MobileAction">
-                    <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기">뒤로가기</a>
+            <!-- 로그인 02 : 제목 -->
+            <div class="login_head">
+                <div class="page_title">
+                    <div module="Layout_MobileAction" class="page_back">
+                        <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+                    </div>
+                    <h2 class="page_name">로그인</h2>
                 </div>
+                <a href="/index.html" class="login_logo" title="YG SELECT"><!--@import(/morenvyimg/logo.svg)--></a>
+                <p class="login_msg">가장 편한 방법으로 시작하세요!</p>
             </div>
 
+            <!-- 로그인 03 : 회원 로그인 -->
             <div module="member_login" id="{$member_login_module_id}" class="login">
                 <!--@css(/css/module/member/login.css)-->
                 <!--@js(/js/module/member/login.js)-->
@@ -25,36 +37,42 @@
                     $defaultReturnUrl = /index.html
                     $forbidIpUrl = member/adminFail.html
                 -->
-                <ul class="log_menu">
-                    <li><a href="/member/login.html" class="active">기존 회원</a></li>
-                    <li><a href="/member/login.html?noMemberOrder&returnUrl=%2Fmyshop%2Forder%2Flist.html">비회원 주문조회</a></li>
-                </ul>
-
+                <!-- 탭 순서를 아이디 → 비밀번호 → 로그인 → SNS 로 두고, 상태 유지 · 찾기 줄은 CSS 로 로그인 버튼 위에 놓음 -->
                 <fieldset class="form">
                     <legend>회원로그인</legend>
 
                     <label class="id ePlaceholder" title="{$login_id_type_text}">{$form.member_id}</label>
-                    <label class="password ePlaceholder" title="비밀번호">{$form.member_passwd}</label>
-
-                    <div class="option">
-                        <span class="auto">{$form.use_login_keeping}</span>
-                        <span class="save">{$form.check_save_id}</span>
-                        <span class="ssl"><img src="/morenvyimg/icon/login_safe.svg" alt="보안접속"><em>보안접속</em></span>
-                        <span class="setIpSecurity">
-                            <span class="{$display_useloginkeeping_ip|display}">IP보안</span>
-                            {$form.is_use_login_keeping_ip}
-                        </span>
-                    </div>
+                    <label class="password ePlaceholder" title="패스워드">{$form.member_passwd}</label>
 
                     <div class="login__button">
                         <a href="#none" class="btnSubmit gFull sizeL" onclick="{$action_func_login}">
                             <span class="txt">로그인</span>
                         </a>
-                        <a href="#none" class="btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}"><!--@import(/morenvyimg/login_kakao_icon.svg)-->카카오로 시작하기</a>
-                        <a href="{$returnUrl}" onclick="{$action_nomember_order}" class="btnNormal gFull sizeL {$display_nomember|display}">
+                        <a href="{$returnUrl}" onclick="{$action_nomember_order}" class="btnNormal gFull sizeL line_btn {$display_nomember|display}">
                             <span class="txt">비회원 구매</span>
                         </a>
                         <div class="{$display_nomember|display}">비회원의 경우, 해당버튼을 통해 주문이 가능합니다.</div>
+                    </div>
+
+                    <div class="login__sns">
+                        <div class="sns_h"><span>지금 가입하면, 신규 할인 쿠폰 즉시 발급</span></div>
+                        <div class="wrap_sns_log">
+                            <a href="#none" class="btnNaver {$display_naver|display}" onclick="{$naver_func_login}"><!--@import(/morenvyimg/login_ico_naver.svg)-->네이버로 시작하기</a>
+                            <a href="#none" class="btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}"><!--@import(/morenvyimg/login_ico_kakao.svg)-->카카오로 시작하기</a>
+                            <a href="#none" class="btnApple {$display_apple|display}" onclick="{$apple_func_login}"><!--@import(/morenvyimg/login_ico_apple.svg)-->애플로 시작하기</a>
+                            <a href="#none" class="btnGoogle {$display_google|display}" onclick="{$google_func_login}"><!--@import(/morenvyimg/login_ico_google.svg)-->구글로 시작하기</a>
+                            <a href="#none" class="btnFacebook {$display_facebook|display}" onclick="{$facebook_func_login}"><!--@import(/morenvyimg/login_ico_facebook.svg)-->페이스북으로 시작하기</a>
+                            <a href="#none" class="btnLine {$display_line|display}" onclick="{$line_func_login}"><!--@import(/morenvyimg/login_ico_line.svg)-->라인으로 시작하기</a>
+                        </div>
+                    </div>
+
+                    <div class="option">
+                        <span class="auto">{$form.use_login_keeping}</span>
+                        <span class="save">{$form.check_save_id}</span>
+                        <span class="setIpSecurity">
+                            <span class="{$display_useloginkeeping_ip|display}">IP보안</span>
+                            {$form.is_use_login_keeping_ip}
+                        </span>
                     </div>
 
                     <ul class="wrap_find">
@@ -62,25 +80,10 @@
                         <li class="line"></li>
                         <li><a href="/member/passwd/find_passwd_info.html">비밀번호 찾기</a></li>
                     </ul>
-
-                    <div class="login__util">
-                        <a href="/member/join.html">일반 회원가입하기</a>
-                    </div>
-
-                    <div class="login__sns">
-                        <div class="sns_h"><span>또는</span></div>
-                        <div class="wrap_sns_log">
-                            <a href="#none" class="btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}">카카오로 시작하기</a>
-                            <a href="#none" class="btnNaver {$display_naver|display}" onclick="{$naver_func_login}">네이버로 시작하기</a>
-                            <a href="#none" class="btnFacebook {$display_facebook|display}" onclick="{$facebook_func_login}">페이스북 로그인</a>
-                            <a href="#none" class="btnApple {$display_apple|display}" onclick="{$apple_func_login}">애플 로그인</a>
-                            <a href="#none" class="btnGoogle {$display_google|display}" onclick="{$google_func_login}">구글 로그인</a>
-                            <a href="#none" class="btnLine {$display_line|display}" onclick="{$line_func_login}">라인 로그인</a>
-                        </div>
-                    </div>
                 </fieldset>
             </div>
 
+            <!-- 로그인 04 : 비회원 주문조회 -->
             <div module="MyShop_OrderHistoryNologin" id="order_history_nologin_id" class="login">
                 <!--@css(/css/module/myshop/orderHistoryNologin.css)-->
                 <!--
@@ -101,6 +104,12 @@
                 <div class="login__util">
                     <a href="/member/join.html">회원 가입하기</a>
                 </div>
+            </div>
+
+            <!-- 로그인 05 : 회원가입 · 비회원 주문조회 -->
+            <div class="login_foot">
+                <a href="/member/join.html" class="line_btn">일반 회원 가입하기</a>
+                <a href="/member/login.html?noMemberOrder&amp;returnUrl=%2Fmyshop%2Forder%2Flist.html" class="login_guest">비회원 주문조회</a>
             </div>
         </div><!-- //login_inner -->
     </div>

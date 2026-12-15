@@ -32,19 +32,63 @@ $(document).ready(function () { // 시작 코드블럭
     });
 
 
-    /* 게시판 구분 */
-    var boardNo = new URLSearchParams(location.search).get('board_no');
-    if (boardNo == 3) {
-        // jQuery('.xans-board-listpackage').addClass('board_qna');
-    }
+    /* FAQ */
+    (function () {
+        var faq = document.querySelector('.bd_faq');
+        if (!faq) return;
 
-    jQuery('.xans-board-listpackage-3 tr').on('click', function (e) {
-        if (!jQuery(e.target).hasClass("boardChk")) {
-            jQuery(this).toggleClass('active').siblings().removeClass('active');
-            jQuery(this).find('.con_wrap').stop().slideToggle(400);
-            jQuery(this).siblings().find('.con_wrap').stop().slideUp(400);
-        };
-    });
+        /* 분류 : 전체 → 전체보기, 고른 분류가 보이게 가로 스크롤 */
+        var cate = faq.querySelector('.bd_cate .board_cate_wrap');
+        if (cate) {
+            var all = cate.querySelector('button[value=""]');
+            if (all) all.textContent = '전체보기';
+            var on = cate.querySelector('li.selected');
+            if (on) {
+                on.querySelector('button').setAttribute('aria-current', 'true');
+                cate.scrollLeft = on.offsetLeft - (cate.clientWidth - on.offsetWidth) / 2;
+            }
+        }
+
+        /* 검색 : 기간 전체 · 제목으로 (카페24 기본값 '일주일'이면 예전 FAQ가 안 찾아짐) */
+        var date = faq.querySelector('.bd_sch select[name="search_date"]'), key = faq.querySelector('.bd_sch select[name="search_key"]');
+        if (date) date.value = 'all';
+        if (key && !/[?&]search_key=/.test(location.search)) key.value = 'subject';
+        var input = faq.querySelector('.bd_sch input[name="search"]'), mo = window.matchMedia('(max-width: 1024px)');
+        function setHolder() { if (input) input.placeholder = mo.matches ? '검색어를 입력해 주세요.' : '찾고 싶은 FAQ가 있으신가요?'; }
+        setHolder();
+        if (mo.addEventListener) mo.addEventListener('change', setHolder);
+
+        /* 펼치기 : 하나를 열면 나머지는 닫힘 */
+        var list = faq.querySelector('.bd_qa');
+        if (!list) return;
+        var speed = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250;
+        Array.prototype.forEach.call(list.querySelectorAll('.bd_q_btn'), function (btn, i) {
+            var a = btn.closest('li').querySelector('.bd_a');
+            btn.id = 'faqQ' + i;
+            a.id = 'faqA' + i;
+            btn.setAttribute('aria-controls', a.id);
+            a.setAttribute('aria-labelledby', btn.id);
+        });
+        function toggle(btn, open) {
+            var li = btn.closest('li'), $a = jQuery(li.querySelector('.bd_a')).stop(true, true);
+            btn.setAttribute('aria-expanded', open);
+            li.classList.toggle('on', open);
+            if (open) {
+                $a.prop('hidden', false).hide().slideDown(speed, function () { this.style.display = ''; });
+            } else {
+                $a.slideUp(speed, function () { this.hidden = true; this.style.display = ''; });
+            }
+        }
+        list.addEventListener('click', function (e) {
+            var btn = e.target.closest('.bd_q_btn');
+            if (!btn) return;
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            Array.prototype.forEach.call(list.querySelectorAll('.bd_q_btn[aria-expanded="true"]'), function (b) {
+                if (b !== btn) toggle(b, false);
+            });
+            toggle(btn, open);
+        });
+    })();
 
 
 

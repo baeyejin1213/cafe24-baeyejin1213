@@ -38,8 +38,8 @@ body.sideOn #aside {opacity: 1; visibility: visible;}
 #aside .side_menu > li.side_artist,
 #aside .side_menu > li:last-child {border-bottom: 0;}
 #aside .side_menu > li > a {display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1.6rem .8rem 1.6rem 0; font-family: var(--font-en); font-size: 2rem; line-height: 2.4rem; font-weight: 600; text-align: left; letter-spacing: var(--en-ls);}
-#aside .side_menu > li > a::after {content: ""; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_d16.svg) no-repeat center / 100% 100%; transform: rotate(90deg);}
-#aside .side_menu > li.side_artist > a::after {background-image: url(/morenvyimg/ico_arrow_r.svg); transition: transform .2s;}
+/* 하위 메뉴가 있는 ARTIST 만 화살표 */
+#aside .side_menu > li.side_artist > a::after {content: ""; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%; transform: rotate(90deg); transition: transform .2s;}
 #aside .side_menu > li.side_artist.on > a::after {transform: rotate(-90deg);}
 
 /* 메뉴 : 아티스트 */

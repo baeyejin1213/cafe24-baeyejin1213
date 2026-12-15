@@ -46,12 +46,6 @@ jQuery(function ($) {
         $(thumbList).on('click', 'li', function () { keySwiper.slideTo(Number(this.getAttribute('data-i')) || 0); });
     }
 
-    /* 판매 일정 · 배송 일정 : 값이 없으면 숨김 */
-    $('.prd_sched dl').each(function () {
-        var dd = this.querySelector('dd');
-        this.hidden = !(dd && ($.trim(dd.textContent) || dd.querySelector('img')));
-    });
-
     /* 가격 "원" 빼기 : 공통 할인율 계산(cal_percent)이 넣은 뒤에 */
     function stripWon() {
         $('.infoArea .prd_price > span, #totalProducts td.right, #totalPrice .total').each(function () {

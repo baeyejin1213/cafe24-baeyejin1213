@@ -598,11 +598,96 @@ jQuery(function ($) {
 
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title'), left = $header[0].querySelector('.h_left');
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
         left.insertBefore(c, left.firstChild);
+    })();
+
+    /* 로그인 : 입력칸 이름 · 자동완성, 최근 로그인 SNS, 모바일 키보드 */
+    (function () {
+        var form = document.querySelector('.login_wrap .xans-member-login .form');
+        if (!form) return;
+
+        /* 모듈 안에 글자를 넣지 않고 label 의 title 로 이름을 붙임 */
+        var AC = {member_id: 'username', member_passwd: 'current-password'};
+        form.querySelectorAll('label.ePlaceholder').forEach(function (lb) {
+            var input = lb.querySelector('input'), name = lb.getAttribute('title');
+            if (!input || !name) return;
+            if (!lb.querySelector('.hide_txt')) {
+                var s = document.createElement('span');
+                s.className = 'hide_txt';
+                s.textContent = name;
+                lb.insertBefore(s, lb.firstChild);
+            }
+            input.setAttribute('placeholder', name);
+            if (AC[input.id]) input.setAttribute('autocomplete', AC[input.id]);
+        });
+
+        /* 최근 로그인 : 누른 SNS 이름만 저장 (계정 정보는 저장하지 않음) */
+        var KEY = 'login_recent_sns', SNS = ['btnNaver', 'btnKakao', 'btnApple', 'btnGoogle', 'btnFacebook', 'btnLine'];
+        var box = form.querySelector('.wrap_sns_log');
+        if (box) {
+            var last = null;
+            try { last = localStorage.getItem(KEY); } catch (e) {}
+            if (SNS.indexOf(last) > -1) {
+                var on = box.querySelector('a.' + last + ':not(.displaynone)');
+                if (on) on.classList.add('is_recent');
+            }
+            box.addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a) return;
+                var k = SNS.filter(function (c) { return a.classList.contains(c); })[0];
+                try { if (k) localStorage.setItem(KEY, k); } catch (e2) {}
+            }, true);
+        }
+
+        /* 모바일 : 키보드가 올라와 화면이 줄면 로그인 버튼까지 보이게 */
+        var vv = window.visualViewport, btn = form.querySelector('.btnSubmit');
+        if (!vv || !btn) return;
+        vv.addEventListener('resize', function () {
+            if (!form.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') return;
+            var over = btn.getBoundingClientRect().bottom + 16 - (vv.offsetTop + vv.height);
+            if (over > 0) window.scrollBy(0, over);
+        });
+    })();
+
+    /* 게시판 페이지 번호 : 맨 앞 · 맨 뒤 (카페24 변수가 없어 이전 링크 주소의 page 만 바꿈)
+       모듈 안에 a 를 더 넣으면 카페24가 반복 칸으로 잘못 읽어서, 이전 · 다음을 복사해 만듦
+       번호가 10개를 다 채우면 뒤에 더 있을 수 있어서, 누를 때 범위 밖 페이지를 받아 끝 번호를 읽음 (카페24는 범위 밖이면 마지막 묶음을 보여 줌) */
+    (function () {
+        var nav = document.querySelector('.bd_wrap .list_paging');
+        var prev = nav && nav.querySelector('a.prev'), next = nav && nav.querySelector('a.next');
+        if (!prev || !next || nav.querySelector('a.first') || !window.URL) return;
+        function copy(a, cls, label) {
+            var c = a.cloneNode(true), path = c.querySelector('svg path'), txt = c.querySelector('span');
+            c.className = cls;
+            if (path) path.setAttribute('d', 'M10.5 20.2857L15 16L10.5 11.7143L11.25 11L16.5 16L11.25 21L10.5 20.2857ZM15.5 20.2857L20 16L15.5 11.7143L16.25 11L21.5 16L16.25 21L15.5 20.2857Z');  /* list_page2.svg 겹화살표 */
+            if (txt) txt.textContent = label;
+            return c;
+        }
+        var first = nav.insertBefore(copy(prev, 'first', '첫 페이지'), prev);
+        var last = nav.insertBefore(copy(next, 'last', '마지막 페이지'), next.nextSibling);
+        function pageUrl(n) {
+            var u = new URL(prev.getAttribute('href'), location.href);
+            u.searchParams.set('page', n);
+            return u.pathname + u.search;
+        }
+        function maxNum(root) {
+            return Math.max.apply(null, [].map.call(root.querySelectorAll('.list_paging ol a'), function (a) { return parseInt(a.textContent, 10) || 1; }).concat(1));
+        }
+        var max = maxNum(nav);
+        first.href = pageUrl(1);
+        last.href = pageUrl(max);
+        if (nav.querySelectorAll('ol a').length < 10 || !window.fetch || !window.DOMParser) return;
+        last.addEventListener('click', function (e) {
+            e.preventDefault();
+            fetch(pageUrl(99999), { credentials: 'same-origin' })
+                .then(function (r) { return r.text(); })
+                .then(function (html) { location.href = pageUrl(Math.max(max, maxNum(new DOMParser().parseFromString(html, 'text/html')))); })
+                .catch(function () { location.href = last.href; });
+        });
     })();
 
 
@@ -826,7 +911,7 @@ jQuery(function ($) {
 /* 공통 : 양옆이 둥근 테두리 버튼 호버 — 테두리를 도는 빛을 넣고, 도는 길을 버튼 크기에 맞춘 뒤 한 바퀴 돌림 (모양·움직임은 mcss.css)
    나중에 생기는 버튼도 되게, 처음 올리거나 키보드로 고를 때 넣음 */
 (function () {
-    var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn';
+    var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn';
     function fit(btn) {
         var w = btn.clientWidth, h = btn.clientHeight;
         if (!w || !h) return;

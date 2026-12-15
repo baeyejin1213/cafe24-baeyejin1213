@@ -1022,7 +1022,7 @@
             var a = li.querySelector('a[href*="read.html"], a[href*="/article/"]');
             if (!a) return;
             var href = (a.getAttribute('href') || '').trim();
-            var tEl = (li.querySelector('.subject_txt, .subject, .alink') || a).cloneNode(true);
+            var tEl = (li.querySelector('.subject_txt') || li.querySelector('.subject, .alink') || a).cloneNode(true);  /* .subject 안에 .subject_txt 가 있어서 바깥을 먼저 잡으면 제목이 지워짐 */
             $$('span, img, script, style', tEl).forEach(function (x) { x.parentNode.removeChild(x); });
             var title = (tEl.textContent || '').replace(/\s+/g, ' ').trim();
             var imgEl = li.querySelector('img');
@@ -1053,7 +1053,8 @@
                 .catch(function () { return []; });
         })).then(function (lists) {
             var items = [].concat.apply([], lists);
-            try { sessionStorage.setItem(BOARD_KEY, JSON.stringify({t: Date.now(), items: items})); } catch (err) {}
+            /* 빈 결과는 기억하지 않음 (한 번 비면 5분 동안 계속 비어 보임) */
+            if (items.length) { try { sessionStorage.setItem(BOARD_KEY, JSON.stringify({t: Date.now(), items: items})); } catch (err) {} }
             return items;
         });
     }
