@@ -203,12 +203,6 @@ jQuery(document).ready(function () {
     });
 
 
-    /* 회원가입 페이지 토글 */
-    jQuery('.xans-member-join .agreeInner .arrBtn').on('click', function () {
-        jQuery(this).toggleClass('active');
-        jQuery(this).parents('.agreeArea').find('.content').slideToggle(400);
-    })
-
     /* 마이페이지 최근 본 상품 */
     $('.myshopArea .xans-product-listitem li').each(function () {
         var Btn = $(this);
@@ -598,7 +592,7 @@ jQuery(function ($) {
 
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title'), left = $header[0].querySelector('.h_left');
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
@@ -651,6 +645,103 @@ jQuery(function ($) {
             var over = btn.getBoundingClientRect().bottom + 16 - (vv.offsetTop + vv.height);
             if (over > 0) window.scrollBy(0, over);
         });
+    })();
+
+    /* 회원가입 : 약관 펼치기, 만 14세 동의 · 전체 동의 맞춤, 입력칸 이름 · 자동완성, 아티스트 사진 */
+    (function () {
+        var wrap = document.querySelector('.join_wrap .xans-member-join');
+        if (!wrap) return;
+
+        wrap.querySelectorAll('.agree_toggle').forEach(function (btn) {
+            var cont = document.getElementById(btn.getAttribute('aria-controls'));
+            if (!cont) return;
+            btn.addEventListener('click', function () {
+                var open = btn.getAttribute('aria-expanded') !== 'true';
+                btn.setAttribute('aria-expanded', open);
+                cont.hidden = !open;
+            });
+        });
+
+        /* 만 14세 : 카페24 전체 동의가 모르는 칸이라 직접 맞춤 */
+        var all = document.getElementById('sAgreeAllChecked'), age = document.getElementById('agree_age_check14');
+        if (all && age) {
+            all.addEventListener('change', function () { age.checked = all.checked; });
+            age.addEventListener('change', function () {
+                if (!age.checked) { all.checked = false; return; }
+                var rest = [].filter.call(wrap.querySelectorAll('.join_agree .agreeArea input[type="checkbox"]'), function (c) {
+                    return c !== all && c.offsetParent !== null;
+                });
+                if (rest.every(function (c) { return c.checked; })) all.checked = true;
+            });
+        }
+
+        var AC = {member_id: 'username', passwd: 'new-password', user_passwd_confirm: 'new-password', name: 'name', name_en: 'name',
+            email1: 'email', mobile1: 'tel-area-code', mobile2: 'tel-local-prefix', mobile3: 'tel-local-suffix',
+            postcode1: 'postal-code', addr1: 'address-line1', addr2: 'address-line2',
+            birth_year: 'bday-year', birth_month: 'bday-month', birth_day: 'bday-day', nick_name: 'nickname'};
+        if (document.getElementById('email2')) delete AC.email1;
+        Object.keys(AC).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.setAttribute('autocomplete', AC[id]);
+        });
+
+        /* label 이 없는 칸 */
+        var NAME = {mobile2: '휴대전화 가운데 번호', mobile3: '휴대전화 끝 번호', phone2: '일반전화 가운데 번호', phone3: '일반전화 끝 번호',
+            addr1: '기본 주소', addr2: '나머지 주소', email2: '이메일 도메인',
+            birth_month: '생년월일 월', birth_day: '생년월일 일', marry_month: '결혼기념일 월', marry_day: '결혼기념일 일',
+            partner_month: '배우자생일 월', partner_day: '배우자생일 일'};
+        Object.keys(NAME).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && !el.getAttribute('aria-label') && !wrap.querySelector('label[for="' + id + '"]')) el.setAttribute('aria-label', NAME[id]);
+        });
+
+        /* 필수 표시(빨간 점)가 보이는 줄은 화면 낭독기에도 필수로 */
+        wrap.querySelectorAll('.ec-base-table tr').forEach(function (tr) {
+            var req = tr.querySelector('th .req');
+            if (!req || req.classList.contains('displaynone')) return;
+            var group = tr.querySelector('td[role="radiogroup"]');
+            if (group) { group.setAttribute('aria-required', 'true'); return; }
+            tr.querySelectorAll('td input:not([type="hidden"], [type="radio"], [type="checkbox"]), td select').forEach(function (el) {
+                el.setAttribute('aria-required', 'true');
+            });
+        });
+
+        /* 아티스트 사진 : YG 캘린더 앱 파일(window.YGCAL_ARTISTS)에서 그룹 이름으로 찾음 (캘린더와 같은 방식) */
+        var pick = wrap.querySelector('.artist_pick');
+        if (!pick) return;
+        function norm(s) { return String(s || '').toUpperCase().replace(/[\s·・.\-_/]/g, ''); }
+        function safeUrl(u) {
+            u = String(u || '').trim();
+            if (/^(javascript|data|vbscript):/i.test(u)) return '';
+            return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$|\?)/i.test(u) ? 'https://' + u : u;
+        }
+        function drawThumbs() {
+            var d = window.YGCAL_ARTISTS;
+            if (!d || !Array.isArray(d.items)) return;
+            pick.querySelectorAll('label').forEach(function (lb) {
+                var input = lb.querySelector('input[type="radio"]');
+                if (!input || lb.querySelector('.pick_thumb')) return;
+                var key = norm(input.value), item = null;
+                d.items.forEach(function (it) { if (!item && (norm(it.group) === key || (it.name && norm(it.name) === key))) item = it; });
+                var thumb = document.createElement('span'), img = item && safeUrl(item.image);
+                thumb.className = 'pick_thumb';
+                thumb.setAttribute('aria-hidden', 'true');
+                if (img) {
+                    var im = document.createElement('img');
+                    im.src = img;
+                    im.alt = '';
+                    im.loading = 'lazy';
+                    thumb.appendChild(im);
+                } else {
+                    thumb.classList.add('is-empty');
+                    thumb.setAttribute('data-initial', (lb.textContent.trim() || input.value).charAt(0));
+                }
+                input.insertAdjacentElement('afterend', thumb);
+            });
+            pick.classList.add('has_thumb');
+        }
+        drawThumbs();
+        document.addEventListener('ygcal:artists', drawThumbs);
     })();
 
     /* 게시판 페이지 번호 : 맨 앞 · 맨 뒤 (카페24 변수가 없어 이전 링크 주소의 page 만 바꿈)
@@ -868,9 +959,20 @@ jQuery(function ($) {
         var nav = document.querySelector('.bd_group');
         return !!(nav && nav.querySelector('a[data-board="' + a + '"]') && nav.querySelector('a[data-board="' + b + '"]'));
     }
+    /* 추가 메뉴 : 배너관리자 HTML 항목(.slideSubMenu)에 하위 메뉴가 있으면 .has_sub(ARTIST 와 같은 하위 메뉴 상자), 없으면 칸을 지움
+       배너가 그려진 뒤(init)에만 봄 — 그리기 전 틀에서 지우면 {#html} 자리가 사라짐. 사이드 메뉴는 m_aside.js */
+    function hSub() {
+        Array.prototype.forEach.call(document.querySelectorAll('#header .h_add.init > li'), function (li) {
+            var sub = li.querySelector(':scope > .slideSubMenu');
+            if (!sub) return;
+            if (!sub.children.length) { li.removeChild(sub); return; }
+            li.classList.add('has_sub');
+        });
+    }
     function mark() {
         var here = location, hb = boardNo(here);
         calLink();
+        hSub();
         Array.prototype.forEach.call(document.querySelectorAll('#header .h_add > li > a[href]'), function (a) {
             var u, raw = a.getAttribute('href') || '';
             /* #none 처럼 주소 없는 링크는 지금 페이지로 읽혀 늘 켜지므로 건너뜀 */
@@ -912,6 +1014,7 @@ jQuery(function ($) {
    나중에 생기는 버튼도 되게, 처음 올리거나 키보드로 고를 때 넣음 */
 (function () {
     var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn';
+    var NO = '.sch_close_btn, .line_btn';  /* 메인·분류·상세·검색 결과 밖 : 빛 안 넣음 (mcss.css 와 같게) */
     function fit(btn) {
         var w = btn.clientWidth, h = btn.clientHeight;
         if (!w || !h) return;
@@ -933,7 +1036,7 @@ jQuery(function ($) {
     }
     function on(e) {
         var btn = e.target && e.target.closest ? e.target.closest(BTN) : null;
-        if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+        if (!btn || btn.matches(NO) || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
         if (e.type === 'focusin' && !btn.matches(':focus-visible')) return;  /* 마우스로 누를 때 또 돌지 않게 */
         fit(btn);
     }

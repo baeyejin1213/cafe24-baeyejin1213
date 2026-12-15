@@ -37,10 +37,19 @@ body.sideOn #aside {opacity: 1; visibility: visible;}
 #aside .side_menu > li {border-bottom: 1px solid var(--gray-45);}
 #aside .side_menu > li.side_artist,
 #aside .side_menu > li:last-child {border-bottom: 0;}
+#aside .side_menu > li.side_artist:not(.on) {border-bottom: 1px solid var(--gray-45);} /* 접힌 ARTIST 는 아래 선 */
 #aside .side_menu > li > a {display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1.6rem .8rem 1.6rem 0; font-family: var(--font-en); font-size: 2rem; line-height: 2.4rem; font-weight: 600; text-align: left; letter-spacing: var(--en-ls);}
-/* 하위 메뉴가 있는 ARTIST 만 화살표 */
+/* 하위 메뉴가 있는 ARTIST · 추가 메뉴(배너관리자 HTML 에 하위 메뉴를 넣은 것, .has_sub = m_aside.js)만 화살표 */
+#aside .side_menu > li.has_sub > a::after,
 #aside .side_menu > li.side_artist > a::after {content: ""; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%; transform: rotate(90deg); transition: transform .2s;}
+#aside .side_menu > li.has_sub.on > a::after,
 #aside .side_menu > li.side_artist.on > a::after {transform: rotate(-90deg);}
+
+/* 추가 메뉴의 하위 메뉴 (배너관리자 HTML 항목) : 아티스트 하위 메뉴와 같은 글자 */
+#aside .side_menu .side_sub {display: none; padding: .4rem 0 2.4rem;}
+#aside .side_menu > li.has_sub.on > .side_sub {display: block;}
+#aside .side_sub ul {display: flex; flex-direction: column; gap: 1.6rem; margin: 0; padding: 0; list-style: none;}
+#aside .side_sub a {display: block; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; text-transform: uppercase; letter-spacing: var(--en-ls);}
 
 /* 메뉴 : 아티스트 */
 #aside .side_artist .depth2 {display: none; padding-bottom: 4rem;}

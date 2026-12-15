@@ -554,6 +554,9 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
     :not(:disabled):hover > .btn_orb {opacity: 1;}
     :hover > .btn_orb {pointer-events: auto;}  /* 떠오른 만큼 아래로 넓힌 투명 칸 : 아래쪽 끝에서 오르락내리락하는 것 막음 */
 }
+/* 호버 효과는 메인·분류·상세·검색 결과에만 (12-15). 검색창 CLOSE(모든 페이지)·로그인·FAQ 버튼은 안 떠오르고 빛도 없음 (mcommon.js 의 NO 와 같게)
+   테두리 색(--btn-line)과 키보드로 고른 흰 테두리는 그대로 */
+:is(.sch_close_btn, .line_btn) {--btn-y: 0 !important;}
 @media (prefers-reduced-motion: reduce) {
     :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn) {transition: none;}
     .btn_orb i {display: none;}
@@ -592,11 +595,11 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
 #header.h_type02 .h_gnb > ul > li > a {display: block; font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; text-transform: uppercase;}
 /* 지금 있는 메뉴 : 헤더 줄 맨 아래에 글자 폭만큼 빨간 선 (ARTIST = 목록 페이지에서 product_list.js, 나머지 = mcommon.js 가 .on) */
 #header.h_type02 .h_gnb > ul > li.on > a::after {content: ""; position: absolute; left: 0; right: 0; bottom: calc((2.4rem - var(--head-h)) / 2); height: 2px; background-color: var(--point-red);}
-/* 메뉴 호버 : 빨간 선과 같은 자리(헤더 줄 맨 아래)에 흰 선이 왼쪽에서 그려지고, 마우스를 빼면 오른쪽으로 빠짐 (빨간 선 있는 메뉴·하위 메뉴가 덮는 ARTIST 는 안 생김) */
+/* 메뉴 호버 : 빨간 선과 같은 자리(헤더 줄 맨 아래)에 흰 선이 왼쪽에서 그려지고, 마우스를 빼면 오른쪽으로 빠짐 (빨간 선 있는 메뉴·하위 메뉴가 덮는 ARTIST·.has_sub 는 안 생김) */
 @media (hover: hover) {
-    #header.h_type02 .h_gnb > ul > li:not(.on):not(.h_artist) > a::before {content: ""; position: absolute; left: 0; right: 0; bottom: calc((2.4rem - var(--head-h)) / 2); height: 2px; background-color: #fff; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .5s cubic-bezier(.16, 1, .3, 1);}
-    #header.h_type02 .h_gnb > ul > li:not(.on):not(.h_artist) > a:hover::before,
-    #header.h_type02 .h_gnb > ul > li:not(.on):not(.h_artist) > a:focus-visible::before {transform: none; transform-origin: 0 50%;}
+    #header.h_type02 .h_gnb > ul > li:not(.on):not(.h_artist):not(.has_sub) > a::before {content: ""; position: absolute; left: 0; right: 0; bottom: calc((2.4rem - var(--head-h)) / 2); height: 2px; background-color: #fff; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .5s cubic-bezier(.16, 1, .3, 1);}
+    #header.h_type02 .h_gnb > ul > li:not(.on):not(.h_artist):not(.has_sub) > a:hover::before,
+    #header.h_type02 .h_gnb > ul > li:not(.on):not(.h_artist):not(.has_sub) > a:focus-visible::before {transform: none; transform-origin: 0 50%;}
 }
 
 /* 공통 : 스크롤 페이드인 (mcommon.js 가 .fade_rv → 화면에 들어오면 .fade_in, 끝나면 둘 다 뗌)
@@ -604,13 +607,15 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
 html.fade_ready .fade_rv {opacity: 0; translate: 0 3rem; transition: opacity .8s ease, translate 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--fade-i, 0) * 80ms);}
 html.fade_ready .fade_rv.fade_in {opacity: 1; translate: none;}
 
-/* 메뉴 : ARTIST 하위 분류 */
+/* 메뉴 : ARTIST 하위 분류 · 추가 메뉴의 하위 메뉴(배너관리자 HTML 항목, .has_sub = mcommon.js)도 같은 상자 */
 #header.h_type02 .slideSubMenu,
 #header.h_type02 .slideSubMenu .depth3 {visibility: hidden; opacity: 0; position: absolute; top: calc(100% + 1.2rem); left: -1.6rem; z-index: 10; width: 16rem; padding: .8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: #000; box-shadow: 0 .4rem .2rem rgba(0,0,0,.25); transition: opacity .2s, visibility .2s;}
 #header.h_type02 .slideSubMenu::before,
 #header.h_type02 .slideSubMenu .depth3::before {content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1.4rem;}
 #header.h_type02 .h_category > li:hover > .slideSubMenu,
 #header.h_type02 .h_category > li:focus-within > .slideSubMenu,
+#header.h_type02 .h_add > li.has_sub:hover > .slideSubMenu,
+#header.h_type02 .h_add > li.has_sub:focus-within > .slideSubMenu,
 #header.h_type02 .slideSubMenu li:hover > .depth3,
 #header.h_type02 .slideSubMenu li:focus-within > .depth3 {visibility: visible; opacity: 1;}
 /* 줄 사이 틈(.8rem)을 각 줄 위아래 패딩 .4rem 으로 : 틈에서 호버가 풀려 깜빡이지 않게. 회색 배경은 ::before 로 패딩 안쪽만 */
@@ -1859,9 +1864,9 @@ body:has(.terms_wrap) #wrap {background-color: #000;}
 
 /* 모바일 : 제목은 상단 헤더 자리에 (mcommon.js 가 .page_title 을 복사해 넣음) */
 @media all and (max-width:1024px) {
-    body:has(.terms_wrap) {--head-h: 7.2rem;}
-    body:has(.terms_wrap) #header.h_type02 .h_left {min-width: 0;}
-    body:has(.terms_wrap) #header.h_type02 .h_logo {display: none;}
+    body:has(.terms_wrap, .join_wrap) {--head-h: 7.2rem;}
+    body:has(.terms_wrap, .join_wrap) #header.h_type02 .h_left {min-width: 0;}
+    body:has(.terms_wrap, .join_wrap) #header.h_type02 .h_logo {display: none;}
     #header.h_type02 .h_page .page_back {position: static;}
     #header.h_type02 .h_page .page_back a {display: flex; width: 2.4rem; height: 2.4rem; text-indent: 0;}
     #header.h_type02 .h_page .page_back svg {display: block;}
@@ -1997,7 +2002,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 :is(.bd_sch_btn, .bd_q_btn) svg {display: block; max-width: none;}
 :is(.bd_sch_btn, .bd_q_btn) svg path {vector-effect: non-scaling-stroke;}  /* 아이콘을 키워도 선 굵기는 1.2 */
 .bd_sch .bd_sch_btn svg {width: 100%; height: 100%;}
-.bd_ask {display: flex; flex: none; align-items: center; justify-content: center; width: 16rem; height: 6.8rem; border-radius: 10rem; background-color: #fff; font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: var(--gray-2e); transition: opacity .2s;}
+.bd_ask {display: flex; flex: none; align-items: center; justify-content: center; width: 16rem; height: 6.8rem; border: 1px solid var(--btn-line); border-radius: 10rem; font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff;}
 .bd_ask .mo_txt {display: none;}
 
 /* FAQ : 분류 (board.js 가 select 의 분류로 버튼을 만듦, 누르면 그 분류 페이지로) */
@@ -2025,7 +2030,6 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_a_cont {padding: 4rem 4rem 4rem 21.6rem; border-radius: 1.6rem; background-color: var(--gray-1e); font-size: 1.6rem; line-height: 2.4rem; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
 .bd_faq .bd_a_cont :not(h1, h2, h3, h4, h5, h6) {font-family: inherit !important; font-size: inherit !important; line-height: inherit !important;}  /* 관리자 인라인 글꼴·크기만 덮음 */
 @media (hover: hover) {
-    .bd_ask:hover {opacity: .8;}
     #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button:hover {color: #fff;}
     .bd_q_btn:hover .bd_q_txt {color: var(--gray-a7);}
 }
@@ -2259,50 +2263,50 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents .login_wrap .xans-member-login .option:not(:has(.auto input)) {display: none;}
 #container #contents .login_wrap .xans-member-login .option:not(:has(.auto input)) + .wrap_find {grid-column: 1 / -1; justify-content: center;}
 
-/* 입력칸 */
-#container #contents .login_wrap .login input:is([type="text"], [type="password"]) {height: var(--lg-in); margin: 0; padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff; caret-color: #fff; scroll-margin-bottom: 16rem;}
-#container #contents .login_wrap .login input:is([type="text"], [type="password"]):is(:hover, :focus) {background-color: var(--gray-2e);}
-#container #contents .login_wrap .login input:is([type="text"], [type="password"]):focus {outline: 1px solid #fff; outline-offset: -1px;}
+/* 입력칸 : 회원가입과 같이 씀 */
+#container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]) {height: var(--lg-in); margin: 0; padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff; caret-color: #fff; scroll-margin-bottom: 16rem;}
+#container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):is(:hover, :focus) {background-color: var(--gray-2e);}
+#container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):focus {outline: 1px solid #fff; outline-offset: -1px;}
 #container #contents .login_wrap .login input:is([type="text"], [type="password"])::placeholder {color: #fff; opacity: 1;}
-#container #contents .login_wrap .login input:is([type="text"], [type="password"]):-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff;}
+#container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff;}
 #container #contents .login_wrap .xans-myshop-orderhistorynologin .form input + input {margin-top: 1.2rem;}
 
 /* 상태 유지 · 찾기 */
 #container #contents .login_wrap .option > span {margin: 0; gap: .4rem;}
 #container #contents .login_wrap .option .save,
 #container #contents .login_wrap .option .setIpSecurity {display: none !important;}
-#container #contents .login_wrap .option input[type="checkbox"] {flex: none; width: 2.4rem; height: 2.4rem; margin: 0; border-radius: 0; background: url('/morenvyimg/login_check_off.svg') no-repeat center / 100%;}
-#container #contents .login_wrap .option input[type="checkbox"]:checked {background-image: url('/morenvyimg/login_check_on.svg');}
+#container #contents :is(.login_wrap .option, .join_wrap .join_agree) input[type="checkbox"] {flex: none; width: 2.4rem; height: 2.4rem; margin: 0; border-radius: 0; background: url('/morenvyimg/login_check_off.svg') no-repeat center / 100%;}
+#container #contents :is(.login_wrap .option, .join_wrap .join_agree) input[type="checkbox"]:checked {background-image: url('/morenvyimg/login_check_on.svg');}
 #container #contents .login_wrap .option > span label {font-size: 1.2rem; line-height: 2rem; color: #fff; cursor: pointer;}
 #container #contents .login_wrap .wrap_find {gap: 1.2rem;}
 #container #contents .login_wrap .wrap_find li.line {background-color: var(--gray-45);}
 #container #contents .login_wrap .wrap_find li a {font-size: 1.4rem; line-height: 2rem; color: #fff;}
 
-/* 버튼 */
-#container #contents .login_wrap .login__button > a {height: var(--lg-btn); margin: 0; border-radius: 99.9rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
-#container #contents .login_wrap .login__button > .btnSubmit {border: 0; background-color: #fff; color: var(--gray-2e);}
+/* 버튼 : 흰 버튼은 회원가입과 같이 씀 */
+#container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > a {height: var(--lg-btn); margin: 0; border-radius: 99.9rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
+#container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > .btnSubmit {border: 0; background-color: #fff; color: var(--gray-2e);}
 @media (hover: hover) {
-    #container #contents .login_wrap .login__button > .btnSubmit:hover {color: var(--gray-2e);}
+    #container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > .btnSubmit:hover {color: var(--gray-2e);}
 }
 #container #contents .login_wrap .login__button > .line_btn:not(.displaynone) {margin-top: 1.2rem;}
 #container #contents .login_wrap .login__button > div {margin-top: .8rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7); opacity: 1;}
 
-/* 둥근 테두리 버튼 : 일반 회원 가입하기 · 비회원 구매 */
-#container #contents .login_wrap .line_btn {--btn-line: #fff; display: flex; align-items: center; justify-content: center; width: 100%; height: var(--lg-btn); padding: 0 .8rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; background: none; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700; color: #fff;}
+/* 둥근 테두리 버튼 : 일반 회원 가입하기 · 비회원 구매 · 가입 완료 */
+#container #contents :is(.login_wrap, .join_wrap) .line_btn {--btn-line: #fff; display: flex; align-items: center; justify-content: center; width: 100%; height: var(--lg-btn); padding: 0 .8rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; background: none; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700; color: #fff;}
 
 /* SNS : 관리자에서 켠 것만 나오고, 하나도 없으면 문구까지 숨김 */
 #container #contents .login_wrap .login__sns:not(:has(.wrap_sns_log > a:not(.displaynone))) {display: none;}
 #container #contents .login_wrap .login__sns .sns_h::before {display: none;}
 #container #contents .login_wrap .login__sns .sns_h span {padding: 0; background: none; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
-#container #contents .login_wrap .login__sns .wrap_sns_log {display: flex; justify-content: center; gap: 1.2rem; margin: 2.4rem 0 0;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a {position: relative; flex: 0 1 var(--lg-sns); min-width: 0; height: auto; aspect-ratio: 1; margin: 0; gap: 0; border-radius: 50%; background: #fff; font-size: 0; color: transparent;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a.displaynone {display: none;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a::before {content: none;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a svg {width: var(--lg-ico); height: var(--lg-ico);}
-#container #contents .login_wrap .login__sns .wrap_sns_log a.btnNaver {background: #03c75a;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a.btnKakao {background: #fee500;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a.btnFacebook {background: #1877f2;}
-#container #contents .login_wrap .login__sns .wrap_sns_log a.btnLine {background: #06c755;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log {display: flex; justify-content: center; gap: 1.2rem; margin: 2.4rem 0 0;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a {position: relative; display: flex; align-items: center; justify-content: center; flex: 0 1 var(--lg-sns); min-width: 0; height: auto; aspect-ratio: 1; margin: 0; gap: 0; border-radius: 50%; background: #fff; font-size: 0; color: transparent;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.displaynone {display: none;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a::before {content: none;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a svg {width: var(--lg-ico); height: var(--lg-ico);}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnNaver {background: #03c75a;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnKakao {background: #fee500;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnFacebook {background: #1877f2;}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnLine {background: #06c755;}
 /* 최근 로그인 : 마지막에 누른 SNS (mcommon.js 가 .is_recent) */
 #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::before {content: ""; position: absolute; left: 50%; top: calc(100% + .7rem); z-index: 2; width: 0; height: 0; border: solid transparent; border-width: 0 .55rem .5rem; border-bottom-color: var(--point-red); translate: -50% 0;}
 #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::after {content: "최근 로그인"; position: absolute; left: 50%; top: calc(100% + 1.1rem); z-index: 1; padding: .8rem; border-radius: .8rem; background-color: var(--point-red); font-size: 1.4rem; line-height: 1.6rem; font-weight: 500; color: #fff; white-space: nowrap; translate: -50% 0;}
@@ -2314,16 +2318,16 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 .login_wrap.noLogin .login_foot {display: none;}
 
 /* 호버 */
-#container #contents .login_wrap :is(.login__button > .btnSubmit, .login__sns .wrap_sns_log a) {transition: translate .45s cubic-bezier(.22, 1, .36, 1);}
+#container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a {transition: translate .45s cubic-bezier(.22, 1, .36, 1);}
 #container #contents .login_wrap .wrap_find li a,
 .login_wrap .login_guest {transition: color .3s;}
 @media (hover: hover) {
-    #container #contents .login_wrap :is(.login__button > .btnSubmit, .login__sns .wrap_sns_log a):hover {translate: 0 -.4rem;}
+    #container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a:hover {translate: 0 -.4rem;}
     #container #contents .login_wrap .wrap_find li a:hover {color: var(--gray-a7);}
     .login_wrap .login_guest:hover {color: #fff;}
 }
 @media (prefers-reduced-motion: reduce) {
-    #container #contents .login_wrap :is(.login__button > .btnSubmit, .login__sns .wrap_sns_log a) {transition: none;}
+    #container #contents :is(.login_wrap, .join_wrap) :is(.login__sns, .join_sns) .wrap_sns_log a {transition: none;}
 }
 
 /* PC : 상단 · 하단 없이 화면 전체 */
@@ -2338,7 +2342,7 @@ body:has(.login_wrap) #wrap {background-color: #000;}
     body:has(.login_wrap) #header.h_type02 .h_logo,
     body:has(.login_wrap) #header.h_type02 .h_page .page_name {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
     /* 키보드가 올라오면 하단 메뉴가 버튼을 가리지 않게 */
-    body:has(.login_wrap input:focus) .f_fixed {display: none;}
+    body:has(.login_wrap input:focus, .join_wrap :is(input, select):focus) .f_fixed {display: none;}
 
     #container #contents .login_wrap {--lg-in: 4.8rem; --lg-btn: 4.8rem; --lg-sns: 5.6rem; --lg-ico: 2.4rem; min-height: calc(100svh - var(--ban-h) - var(--head-h) - var(--nav-h));}
     .login_wrap .login_visual {display: none;}
@@ -2348,11 +2352,221 @@ body:has(.login_wrap) #wrap {background-color: #000;}
     .login_wrap .login_msg {font-size: 1.4rem;}
     #container #contents .login_wrap .login input:is([type="text"], [type="password"]) {padding: 0 1.6rem; font-size: 1.3rem; line-height: 2rem;}
     #container #contents .login_wrap .wrap_find li a {font-size: 1.3rem; line-height: 1.8rem;}
-    #container #contents .login_wrap .login__button > a,
-    #container #contents .login_wrap .line_btn {font-size: 1.5rem !important; line-height: 2rem;}
+    #container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > a,
+    #container #contents :is(.login_wrap, .join_wrap) .line_btn {font-size: 1.5rem !important; line-height: 2rem;}
     #container #contents .login_wrap .xans-member-login .login__sns {margin-top: 4rem;}
     #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::after {top: calc(100% + 1.2rem);}
     #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::before {top: calc(100% + .8rem);}
     .login_wrap .login_foot {margin-top: auto; padding-top: 8rem;}
     .login_wrap .login_guest {font-size: 1.4rem; line-height: 2rem; text-decoration: none;}
+}
+
+
+/* -------------------------------------------------------------------
+    회원 : 회원가입
+---------------------------------------------------------------------- */
+body:has(.join_wrap),
+body:has(.join_wrap) #wrap {background-color: #000;}
+#container #contents:has(.join_wrap) {max-width: none !important; padding: 0 !important;}
+.join_wrap {--terms-w: calc(128rem + var(--side-pad) * 2); --lg-in: 5.6rem; --lg-btn: 5.6rem; --lg-sns: 6.4rem; --lg-ico: 3.2rem; font-family: var(--font-kr); color: #fff;}
+.join_inner {display: flex; flex-direction: column; gap: 4rem; max-width: calc(44rem + var(--side-pad) * 2); margin: 0 auto; padding: 4rem var(--side-pad) 8rem;}
+.join_tit {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; text-align: center; color: #fff;}
+
+/* SNS 가입 : 켜진 SNS 가 없으면 OR 줄까지 숨김 */
+.join_sns {display: flex; flex-direction: column; gap: 4rem;}
+#container #contents .join_wrap .join_sns .wrap_sns_log {margin: 0;}
+.join_wrap:not(:has(.join_sns .wrap_sns_log a:not(.displaynone))) :is(.join_sns, .join_or) {display: none;}
+.join_or {display: flex; align-items: center; gap: 1rem; margin: 0; font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; letter-spacing: var(--en-ls); color: #fff;}
+.join_or::before,
+.join_or::after {content: ""; flex: 1; height: 1px; background-color: var(--gray-45);}
+
+/* 입력 표 : mcommon.css 회원가입 규칙 덮음 */
+#container #contents .join_wrap .xans-member-join {max-width: none; margin: 0;}
+#container #contents .join_wrap .xans-member-join :is(.user-type, .basic-type) {margin-bottom: 2.4rem;}
+#container #contents .join_wrap .xans-member-join label {display: inline; padding: 0;}
+#container #contents .join_wrap .ec-base-table {margin: 0; border: 0;}
+#container #contents .join_wrap .ec-base-table caption {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+#container #contents .join_wrap .ec-base-table tbody {gap: 2.4rem;}
+#container #contents .join_wrap .ec-base-table tr + tr {margin-top: 0;}
+#container #contents .join_wrap .ec-base-table tr:has(> th:empty):has(> td:empty) {display: none;}
+#container #contents .join_wrap .ec-base-table tr th {gap: .8rem; margin-bottom: .8rem; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table tr th.hide_txt {position: absolute !important;}
+#container #contents .join_wrap .ec-base-table tr:has(> td[role="radiogroup"], > td.date, > td.artist_pick) th {margin-bottom: 1.6rem;}
+#container #contents .join_wrap .ec-base-table tr td {color: #fff;}
+.join_wrap .req {flex: none; width: .4rem; height: .4rem; border-radius: 50%; background-color: var(--point-red);}
+.join_wrap .req.displaynone {display: none;}
+
+#container #contents .join_wrap .ec-base-table :is(input:is([type="text"], [type="password"], [type="tel"], [type="email"]), select) {height: var(--lg-in); padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff;}
+#container #contents .join_wrap .ec-base-table input::placeholder {color: var(--gray-75);}
+#container #contents .join_wrap .ec-base-table input[readonly] {color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table select {appearance: none; -webkit-appearance: none; padding-right: 4.4rem; background: var(--gray-2e) url('/morenvyimg/detail_arr_d16.svg') no-repeat right 2rem center / 1.6rem; cursor: pointer;}
+#container #contents .join_wrap .ec-base-table select option {color: #fff; background-color: var(--gray-2e);}
+#container #contents .join_wrap .ec-base-table :is(input, select):focus-visible {outline: 1px solid #fff; outline-offset: -1px;}
+
+/* 안내 · 오류 글 */
+#container #contents .join_wrap .ec-base-table :is(.txtInfo, .txtWarn) {margin-top: .8rem; font-size: 1.2rem; line-height: 1.6rem; color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table :is(.txtInfo, .txtWarn):empty {display: none;}
+#container #contents .join_wrap .ec-base-table :is(.txtWarn, .error, .txtInfo .error) {color: var(--point-red);}
+#container #contents .join_wrap .ec-base-table .txtComplete {color: #fff;}
+
+/* 칸 옆 작은 버튼 (중복확인 · 인증번호받기 · 주소검색) */
+#container #contents .join_wrap .ec-base-table :is(.field_btn, #postBtn) {display: inline-flex; align-items: center; justify-content: center; flex: none; width: auto; height: var(--lg-in); margin: 0; padding: 0 2rem; border: 1px solid var(--gray-a7); border-radius: .8rem; background: none; font-size: 1.4rem; line-height: 2rem; color: #fff; white-space: nowrap; text-indent: 0;}
+#container #contents .join_wrap .ec-base-table :is(.field_btn, #postBtn).displaynone {display: none;}
+
+/* 본인 인증 */
+#container #contents .join_wrap #authWrap,
+#container #contents .join_wrap #personAuth {display: flex; flex-direction: column; gap: 1.6rem; width: 100%; margin: 0;}
+#container #contents .join_wrap #authWrap[style*="none"] {display: none;}
+#container #contents .join_wrap :is(#ipinWrap, #mobileWrap, #emailWrap)[style*="none"] {display: none !important;}
+#container #contents .join_wrap .ec-base-table .auth_btn {display: flex; align-items: center; justify-content: center; gap: .8rem; width: 100%; height: var(--lg-btn); margin: 0; padding: 0 2.4rem; border: 0; border-radius: 4rem; background-color: #fff; font-size: 1.6rem; line-height: 2rem; font-weight: 500; color: var(--gray-2e);}
+.join_wrap .auth_btn svg {flex: none; width: 2.4rem; height: 2.4rem;}
+.join_wrap .auth_btn span + svg {width: 1.6rem; height: 1.6rem; margin-left: .8rem;}
+.join_wrap .auth_btn svg :is(path, rect, circle, line) {stroke: var(--gray-2e);}
+
+/* 라디오 : 회원구분 · 인증수단 · 성별 · 양력/음력 */
+#container #contents .join_wrap .ec-base-table td[role="radiogroup"]:not(.artist_pick),
+#container #contents .join_wrap :is(#personalTypeWrap, .formGroup.date .gFlow) {display: flex; flex-wrap: wrap; align-items: center; row-gap: .8rem;}
+#container #contents .join_wrap .ec-base-table input[type="radio"] {flex: none; width: 2.4rem; height: 2.4rem; margin: 0 .8rem 0 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #1e1e1e 0 .4rem, var(--gray-a7) .4rem .6rem, #1e1e1e .6rem); vertical-align: middle; cursor: pointer;}
+#container #contents .join_wrap .ec-base-table input[type="radio"]:checked {background: radial-gradient(circle, #fff 0 .4rem, var(--point-red) .4rem .6rem, #fff .6rem);}
+#container #contents .join_wrap .ec-base-table input[type="radio"]:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+#container #contents .join_wrap .ec-base-table :is(td[role="radiogroup"]:not(.artist_pick), #personalTypeWrap, .gFlow) label {display: inline-flex; align-items: center; margin-right: 1.6rem; font-size: 1.4rem; line-height: 2rem; color: #fff; cursor: pointer;}
+
+/* 휴대전화 · 일반전화 */
+#container #contents .join_wrap .ec-base-table .formGroup.code {flex-wrap: wrap; gap: 1.2rem; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table .formGroup.code select {flex: none; width: 12rem; margin: 0;}
+#container #contents .join_wrap .ec-base-table .formGroup.code input[type="text"] {flex: 1; width: 0; min-width: 0; margin: 0;}
+#container #contents .join_wrap .ec-base-table .formGroup.code .field_btn {width: 100%;}
+#container #contents .join_wrap .ec-base-table .formGroup.code > :is(.txtInfo, .txtWarn) {margin-top: 0;}
+
+/* 인증번호 */
+#container #contents .join_wrap .ec-base-table .formGroup:not(.code, .date) {flex-wrap: nowrap; gap: .8rem;}
+#container #contents .join_wrap .ec-base-table .formGroup:not(.code) .verify {flex: 1; width: auto;}
+#container #contents .join_wrap .ec-base-table .verify input {width: 100%;}
+#container #contents .join_wrap .ec-base-table .verify .time {top: 50%; right: 2rem; transform: translateY(-50%); font-size: 1.2rem; color: var(--point-red);}
+#container #contents .join_wrap .ec-base-table .formGroup:not(.code) .field_btn {width: auto;}
+
+/* 생년월일 등 날짜 : 칸 · 년월일 글자 한 줄, 양력/음력은 아래 줄 */
+#container #contents .join_wrap .ec-base-table .formGroup.date {display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto; align-items: center; column-gap: .8rem; padding-right: 2rem; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table .formGroup.date input[type="text"] {width: 100%; height: 4rem; margin: 0;}
+#container #contents .join_wrap .ec-base-table .formGroup.date input:is([id$="_month"], [id$="_day"]) {margin-left: 1.2rem;}
+#container #contents .join_wrap .ec-base-table .formGroup.date br {display: none;}
+#container #contents .join_wrap .ec-base-table .formGroup.date .gFlow {grid-column: 1 / -1; margin: 1.6rem 0 0; padding-bottom: 1.6rem;}
+#container #contents .join_wrap .ec-base-table .formGroup.date .gFlow.displaynone {display: none;}
+
+/* 이름 : 인증 전에는 칸이 비어 있어 같은 모양의 빈 칸으로 */
+#container #contents .join_wrap .ec-base-table #nameContents:not(:has(input)) {display: flex; align-items: center; min-height: var(--lg-in); padding: 0 2rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem;}
+
+/* 비밀번호 : 카페24 눈 버튼 자리 */
+#container #contents .join_wrap .eTooltip {position: relative; width: 100%;}
+#container #contents .join_wrap .ec-base-table .ec-member-pw-input {padding-right: 5.2rem !important;}
+#container #contents .join_wrap .ec-base-table .ec-member-pw-toggle {top: calc(var(--lg-in) / 2) !important; right: 1.6rem !important; height: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--gray-a7) !important; transform: translateY(-50%);}
+#container #contents .join_wrap .ec-base-tooltip {border: 0; border-radius: .8rem; background-color: var(--gray-2e); color: #fff;}
+#container #contents .join_wrap .ec-base-tooltip :is(strong, li) {font-size: 1.2rem; line-height: 1.6rem; color: inherit;}
+#container #contents .join_wrap .ec-base-tooltip .edge {display: none;}
+
+/* 주소 */
+#container #contents .join_wrap .ec-base-table .ec-address {display: flex; flex-direction: column; gap: .8rem; width: 100%;}
+#container #contents .join_wrap .ec-base-table .ec-address :is(li, #join_zipcode_wrap) {display: flex; gap: .8rem; margin: 0;}
+#container #contents .join_wrap .ec-base-table .ec-address input[type="text"] {flex: 1; width: 100%; min-width: 0;}
+#container #contents .join_wrap .ec-base-table .ec-address #postcode1 {width: auto;}
+#container #contents .join_wrap .ec-base-table .ec-address #postBtn {width: auto;}
+#container #contents .join_wrap .ec-base-table .ec-address #join_zipcodeNotFoundMsg_wrap {color: var(--point-red);}
+
+/* 아티스트 선택 (추가항목 1) : 그림은 mcommon.js 가 YG 캘린더 앱 파일에서 넣음 */
+#container #contents .join_wrap .ec-base-table td.artist_pick {display: grid; grid-template-columns: repeat(4, minmax(0, 6.8rem)); align-items: start; justify-content: start; gap: 2.4rem 3.2rem;}
+#container #contents .join_wrap .artist_pick label {position: relative; display: flex !important; flex-direction: column; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; letter-spacing: var(--en-ls); text-align: center; white-space: normal !important; word-break: keep-all; color: #fff; cursor: pointer;}
+#container #contents .join_wrap .artist_pick input[type="radio"] {position: absolute; top: 0; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0;}
+.join_wrap .artist_pick .pick_thumb {position: relative; display: block; width: 100%; max-width: 6.8rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background-color: var(--gray-2e); opacity: .4; transition: opacity .2s;}
+.join_wrap .artist_pick .pick_thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
+.join_wrap .artist_pick .pick_thumb.is-empty::before {content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 2.4rem; line-height: 1; color: #fff;}
+.join_wrap .artist_pick .pick_thumb::after {content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: 50%;}
+.join_wrap .artist_pick label:has(input:checked) .pick_thumb {opacity: 1;}
+.join_wrap .artist_pick label:has(input:checked) .pick_thumb::after {border-color: var(--point-red);}
+.join_wrap .artist_pick label:has(input:focus-visible) .pick_thumb {outline: 2px solid #fff; outline-offset: 2px;}
+.join_wrap .artist_pick:not(.has_thumb) label {opacity: .4;}
+.join_wrap .artist_pick:not(.has_thumb) label:has(input:checked) {opacity: 1; color: var(--point-red);}
+
+/* 기타 추가항목 · 환불계좌 */
+#container #contents .join_wrap .ec-base-table .formMultiple dl {width: 100%; margin: 0;}
+#container #contents .join_wrap .ec-base-table .formMultiple dt {margin: 1.6rem 0 .8rem; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table .formMultiple dt:first-child {margin-top: 0;}
+#container #contents .join_wrap .ec-base-table .formMultiple dd {margin: 0;}
+#container #contents .join_wrap .ec-base-table td :is(input[type="radio"], input[type="checkbox"]) + label {display: inline-flex; align-items: center; margin-right: 1.6rem; font-size: 1.4rem; line-height: 2rem; color: #fff; cursor: pointer;}
+#container #contents .join_wrap .ec-base-table input[type="checkbox"] {flex: none; width: 2.4rem; height: 2.4rem; margin: 0 .8rem 0 0; border: 0; border-radius: 0; background: url('/morenvyimg/login_check_off.svg') no-repeat center / 100%; vertical-align: middle; cursor: pointer;}
+#container #contents .join_wrap .ec-base-table input[type="checkbox"]:checked {background-image: url('/morenvyimg/login_check_on.svg');}
+#container #contents .join_wrap .ec-base-table input[type="checkbox"]:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+#container #contents .join_wrap .ec-base-table .interest {display: flex; flex-wrap: wrap; align-items: center; row-gap: 1.2rem; width: 100%;}
+#container #contents .join_wrap .ec-base-table td .interest input + label {width: calc(50% - 3.2rem); margin: 0;}
+#container #contents .join_wrap .ec-base-table [for="is_lifetime1"] + ul {width: 100%; margin-top: 1.6rem; padding: 1.6rem; border: 1px solid var(--gray-45); border-radius: .8rem; font-size: 1.2rem; line-height: 1.6rem; color: var(--gray-a7);}
+#container #contents .join_wrap .ec-base-table [for="is_lifetime1"] + ul strong {color: #fff;}
+
+/* 약관 동의 */
+.join_agree {display: flex; flex-direction: column; gap: 2.4rem; margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--gray-45);}
+.join_agree .agree_row {display: flex; align-items: center; gap: .8rem; min-height: 2.4rem;}
+#container #contents .join_agree .agree_row label:not(.check),
+.join_agree .agree_row em.checkbox {display: none;}
+.join_agree .agree_row span.ec-base-chk {display: contents;}
+#container #contents .join_agree label.check {flex: 1; display: block; padding: 0; font-size: 1.4rem; line-height: 2rem; color: var(--gray-75); cursor: pointer;}
+#container #contents .join_agree .agree_row:has(input:checked) > label.check {color: #fff;}
+#container #contents .join_agree .agree_all {padding-bottom: 2.4rem; border-bottom: 1px solid var(--gray-45);}
+#container #contents .join_agree .agree_all label.check {font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; color: #fff;}
+#container #contents .join_agree input[type="checkbox"]:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+.join_note {display: flex; flex-direction: column; gap: .8rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: 1.2rem; line-height: 1.6rem; color: var(--gray-a7); word-break: keep-all;}
+.join_agree .agree_list {display: flex; flex-direction: column; gap: 1.6rem;}
+.join_agree .agree_list .agreeArea.displaynone {display: none;}
+.join_agree .agree_list .agree_row {padding-right: .4rem;}
+.join_agree .agree_toggle {flex: none; width: 1.6rem; height: 1.6rem; padding: 0; border: 0; background: url('/morenvyimg/detail_arr_d16.svg') no-repeat center / 100%; opacity: .4; cursor: pointer; transition: transform .2s, opacity .2s;}
+.join_agree .agree_toggle[aria-expanded="true"] {opacity: 1; transform: rotate(180deg);}
+.join_agree .agree_toggle:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+.join_agree .agree_cont {margin-top: 1.6rem;}
+.join_agree .agree_cont[hidden] {display: none;}
+.join_agree .agree_cont .terms_card {max-height: 24rem; padding: 2rem; border-radius: .8rem; overflow-y: auto; overscroll-behavior: contain;}
+.join_agree .agree_mkt {display: flex; flex-direction: column; gap: 1.6rem; padding-top: 2.4rem; border-top: 1px solid var(--gray-45);}
+.join_agree .agree_mkt.displaynone {display: none;}
+.join_agree .agree_sub {display: flex; flex-wrap: wrap; gap: 1.6rem; margin: 0; padding: 0; list-style: none;}
+.join_agree .agree_sub .agree_row.displaynone {display: none;}
+.join_agree .agree_mkt .join_note {margin-top: 0;}
+
+/* 가입 버튼 */
+#container #contents .join_wrap .join_btn {display: flex; margin-top: 4rem;}
+#container #contents .join_wrap .join_btn > a {display: flex; align-items: center; justify-content: center; flex: 1;}
+
+@media all and (max-width:1024px) {
+    .join_wrap {--lg-in: 4.8rem; --lg-btn: 4.8rem; --lg-sns: 5.6rem; --lg-ico: 2.4rem;}
+    .join_inner {max-width: calc(44rem + var(--side-pad) * 2); padding: 0 var(--side-pad) 8rem;}
+    .join_sns {padding-top: 4rem;}
+    .join_wrap:not(:has(.join_sns .wrap_sns_log a:not(.displaynone))) .join_inner {padding-top: 4rem;}
+    .join_tit {font-size: 1.8rem; line-height: 2rem;}
+    .join_or {font-size: 1.4rem;}
+    #container #contents .join_wrap .ec-base-table .auth_btn {font-size: 1.5rem;}
+    #container #contents .join_wrap .ec-base-table td.artist_pick {column-gap: 2.4rem;}
+    #container #contents .join_wrap .ec-base-table .formGroup.code select {width: 9.6rem; padding: 0 3.6rem 0 1.6rem; background-position: right 1.6rem center;}
+    #container #contents .join_agree .agree_all label.check {font-size: 1.5rem;}
+    #container #contents .join_wrap .ec-base-table :is(input:is([type="text"], [type="password"]), select) {font-size: 1.4rem;}
+}
+
+/* 회원가입 완료 */
+#container #contents .join_done .joinComplete {display: flex; flex-direction: column; gap: 1.6rem; max-width: none; padding: 0; border: 0;}
+#container #contents .join_done .joinComplete .desc {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; text-align: center; color: #fff;}
+#container #contents .join_done .joinComplete :is(.memberSpecial, .memberEmail, .memberAge) {margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .join_done .joinComplete .memberSpecial :is(p, li, span) {font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .join_done .joinComplete .memberSpecial strong {font-weight: 500; color: #fff;}
+#container #contents .join_done .joinComplete .memberSpecial ul {margin: .8rem 0 0; padding: 0;}
+#container #contents .join_done .joinComplete .memberSpecial li {padding: 1.2rem 1.6rem; border: 0; border-radius: .8rem; background-color: var(--gray-1e);}
+#container #contents .join_done .joinComplete .memberSpecial li ~ li {margin-top: .8rem;}
+#container #contents .join_done .joinComplete .memberSpecial li.displaynone {display: none;}
+#container #contents .join_done .gMessage {margin: 0; padding: 2.4rem; border: 0; border-radius: .8rem; background-color: var(--gray-1e);}
+#container #contents .join_done .gMessage :is(.information, .description) {margin: 0; padding: 0; border: 0; background: none;}
+#container #contents .join_done .gMessage .ec-base-desc dt {font-size: 1.4rem; color: var(--gray-a7);}
+#container #contents .join_done .gMessage .ec-base-desc dd {font-size: 1.4rem; color: #fff; overflow-wrap: anywhere;}
+#container #contents .join_done .join_btn {gap: .8rem; max-width: none;}
+#container #contents .join_done .join_btn > a {flex: 1 1 0; min-width: 0; padding: 0 .8rem;}
+#container #contents .join_done .join_btn > .btnSubmit {border: 1px solid #fff;}
+#container #contents .join_done .join_btn > a.displaynone {display: none;}
+.join_done .join_coupon .couponSkinArea {margin: 0;}
+
+@media all and (max-width:1024px) {
+    .join_done .join_inner {padding-top: 4rem;}
+    #container #contents .join_done .joinComplete .desc {font-size: 1.8rem; line-height: 2.4rem;}
+    #container #contents .join_done .gMessage {padding: 2rem 1.6rem;}
 }

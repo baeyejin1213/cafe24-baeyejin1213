@@ -102,7 +102,7 @@
 .ygCal-artistHead:empty{display:none}
 .ygCal-ahName{display:flex;align-items:center;gap:4px;min-width:0;font-family:var(--yc-en);font-weight:600;font-size:16px;line-height:24px;letter-spacing:var(--yc-ls)}
 .ygCal-ahName .ygCal-thumb{width:32px;height:32px}
-.ygCal-ahName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px}
+.ygCal-ahName > span:not(.ygCal-thumb){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px}
 .ygCal-sns{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .ygCal-sns a{display:block;width:24px;height:24px;background:center no-repeat;font-size:0}
 .ygCal-sns .is-facebook{background-image:var(--ic-facebook);background-size:34.2% 60.02%}

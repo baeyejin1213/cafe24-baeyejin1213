@@ -7,7 +7,7 @@
  *  2) 유형 = 일정 제목 머리말 [MD] [MV] [이벤트] … (아티스트 AND 유형, 단일 선택)
  *  3) 일정·상품 검색(제목·설명·연결 상품 이름), 일정 건수, 월간/주간(모바일 처음은 주간)
  *  4) 날짜를 누르면 오른쪽(모바일은 아래)에 그날 일정 카드: 진행중/진행예정/종료, 펼치면 설명·연결 상품·링크·MORE VIEW
- *  5) 로그인 회원은 회원정보 "아티스트" 항목으로 기본 선택 + MY PICK, 비로그인으로 달력이 안 나오면 로그인 안내
+ *  5) 로그인 회원은 회원정보 선호 아티스트 항목(이름은 앱에서 저장, 기본 "아티스트")으로 기본 선택 + MY PICK, 비로그인으로 달력이 안 나오면 로그인 안내
  *
  * 주의: 카페24는 @js 파일들을 한 파일로 합치는데 이 파일이 calendar.js보다 앞에 붙을 수 있다 → CAC_VIEW가 생긴 뒤 시작.
  *       여기서 오류가 나면 합쳐진 파일 전체(카페24 캘린더 포함)가 멈추므로 맨 바깥은 절대 오류를 내지 않게 한다.
@@ -18,6 +18,7 @@ function ygCalMain() {
   // ───────── 설정 ─────────
   var CONFIG = {
     // 회원가입 추가항목 이름(회원정보 수정 화면의 항목 제목). 이 말이 들어 있으면 찾음(대소문자 무시)
+    // 앱 관리자 화면에서 저장한 이름(아티스트 파일 memberField)이 있으면 그것만 쓰고, 없을 때(비움·파일 없음·만료) 이 목록(12-15)
     // 시험몰은 '아티스트', 고객 쇼핑몰은 'SELECT ARTIST'(12-14)
     artistFieldTitles: ['아티스트', 'ARTIST'],
     guestDefault: 'ALL',          // 비로그인·관심 아티스트 없음: 'ALL' | 'RANDOM' | '그룹 이름'
@@ -285,7 +286,7 @@ function ygCalMain() {
     function runSearch() { state.query = input.value; CAC_VIEW.applyEventFilter(); }
     input && input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(runSearch, 250); });
     form && form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); runSearch(); input.blur(); });
-    document.addEventListener('ygcal:artists', function () { renderArtists(); renderDayList(false); });
+    document.addEventListener('ygcal:artists', function () { renderArtists(); renderDayList(false); recheckMyPick(); });
   }
 
   // ───────── 날짜별 일정 카드 ─────────
@@ -590,24 +591,35 @@ function ygCalMain() {
 
   // 회원정보 화면을 매번 읽지 않게 10분 보관. 단, 아티스트를 못 찾은 결과는 보관하지 않고(고르기 전에 열었던 값이 남지 않게),
   // 회원정보 수정 화면에서 넘어오면 방금 바꿨을 수 있으니 다시 읽는다(12-11: 아티스트를 저장해도 MY PICK이 안 나오던 원인)
+  // 찾을 항목 이름: 앱에서 저장한 이름(아티스트 파일 memberField) → 없으면 CONFIG 목록
+  function fieldTitles() {
+    var d = window.YGCAL_ARTISTS;
+    var t = d && typeof d.memberField === 'string' ? d.memberField.replace(/\s+/g, ' ').trim() : '';
+    return t ? [t] : CONFIG.artistFieldTitles;
+  }
+  function fieldKey() { return fieldTitles().join('|').toUpperCase(); }
+  var pickState = { html: null, r: null }; // 마지막으로 읽은 회원정보 화면과 결과(아티스트 파일이 늦게 오면 새 이름으로 다시 찾음)
+
   function readCache() {
     try {
       if (/\/member\/modify/.test(document.referrer || '')) return null;
       var c = JSON.parse(sessionStorage.getItem('ygcal_pick') || 'null');
+      if (hasArtistData() && c && c.f !== fieldKey()) return null; // 찾는 항목 이름이 바뀜
       if (c && c.loggedIn && c.values && c.values.length && Date.now() - c.t < 10 * 60 * 1000) return c;
     } catch (e) { /* 저장소 못 씀 */ }
     return null;
   }
-  function writeCache(loggedIn, values) {
-    if (!loggedIn || !values.length) { try { sessionStorage.removeItem('ygcal_pick'); } catch (e) { /* 무시 */ } return; }
-    try { sessionStorage.setItem('ygcal_pick', JSON.stringify({ t: Date.now(), loggedIn: loggedIn, values: values })); } catch (e) { /* 무시 */ }
+  function writeCache(r) {
+    if (!r.loggedIn || !r.values.length) { try { sessionStorage.removeItem('ygcal_pick'); } catch (e) { /* 무시 */ } return; }
+    try { sessionStorage.setItem('ygcal_pick', JSON.stringify({ t: Date.now(), loggedIn: r.loggedIn, values: r.values, f: r.f })); } catch (e) { /* 무시 */ }
   }
   function parseArtistField(html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var ths = doc.querySelectorAll('th');
+    var titles = fieldTitles();
     for (var i = 0; i < ths.length; i++) {
       var title = ths[i].textContent.replace(/\s+/g, ' ').trim().toUpperCase();
-      if (!CONFIG.artistFieldTitles.some(function (t) { return title.indexOf(t.toUpperCase()) >= 0; })) continue;
+      if (!titles.some(function (t) { return title.indexOf(t.toUpperCase()) >= 0; })) continue;
       var tr = ths[i].closest('tr'), td = tr && tr.querySelector('td');
       if (!td) continue;
       var out = [];
@@ -621,18 +633,27 @@ function ygCalMain() {
     }
     return [];
   }
-  function loadMyPick() {
-    var c = readCache();
-    if (c) return Promise.resolve(c);
+  function loadMyPick(force) {
+    var c = force ? null : readCache();
+    if (c) { pickState.r = c; return Promise.resolve(c); }
     // 주소를 둘로 나눠 씀: 카페24가 스킨 JS 안의 '/member/modify.html'을 미리보기 주소로 바꾸는데, 앞부분까지 붙이면 두 번 붙음
     return fetch(routePrefix() + '/member/' + 'modify.html', { credentials: 'same-origin' })
       .then(function (res) {
         var loggedIn = !/\/member\/login\.html/.test(res.url);
-        if (!loggedIn) return { loggedIn: false, values: [] };
-        return res.text().then(function (html) { return { loggedIn: true, values: parseArtistField(html) }; });
+        if (!loggedIn) return { loggedIn: false, values: [], f: fieldKey() };
+        return res.text().then(function (html) { pickState.html = html; return { loggedIn: true, values: parseArtistField(html), f: fieldKey() }; });
       })
-      .then(function (r) { writeCache(r.loggedIn, r.values); return r; })
+      .then(function (r) { writeCache(r); pickState.r = r; return r; })
       .catch(function () { return { loggedIn: null, values: [] }; });
+  }
+  // 아티스트 파일이 회원정보를 읽은 뒤에 왔고 찾는 항목 이름이 달라졌으면 다시 찾는다
+  function recheckMyPick() {
+    var last = pickState.r;
+    if (!last || !last.loggedIn || last.f === fieldKey()) return;
+    var p = pickState.html !== null
+      ? Promise.resolve({ loggedIn: true, values: parseArtistField(pickState.html), f: fieldKey() }).then(function (r) { writeCache(r); pickState.r = r; return r; })
+      : loadMyPick(true);
+    p.then(function (r) { if (state.setupFor) applyMyPick(r); });
   }
   function applyMyPick(r) {
     state.loggedIn = r.loggedIn;
@@ -696,7 +717,7 @@ function ygCalMain() {
         setupCalendar(cal);
         renderArtists();
         CAC_VIEW.applyEventFilter();
-        if (!pickDone) { pickDone = true; pickPromise.then(applyMyPick); }
+        if (!pickDone) { pickDone = true; pickPromise.then(function (r) { applyMyPick(pickState.r || r); }); }
       }
 
       // 달력이 안 나올 때 안내: 카페24가 권한이 없어 달력 상자를 지웠거나, 비로그인 확인 후 3초, 그 밖엔 15초

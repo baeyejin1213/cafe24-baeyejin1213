@@ -1,631 +1,533 @@
 <!--@layout(/layout/basic/layout.html)-->
 
-
-<!-- <div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>회원 가입</strong></li>
-    </ol>
-</div> -->
-
-<div class="titleArea login_title">
-    <h2>회원가입</h2>
-	<div module="Layout_MobileAction">
-		<a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
-	</div>
-</div>
-
-<div class="ec-base-step">
-    <ol class="step">
-        <li>1. 약관동의</li>
-        <li class="selected">2. 정보입력</li>
-        <li>3. 가입완료</li>
-    </ol>
-</div>
-
-<div module="member_join" class="memberArea">
-    <!--@css(/css/module/member/join.css)-->
-    <!--@js(/js/module/member/join.js)-->
-    <!--
-        $returnUrl = /member/join_result.html
-        $checkIdUrl = /member/check_id.html
-        $personalName = 이름
-        $companyName = 법인명
-        $companySsn = 법인번호
-        $foreignerSsn1 = 외국인 등록번호
-        $foreignerSsn2 = 여권번호
-        $foreignerSsn3 = 국제운전면허증번호
-        $isRuleBasedAddrForm = T
-     -->
-
-    <section class="user-type">
-        <div class="titleArea titleArea--middle {$display_base_column_title|display}">
-            <h3>회원인증</h3>
-        </div>
-        <div class="ec-base-table typeWrite {$display_base_column_title|display}">
-            <table border="1" summary="">
-                <caption>회원가입</caption>
-                <colgroup>
-                    <col style="width:190px;" />
-                    <col style="width:auto;" />
-                </colgroup>
-                <tbody>
-                <tr class="{$display_member_type|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />회원구분
-                    </th>
-                    <td>{$form.member_type}</td>
-                </tr>
-                <tr id="companyWrap">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />사업자구분
-                    </th>
-                    <td>{$form.company_type}</td>
-                </tr>
-                <tr id="authMember">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />회원인증
-                    </th>
-                    <td>
-                        <div id="authWrap" style="display:none;">
-                            <!-- 개인 회원 인증 -->
-                            <div id="personAuth">
-                                <div id="personalTypeWrap">{$form.personal_type}</div>
-                                <div id="ipinWrap">
-                                    <a href="#none" class="btnNormal" onclick="{$action_ipin_open}"><img
-                                            src="//img.echosting.cafe24.com/skin/base/common/btn_icon_ipin.gif"
-                                            alt="" /> 아이핀인증</a>
-                                    <p class="gBlank5">아이핀이란, 회원님의 개인정보 보호를 위해 웹사이트에 주민등록번호를 제공하지 않고 본인임을 확인하는 인터넷상의
-                                        개인식별번호 서비스입니다. <br />아이핀을 통한 가입을 원하시면 아이핀 인증 버튼을 눌러 진행해 주십시오.</p>
-                                </div>
-                                <div id="mobileWrap">
-                                    <a href="#none" class="btnNormal" onclick="{$action_mobile_open}"><img
-                                            src="//img.echosting.cafe24.com/skin/base/common/btn_icon_mobile.gif"
-                                            alt="" /> 휴대폰인증</a>
-                                    <p class="gBlank5">본인 명의의 휴대폰으로 본인인증을 진행합니다.</p>
-                                </div>
-                                <div id="emailWrap">
-                                    <ul>
-                                        <li>기본정보 &gt; 이메일 항목에 입력하신 정보로 본인인증을 진행합니다.</li>
-                                        <li>회원가입 후에 입력하신 이메일 주소로 인증 메일이 발송되오니, 확인해 주시기 바랍니다.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- 법인 사업자 인증 -->
-                            <div id="businessAuth">
-                                <ul class="grid">
-                                    <li>법인명<br />{$form.bname}</li>
-                                    <li>법인번호<br /><span>{$form.bssn1} - {$form.bssn2} <a href="#none" class="btnNormal"
-                                                                                         onclick="{$action_business_dupl}">중복확인</a></span></li>
-                                </ul>
-                            </div>
-
-                            <!-- 외국인 회원 인증 -->
-                            <div id="foreignerAuth">
-                                <ul class="grid">
-                                    <li>이름(Name) {$form.foreigner_name}</li>
-                                    <li>{$form.foreigner_type} <span>{$form.foreigner_ssn} <a href="#none" class="btnNormal"
-                                                                                              onclick="{$action_foreigner_check}">중복확인</a></span></li>
-                                </ul>
-                                <div id="foreignerPersonWrap">
-                                    <p class="gBlank5">
-                                    <div class="content">{$desc_id_info_consent}</div>
-                                    </p>
-                                    <p>{$form.f_identification_check}</p>
-                                </div>
-                                <div id="foreignerEmailWrap">
-                                    <ul>
-                                        <li>기본정보 &gt; 이메일 항목에 입력하신 정보로 본인인증을 진행합니다.</li>
-                                        <li>회원가입 후에 입력하신 이메일 주소로 인증 메일이 발송되오니, 확인해 주시기 바랍니다.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-
-    <section class="basic-type">
-        <div class="titleArea titleArea--middle {$display_base_column_title|display}">
-            <h3>기본정보</h3>
-            <p class="required {$display_base_column_title|display}"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />필수입력사항</p>
-        </div>
-        <div class="ec-base-table typeWrite">
-            <table border="1">
-                <caption>회원 기본정보</caption>
-                <colgroup>
-                    <col style="width:190px;" />
-                    <col style="width:auto;" />
-                </colgroup>
-                <tbody>
-                <tr class="{$display_use_id|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />아이디</th>
-                    <td>{$form.member_id} <div class="txtInfo">(영문소문자/숫자, 4~16자)</div>
-                        <p id="{$idMsg_id}" class="txtInfo txtSuccess"></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />비밀번호
-                    </th>
-                    <td>
-                        <div class="eTooltip">
-                            {$form.passwd}
-                            <div class="ec-base-tooltip typeUpper">
-                                <div class="content">
-                                    <strong>※ {$passwd_terms}</strong>
-                                    <ul class="typeDash txtInfo">
-                                        {$passwd_chk_info}
-                                    </ul>
-                                </div>
-                                <a href="#none" class="btnClose">닫기</a>
-                                <span class="edge"></span>
-                            </div>
-                        </div>
-                        <div class="txtInfo">{$passwd_type_desc}</div>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />비밀번호 확인
-                    </th>
-                    <td>{$form.user_passwd_confirm} <p class="txtInfo" id="{$pwConfirmMsg_id}"></span></td>
-                </tr>
-                <tr class="{$display_hint|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />비밀번호 확인
-                        질문</th>
-                    <td>{$form.hint}</td>
-                </tr>
-                <tr class="{$display_hint_answer|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />비밀번호 확인
-                        답변</th>
-                    <td>{$form.hint_answer}</td>
-                </tr>
-                <tr>
-                    <th scope="row" id="{$name_title}"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired"
-                                                            alt="필수" />이름</th>
-                    <td>
-                        <span id="{$name_contents}">{$form.name}</span>
-                        <p id="under14Msg" class="txtInfo displaynone">14세 미만 사용자는 법정대리인 동의가 필요합니다.</p>
-                    </td>
-                </tr>
-                <tr class="{$display_eng_name|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                         class="icon icoRequired {$display_required_name_en|display}" alt="필수" />이름(영문)</th>
-                    <td>{$form.name_en} <span class="txtInfo">(이름 - 성 형식으로 입력해 주세요.)</span></td>
-                </tr>
-                <tr><!-- 외국인 회원 정보 -->
-                    <th scope="row" id="ssnTitle"></th>
-                    <td id="ssnContents"></td>
-                </tr><!-- // 외국인 회원 정보 -->
-                <tr id="{$companyRow}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />상호명</th>
-                    <td id="companyName">{$form.cname}</td>
-                </tr>
-                <tr id="{$companyNoRow}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />사업자번호
-                    </th>
-                    <td class="formGroup" id="companySsn">
-                        {$form.cssn}
-                        <a href="#none" class="btnNormal {$display_cssn_dupl|display}"
-                           onclick="{$action_cssn_dupl}">중복확인</a>
-                        <p id="{$cssnMsg_id}"></p>
-                    </td>
-                </tr>
-                <tr id="nation">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />국적</th>
-                    <td>{$form.citizenship}</td>
-                </tr>
-                <tr class="{$display_addr|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                         class="icon icoRequired {$display_required_address|display}" alt="필수" />주소</th>
-                    <td class="formMultiple">{$form.address}</td>
-                </tr>
-                <tr class="{$display_phone|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired {$display_required_phone|display}" alt="필수" />일반전화</th>
-                    <td class="formGroup code">{$form.phone}</td>
-                </tr>
-                <tr class="{$display_mobile|display}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired {$display_required_cell|display}" alt="필수" />휴대전화</th>
-                    <td class="formGroup code">
-                        {$form.mobile}<button type="button" id="{$btn_action_verify_mobile}"
-                                              class="btnNormal {$display_verify_mobile|display}"
-                                              onclick="{$action_verify_mobile}">인증번호받기</button>
-                        <p class="txtWarn gBlank5 {$bDisplayMobileVerifyInfoDefault|display}"
-                           id="{$result_send_verify_mobile_fail}"></p>
-                        <ul class="txtInfo gBlank5 {$bDisplayMobileVerifyInfoDefault|display}"
-                            id="{$result_send_verify_mobile_success}">
-                            <li>인증번호가 발송되었습니다.</li>
-                            <li>인증번호를 받지 못하셨다면 휴대폰 번호를 확인해 주세요.</li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr class="{$display_verify_mobile_confirm|display}" id="{$confirm_verify_mobile}">
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />인증번호
-                    </th>
-                    <td class="formGroup">
-                        <div class="verify">
-                            <div>{$form.verify_sms_number}</div>
-                            <span class="time" id="{$expiryTime}"></span>
-                        </div>
-                        <button type="button" class="btnNormal" id="{$btn_verify_mobile_confirm}"
-                                onclick="{$action_verify_mobile_confirm}">확인</button>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired" alt="필수" />이메일</th>
-                    <td>{$form.email} <p class="txtInfo" id="{$emailMsg_id}"></p>
-                    </td>
-                </tr>
-                <tr class="{$display_is_lifetime|display}">
-                    <th scope="row">평생회원</th>
-                    <td>
-                        {$form.is_lifetime}
-                        <ul class="txtInfo">
-                            <li>평생회원으로 가입하시면 <strong>{$mall_name}</strong> 회원 탈퇴시까지는 휴면회원으로 전환되지 않으며, 고객님의 개인정보가 탈퇴시까지
-                                안전하게 보관됩니다.</li>
-                            <li class="{$display_is_lifetime_benefit|display}">지금 평생회원으로 가입하시면 쿠폰혜택을 드립니다. (쿠폰혜택을 받으신
-                                경우, 3개월간 평생회원을 유지하셔야 합니다.)</li>
-                        </ul>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-    <section>
-        <div class="titleArea titleArea--middle {$display_add_title|display}">
-            <h3>추가정보 <span class="desc">(선택)</span></h3>
-        </div>
-        <div class="ec-base-table typeWrite {$display_add_title|display}">
-            <table border="1">
-                <caption>회원 추가정보</caption>
-                <colgroup>
-                    <col style="width:190px;" />
-                    <col style="width:auto;" />
-                </colgroup>
-                <tbody>
-                    <tr class="{$display_nick|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                class="icon icoRequired {$display_required_nick_name_flag|display}" alt="필수" /> 별명</th>
-                        <td>{$form.nick_name} <span class="txtInfo" id="{$nick_msg}"></span></td>
-                    </tr>
-                    <tr class="{$display_is_sex|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                class="icon icoRequired {$display_required_sex|display}" alt="필수" /> 성별</th>
-                        <td>{$form.is_sex}</td>
-                    </tr>
-                    <tr class="{$display_birthday|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                class="icon icoRequired {$display_required_is_birthday|display}" alt="필수" /> 생년월일</th>
-                        <td class="formGroup date">{$form.birth_year} 년 {$form.birth_month} 월 {$form.birth_day} 일<br><span
-                                class="gFlow {$display_calendar_type|display}">{$form.is_solar_calendar}</span></td>
-                    </tr>
-                    <tr class="{$display_marry|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                class="icon icoRequired {$display_required_is_wedding_anniversary|display}" alt="필수" />
-                            결혼기념일</th>
-                        <td class="formGroup date">{$form.marry_year} 년 {$form.marry_month} 월 {$form.marry_day} 일</td>
-                    </tr>
-                    <tr class="{$display_partner|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                                class="icon icoRequired {$display_required_is_life_partner|display}" alt="필수" /> 배우자생일</th>
-                        <td class="formGroup date">{$form.partner_year} 년 {$form.partner_month} 월 {$form.partner_day} 일</td>
-                    </tr>
-                    <tr class="{$display_child|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_child|display}" alt="필수" />자녀</th>
-                        <td>{$form.child}</td>
-                    </tr>
-                    <tr class="{$display_school|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired {$display_required_school|display}" alt="필수" />최종학력</th>
-                        <td>{$form.school}</td>
-                    </tr>
-                    <tr class="{$display_job_class|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_job_class|display}" alt="필수" />직종 </th>
-                        <td>{$form.job_class}</td>
-                    </tr>
-                    <tr class="{$display_job|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_job|display}" alt="필수" />직업</th>
-                        <td>{$form.job}</td>
-                    </tr>
-                    <tr class="{$display_earning|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_earning|display}" alt="필수" />연소득 </th>
-                        <td>{$form.earning}</td>
-                    </tr>
-                    <tr class="{$display_car|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_car|display}" alt="필수" />자동차 </th>
-                        <td>{$form.car}</td>
-                    </tr>
-                    <tr class="{$display_region|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_region|display}" alt="필수" />지역</th>
-                        <td>{$form.region}</td>
-                    </tr>
-                    <tr class="{$display_internet|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_internet|display}" alt="필수" />인터넷 이용장소</th>
-                        <td>{$form.internet}</td>
-                    </tr>
-                    <tr class="{$display_inter|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_interest|display}" alt="필수" />관심분야</th>
-                        <td>
-                            <div class="interest">{$form.inter_check}</div>
-                        </td>
-                    </tr>
-                    <tr class="{$display_add1|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add1|display}" alt="필수" />{$title_add1} </th>
-                        <td>{$form.add1}</td>
-                    </tr>
-                    <tr class="{$display_add2|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add2|display}" alt="필수" />{$title_add2}</th>
-                        <td>{$form.add2}</td>
-                    </tr>
-                    <tr class="{$display_add3|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add3|display}" alt="필수" />{$title_add3}</th>
-                        <td>{$form.add3}</td>
-                    </tr>
-                    <tr class="{$display_add4|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add4|display}" alt="필수" />{$title_add4}</th>
-                        <td>{$form.add4}</td>
-                    </tr>
-                    <tr class="{$display_add5|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add5|display}" alt="필수" />{$title_add5}</th>
-                        <td>{$form.add5}</td>
-                    </tr>
-                    <tr class="{$display_add6|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add6|display}" alt="필수" />{$title_add6} </th>
-                        <td>{$form.add6}</td>
-                    </tr>
-                    <tr class="{$display_add7|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add7|display}" alt="필수" />{$title_add7} </th>
-                        <td>{$form.add7}</td>
-                    </tr>
-                    <tr class="{$display_add8|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add8|display}" alt="필수" />{$title_add8} </th>
-                        <td>{$form.add8}</td>
-                    </tr>
-                    <tr class="{$display_add9|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add9|display}" alt="필수" />{$title_add9} </th>
-                        <td>{$form.add9}</td>
-                    </tr>
-                    <tr class="{$display_add10|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add10|display}" alt="필수" />{$title_add10} </th>
-                        <td>{$form.add10}</td>
-                    </tr>
-                    <tr class="{$display_add11|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add11|display}" alt="필수" />{$title_add11} </th>
-                        <td>{$form.add11}</td>
-                    </tr>
-                    <tr class="{$display_add12|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add12|display}" alt="필수" />{$title_add12}</th>
-                        <td>{$form.add12}</td>
-                    </tr>
-                    <tr class="{$display_add13|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add13|display}" alt="필수" />{$title_add13}</th>
-                        <td>{$form.add13}</td>
-                    </tr>
-                    <tr class="{$display_add14|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add14|display}" alt="필수" />{$title_add14} </th>
-                        <td>{$form.add14}</td>
-                    </tr>
-                    <tr class="{$display_add15|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_add15|display}" alt="필수" />{$title_add15}</th>
-                        <td>{$form.add15}</td>
-                    </tr>
-                    <tr class="{$display_reco_id|display}">
-                        <th scope="row"> <img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_reco_id|display}" alt="필수" />추천인 아이디</th>
-                        <td>{$form.reco_id}</td>
-                    </tr>
-                    <tr class="{$display_bank|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg"
-                            class="icon icoRequired {$display_required_bank_account_no|display}" alt="필수" />환불계좌 정보 </th>
-                        <td class="formMultiple">
-                            <dl>
-                                <dt>예금주</dt>
-                                <dd>{$form.bank_account_owner}</dd>
-                                <dt>은행명</dt>
-                                <dd>{$form.refund_bank_code}</dd>
-                                <dt>계좌번호</dt>
-                                <dd>{$form.bank_account_no} <span class="txtInfo">('-'와 숫자만 입력해주세요.)</span></dd>
-                            </dl>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-	<div class="agree_area">
-    <div class="agreeAll">
-        <h3>전체 동의</h3>
-        <p>
-            <label class="box">
-                {$sAgreeAllChecked}
-                <span>전체 동의</span>
-            </label>
-            <div class="txt">
-                이용약관 및 개인정보수집 및 이용, 쇼핑정보 수신(선택)에 모두 동의합니다.
+<div class="join_wrap">
+    <!-- 회원가입 01 : 제목 -->
+    <div class="join_head terms_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
             </div>
-            <!-- <label for="sAgreeAllChecked"><strong>{$sAgreeAllMsgTitle}</strong></label>
-            <p class="desc">{$sAgreeAllMsgSubTitle}</p> -->
-        </p>
+            <h2 class="page_name">회원가입</h2>
+        </div>
     </div>
-    <div class="agreeInner">
-        <div class="agreeArea">
-            <div class="title">
-                <h3>{$form.agree_service_check}<label class="check" for="agree_service_check0">[필수] 이용약관 동의</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                {$service_desc}
-            </div>
-        </div>
-    
-        <div class="agreeArea {$display_privacy_agreement|display}">
-            <div class="title">
-                <h3>{$form.agree_privacy_check}<label class="check" for="agree_privacy_check0">[필수] 개인정보 수집 및 이용 동의</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                {$privacy_desc}
-            </div>
-        </div>
-    
-        <div class="agreeArea {$display_privacy_optional|display}">
-            <div class="title">
-                <h3>{$form.agree_privacy_optional_check}<label class="check" for="agree_privacy_optional_check0">[선택] 개인정보 수집 및 이용 동의</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                {$privacy_optional_desc}
-            </div>
-        </div>
-    
-        <div class="agreeArea {$display_information|display}">
-            <div class="title">
-                <h3>{$form.agree_information_check}<label class="check" for="agree_information_check0">[선택] 개인정보 제3자 제공 동의</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                {$information_desc}
-            </div>
-        </div>
-    
-        <div class="agreeArea {$display_consignment|display}">
-            <div class="title">
-                <h3>{$form.agree_consignment_check}<label class="check" for="agree_consignment_check0">[선택] 개인정보 처리 위탁 동의</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                {$consignment_desc}
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_1|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_1}<label for="{$name_user_defined_1}">동의함</label><label for="{$name_user_defined_1}" class="check">{$title_user_defined_1}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_1}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_2|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_2}<label for="{$name_user_defined_2}">동의함</label><label for="{$name_user_defined_2}" class="check">{$title_user_defined_2}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_2}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_3|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_3}<label for="{$name_user_defined_3}">동의함</label><label for="{$name_user_defined_3}" class="check">{$title_user_defined_3}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_3}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_4|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_4}<label for="{$name_user_defined_4}">동의함</label><label for="{$name_user_defined_4}" class="check">{$title_user_defined_4}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_4}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_5|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_5}<label for="{$name_user_defined_5}">동의함</label><label for="{$name_user_defined_5}" class="check">{$title_user_defined_5}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_5}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_6|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_6}<label for="{$name_user_defined_6}">동의함</label><label for="{$name_user_defined_6}" class="check">{$title_user_defined_6}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_6}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_7|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_7}<label for="{$name_user_defined_7}">동의함</label><label for="{$name_user_defined_7}" class="check">{$title_user_defined_7}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_7}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_8|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_8}<label for="{$name_user_defined_8}">동의함</label><label for="{$name_user_defined_8}" class="check">{$title_user_defined_8}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_8}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_9|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_9}<label for="{$name_user_defined_9}">동의함</label><label for="{$name_user_defined_9}" class="check">{$title_user_defined_9}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_9}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_user_defined_10|display}">
-            <div class="title">
-                <h3>{$form.check_user_defined_10}<label for="{$name_user_defined_1}">동의함</label><label for="{$name_user_defined_10}" class="check">{$title_user_defined_10}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_user_defined_10}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_marketing_consent|display}">
-            <div class="title">
-                <h3>{$form.marketing_consent_check}<label for="marketing_consent_check0">동의함</label><label   for="marketing_consent_check0" class="check">{$title_marketing_consent}</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <div class="fr-view fr-view-privacy-optional">{$desc_marketing_consent}</div>
-            </div>
-        </div>
-        <div class="agreeArea {$display_marketing|display}">
-            <div class="title">
-                <h3>{$sMarketingAgreeAllChecked}<label for="sMarketingAgreeAllChecked" class="check">[선택] 쇼핑정보 수신 동의</label><div class="arrBtn"><!--@import(/morenvyimg/blk_arr_d.svg)--></div></h3>
-            </div>
-            <div class="content">
-                <p>할인쿠폰 및 혜택, 이벤트, 신상품 소식 등 쇼핑몰에서 제공하는 유익한 쇼핑정보를 SMS나 이메일로 받아보실 수 있습니다.</p>
-                <p>단, 주문/거래 정보 및 주요 정책과 관련된 내용은 수신동의 여부와 관계없이 발송됩니다.</p>
-                <p>선택 약관에 동의하지 않으셔도 회원가입은 가능하며, 회원가입 후 회원정보수정 페이지에서 언제든지 수신여부를 변경하실 수 있습니다.</p>
-            </div>
-            <ul class="additional">
-                <li class="{$display_is_sms|display}">{$form.is_sms}<label for="is_sms0" class="check">SMS 수신 동의 (선택)</label></li>
-                <li class="{$display_is_news_mail|display}">{$form.is_news_mail}<label for="is_news_mail0" class="check">이메일 수신 동의 (선택)</label></li>
-            </ul>
-        </div>
-    </div><!-- //agreeInner -->
-	</div>
 
-    <div class="ec-base-button gBottom">
-        <!-- <a href="#none" class="btnNormalFix sizeM" onclick="history.go(-1); return false;">취소</a> -->
-        <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_func_join}"><span>회원가입</span></a>
+    <div class="join_inner">
+        <!-- 회원가입 02 : SNS 가입 -->
+        <div module="member_login" class="join_sns">
+            <!--
+                $defaultReturnUrl = /index.html
+            -->
+            <h3 class="join_tit">SNS로 가입하기</h3>
+            <div class="wrap_sns_log">
+                <a href="#none" class="btnNaver {$display_naver|display}" onclick="{$naver_func_login}"><!--@import(/morenvyimg/login_ico_naver.svg)-->네이버로 시작하기</a>
+                <a href="#none" class="btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}"><!--@import(/morenvyimg/login_ico_kakao.svg)-->카카오로 시작하기</a>
+                <a href="#none" class="btnApple {$display_apple|display}" onclick="{$apple_func_login}"><!--@import(/morenvyimg/login_ico_apple.svg)-->애플로 시작하기</a>
+                <a href="#none" class="btnGoogle {$display_google|display}" onclick="{$google_func_login}"><!--@import(/morenvyimg/login_ico_google.svg)-->구글로 시작하기</a>
+                <a href="#none" class="btnFacebook {$display_facebook|display}" onclick="{$facebook_func_login}"><!--@import(/morenvyimg/login_ico_facebook.svg)-->페이스북으로 시작하기</a>
+                <a href="#none" class="btnLine {$display_line|display}" onclick="{$line_func_login}"><!--@import(/morenvyimg/login_ico_line.svg)-->라인으로 시작하기</a>
+            </div>
+        </div>
+        <p class="join_or" aria-hidden="true"><span>OR</span></p>
+
+        <!-- 회원가입 03 : 일반 가입 -->
+        <h3 class="join_tit">일반회원 가입하기</h3>
+        <div module="member_join" class="join_form">
+            <!--@css(/css/module/member/join.css)-->
+            <!--@js(/js/module/member/join.js)-->
+            <!--
+                $returnUrl = /member/join_result.html
+                $checkIdUrl = /member/check_id.html
+                $personalName = 이름
+                $companyName = 법인명
+                $companySsn = 법인번호
+                $foreignerSsn1 = 외국인 등록번호
+                $foreignerSsn2 = 여권번호
+                $foreignerSsn3 = 국제운전면허증번호
+                $isRuleBasedAddrForm = T
+             -->
+
+            <!-- 회원 구분 · 본인 인증 -->
+            <section class="user-type">
+                <div class="ec-base-table typeWrite {$display_base_column_title|display}">
+                    <table border="1">
+                        <caption>회원 인증</caption>
+                        <tbody>
+                        <tr class="{$display_member_type|display}">
+                            <th scope="row" id="joinMemberType"><i class="req" aria-hidden="true"></i>회원구분</th>
+                            <td role="radiogroup" aria-labelledby="joinMemberType">{$form.member_type}</td>
+                        </tr>
+                        <tr id="companyWrap">
+                            <th scope="row" id="joinCompanyType"><i class="req" aria-hidden="true"></i>사업자구분</th>
+                            <td role="radiogroup" aria-labelledby="joinCompanyType">{$form.company_type}</td>
+                        </tr>
+                        <tr id="authMember">
+                            <th scope="row" class="hide_txt">회원인증</th>
+                            <td>
+                                <div id="authWrap" style="display:none;">
+                                    <div id="personAuth">
+                                        <div id="personalTypeWrap">{$form.personal_type}</div>
+                                        <div id="ipinWrap">
+                                            <a href="#none" class="auth_btn" onclick="{$action_ipin_open}"><span>아이핀 인증</span><!--@import(/morenvyimg/ico_arrow_r.svg)--></a>
+                                        </div>
+                                        <div id="mobileWrap">
+                                            <a href="#none" class="auth_btn" onclick="{$action_mobile_open}"><!--@import(/morenvyimg/ico_join_phone.svg)--><span>본인 명의 휴대폰 인증</span><!--@import(/morenvyimg/ico_arrow_r.svg)--></a>
+                                        </div>
+                                        <div id="emailWrap">
+                                            <ul class="join_note">
+                                                <li>* 아래 이메일 항목에 입력하신 정보로 본인인증을 진행합니다.</li>
+                                                <li>* 회원가입 후에 입력하신 이메일 주소로 인증 메일이 발송되오니, 확인해 주시기 바랍니다.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div id="businessAuth">
+                                        <ul class="grid">
+                                            <li>법인명<br />{$form.bname}</li>
+                                            <li>법인번호<br /><span>{$form.bssn1} - {$form.bssn2} <a href="#none" class="field_btn" onclick="{$action_business_dupl}">중복확인</a></span></li>
+                                        </ul>
+                                    </div>
+
+                                    <div id="foreignerAuth">
+                                        <ul class="grid">
+                                            <li>이름(Name) {$form.foreigner_name}</li>
+                                            <li>{$form.foreigner_type} <span>{$form.foreigner_ssn} <a href="#none" class="field_btn" onclick="{$action_foreigner_check}">중복확인</a></span></li>
+                                        </ul>
+                                        <div id="foreignerPersonWrap">
+                                            <div class="content">{$desc_id_info_consent}</div>
+                                            <p>{$form.f_identification_check}</p>
+                                        </div>
+                                        <div id="foreignerEmailWrap">
+                                            <ul class="join_note">
+                                                <li>* 아래 이메일 항목에 입력하신 정보로 본인인증을 진행합니다.</li>
+                                                <li>* 회원가입 후에 입력하신 이메일 주소로 인증 메일이 발송되오니, 확인해 주시기 바랍니다.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 기본 정보 -->
+            <section class="basic-type">
+                <div class="ec-base-table typeWrite">
+                    <table border="1">
+                        <caption>회원 기본정보</caption>
+                        <tbody>
+                        <tr>
+                            <th scope="row" id="{$name_title}"><i class="req" aria-hidden="true"></i><label for="name">이름</label></th>
+                            <td>
+                                <span id="{$name_contents}">{$form.name}</span>
+                                <p id="under14Msg" class="txtInfo displaynone">14세 미만 사용자는 법정대리인 동의가 필요합니다.</p>
+                            </td>
+                        </tr>
+                        <tr class="{$display_eng_name|display}">
+                            <th scope="row"><i class="req {$display_required_name_en|display}" aria-hidden="true"></i><label for="name_en">이름(영문)</label></th>
+                            <td>{$form.name_en} <p class="txtInfo">(이름 - 성 형식으로 입력해 주세요.)</p></td>
+                        </tr>
+                        <tr>
+                            <th scope="row" id="ssnTitle"></th>
+                            <td id="ssnContents"></td>
+                        </tr>
+                        <tr id="{$companyRow}">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="cname">상호명</label></th>
+                            <td id="companyName">{$form.cname}</td>
+                        </tr>
+                        <tr id="{$companyNoRow}">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="cssn">사업자번호</label></th>
+                            <td class="formGroup" id="companySsn">
+                                {$form.cssn}
+                                <a href="#none" class="field_btn {$display_cssn_dupl|display}" onclick="{$action_cssn_dupl}">중복확인</a>
+                                <p id="{$cssnMsg_id}"></p>
+                            </td>
+                        </tr>
+                        <tr id="nation">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="citizenship">국적</label></th>
+                            <td>{$form.citizenship}</td>
+                        </tr>
+                        <tr class="{$display_mobile|display}">
+                            <th scope="row"><i class="req {$display_required_cell|display}" aria-hidden="true"></i><label for="mobile1">휴대전화</label></th>
+                            <td class="formGroup code">
+                                {$form.mobile}<button type="button" id="{$btn_action_verify_mobile}" class="field_btn {$display_verify_mobile|display}" onclick="{$action_verify_mobile}">인증번호받기</button>
+                                <p class="txtWarn {$bDisplayMobileVerifyInfoDefault|display}" id="{$result_send_verify_mobile_fail}"></p>
+                                <ul class="txtInfo {$bDisplayMobileVerifyInfoDefault|display}" id="{$result_send_verify_mobile_success}">
+                                    <li>인증번호가 발송되었습니다.</li>
+                                    <li>인증번호를 받지 못하셨다면 휴대폰 번호를 확인해 주세요.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="{$display_verify_mobile_confirm|display}" id="{$confirm_verify_mobile}">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="verify_sms_number">인증번호</label></th>
+                            <td class="formGroup">
+                                <div class="verify">
+                                    <div>{$form.verify_sms_number}</div>
+                                    <span class="time" id="{$expiryTime}"></span>
+                                </div>
+                                <button type="button" class="field_btn" id="{$btn_verify_mobile_confirm}" onclick="{$action_verify_mobile_confirm}">확인</button>
+                            </td>
+                        </tr>
+                        <tr class="{$display_phone|display}">
+                            <th scope="row"><i class="req {$display_required_phone|display}" aria-hidden="true"></i><label for="phone1">일반전화</label></th>
+                            <td class="formGroup code">{$form.phone}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="email1">이메일</label></th>
+                            <td>{$form.email} <p class="txtInfo" id="{$emailMsg_id}"></p></td>
+                        </tr>
+                        <tr class="{$display_use_id|display}">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="member_id">아이디</label></th>
+                            <td>{$form.member_id} <p class="txtInfo">(영문소문자/숫자, 4~16자)</p>
+                                <p id="{$idMsg_id}" class="txtInfo txtSuccess"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="passwd">비밀번호</label></th>
+                            <td>
+                                <div class="eTooltip">
+                                    {$form.passwd}
+                                    <div class="ec-base-tooltip typeUpper">
+                                        <div class="content">
+                                            <strong>※ {$passwd_terms}</strong>
+                                            <ul class="typeDash txtInfo">
+                                                {$passwd_chk_info}
+                                            </ul>
+                                        </div>
+                                        <a href="#none" class="btnClose">닫기</a>
+                                        <span class="edge"></span>
+                                    </div>
+                                </div>
+                                <p class="txtInfo">{$passwd_type_desc}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="user_passwd_confirm">비밀번호 확인</label></th>
+                            <td>{$form.user_passwd_confirm} <p class="txtInfo" id="{$pwConfirmMsg_id}"></p></td>
+                        </tr>
+                        <tr class="{$display_hint|display}">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="hint">비밀번호 확인 질문</label></th>
+                            <td>{$form.hint}</td>
+                        </tr>
+                        <tr class="{$display_hint_answer|display}">
+                            <th scope="row"><i class="req" aria-hidden="true"></i><label for="hint_answer">비밀번호 확인 답변</label></th>
+                            <td>{$form.hint_answer}</td>
+                        </tr>
+                        <tr class="{$display_addr|display}">
+                            <th scope="row"><i class="req {$display_required_address|display}" aria-hidden="true"></i><label for="postcode1">주소</label></th>
+                            <td class="formMultiple">{$form.address}</td>
+                        </tr>
+                        <tr class="{$display_is_lifetime|display}">
+                            <th scope="row">평생회원</th>
+                            <td>
+                                {$form.is_lifetime}
+                                <ul class="txtInfo">
+                                    <li>평생회원으로 가입하시면 <strong>{$mall_name}</strong> 회원 탈퇴시까지는 휴면회원으로 전환되지 않으며, 고객님의 개인정보가 탈퇴시까지 안전하게 보관됩니다.</li>
+                                    <li class="{$display_is_lifetime_benefit|display}">지금 평생회원으로 가입하시면 쿠폰혜택을 드립니다. (쿠폰혜택을 받으신 경우, 3개월간 평생회원을 유지하셔야 합니다.)</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 추가 정보 -->
+            <section class="add-type">
+                <div class="ec-base-table typeWrite {$display_add_title|display}">
+                    <table border="1">
+                        <caption>회원 추가정보</caption>
+                        <tbody>
+                            <tr class="{$display_nick|display}">
+                                <th scope="row"><i class="req {$display_required_nick_name_flag|display}" aria-hidden="true"></i><label for="nick_name">별명</label></th>
+                                <td>{$form.nick_name} <p class="txtInfo" id="{$nick_msg}"></p></td>
+                            </tr>
+                            <tr class="{$display_is_sex|display}">
+                                <th scope="row" id="joinSex"><i class="req {$display_required_sex|display}" aria-hidden="true"></i>성별</th>
+                                <td role="radiogroup" aria-labelledby="joinSex">{$form.is_sex}</td>
+                            </tr>
+                            <tr class="{$display_birthday|display}">
+                                <th scope="row"><i class="req {$display_required_is_birthday|display}" aria-hidden="true"></i><label for="birth_year">생년월일</label></th>
+                                <td class="formGroup date">{$form.birth_year} 년 {$form.birth_month} 월 {$form.birth_day} 일<br><span class="gFlow {$display_calendar_type|display}">{$form.is_solar_calendar}</span></td>
+                            </tr>
+                            <tr class="{$display_marry|display}">
+                                <th scope="row"><i class="req {$display_required_is_wedding_anniversary|display}" aria-hidden="true"></i><label for="marry_year">결혼기념일</label></th>
+                                <td class="formGroup date">{$form.marry_year} 년 {$form.marry_month} 월 {$form.marry_day} 일</td>
+                            </tr>
+                            <tr class="{$display_partner|display}">
+                                <th scope="row"><i class="req {$display_required_is_life_partner|display}" aria-hidden="true"></i><label for="partner_year">배우자생일</label></th>
+                                <td class="formGroup date">{$form.partner_year} 년 {$form.partner_month} 월 {$form.partner_day} 일</td>
+                            </tr>
+                            <tr class="{$display_child|display}">
+                                <th scope="row"><i class="req {$display_required_child|display}" aria-hidden="true"></i>자녀</th>
+                                <td>{$form.child}</td>
+                            </tr>
+                            <tr class="{$display_school|display}">
+                                <th scope="row"><i class="req {$display_required_school|display}" aria-hidden="true"></i>최종학력</th>
+                                <td>{$form.school}</td>
+                            </tr>
+                            <tr class="{$display_job_class|display}">
+                                <th scope="row"><i class="req {$display_required_job_class|display}" aria-hidden="true"></i>직종</th>
+                                <td>{$form.job_class}</td>
+                            </tr>
+                            <tr class="{$display_job|display}">
+                                <th scope="row"><i class="req {$display_required_job|display}" aria-hidden="true"></i>직업</th>
+                                <td>{$form.job}</td>
+                            </tr>
+                            <tr class="{$display_earning|display}">
+                                <th scope="row"><i class="req {$display_required_earning|display}" aria-hidden="true"></i>연소득</th>
+                                <td>{$form.earning}</td>
+                            </tr>
+                            <tr class="{$display_car|display}">
+                                <th scope="row"><i class="req {$display_required_car|display}" aria-hidden="true"></i>자동차</th>
+                                <td>{$form.car}</td>
+                            </tr>
+                            <tr class="{$display_region|display}">
+                                <th scope="row"><i class="req {$display_required_region|display}" aria-hidden="true"></i>지역</th>
+                                <td>{$form.region}</td>
+                            </tr>
+                            <tr class="{$display_internet|display}">
+                                <th scope="row"><i class="req {$display_required_internet|display}" aria-hidden="true"></i>인터넷 이용장소</th>
+                                <td>{$form.internet}</td>
+                            </tr>
+                            <tr class="{$display_inter|display}">
+                                <th scope="row"><i class="req {$display_required_interest|display}" aria-hidden="true"></i>관심분야</th>
+                                <td><div class="interest">{$form.inter_check}</div></td>
+                            </tr>
+                            <tr class="{$display_add1|display}">
+                                <th scope="row" id="joinAdd1"><i class="req {$display_required_add1|display}" aria-hidden="true"></i>{$title_add1}</th>
+                                <td class="artist_pick" role="radiogroup" aria-labelledby="joinAdd1">{$form.add1}</td>
+                            </tr>
+                            <tr class="{$display_add2|display}">
+                                <th scope="row"><i class="req {$display_required_add2|display}" aria-hidden="true"></i>{$title_add2}</th>
+                                <td>{$form.add2}</td>
+                            </tr>
+                            <tr class="{$display_add3|display}">
+                                <th scope="row"><i class="req {$display_required_add3|display}" aria-hidden="true"></i>{$title_add3}</th>
+                                <td>{$form.add3}</td>
+                            </tr>
+                            <tr class="{$display_add4|display}">
+                                <th scope="row"><i class="req {$display_required_add4|display}" aria-hidden="true"></i>{$title_add4}</th>
+                                <td>{$form.add4}</td>
+                            </tr>
+                            <tr class="{$display_add5|display}">
+                                <th scope="row"><i class="req {$display_required_add5|display}" aria-hidden="true"></i>{$title_add5}</th>
+                                <td>{$form.add5}</td>
+                            </tr>
+                            <tr class="{$display_add6|display}">
+                                <th scope="row"><i class="req {$display_required_add6|display}" aria-hidden="true"></i>{$title_add6}</th>
+                                <td>{$form.add6}</td>
+                            </tr>
+                            <tr class="{$display_add7|display}">
+                                <th scope="row"><i class="req {$display_required_add7|display}" aria-hidden="true"></i>{$title_add7}</th>
+                                <td>{$form.add7}</td>
+                            </tr>
+                            <tr class="{$display_add8|display}">
+                                <th scope="row"><i class="req {$display_required_add8|display}" aria-hidden="true"></i>{$title_add8}</th>
+                                <td>{$form.add8}</td>
+                            </tr>
+                            <tr class="{$display_add9|display}">
+                                <th scope="row"><i class="req {$display_required_add9|display}" aria-hidden="true"></i>{$title_add9}</th>
+                                <td>{$form.add9}</td>
+                            </tr>
+                            <tr class="{$display_add10|display}">
+                                <th scope="row"><i class="req {$display_required_add10|display}" aria-hidden="true"></i>{$title_add10}</th>
+                                <td>{$form.add10}</td>
+                            </tr>
+                            <tr class="{$display_add11|display}">
+                                <th scope="row"><i class="req {$display_required_add11|display}" aria-hidden="true"></i>{$title_add11}</th>
+                                <td>{$form.add11}</td>
+                            </tr>
+                            <tr class="{$display_add12|display}">
+                                <th scope="row"><i class="req {$display_required_add12|display}" aria-hidden="true"></i>{$title_add12}</th>
+                                <td>{$form.add12}</td>
+                            </tr>
+                            <tr class="{$display_add13|display}">
+                                <th scope="row"><i class="req {$display_required_add13|display}" aria-hidden="true"></i>{$title_add13}</th>
+                                <td>{$form.add13}</td>
+                            </tr>
+                            <tr class="{$display_add14|display}">
+                                <th scope="row"><i class="req {$display_required_add14|display}" aria-hidden="true"></i>{$title_add14}</th>
+                                <td>{$form.add14}</td>
+                            </tr>
+                            <tr class="{$display_add15|display}">
+                                <th scope="row"><i class="req {$display_required_add15|display}" aria-hidden="true"></i>{$title_add15}</th>
+                                <td>{$form.add15}</td>
+                            </tr>
+                            <tr class="{$display_reco_id|display}">
+                                <th scope="row"><i class="req {$display_required_reco_id|display}" aria-hidden="true"></i><label for="reco_id">추천인 아이디</label></th>
+                                <td>{$form.reco_id}</td>
+                            </tr>
+                            <tr class="{$display_bank|display}">
+                                <th scope="row"><i class="req {$display_required_bank_account_no|display}" aria-hidden="true"></i>환불계좌 정보</th>
+                                <td class="formMultiple">
+                                    <dl>
+                                        <dt><label for="bank_account_owner">예금주</label></dt>
+                                        <dd>{$form.bank_account_owner}</dd>
+                                        <dt><label for="refund_bank_code">은행명</label></dt>
+                                        <dd>{$form.refund_bank_code}</dd>
+                                        <dt><label for="bank_account_no">계좌번호</label></dt>
+                                        <dd>{$form.bank_account_no} <p class="txtInfo">('-'와 숫자만 입력해주세요.)</p></dd>
+                                    </dl>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 약관 동의 -->
+            <div class="join_agree">
+                <div class="agree_all">
+                    <div class="agree_row">{$sAgreeAllChecked}<label class="check" for="sAgreeAllChecked">모든 약관에 동의합니다. (필수 및 선택 정보)</label></div>
+                    <ul class="join_note">
+                        <li>* 전체동의는 필수 및 선택정보에 대한 동의도 포함되어 있으며, 개별적으로도 동의를 선택하실 수 있습니다.</li>
+                        <li>* 선택항목에 대한 동의를 거부하는 경우에도 회원가입 서비스는 이용 가능합니다.</li>
+                    </ul>
+                </div>
+
+                <div class="agree_list">
+                    <div class="agreeArea">
+                        <div class="agree_row">
+                            {$form.agree_service_check}<label class="check" for="agree_service_check0">이용약관</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont1"><span class="hide_txt">이용약관 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont1" hidden><div class="terms_card"><div class="terms_cont">{$service_desc}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_privacy_agreement|display}">
+                        <div class="agree_row">
+                            {$form.agree_privacy_check}<label class="check" for="agree_privacy_check0">개인정보 수집 및 이용 안내</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont2"><span class="hide_txt">개인정보 수집 및 이용 안내 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont2" hidden><div class="terms_card"><div class="terms_cont">{$privacy_desc}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_privacy_optional|display}">
+                        <div class="agree_row">
+                            {$form.agree_privacy_optional_check}<label class="check" for="agree_privacy_optional_check0">개인정보 수집 및 이용 (선택)</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont3"><span class="hide_txt">개인정보 수집 및 이용 (선택) 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont3" hidden><div class="terms_card"><div class="terms_cont">{$privacy_optional_desc}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_information|display}">
+                        <div class="agree_row">
+                            {$form.agree_information_check}<label class="check" for="agree_information_check0">개인정보 제3자 제공</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont4"><span class="hide_txt">개인정보 제3자 제공 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont4" hidden><div class="terms_card"><div class="terms_cont">{$information_desc}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_consignment|display}">
+                        <div class="agree_row">
+                            {$form.agree_consignment_check}<label class="check" for="agree_consignment_check0">개인정보 처리 위탁</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont5"><span class="hide_txt">개인정보 처리 위탁 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont5" hidden><div class="terms_card"><div class="terms_cont">{$consignment_desc}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_1|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_1}<label class="check" for="{$name_user_defined_1}">{$title_user_defined_1}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont6"><span class="hide_txt">{$title_user_defined_1} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont6" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_1}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_2|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_2}<label class="check" for="{$name_user_defined_2}">{$title_user_defined_2}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont7"><span class="hide_txt">{$title_user_defined_2} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont7" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_2}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_3|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_3}<label class="check" for="{$name_user_defined_3}">{$title_user_defined_3}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont8"><span class="hide_txt">{$title_user_defined_3} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont8" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_3}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_4|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_4}<label class="check" for="{$name_user_defined_4}">{$title_user_defined_4}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont9"><span class="hide_txt">{$title_user_defined_4} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont9" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_4}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_5|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_5}<label class="check" for="{$name_user_defined_5}">{$title_user_defined_5}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont10"><span class="hide_txt">{$title_user_defined_5} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont10" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_5}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_6|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_6}<label class="check" for="{$name_user_defined_6}">{$title_user_defined_6}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont11"><span class="hide_txt">{$title_user_defined_6} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont11" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_6}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_7|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_7}<label class="check" for="{$name_user_defined_7}">{$title_user_defined_7}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont12"><span class="hide_txt">{$title_user_defined_7} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont12" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_7}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_8|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_8}<label class="check" for="{$name_user_defined_8}">{$title_user_defined_8}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont13"><span class="hide_txt">{$title_user_defined_8} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont13" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_8}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_9|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_9}<label class="check" for="{$name_user_defined_9}">{$title_user_defined_9}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont14"><span class="hide_txt">{$title_user_defined_9} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont14" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_9}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_user_defined_10|display}">
+                        <div class="agree_row">
+                            {$form.check_user_defined_10}<label class="check" for="{$name_user_defined_10}">{$title_user_defined_10}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont15"><span class="hide_txt">{$title_user_defined_10} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont15" hidden><div class="terms_card"><div class="terms_cont">{$desc_user_defined_10}</div></div></div>
+                    </div>
+                    <div class="agreeArea {$display_marketing_consent|display}">
+                        <div class="agree_row">
+                            {$form.marketing_consent_check}<label class="check" for="marketing_consent_check0">{$title_marketing_consent}</label>
+                            <button type="button" class="agree_toggle" aria-expanded="false" aria-controls="agreeCont16"><span class="hide_txt">{$title_marketing_consent} 내용 보기</span></button>
+                        </div>
+                        <div class="agree_cont" id="agreeCont16" hidden><div class="terms_card"><div class="terms_cont">{$desc_marketing_consent}</div></div></div>
+                    </div>
+                    <!-- 만 14세 이상 : 관리자 항목이 아니라 화면에서 필수로 받음 (fw-filter 로 카페24 가입 검사에 같이 걸림) -->
+                    <div class="agreeArea">
+                        <div class="agree_row">
+                            <input type="checkbox" id="agree_age_check14" name="agree_service_check[]" value="1" fw-filter="/1/" fw-label="만 14세 이상 동의" fw-msg="만 14세 이상 항목에 동의하세요" class="ec-base-chk" /><label class="check" for="agree_age_check14">본인은 만 14세 이상입니다. (필수)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agreeArea agree_mkt {$display_marketing|display}">
+                    <div class="agree_row">{$sMarketingAgreeAllChecked}<label class="check" for="sMarketingAgreeAllChecked">모든 마케팅 수신에 동의합니다. (선택)</label></div>
+                    <ul class="agree_sub">
+                        <li class="agree_row {$display_is_news_mail|display}">{$form.is_news_mail}<label class="check" for="is_news_mail0">이메일 수신동의</label></li>
+                        <li class="agree_row {$display_is_sms|display}">{$form.is_sms}<label class="check" for="is_sms0">SMS 수신동의</label></li>
+                    </ul>
+                    <ul class="join_note">
+                        <li>* 서비스의 중요 안내사항 및 주문/배송에 대한 정보는 위 수신 여부와 관계없이 발송됩니다.</li>
+                        <li>* 주문/배송 알림의 경우, 푸시알림을 켜두시면 문자 대신 푸시가 발송됩니다.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="join_btn">
+                <a href="#none" class="btnSubmit" onclick="{$action_func_join}">일반 회원가입</a>
+            </div>
+            <!--@import(/member/join_confirm.html)-->
+        </div>
     </div>
-    <!--@import(/member/join_confirm.html)-->
 </div>
+
+<!-- 아티스트 사진 : YG 캘린더 앱이 올리는 파일 (calendar.html 과 같은 줄) -->
+<script>(function(w,d){if(w.__ygcalArtists)return;w.__ygcalArtists=1;var s=d.createElement('script');s.async=true;s.src="https://ygselect.com/web/upload/appfiles/d4WePcDBPKWXzfhbI4BxKI/62ac45286ebf50b0177c9db0809ef7d8.js?v="+Math.floor(Date.now()/60000);d.head.appendChild(s);})(window,document);</script>
