@@ -25,7 +25,7 @@
             </ul>
         </div>
 
-        <!-- 인기 검색어 (카페24 관리자 > 상품 > 검색 설정 > 인기 검색어) -->
+        <!-- 인기 검색어 (카페24 관리자 > 상품 > 검색 설정 > 인기 검색어) : 모바일은 search.js가 Swiper로 -->
         <div module="product_HotKeyword" class="ls_hot">
             <ul>
                 <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
@@ -91,8 +91,8 @@
             <p class="ls_none_sub">이런 검색어는 어떠세요?</p>
             <div module="product_HotKeyword" class="ls_tags">
                 <ul>
-                    <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
-                    <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
+                    <li><a href="{$hot_keyword_search_url}"><span>{$hot_keyword_name}</span></a></li>
+                    <li><a href="{$hot_keyword_search_url}"><span>{$hot_keyword_name}</span></a></li>
                 </ul>
             </div>
         </div>

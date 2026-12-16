@@ -793,7 +793,8 @@
         /* 모바일 : active = 맨 오른쪽 큰 칸 */
         var SLOTS = 6;
         var VIS = Math.min(SLOTS, items.length);
-        function unitPx() { return body ? body.getBoundingClientRect().width / 358 : 1; }
+        /* 폭 0(숨긴 채 만들어짐)이면 시안 폭으로 셈 — 보이면 refit 이 다시 맞춤 */
+        function unitPx() { var w = body ? body.getBoundingClientRect().width : 0; return w ? w / 358 : 1; }
         function offsetBefore() { var u = unitPx(); return Math.round(u * 22 + u * 48 * (SLOTS - 1)); }
         function stripEffect(sw) {
             for (var k = 0; k < sw.slides.length; k++) {
@@ -857,17 +858,20 @@
             else { dropStrip(); buildPages(); }
         }
         onMedia(apply);
+        /* 줄 위치 다시 맞춤 : 화면 크기가 바뀔 때 + 사진 영역 폭이 바뀔 때(숨긴 채 만들어졌다가 보일 때 등) */
         var rt = null;
-        window.addEventListener('resize', function () {
+        function refit() {
             clearTimeout(rt);
             rt = setTimeout(function () {
-                if (!stripSw) return;
+                if (!stripSw || !body || !body.offsetWidth) return;
                 stripSw.params.slidesOffsetBefore = offsetBefore();
                 stripSw.update();
                 stripSw.slideToLoop(stripSw.realIndex, 0, false);
                 stripEffect(stripSw);
             }, 100);
-        });
+        }
+        window.addEventListener('resize', refit);
+        if (body && window.ResizeObserver) new ResizeObserver(refit).observe(body);
         apply();
     }
 

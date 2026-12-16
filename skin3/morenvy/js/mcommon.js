@@ -672,6 +672,25 @@ jQuery(function ($) {
         });
     })();
 
+    /* 아이디 · 비밀번호 찾기 : 항목 이름을 입력칸 이름으로, 자동완성 */
+    (function () {
+        var wrap = document.querySelector('.find_wrap');
+        if (!wrap) return;
+        var AC = { name: 'name', email: 'email', member_id: 'username', mobile1: 'tel-area-code', mobile2: 'tel-local-prefix', mobile3: 'tel-local-suffix', new_passwd: 'new-password', new_passwd_confirm: 'new-password', verification_code: 'one-time-code' };
+        wrap.querySelectorAll('.ec-base-desc.gVer > li').forEach(function (li, i) {
+            var term = li.querySelector('.term');
+            if (!term) return;
+            if (!term.id) term.id = 'find_term' + i;
+            li.querySelectorAll('.desc input:not([type="radio"]):not([type="hidden"]), .desc select').forEach(function (el) {
+                if (el.closest('label') || (el.id && wrap.querySelector('label[for="' + el.id + '"]'))) return;
+                el.setAttribute('aria-labelledby', term.id);
+            });
+        });
+        wrap.querySelectorAll('input:not([type="radio"]):not([type="hidden"])').forEach(function (el) {
+            el.setAttribute('autocomplete', AC[el.id] || 'off');
+        });
+    })();
+
     /* 회원가입 : 약관 펼치기, 만 14세 동의 · 전체 동의 맞춤, 입력칸 이름 · 자동완성, 아티스트 사진 */
     (function () {
         var wrap = document.querySelector('.join_wrap .xans-member-join');
@@ -815,6 +834,7 @@ jQuery(function ($) {
         }
         function draw() {
             if (mine === null) return;
+            wrap.querySelector('.my_hello').classList.toggle('is_none', !mine);
             if (!mine) { on.hidden = true; off.hidden = false; return; }
             var d = window.YGCAL_ARTISTS, key = norm(mine), item = null;
             if (d && Array.isArray(d.items)) d.items.forEach(function (it) { if (!item && (norm(it.group) === key || (it.name && norm(it.name) === key))) item = it; });

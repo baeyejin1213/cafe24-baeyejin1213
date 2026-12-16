@@ -1784,11 +1784,12 @@ body.h_hide .list_project .pj_tab {top: 0;}
 .list_search .ls_tags ul {display: flex; flex-wrap: wrap; gap: 1.2rem;}
 .list_search .ls_tags a {display: flex; gap: .4rem; max-width: 24rem; padding: .8rem 1.6rem; border-radius: 2rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff; white-space: nowrap;}
 .list_search .ls_tags a::before {content: "#"; flex: none; color: var(--gray-a7);}
+.list_search .ls_tags a span {overflow: hidden; min-width: 0; text-overflow: ellipsis;}
 .list_search.is_none .ls_hot,
 .list_search.is_none .cate_prd {display: none;}
 @media (hover: hover) and (min-width: 1025px) {
     .list_search .ls_hot a:hover,
-    .list_search .ls_tags a:hover {text-decoration: underline; text-underline-position: under;}
+    .list_search .ls_tags a:hover span {text-decoration: underline; text-underline-position: under;}  /* 태그는 # 빼고 글자만 */
 }
 
 @media all and (max-width:1024px) {
@@ -1796,7 +1797,7 @@ body.h_hide .list_project .pj_tab {top: 0;}
     body:has(.list_search) .txt_ban2,
     body:has(.list_search) #header.h_type02 {display: none;}
     .list_search .ls_head {position: sticky; top: 0; z-index: 90; display: flex; align-items: center; gap: .8rem; margin: 0 calc(var(--side-pad) * -1); padding: 2.4rem 1.2rem; border-bottom: 1px solid var(--gray-45); background-color: #000;}
-    .list_search .ls_back {display: flex !important; flex: none;}
+    .list_search .ls_back {position: static; display: flex !important; flex: none;}  /* layout.css의 absolute(left:16px) 끔 */
     .list_search .ls_back a {display: flex; width: 2.4rem; height: 2.4rem; color: #fff;}
     .list_search .ls_back svg {width: 100%; height: 100%;}
     .list_search .ls_form {flex: 1; min-width: 0;}
@@ -1808,11 +1809,13 @@ body.h_hide .list_project .pj_tab {top: 0;}
     .list_search .ls_util a {position: relative; display: flex; width: 2.4rem; height: 2.4rem; color: #fff;}
     .list_search .ls_util .count {position: absolute; top: 1.1rem; right: -.2rem; min-width: 1.4rem; height: 1.4rem; padding: 0 .3rem; border-radius: 3.2rem; background-color: var(--point-red); font-family: var(--font-en); font-size: .8rem; line-height: 1.4rem; font-weight: 500; text-align: center; color: #fff;}
     .list_search .ls_util .count.displaynone {display: none;}
-    /* 인기 검색어 : 한 줄 가로 스크롤 */
+    /* 인기 검색어 : 한 줄 Swiper (search.js, 간격 12) — Swiper 없으면 가로 스크롤 */
     .list_search .ls_hot {margin: 1.6rem calc(var(--side-pad) * -1) 0; padding: 0 var(--side-pad); border: 0; overflow-x: auto; scrollbar-width: none;}
     .list_search .ls_hot::-webkit-scrollbar {display: none;}
+    .list_search .ls_hot.swiper-initialized {overflow: hidden;}
     .list_search .ls_hot ul {flex-wrap: nowrap; gap: 1.2rem;}
-    .list_search .ls_hot li {flex: none;}
+    .list_search .ls_hot.swiper-initialized ul {gap: 0;}
+    .list_search .ls_hot li {flex: none; width: auto;}
     .list_search .ls_hot li::before,
     .list_search .ls_hot a {font-size: 1.4rem;}
     .list_search .ls_hot a {max-width: none;}
@@ -2626,6 +2629,101 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 
 
 /* -------------------------------------------------------------------
+    회원 : 아이디 찾기 · 비밀번호 찾기
+    제목 · 바탕 · 버튼 크기는 회원가입(.join_wrap)과 같이 씀. mcommon.css 의 #contents .xans-member-find… 규칙을 #container #contents 로 덮음
+---------------------------------------------------------------------- */
+#container #contents .find_wrap .memberArea {max-width: none; margin: 0; padding: 0;}
+#container #contents .find_wrap .ec-base-box.typeMember {width: auto; max-width: none; margin: 0; padding: 0; border: 0; background: none;}
+#container #contents .find_wrap fieldset.content {margin: 0; padding: 0; border: 0;}
+#container #contents .find_wrap fieldset.content legend {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
+
+/* 안내 */
+#container #contents .find_wrap .ec-base-help {max-width: none; margin: 0 0 4rem; padding: 2rem 2.4rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
+#container #contents .find_wrap .ec-base-help li {margin: 0; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .find_wrap .ec-base-help li + li {margin-top: .4rem;}
+#container #contents .find_wrap .ec-base-help li::before {background-color: var(--gray-75);}
+
+/* 항목 : 이름 위 · 칸 아래 */
+#container #contents .find_wrap .ec-base-desc.gVer {display: flex; flex-direction: column; gap: 2.4rem; margin: 0; padding: 0; border: 0;}
+#container #contents .find_wrap .ec-base-desc.gVer > li {display: block; margin: 0; padding: 0;}
+#container #contents .find_wrap .ec-base-desc.gVer > li.displaynone {display: none;}
+#container #contents .find_wrap .ec-base-desc.gVer .term {display: block; float: none; width: auto; margin: 0 0 .8rem; padding: 0; font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: var(--gray-a7);}
+#container #contents .find_wrap .ec-base-desc.gVer .term label {font: inherit; color: inherit;}
+#container #contents .find_wrap .ec-base-desc.gVer .desc {display: block; width: auto; margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem; color: #fff;}
+#container #contents .find_wrap :is(.txtEm, .desc strong) {font-weight: 500; color: #fff;}
+#container #contents .find_wrap :is(.txtInfo, .info) {margin: .8rem 0 0; font-size: 1.2rem; line-height: 1.6rem; color: var(--gray-a7);}
+#container #contents .find_wrap .desc > .info:first-child {margin-top: 0; font-size: 1.3rem; line-height: 2rem;}
+
+/* 입력칸 · 선택 */
+#container #contents .find_wrap :is(input:is([type="text"], [type="password"], [type="tel"], [type="email"]), select) {width: 100%; height: var(--lg-in); margin: 0; padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff; caret-color: #fff; box-sizing: border-box;}
+#container #contents .find_wrap :is(input, select):focus {outline: 1px solid #fff; outline-offset: -1px;}
+/* 자동완성 : 브라우저 배경색이 둥근 모서리로 비치지 않게 바뀌는 걸 늦춤 */
+#container #contents .find_wrap input:-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff; transition: background-color 600000s 0s, color 600000s 0s;}
+#container #contents .find_wrap input::placeholder {color: var(--gray-75);}
+#container #contents .find_wrap select {appearance: none; -webkit-appearance: none; padding-right: 4.4rem; background: var(--gray-2e) url('/morenvyimg/detail_arr_d16.svg') no-repeat right 2rem center / 1.6rem; cursor: pointer;}
+#container #contents .find_wrap select option {background-color: var(--gray-2e); color: #fff;}
+/* 휴대폰 번호 · 법인번호 : 칸 여러 개를 한 줄에 */
+#container #contents .find_wrap .ec-base-field.code {display: flex; align-items: center; gap: .8rem; margin: 0; font-size: 1.4rem; color: var(--gray-a7);}
+#container #contents .find_wrap .ec-base-field.code input {flex: 1; width: 0; min-width: 0;}
+#container #contents .find_wrap .ec-base-field.code .ssnHyphen {flex: none;}
+
+/* 라디오 : 찾는 방법 · 임시 비밀번호 받을 곳 */
+#container #contents .find_wrap .desc .check {display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin: 1.6rem 0 0; padding: 0;}
+#container #contents .find_wrap .desc label {display: inline-flex; align-items: center; gap: .8rem; margin: 0; font-size: 1.4rem; line-height: 2rem; color: #fff; cursor: pointer;}
+#container #contents .find_wrap .desc:not(:has(.check)) label + label {margin-left: 2rem;}
+#container #contents .find_wrap .desc input[type="radio"] {margin: 0;}
+/* 라디오와 글자가 형제로 나오는 곳 (임시 비밀번호 받을 곳 · 본인확인 인증) */
+/* 간격은 gap 으로 : 카페24가 숨긴 선택지 자리는 비우지 않음 */
+#container #contents .find_wrap .ec-base-desc.gVer .desc:has(> input[type="radio"]) {display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem;}
+#container #contents .find_wrap .desc > input[type="radio"] + label {margin-left: -1.2rem;}
+
+/* 칸 안 작은 버튼 : 아이핀 · 휴대폰 인증 · 인증번호 받기 */
+#container #contents .find_wrap .desc .btnNormal {display: flex; align-items: center; justify-content: center; width: 100%; height: var(--lg-in); margin: 1.2rem 0 0; padding: 0 2rem; border: 1px solid var(--gray-a7); border-radius: .8rem; background: none; font-size: 1.4rem; line-height: 2rem; color: #fff;}
+#container #contents .find_wrap .desc .btnNormal:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+#container #contents .find_wrap .desc .txtEm + br {display: none;}
+
+/* 비밀번호 눈 버튼 */
+#container #contents .find_wrap .eTooltip {position: relative; width: 100%;}
+#container #contents .find_wrap .ec-member-pw-input {padding-right: 5.2rem !important;}
+#container #contents .find_wrap .ec-member-pw-toggle {top: calc(var(--lg-in) / 2) !important; right: 1.6rem !important; height: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--gray-a7) !important; transform: translateY(-50%);}
+
+/* 결과 : 안내 문장 · 찾은 아이디 */
+#container #contents .find_wrap .complete {width: auto; margin: 0; padding: 0; text-align: center;}
+#container #contents .find_wrap .complete .headDesc {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; color: #fff; word-break: keep-all;}
+/* 한 줄에 안 들어가는 문구 : 모바일용 줄바꿈(고객님의 /)을 PC 에서도 */
+#container #contents .find_wrap .complete .headDesc br.RMB {display: inline !important;}
+#container #contents .find_wrap .complete .headDesc .displaynone {display: none;}
+#container #contents .find_wrap .complete :is(.infoDesc, p.description) {margin: 1.6rem 0 0; padding: 0; border: 0; font-size: 1.4rem; line-height: 2.4rem; color: var(--gray-a7);}
+#container #contents .find_wrap .complete div.description {margin: 3.2rem 0 0; padding: 0; border: 0; text-align: left;}
+#container #contents .find_wrap .complete .ec-base-desc.gSmall {display: flex; flex-direction: column; gap: .8rem; margin: 0; padding: 2rem 2.4rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
+#container #contents .find_wrap .complete .ec-base-desc.gSmall li {display: flex; gap: 1.6rem; margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem;}
+#container #contents .find_wrap .complete .ec-base-desc.gSmall .term {flex: none; width: 8rem; margin: 0; padding: 0; font-weight: 400; color: var(--gray-a7);}
+#container #contents .find_wrap .complete .ec-base-desc.gSmall .desc {flex: 1; min-width: 0; margin: 0; padding: 0; color: #fff; overflow-wrap: anywhere;}
+#container #contents .find_wrap .complete div.description > label {display: flex; align-items: center; gap: .8rem; margin: .8rem 0 0; padding: 1.6rem 2rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2rem; color: #fff; overflow-wrap: anywhere; cursor: pointer;}
+#container #contents .find_wrap .complete div.description > label:has(input:checked) {outline: 1px solid #fff; outline-offset: -1px;}
+
+/* 버튼 : 흰 버튼 · 테두리 버튼, 취소 · 로그인은 왼쪽 */
+#container #contents .find_wrap .ec-base-button.gBottom {display: flex; gap: .8rem; width: 100%; max-width: none; margin: 4rem 0 0; padding: 0; border: 0;}
+#container #contents .find_wrap .ec-base-button.gBottom::after {display: none;}
+#container #contents .find_wrap .ec-base-button.gBottom > a {display: flex; align-items: center; justify-content: center; flex: 1 1 0; width: auto; min-width: 0; height: var(--lg-btn); margin: 0; padding: 0 .8rem; border-radius: 99.9rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
+#container #contents .find_wrap .ec-base-button.gBottom > a.displaynone {display: none;}
+#container #contents .find_wrap .ec-base-button.gBottom > [class^='btnSubmit'] {border: 1px solid #fff; background-color: #fff; color: var(--gray-2e);}
+#container #contents .find_wrap .ec-base-button.gBottom > [class^='btnNormal'] {order: -1; border: 1px solid #fff; background: none; color: #fff;}
+#container #contents .find_wrap .ec-base-button.gBottom > a:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+
+@media all and (max-width:1024px) {
+    .find_wrap .join_inner {padding-top: 4rem;}
+    #container #contents .find_wrap .ec-base-help {margin-bottom: 3.2rem; padding: 1.6rem;}
+    #container #contents .find_wrap .ec-base-help li {font-size: 1.2rem; line-height: 1.8rem;}
+    #container #contents .find_wrap :is(input:is([type="text"], [type="password"], [type="tel"], [type="email"]), select) {padding: 0 1.6rem; font-size: 1.4rem;}
+    #container #contents .find_wrap select {padding-right: 4rem; background-position: right 1.6rem center;}
+    #container #contents .find_wrap .complete .headDesc {font-size: 1.8rem; line-height: 2.4rem;}
+    #container #contents .find_wrap .complete .ec-base-desc.gSmall {padding: 1.6rem;}
+    #container #contents .find_wrap .ec-base-button.gBottom > a {font-size: 1.5rem !important; line-height: 2rem;}
+}
+
+
+/* -------------------------------------------------------------------
     마이페이지 : 메인
     mcommon.css 의 #contents .xans-myshop-○○ 규칙을 이기게 #container #contents 로 씀
 ---------------------------------------------------------------------- */
@@ -2649,9 +2747,6 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .my_msg p {margin: 0; font-size: 2.4rem; line-height: 3.6rem; font-weight: 500; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
 .my_fav {min-height: 3.6rem;}
 .my_hello:has(.xans-member-var-name:empty) .my_hi {visibility: hidden;}
-.my_msg .my_grade {display: inline-flex; align-self: flex-start; gap: .8rem; margin: 0; padding: .8rem 2rem; border-radius: .8rem; background-color: var(--gray-1e); font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff; white-space: nowrap;}
-.my_msg .my_grade .g_tit {color: var(--gray-a7);}
-.my_grade:has(.xans-member-var-group_name:empty) {visibility: hidden;}
 .my_nowrap {white-space: nowrap;}
 .my_artist {position: relative; display: inline-block;}
 .my_links {display: flex; flex-wrap: wrap; gap: 1.6rem;}
@@ -2662,6 +2757,11 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .my_photo .my_ring {position: absolute; left: -25%; top: -25%; z-index: 0; width: 150%; height: 150%; max-width: none; overflow: visible; pointer-events: none;}
 .my_photo .my_ring.is_front {z-index: 2;}
 .my_photo img {z-index: 1;}
+/* 최애 아티스트 미선택 */
+.my_add {display: none; flex: none; width: 20rem; height: 20rem; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M8.33 20H31.67M20 8.33V31.67' stroke='%23fff' stroke-width='2.5' stroke-linejoin='bevel'/%3E%3C/svg%3E") no-repeat center / 20% var(--gray-1e); box-shadow: 0 0 20px 4px rgba(222,222,222,.38), inset 0 0 11px 1px rgba(222,222,222,.16);}
+.my_hello.is_none .my_photo, .my_set_off, .my_hello.is_none .my_set_on {display: none;}
+.my_hello.is_none .my_add {display: block;}
+.my_hello.is_none .my_set_off {display: inline;}
 .my_ring ellipse {fill: none; stroke: rgba(255,255,255,.45); stroke-width: 1.4; stroke-linecap: round;}
 .my_ring circle {fill: rgba(255,255,255,.9); filter: drop-shadow(0 0 5px rgba(255,255,255,.8));}
 /* 이름 둘레 궤도 : 이름 길이만큼 커짐 */
@@ -2789,6 +2889,7 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
     .my_top {flex-direction: column; gap: 2.4rem;}
     .my_hello {gap: 2rem;}
     .my_photo {--ph: 10rem;}
+    .my_add {width: 10rem; height: 10rem; box-shadow: 0 0 15px 4px rgba(222,222,222,.38), inset 0 0 8px 1px rgba(222,222,222,.16);}
     .my_photo .my_glow {filter: blur(6px);}
     .my_photo.is_empty {font-size: 3.2rem;}
     .my_txt {gap: 1.6rem;}
