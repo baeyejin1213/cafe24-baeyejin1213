@@ -130,6 +130,13 @@ jQuery(function ($) {
     $(document).on('click', '.layer_pop .pop_close, .pop_dim', closePop);
     $(document).on('keydown', function (e) { if (e.key === 'Escape') closePop(); });
 
+    /* 쿠폰 받기 완료 팝업이 뜨면 쿠폰 목록 팝업만 닫음 (딤은 유지) */
+    if (window.MutationObserver) {
+        new MutationObserver(function () {
+            if (document.getElementById('couponDownLayer')) $('body > #coupon_pop').removeClass('on');
+        }).observe(document.body, {childList: true, subtree: true});
+    }
+
     /* 쿠폰 문구 : 77.0% → 77%, 원 단위 콤마 */
     function formatCoupon() {
         $('#coupon_pop .discount').each(function () {

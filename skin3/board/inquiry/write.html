@@ -1,18 +1,14 @@
 ﻿<!--@layout(/layout/basic/layout.html)-->
-<div>
-	<div class="path">
-		<span>현재 위치</span>
-		<ol>
-			<li><a href="/">홈</a></li>
-			<li><a href="/myshop/index.html">마이쇼핑</a></li>
-			<li title="현재 위치"><strong>대량구매문의 관리</strong></li>
-		</ol>
+<div class="bd_wrap bd_form">
+	<!-- 게시판 01 : 제목 -->
+	<div class="bd_head">
+		<div class="page_title">
+			<div module="Layout_MobileAction" class="page_back">
+				<a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+			</div>
+			<h2 class="page_name">대량구매 문의</h2>
+		</div>
 	</div>
-
-	<div class="titleArea">
-		<h2>대량구매문의 관리</h2>
-	</div>
-
 	<div module="board_InquiryForm">
 		<!--@css(/css/module/board/inquiryForm.css)-->
 		<!--

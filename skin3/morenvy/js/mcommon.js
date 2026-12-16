@@ -181,17 +181,6 @@ jQuery(document).ready(function () {
     }, 100);
 
 
-    /* 주문 조회 경로에서만 주문 조회 보이게 */
-    var fileName = window.location.pathname.split('/').pop(); // login.html
-    var returnUrl = new URLSearchParams(window.location.search).get('returnUrl'); // /myshop/order/list.html
-    if (fileName == 'login.html') {
-        if (returnUrl == '/myshop/order/list.html') {
-            jQuery('.login_wrap').addClass('noLogin');
-            jQuery('.login_wrap .login .log_menu li a').first().removeClass('active');
-            jQuery('.login_wrap .login .log_menu li a').last().addClass('active');
-        }
-    }
-
     /* morenvy.com 품절상품 */
     jQuery('.ec-base-product .prdList li').each(function () {
         var soldout = $(this).find('.soldout_icon');
@@ -596,17 +585,47 @@ jQuery(function ($) {
 
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title'), left = $header[0].querySelector('.h_left');
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title, .my_sub_head .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
+        /* 마이페이지 하위 페이지 : 헤더에는 그 페이지 제목 */
+        var sub = t.closest('.my_sub_head') && document.querySelector('.myshopArea .titleArea--myshop h2'), name = c.querySelector('.page_name');
+        if (sub && name) name.textContent = sub.textContent.replace(/\s+/g, ' ').trim();
         left.insertBefore(c, left.firstChild);
     })();
 
-    /* 로그인 : 입력칸 이름 · 자동완성, 최근 로그인 SNS, 모바일 키보드 */
+    /* 로그인 : 비회원 주문조회 화면, 입력칸 이름 · 자동완성, 최근 로그인 SNS, 모바일 키보드 */
     (function () {
-        var form = document.querySelector('.login_wrap .xans-member-login .form');
+        var wrap = document.querySelector('.login_wrap'), form = wrap && wrap.querySelector('.xans-member-login .form');
         if (!form) return;
+
+        /* 비회원 주문조회 : 주문조회로 돌아가는 주소일 때만
+           경로를 정규식으로 비교함 (미리보기는 JS 안의 '/myshop/...' 글자 앞에 /skin-skinN 을 붙여서 문자열 비교가 틀림) */
+        if (/\/myshop\/order\/list\.html$/.test(new URLSearchParams(location.search).get('returnUrl') || '')) {
+            wrap.classList.add('noLogin');
+            document.querySelectorAll('.login_wrap .page_name, #header .h_page .page_name').forEach(function (h) { h.textContent = '비회원 주문조회'; });
+        }
+
+        /* 비회원 주문조회 입력칸 : 카페24가 label 없이 그려서 숨은 label 을 붙임 */
+        var NM = {
+            order_name: ['주문자명', '주문자명', 'name'],
+            order_id: ['주문번호', '주문번호 (하이픈 “-”포함)', 'off'],
+            order_password: ['비회원 주문 비밀번호', '비회원 주문 비밀번호', 'off']
+        };
+        Object.keys(NM).forEach(function (id) {
+            var input = document.getElementById(id);
+            if (!input || !input.closest('.login_wrap')) return;
+            if (!document.querySelector('label[for="' + id + '"]')) {
+                var lb = document.createElement('label');
+                lb.className = 'hide_txt';
+                lb.htmlFor = id;
+                lb.textContent = NM[id][0];
+                input.parentNode.insertBefore(lb, input);
+            }
+            input.setAttribute('placeholder', NM[id][1]);
+            input.setAttribute('autocomplete', NM[id][2]);
+        });
 
         /* 모듈 안에 글자를 넣지 않고 label 의 title 로 이름을 붙임 */
         var AC = {member_id: 'username', member_passwd: 'current-password'};
@@ -641,11 +660,13 @@ jQuery(function ($) {
             }, true);
         }
 
-        /* 모바일 : 키보드가 올라와 화면이 줄면 로그인 버튼까지 보이게 */
-        var vv = window.visualViewport, btn = form.querySelector('.btnSubmit');
-        if (!vv || !btn) return;
+        /* 모바일 : 키보드가 올라와 화면이 줄면 그 폼의 버튼까지 보이게 */
+        var vv = window.visualViewport;
+        if (!vv) return;
         vv.addEventListener('resize', function () {
-            if (!form.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') return;
+            var el = document.activeElement, box = el && el.tagName === 'INPUT' ? el.closest('.login_wrap .login') : null;
+            var btn = box && box.querySelector('.btnSubmit');
+            if (!btn) return;
             var over = btn.getBoundingClientRect().bottom + 16 - (vv.offsetTop + vv.height);
             if (over > 0) window.scrollBy(0, over);
         });
@@ -656,13 +677,37 @@ jQuery(function ($) {
         var wrap = document.querySelector('.join_wrap .xans-member-join');
         if (!wrap) return;
 
+        /* 펼친 약관 스크롤 막대 : 모바일에서도 늘 보이게 직접 그림 */
+        function scrollBar(cont) {
+            var card = cont.querySelector('.terms_card'), box = card && card.querySelector('.terms_cont');
+            if (!box) return function () {};
+            var bar = document.createElement('span'), thumb = document.createElement('i');
+            bar.className = 'agree_bar';
+            bar.setAttribute('aria-hidden', 'true');
+            bar.appendChild(thumb);
+            card.appendChild(bar);
+            box.tabIndex = 0;
+            function update() {
+                var view = box.clientHeight, full = box.scrollHeight;
+                bar.hidden = full <= view + 1;
+                if (bar.hidden) return;
+                var track = bar.clientHeight, h = Math.max(24, track * view / full);
+                thumb.style.height = h + 'px';
+                thumb.style.transform = 'translateY(' + (track - h) * box.scrollTop / (full - view) + 'px)';
+            }
+            box.addEventListener('scroll', update, {passive: true});
+            window.addEventListener('resize', function () { if (!cont.hidden) update(); });
+            return update;
+        }
         wrap.querySelectorAll('.agree_toggle').forEach(function (btn) {
             var cont = document.getElementById(btn.getAttribute('aria-controls'));
             if (!cont) return;
+            var update = scrollBar(cont);
             btn.addEventListener('click', function () {
                 var open = btn.getAttribute('aria-expanded') !== 'true';
                 btn.setAttribute('aria-expanded', open);
                 cont.hidden = !open;
+                if (open) update();
             });
         });
 
@@ -883,6 +928,13 @@ jQuery(function ($) {
                 }
                 mine = String(v).trim().slice(0, 50);
                 draw();
+                /* 캘린더 앱 파일이 오지 않으면(기한 끝 등) 첫 글자로 대신함 */
+                setTimeout(function () {
+                    if (!mine || window.YGCAL_ARTISTS || photo.querySelector('img') || photo.classList.contains('is_empty')) return;
+                    photo.classList.add('is_empty');
+                    photo.textContent = name.textContent.charAt(0);
+                    orbit();
+                }, 3000);
             })
             .catch(function () { mine = ''; draw(); });
         document.addEventListener('ygcal:artists', draw);
@@ -1026,7 +1078,7 @@ jQuery(function ($) {
 
 /* 공통 : 스크롤 페이드인 — 화면에 들어오면 아래에서 살짝 올라오며 나타남 (CSS 는 mcss.css "스크롤 페이드인")
    한 번에 들어온 것끼리 0.08초씩 차례로. 다 나타나면 클래스를 떼서 원래 transition(호버 등)이 그대로 돌아옴
-   메인·목록 + 모든 페이지 제목·게시판·상세·검색. 슬라이드 안 낱개는 슬라이드(.swiper) 묶음째 (낱개로 하면 옆으로 벗어난 건 안 보인 채 남음) */
+   메인 · 상품 목록 · 상품 상세만. 슬라이드 안 낱개는 슬라이드(.swiper) 묶음째 (낱개로 하면 옆으로 벗어난 건 안 보인 채 남음) */
 (function () {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var FADE = [
@@ -1039,10 +1091,8 @@ jQuery(function ($) {
         '.list_cate .prd_item', '.list_cate .cate_tabs', '.list_cate .board_list > *', '.list_cate .cate_more',
         /* 기획전 목록 */
         '.list_project .pj_visual', '.list_project .pj_tab', '.list_project .pj_tit', '.list_project .prd_item',
-        /* 페이지 제목 · 상품 목록(검색 등) */
-        '#contents .titleArea', '.list_wrap .list_title', '.ec-base-product .prdList > li', '.ec-base-paginate',
-        /* 게시판 */
-        '.boardList ul > li', '#contents .ec-base-table.typeList', '.xans-board-read', '.xans-board-commentpackage', '.xans-board-movement',
+        /* 상품 목록(검색 · 랭킹 등) */
+        '.list_wrap .list_title', '.list_wrap .ec-base-product .prdList > li', '.list_wrap .ec-base-paginate',
         /* 상품 상세 */
         '.detailArea .imgArea', '.detailArea .infoArea > *', '#prdDetail', '#prdReview', '#prdQnA', '.product_relation'
     ].join(',');

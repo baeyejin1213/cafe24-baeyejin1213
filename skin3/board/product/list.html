@@ -1,4 +1,5 @@
 <!--@layout(/layout/basic/layout.html)-->
+<div class="bd_wrap bd_form">
 <!--@js(/morenvy/js/board.js)-->
 
 <style>
@@ -7,24 +8,14 @@
 <div class="layout1280">
     <div  module="Board_ListPackage_4">
         <!--@css(/css/module/board/listPackage.css)-->
-        <div module="board_title_4">
-            <div class="path">
-                <span>현재 위치</span>
-                <ol>
-                    <li><a href="/">홈</a></li>
-                    <li><a href="#">게시판</a></li>
-                    <li title="현재 위치"><strong>{$board_name}</strong></li>
-                </ol>
-            </div>
-
-            <div class="titleArea">
-                <div module="Layout_MobileAction">
-                    <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+        <!-- 게시판 01 : 제목 -->
+        <div module="board_title_4" class="bd_head">
+            <div class="page_title">
+                <div module="Layout_MobileAction" class="page_back">
+                    <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
                 </div>
-                <h2>{$board_title} {$board_adult_icon}</h2>
-                <p>{$board_info}</p>
+                <h2 class="page_name">{$board_title}</h2>
             </div>
-            <p class="imgArea">{$board_top_image}</p>
         </div>
 
         <div module="Layout_BoardInfo" class="ec-base-tab typeMenu gScroll">
@@ -171,16 +162,13 @@
     </div>
 
 
-    <div module="board_paging_4" class="ec-base-paginate typeList">
-        <a href="{$param_prev}" class="prev">이전 페이지</a>
+    <div module="board_paging_4" class="ec-base-paginate list_paging">
+        <a href="{$param_prev}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
         <ol>
             <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
             <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
-            <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
-            <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
-            <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
         </ol>
-        <a href="{$param_next}" class="next">다음 페이지</a>
+        <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
     </div>
 
 
@@ -212,4 +200,5 @@
         </div>
     </div>
     <!-- // Admin only -->
+</div>
 </div>

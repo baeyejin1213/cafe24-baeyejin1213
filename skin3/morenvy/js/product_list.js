@@ -177,6 +177,20 @@ $(document).ready(function () { // 시작 코드블럭
                     by[no] = {no: no, p: p, name: plain(c.name)};
                     (kids[p] = kids[p] || []).push(by[no]);
                 });
+                /* "표시안함" 분류는 위 데이터에 없음 → 페이지의 경로(.cate_path)로 빈 자리를 채움 (부모 = 경로의 앞 분류) */
+                if (!by[cur]) {
+                    var prev = '';
+                    each(wrap.querySelectorAll('.cate_path li:not(.displaynone) a'), function (a) {
+                        var m = (a.getAttribute('href') || '').match(/[?&]cate_no=(\d+)|\/category\/[^\/]+\/(\d+)/);
+                        var no = m ? (m[1] || m[2]) : '';
+                        if (!no) return;
+                        if (!by[no] && prev) {
+                            by[no] = {no: no, p: prev, name: plain(a.textContent)};
+                            (kids[prev] = kids[prev] || []).push(by[no]);
+                        }
+                        prev = no;
+                    });
+                }
                 /* 대분류 → 지금 분류 */
                 var path = [];
                 for (var n = cur, k = 0; by[n] && k < 10; n = by[n].p, k++) path.unshift(n);

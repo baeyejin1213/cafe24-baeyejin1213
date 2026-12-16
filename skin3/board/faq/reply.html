@@ -1,18 +1,14 @@
 ﻿<!--@layout(/layout/basic/layout.html)-->
+<div class="bd_wrap bd_form">
 <div  module="board_ReplyPackage_1002">
     <!--@css(/css/module/board/replyPackage.css)-->
-    <div module="board_title_1002">
-        <div class="path">
-            <span>현재 위치</span>
-            <ol>
-                <li><a href="/">홈</a></li>
-                <li><a href="#">게시판</a></li>
-                <li title="현재 위치"><strong>{$board_name}</strong></li>
-            </ol>
-        </div>
-
-        <div class="titleArea">
-            <h2>{$board_title}</h2>
+    <!-- 게시판 01 : 제목 -->
+    <div module="board_title_1002" class="bd_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <h2 class="page_name">{$board_title}</h2>
         </div>
     </div>
 
@@ -112,4 +108,5 @@
             </span>
         </div>
     </div>
+</div>
 </div>

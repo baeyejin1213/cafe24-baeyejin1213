@@ -99,6 +99,13 @@
                     <button type="button" class="cate_pick" aria-haspopup="dialog" aria-controls="artistPop" hidden><span class="hide_txt">아티스트 선택</span></button>
                 </div>
             </div>
+            <!-- 지금 분류까지의 경로 (화면엔 안 보임) : "표시안함" 분류는 하위 분류 메뉴 데이터에 없어서, 이 경로로 위치를 찾음 (product_list.js) -->
+            <ol class="cate_path" hidden>
+                <li class="{$disp_cate_1|display}"><a href="{$link_product_list_1}">{$name_1}</a></li>
+                <li class="{$disp_cate_2|display}"><a href="{$link_product_list_2}">{$name_2}</a></li>
+                <li class="{$disp_cate_3|display}"><a href="{$link_product_list_3}">{$name_3}</a></li>
+                <li class="{$disp_cate_4|display}"><a href="{$link_product_list_4}">{$name_4}</a></li>
+            </ol>
         </div>
     </div>
 
