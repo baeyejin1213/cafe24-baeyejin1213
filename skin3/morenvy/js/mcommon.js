@@ -218,10 +218,14 @@ jQuery(document).ready(function () {
     });
 
     /* 마이페이지 메뉴에서 해당 페이지에서 클래스 추가 */
-    var titleText = $('.myshopArea .titleArea h2').text().trim();
+    /* 제목 글자(띄어쓰기 무시) 또는 주소가 같은 폴더(/myshop/order/ 등)면 표시 */
+    var titleText = $('.myshopArea .titleArea h2').text().replace(/\s+/g, '');
+    var myPath = location.pathname.replace(/^\/skin-[^/]+/, '');
+    var myDir = myPath.split('/').length > 3 ? myPath.replace(/[^/]+$/, '') : '';
 
     $('.xans-myshop-main .menu li a').each(function () {
-        if ($(this).text().trim().indexOf(titleText) !== -1) {
+        var p = (this.pathname || '').replace(/^\/skin-[^/]+/, '');
+        if ((titleText && $(this).text().replace(/\s+/g, '').indexOf(titleText) !== -1) || p === myPath || (myDir && p.indexOf(myDir) === 0)) {
             $(this).addClass('on');
         }
     });
@@ -592,7 +596,7 @@ jQuery(function ($) {
 
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title'), left = $header[0].querySelector('.h_left');
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
@@ -742,6 +746,176 @@ jQuery(function ($) {
         }
         drawThumbs();
         document.addEventListener('ygcal:artists', drawThumbs);
+    })();
+
+    /* 마이페이지 : 최애 아티스트 (회원정보 수정 페이지의 추가항목 1 값 → YG 캘린더 앱 파일에서 이름 · 사진). 읽은 값은 저장하지 않음 */
+    (function () {
+        var wrap = document.querySelector('.my_wrap');
+        if (!wrap || !window.fetch || !window.DOMParser) return;
+        var photo = wrap.querySelector('.my_photo'), on = wrap.querySelector('.my_fav_on'), off = wrap.querySelector('.my_fav_off'), name = wrap.querySelector('.my_artist_name');
+        if (!photo || !on || !off || !name) return;
+        var mine = null;
+        function norm(s) { return String(s || '').toUpperCase().replace(/[\s·・.\-_/]/g, ''); }
+        function safeUrl(u) {
+            u = String(u || '').trim();
+            if (/^(javascript|data|vbscript):/i.test(u)) return '';
+            return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$|\?)/i.test(u) ? 'https://' + u : u;
+        }
+        function img(cls, src) {
+            var im = document.createElement('img');
+            im.className = cls;
+            if (src) im.src = src;
+            im.alt = '';
+            return im;
+        }
+        function draw() {
+            if (mine === null) return;
+            if (!mine) { on.hidden = true; off.hidden = false; return; }
+            var d = window.YGCAL_ARTISTS, key = norm(mine), item = null;
+            if (d && Array.isArray(d.items)) d.items.forEach(function (it) { if (!item && (norm(it.group) === key || (it.name && norm(it.name) === key))) item = it; });
+            name.textContent = (item && (item.group || item.name)) || mine;
+            on.hidden = false;
+            off.hidden = true;
+            var src = item && safeUrl(item.image);
+            if (src && !photo.querySelector('img')) {
+                photo.classList.remove('is_empty');
+                photo.textContent = '';
+                var pic = img('my_pic', '');
+                pic.onload = pic.onerror = orbit;
+                photo.appendChild(img('my_glow', src));
+                photo.appendChild(pic);
+                pic.src = src;
+            } else if (!src && d && !photo.querySelector('img')) {
+                photo.classList.add('is_empty');
+                photo.textContent = name.textContent.charAt(0);
+                orbit();
+            }
+        }
+        /* 사진 둘레 궤도를 한 바퀴 돈 뒤, 빛이 아티스트 이름 옆으로 옮겨 가 계속 돎 */
+        var orbited = false;
+        function orbit() {
+            if (orbited) return;
+            orbited = true;
+            var artist = wrap.querySelector('.my_artist'), star = artist && artist.querySelector('.my_orbit');
+            function lit() { if (artist) artist.classList.add('is_lit'); }
+            if (!window.requestAnimationFrame || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return lit();
+            var NS = 'http://www.w3.org/2000/svg', RX = 138, RY = 34, rings = [], dots = [];
+            /* 사진 궤도의 빛 자리에서 이름 궤도 시작점(위 가운데)까지 날아감 */
+            function lap() {
+                var from = dots[0] && dots[0].getBoundingClientRect();
+                dots.forEach(function (c) { c.style.visibility = 'hidden'; });
+                lit();
+                if (!star || !star.animate || !from || !from.width || artist.closest('[hidden]')) return;
+                var to = star.getBoundingClientRect(), dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - to.top;
+                star.animate([
+                    {transform: 'translate(' + dx + 'px,' + dy + 'px)'},
+                    {transform: 'translate(' + dx * .4 + 'px,' + (dy * .4 - 30) + 'px)', offset: .5},
+                    {transform: 'none'}
+                ], {duration: 900, easing: 'cubic-bezier(.45,0,.25,1)'});
+            }
+            function el(tag, attr) {
+                var e = document.createElementNS(NS, tag);
+                for (var k in attr) e.setAttribute(k, attr[k]);
+                return e;
+            }
+            function ring(cls, clip) {
+                var svg = el('svg', {'class': 'my_ring ' + cls, viewBox: '0 0 300 300', 'aria-hidden': 'true', focusable: 'false'});
+                var g = el('g', {transform: 'rotate(-16 150 150)'});
+                if (clip) {
+                    var id = 'myRingClip';
+                    var cp = el('clipPath', {id: id});
+                    cp.appendChild(el('rect', {x: 0, y: 150, width: 300, height: 150}));
+                    var defs = el('defs', {});
+                    defs.appendChild(cp);
+                    svg.appendChild(defs);
+                    g.setAttribute('clip-path', 'url(#' + id + ')');
+                }
+                var r = el('ellipse', {cx: 150, cy: 150, rx: RX, ry: RY, pathLength: 1, 'stroke-dasharray': '0 2'});
+                var c = el('circle', {r: 4.5, cx: 150 + RX, cy: 150, opacity: 0});
+                g.appendChild(r);
+                g.appendChild(c);
+                svg.appendChild(g);
+                rings.push(r);
+                dots.push(c);
+                return svg;
+            }
+            var back = ring('is_back', false), front = ring('is_front', true);
+            photo.insertBefore(back, photo.firstChild);
+            photo.appendChild(front);
+            var HEAD = 1400, TAIL_DELAY = 450, END = TAIL_DELAY + 1400, t0 = null, lapped = false;
+            function inOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+            function cl(v) { return Math.min(Math.max(v, 0), 1); }
+            function frame(now) {
+                if (t0 === null) t0 = now;
+                var t = now - t0 - 150, head = inOut(cl(t / HEAD)), tail = inOut(cl((t - TAIL_DELAY) / 1400)), len = Math.max(head - tail, 0), th = head * Math.PI * 2;
+                rings.forEach(function (r) {
+                    r.setAttribute('stroke-dasharray', len + ' 2');
+                    r.setAttribute('stroke-dashoffset', -tail);
+                    r.style.opacity = len < .002 ? 0 : 1;
+                });
+                dots.forEach(function (c) {
+                    c.setAttribute('cx', 150 + RX * Math.cos(th));
+                    c.setAttribute('cy', 150 + RY * Math.sin(th));
+                    c.setAttribute('opacity', t < 0 ? 0 : 1);
+                });
+                if (!lapped && t >= HEAD - 60) { lapped = true; lap(); }
+                if (t < END) requestAnimationFrame(frame);
+                else { photo.removeChild(back); photo.removeChild(front); }
+            }
+            requestAnimationFrame(frame);
+        }
+        fetch('/member/modify.html', {credentials: 'same-origin', cache: 'no-store'})
+            .then(function (r) { return r.ok && !r.redirected ? r.text() : ''; })
+            .then(function (html) {
+                var v = '';
+                if (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    doc.querySelectorAll('[name="add1"]').forEach(function (el) {
+                        if (v) return;
+                        if (el.tagName === 'SELECT') {
+                            var o = el.querySelector('option[selected]');
+                            if (o) v = o.value;
+                        } else if (/^(radio|checkbox)$/i.test(el.type)) {
+                            if (el.hasAttribute('checked')) v = el.value;
+                        } else if (el.type !== 'hidden') v = el.getAttribute('value') || '';
+                    });
+                    doc = null;
+                }
+                mine = String(v).trim().slice(0, 50);
+                draw();
+            })
+            .catch(function () { mine = ''; draw(); });
+        document.addEventListener('ygcal:artists', draw);
+    })();
+
+    /* 마이페이지 : 메뉴 숫자 (모바일) — 구매내역 · 적립금 박스에 카페24가 채운 숫자를 메뉴에 같이 보여 줌 */
+    (function () {
+        var bank = document.querySelector('.my_wrap .my_bank'), menu = document.querySelector('.my_wrap .my_side .xans-myshop-main');
+        if (!bank || !menu) return;
+        function slot(href) {
+            var a = menu.querySelector('a[href$="' + href + '"]');
+            if (!a) return null;
+            var s = a.querySelector('.my_cnt');
+            if (!s) {
+                s = document.createElement('span');
+                s.className = 'my_cnt';
+                a.appendChild(s);
+            }
+            return s;
+        }
+        var pairs = [
+            [bank.querySelector('#xans_myshop_bankbook_order_count'), slot('/myshop/order/list.html')],
+            [bank.querySelector('#xans_myshop_bankbook_avail_mileage'), slot('/myshop/mileage/historyList.html')]
+        ];
+        function sync() {
+            pairs.forEach(function (p) {
+                if (!p[0] || !p[1]) return;
+                var v = p[0].textContent.replace(/[^\d,.-]/g, '');
+                if (v && p[1].textContent !== v) p[1].textContent = v;
+            });
+        }
+        sync();
+        if (window.MutationObserver) new MutationObserver(sync).observe(bank, {childList: true, characterData: true, subtree: true});
     })();
 
     /* 게시판 페이지 번호 : 맨 앞 · 맨 뒤 (카페24 변수가 없어 이전 링크 주소의 page 만 바꿈)

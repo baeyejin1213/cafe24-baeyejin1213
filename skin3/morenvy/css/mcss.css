@@ -2570,3 +2570,216 @@ body:has(.join_wrap) #wrap {background-color: #000;}
     #container #contents .join_done .joinComplete .desc {font-size: 1.8rem; line-height: 2.4rem;}
     #container #contents .join_done .gMessage {padding: 2rem 1.6rem;}
 }
+
+
+/* -------------------------------------------------------------------
+    마이페이지 : 메인
+    mcommon.css 의 #contents .xans-myshop-○○ 규칙을 이기게 #container #contents 로 씀
+---------------------------------------------------------------------- */
+body:has(.my_wrap),
+body:has(.my_wrap) #wrap {background-color: #000;}
+#container #contents:has(.my_wrap) {max-width: none !important; padding: 0 !important;}
+.my_wrap {--terms-w: calc(128rem + var(--side-pad) * 2); overflow-x: clip; font-family: var(--font-kr); color: #fff;}
+.my_wrap :is(a, button):focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+.my_wrap .my_head .page_name {font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; letter-spacing: 0;}
+.my_inner {display: flex; flex-direction: column; gap: 8rem; max-width: var(--terms-w); margin: 0 auto; padding: 8rem var(--side-pad) 12rem;}
+
+/* 회원 정보 */
+.my_top {display: flex; align-items: stretch; gap: 8rem;}
+.my_hello {display: flex; flex: 1 1 0; align-items: center; gap: 4.8rem; min-width: 0; padding-left: 2.4rem;}
+.my_photo {--ph: 20rem; position: relative; flex: none; width: var(--ph); height: var(--ph); border-radius: 50%; background-color: var(--gray-1e);}
+.my_photo img {position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background-color: #000;}
+.my_photo .my_glow {inset: -.4rem; width: calc(100% + .8rem); height: calc(100% + .8rem); filter: blur(10px);}
+.my_photo.is_empty {display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 6.4rem; font-weight: 600; color: var(--gray-a7);}
+.my_txt {display: flex; flex-direction: column; gap: 4rem; min-width: 0;}
+.my_msg {display: flex; flex-direction: column; gap: .8rem;}
+.my_msg p {margin: 0; font-size: 2.4rem; line-height: 3.6rem; font-weight: 500; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
+.my_fav {min-height: 3.6rem;}
+.my_hello:has(.xans-member-var-name:empty) .my_hi {visibility: hidden;}
+.my_msg .my_grade {display: inline-flex; align-self: flex-start; gap: .8rem; margin: 0; padding: .8rem 2rem; border-radius: .8rem; background-color: var(--gray-1e); font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff; white-space: nowrap;}
+.my_msg .my_grade .g_tit {color: var(--gray-a7);}
+.my_grade:has(.xans-member-var-group_name:empty) {visibility: hidden;}
+.my_nowrap {white-space: nowrap;}
+.my_artist {position: relative; display: inline-block;}
+.my_links {display: flex; flex-wrap: wrap; gap: 1.6rem;}
+.my_chip {display: inline-flex; align-items: center; gap: 1.6rem; padding: 1.2rem 1.2rem 1.2rem 2rem; border-radius: 10rem; background-color: var(--gray-1e); font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; color: #fff;}
+.my_chip svg {flex: none; display: block;}
+
+/* 궤도 : 사진 둘레를 한 바퀴 돈 뒤 아티스트 이름 옆에서 계속 돎 */
+.my_photo .my_ring {position: absolute; left: -25%; top: -25%; z-index: 0; width: 150%; height: 150%; overflow: visible; pointer-events: none;}
+.my_photo .my_ring.is_front {z-index: 2;}
+.my_photo img {z-index: 1;}
+.my_ring ellipse {fill: none; stroke: rgba(255,255,255,.45); stroke-width: 1.4; stroke-linecap: round;}
+.my_ring circle {fill: rgba(255,255,255,.9); filter: drop-shadow(0 0 5px rgba(255,255,255,.8));}
+/* 이름 둘레 궤도 : 이름 길이만큼 커짐 */
+.my_orbit {position: absolute; inset: -.2em -.5em; opacity: 0; pointer-events: none;}
+.my_artist.is_lit .my_orbit {opacity: 1;}
+.my_orbit::before {content: ""; position: absolute; left: 50%; top: 0; width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; border-radius: 50%; background-color: #fff; box-shadow: 0 0 .7rem .3rem rgba(255,255,255,.6), 0 0 1.6rem .5rem rgba(255,255,255,.18); filter: blur(1px);}
+.my_artist.is_lit .my_orbit::before {animation: myOrbX 2.4s ease-in-out -1.2s infinite alternate, myOrbY 2.4s ease-in-out infinite alternate;}
+@keyframes myOrbX {from {left: 0;} to {left: 100%;}}
+@keyframes myOrbY {from {top: 0;} to {top: 100%;}}
+@media (prefers-reduced-motion: reduce) {
+    .my_artist.is_lit .my_orbit::before {left: 85%; animation: none;}
+}
+
+/* 구매내역 · 쿠폰 · 적립금 : 값은 카페24가 나중에 채움 → 빈 동안도 줄 높이 유지 */
+#container #contents .my_bank {display: flex; align-items: center; flex: none; margin: 0; padding: 0 8rem; border: 0; border-radius: 2.4rem; background-color: var(--gray-1e);}
+#container #contents .my_bank::before {display: none;}
+#container #contents .my_bank ul {display: flex; align-items: center; justify-content: center; gap: 8rem; min-width: 34.7rem; margin: 0; padding: 0;}
+#container #contents .my_bank li {position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.6rem; float: none; width: auto; margin: 0; padding: 0; border: 0;}
+#container #contents .my_bank li.displaynone {display: none;}
+#container #contents .my_bank li::after {display: none;}
+#container #contents .my_bank li:not(:first-child)::before {content: ""; position: absolute; left: -4rem; top: 50%; width: 1px; height: 6.4rem; margin-top: -3.2rem; background-color: var(--gray-45);}
+#container #contents .my_bank .bk_tit {margin: 0; font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; color: var(--gray-a7); white-space: nowrap;}
+#container #contents .my_bank .bk_num {display: flex; align-items: center; gap: .4rem; min-height: 3.6rem; font-family: var(--font-en); font-size: 2.4rem; line-height: 3.6rem; font-weight: 600; letter-spacing: .035em; color: #fff; white-space: nowrap;}
+#container #contents .my_bank .bk_unit {font-family: var(--font-kr); font-size: 1.6rem; line-height: 2rem; font-weight: 400; letter-spacing: 0;}
+#container #contents .my_bank .bk_num:has(> span:first-child:empty) .bk_unit {display: none;}
+
+/* 메뉴 · 주문처리 현황 · 최근 주문내역 */
+.my_body {display: grid; grid-template-columns: 20rem minmax(0, 1fr); align-items: start; gap: 8rem 4rem;}
+.my_body > :not(.my_side) {grid-column: 2;}
+.my_side {grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 4rem; padding: 2.4rem; border-radius: 1.6rem; background-color: var(--gray-1e);}
+.my_side_tit {margin: 0; font-size: 2rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
+#container #contents .my_side .xans-myshop-main {position: static; display: block !important; width: auto; margin: 0; padding: 0; border: 0;}
+#container #contents .my_side .xans-myshop-main .subTitle {margin: 0 0 1.2rem; padding: 0; border: 0;}
+#container #contents .my_side .xans-myshop-main .subTitle ~ .subTitle {margin-top: 4.8rem; padding: 0; border: 0;}
+#container #contents .my_side .xans-myshop-main .subTitle h3 {font-size: 1.6rem; line-height: 3rem; font-weight: 600; color: #fff;}
+#container #contents .my_side .xans-myshop-main .menu li ~ li {margin-top: 1.2rem;}
+#container #contents .my_side .xans-myshop-main .menu li.displaynone {display: none;}
+#container #contents .my_side .xans-myshop-main .menu li a {display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 0; background: none; font-family: var(--font-kr); font-size: 1.5rem; line-height: 2.2rem; font-weight: 400; color: var(--gray-a7);}
+#container #contents .my_side .xans-myshop-main .menu li a:hover {font-weight: 400; color: #fff;}
+.xans-myshop-main .my_cnt {display: none;}
+
+.my_box {display: flex; flex-direction: column; gap: 2.4rem;}
+.my_tit {margin: 0; font-size: 2rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
+.my_tit .desc {font-size: 1.6rem; font-weight: 400; color: var(--gray-a7);}
+
+#container #contents .my_state {display: flex; margin: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
+#container #contents .my_state ul {margin: 0; padding: 0; border: 0;}
+#container #contents .my_state .st_order {display: flex; flex: 4 1 0;}
+#container #contents .my_state .st_order li {position: relative; flex: 1 1 0; min-width: 0;}
+#container #contents .my_state .st_order li::after {content: ""; position: absolute; right: -2rem; top: 50%; z-index: 1; width: 4rem; height: 4rem; margin-top: -2rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M15 10L25 20L15 30' stroke='%23454545' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 100%;}
+#container #contents .my_state :is(.st_order a, .st_cs) {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; height: 14rem;}
+#container #contents .my_state .st_cs {flex: 1 1 0; min-width: 0;}
+#container #contents .my_state .st_label {margin: 0; font-family: var(--font-kr); font-size: 1.6rem; line-height: 2.4rem; color: #fff; white-space: nowrap;}
+#container #contents .my_state :is(.st_num, .cs_num) {font-family: var(--font-en); font-size: 2rem; line-height: 2.4rem; font-weight: 600; letter-spacing: .035em; color: #fff;}
+#container #contents .my_state .st_cs ul {display: flex;}
+#container #contents .my_state .st_cs li + li::before {content: "/"; font-family: var(--font-en); font-size: 2rem; line-height: 2.4rem; font-weight: 600; color: #fff; margin: 0 .2rem;}
+#container #contents .my_state .st_cs li {display: flex;}
+#container #contents .my_state :is(.cs_label, .cs_unit) {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+@media (hover: hover) {
+    #container #contents .my_state a:hover :is(.st_num, .cs_num) {text-decoration: underline; text-underline-offset: .3rem;}
+}
+
+/* 최근 주문내역 : 3건까지 */
+.my_recent {gap: 0;}
+.my_tit_wrap {display: flex; align-items: center; justify-content: space-between; padding-bottom: 2.4rem;}
+.my_more {display: inline-flex; align-items: center; gap: .8rem; height: 3.6rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 2.4rem; letter-spacing: var(--en-ls); color: #fff;}
+.my_more svg {display: block;}
+.my_recent {--ord-cols: 16rem 38rem 10rem repeat(3, minmax(0, 1fr));}
+.ord_head {display: grid; grid-template-columns: var(--ord-cols); border-radius: 1.6rem; background-color: var(--gray-1e); font-size: 1.4rem; line-height: 6rem; text-align: center; color: #fff;}
+#container #contents .ord_list {margin: 0; padding-top: 1.6rem;}
+.ord_list > ul {display: flex; flex-direction: column; gap: 1.6rem; margin: 0; padding: 0;}
+.ord_list .ord_row {display: grid; grid-template-columns: var(--ord-cols); align-items: center; min-height: 12.8rem; padding: 2rem 0; border-bottom: 1px solid var(--gray-45); text-align: center; box-sizing: border-box;}
+.ord_list .ord_row:nth-child(n+4) {display: none;}
+.ord_list :is(p, ul) {margin: 0;}
+.ord_no {display: flex; flex-direction: column; align-items: center; gap: 1rem;}
+.ord_no p {display: flex; flex-direction: column; align-items: center; font-family: var(--font-en); line-height: 2.2rem; letter-spacing: .035em;}
+.ord_date {font-size: 1.4rem; color: #fff;}
+.ord_id {font-size: 1.2rem; color: var(--gray-75);}
+.ord_prd {display: flex; align-items: center; gap: 1.6rem; min-width: 0; padding: 0 2rem; text-align: left;}
+.ord_thumb {flex: none; width: 8.8rem; height: 8.8rem; overflow: hidden; border-radius: .8rem; background-color: #f8f8f8;}
+.ord_thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
+.ord_info {display: flex; flex-direction: column; gap: .8rem; min-width: 0;}
+.ord_name, .ord_name a {display: block; overflow: hidden; font-family: var(--font-en); font-size: 1.3rem; line-height: 1.6rem; font-weight: 400; letter-spacing: .035em; color: #fff; white-space: nowrap; text-overflow: ellipsis;}
+.ord_opt {padding: 0; font-size: 1.2rem; line-height: 1.6rem; color: var(--gray-a7); list-style: none;}
+.ord_opt.displaynone {display: none;}
+:is(.ord_qty, .ord_price) {font-family: var(--font-en); font-size: 1.3rem; line-height: 2rem; letter-spacing: .035em; color: #fff;}
+:is(.ord_state, .ord_cs) {display: flex; flex-direction: column; align-items: center; gap: .8rem;}
+.ord_status {width: 12rem; padding: .6rem 0; font-size: 1.3rem; line-height: 2rem; font-weight: 600; color: #fff;}
+:is(.ord_state, .ord_cs) .displaynone {display: none;}
+.my_wrap .line_s {display: inline-flex; align-items: center; justify-content: center; padding: .5rem 2.4rem; border: 1px solid var(--gray-45); border-radius: .4rem; font-family: var(--font-kr); font-size: 1.3rem; line-height: 2rem; color: #fff; white-space: nowrap; transition: background-color .3s, border-color .3s;}
+.my_wrap .line_s.displaynone {display: none;}
+@media (hover: hover) {
+    .my_wrap .line_s:hover {border-color: var(--gray-1e); background-color: var(--gray-1e);}
+}
+.ord_empty {padding: 8rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.4rem; line-height: 2rem; text-align: center; color: var(--gray-a7);}
+.ord_empty.displaynone {display: none;}
+.my_recent:has(.ord_list > ul.displaynone) .my_more {display: none;}
+
+/* 앱 설정 (브랜드앱 전용) */
+html.is_app .my_wrap .my_app.app_only {display: flex !important;}
+.my_app {align-items: center; gap: .4rem; height: 4rem; padding: 0 2.4rem; border: 1px solid #fff; border-radius: 99.9rem; font-family: var(--font-kr); font-size: 1.5rem; line-height: 2rem; color: #fff;}
+.my_app span {flex: 1 1 auto;}
+.my_app svg {flex: none; display: block;}
+.my_app svg:first-child {margin: 0 .3rem;}
+
+/* 노트북 */
+@media all and (max-width:1440px) {
+    .my_top {gap: 4rem;}
+    #container #contents .my_bank {padding: 0 4.8rem;}
+    .my_hello {gap: 3.2rem; padding-left: 0;}
+    .my_recent {--ord-cols: 14rem minmax(0, 1fr) 6rem repeat(3, minmax(10rem, 12rem));}
+}
+
+/* 모바일 */
+@media all and (max-width:1024px) {
+    body:has(.my_wrap) {--head-h: 7.2rem;}
+    body:has(.my_wrap) #header.h_type02 .h_left {min-width: 0;}
+    body:has(.my_wrap) #header.h_type02 .h_logo {display: none;}
+    body:has(.my_wrap) #header.h_type02 .h_page .page_name {font-family: var(--font-en); font-size: 2.2rem; line-height: 2.4rem; letter-spacing: 0;}
+    .my_wrap .my_head {display: none;}
+
+    .my_inner {gap: 4rem; padding: 2.4rem var(--side-pad) 4rem;}
+    .my_top {flex-direction: column; gap: 2.4rem;}
+    .my_hello {gap: 2rem;}
+    .my_photo {--ph: 10rem;}
+    .my_photo .my_glow {filter: blur(6px);}
+    .my_photo.is_empty {font-size: 3.2rem;}
+    .my_txt {gap: 1.6rem;}
+    .my_msg {gap: .4rem;}
+    .my_msg p {font-size: 1.6rem; line-height: 2.4rem;}
+    .my_fav {min-height: 2.4rem;}
+    .my_links {gap: 1.2rem;}
+    .my_chip {gap: 1.2rem; padding: .8rem .8rem .8rem 1.2rem; font-size: 1.2rem; line-height: 1.4rem;}
+    .my_chip svg {width: 1.2rem; height: 1.2rem;}
+
+    #container #contents .my_bank {padding: 2.4rem 1.6rem; border-radius: 1.6rem;}
+    #container #contents .my_bank ul {flex: 1 1 auto; gap: 4.8rem; min-width: 0;}
+    #container #contents .my_bank li {flex: 1 1 0; min-width: auto;}
+    #container #contents .my_bank li:not(:first-child)::before {left: -2.4rem;}
+    #container #contents .my_bank .bk_tit {font-size: 1.4rem;}
+    #container #contents .my_bank .bk_num {min-height: 2.4rem; font-size: 1.8rem; line-height: 2.4rem;}
+    #container #contents .my_bank .bk_unit {font-size: 1.4rem;}
+
+    .my_body {display: flex; flex-direction: column; align-items: stretch; gap: 4rem;}
+    .my_side {padding: 2.4rem;}
+    .my_side_tit {display: none;}
+    #container #contents .my_side .xans-myshop-main .subTitle {margin-bottom: 1.6rem;}
+    #container #contents .my_side .xans-myshop-main .menu li a {min-height: 2rem; font-size: 1.5rem; line-height: 2rem;}
+    #container #contents .my_side .xans-myshop-main .menu li a::after {content: ""; position: static; display: block; flex: none; width: 1.6rem; height: 1.6rem; margin: 0 0 0 auto; border: 0; transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M5.667 3.333L10.333 8L5.667 12.667' stroke='%23fff' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 100%;}
+    .my_side .my_cnt {display: block; margin-left: auto; font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; letter-spacing: var(--en-ls); color: #fff;}
+    #container #contents .my_side .xans-myshop-main .menu li a:has(.my_cnt)::after {margin-left: 0;}
+
+    .my_box {gap: 1.6rem;}
+    .my_box > .my_tit {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+    #container #contents .my_state {flex-direction: column; background: none;}
+    #container #contents .my_state .st_order {border-radius: 1.6rem; background-color: var(--gray-1e);}
+    #container #contents .my_state .st_order li::after {display: none;}
+    #container #contents .my_state .st_order a {gap: .8rem; height: auto; padding: 2.4rem 0;}
+    #container #contents .my_state .st_label {font-size: 1.4rem; line-height: 2rem;}
+    #container #contents .my_state .st_num {font-size: 1.6rem; line-height: 2rem;}
+    #container #contents .my_state .st_cs {height: auto; margin-top: 1.6rem; padding: 0 1.6rem;}
+    #container #contents .my_state .st_cs > .st_label {display: none;}
+    #container #contents .my_state .st_cs ul {width: 100%;}
+    #container #contents .my_state .st_cs li {position: relative; flex: 1 1 0; justify-content: center;}
+    #container #contents .my_state .st_cs li:first-child {justify-content: flex-start;}
+    #container #contents .my_state .st_cs li:last-child {justify-content: flex-end;}
+    #container #contents .my_state .st_cs li + li::before {content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 1.2rem; margin: -.6rem 0 0; background-color: var(--gray-45);}
+    #container #contents .my_state .st_cs a {display: flex; align-items: center; gap: .8rem; font-size: 1.4rem; line-height: 2rem; color: #fff;}
+    #container #contents .my_state :is(.cs_label, .cs_unit) {position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto;}
+    #container #contents .my_state .cs_num {font-size: 1.4rem; line-height: 2rem; font-weight: 400;}
+    #container #contents .my_state .cs_unit {margin-left: -.8rem;}
+
+    .my_recent {display: none !important;}
+}
