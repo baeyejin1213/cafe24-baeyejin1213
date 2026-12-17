@@ -16,15 +16,9 @@
         <div module="member_joinComplete" class="memberArea">
             <!--@css(/css/module/member/joincomplete.css)-->
             <div class="joinComplete">
-                <p class="desc">회원가입이 완료 되었습니다.</p>
-
-                <div class="memberSpecial" module="member_BenefitJoin">
-                    <p><strong>{$member_name} 님</strong>은 <strong>[{$group_name}]</strong> 회원이십니다.</p>
-                    <ul>
-                        <li class="{$display_no_benefit|display}"><strong>{$dc_pay} {$dc_min_price}</strong> 구매시 <strong class="price">{$dc_price}{$dc_type}</strong>을 {$use_dc} 받으실 수 있습니다. {$dc_max_percent}</li>
-                        <li class="{$display_with_all|display}"><strong>{$dc_pay} {$dc_min_price_mileage}</strong> 구매시 <strong class="price">{$dc_price_mileage}{$dc_type_mileage}</strong>을 {$use_dc_mileage} 받으실 수 있습니다. {$dc_max_mileage_percent}</li>
-                    </ul>
-                </div>
+                <p class="desc"><span>안녕하세요. {$member_name}님</span> <span>YG SELECT 회원이 되신 것을 환영합니다.</span></p>
+                <!-- 가입 쿠폰 수 : 아래 쿠폰 모듈에 그려진 쿠폰을 mcommon.js 가 세어 넣음 (없으면 숨김) -->
+                <p class="done_coupon" hidden>회원가입 시 지급해 드린 쿠폰은 총 <strong>0장</strong>입니다.</p>
                 <div class="ec-base-box typeMember gMessage">
                     <div class="information">
                         <div class="description">
@@ -47,18 +41,11 @@
             </div>
         </div>
 
-        <!-- 회원가입 완료 03 : 가입 쿠폰 -->
+        <!-- 회원가입 완료 03 : 가입 쿠폰 (목록은 숨기고 수만 위에 보여 줌) -->
         <div module="coupon_join" class="join_coupon">
             <!--@css(/css/module/coupon/join.css)-->
             <div class="couponSkinArea">
                 <ul class="grid3">
-                    <li>
-                        <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
-                            <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name}</strong>
-                            <p class="discount" style="color:#d07b01;"><span style="font-family:Verdana, Tahoma, sans-serif;">{$coupon_content}</span></p>
-                            <p class="period" style="color:#685219;">{$coupon_period}</p>
-                        </div>
-                    </li>
                     <li>
                         <div class="coupon {$background_class}" style="background-image:url('{$background_url}')">
                             <strong class="title" style="color:#483b1b; font-family:Arial, Verdana, Tahoma, sans-serif; font-size:11px;">{$coupon_name}</strong>

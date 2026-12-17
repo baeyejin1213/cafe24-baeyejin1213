@@ -994,6 +994,16 @@ jQuery(function ($) {
         if (window.MutationObserver) new MutationObserver(sync).observe(bank, {childList: true, characterData: true, subtree: true});
     })();
 
+    /* 회원가입 완료 : 가입 쿠폰 수 (카페24 변수가 없어 숨긴 쿠폰 목록을 셈) */
+    (function () {
+        var line = document.querySelector('.join_done .done_coupon');
+        if (!line) return;
+        var n = document.querySelectorAll('.join_done .join_coupon .coupon').length;
+        if (!n) return;
+        line.querySelector('strong').textContent = n + '장';
+        line.hidden = false;
+    })();
+
     /* 게시판 페이지 번호 : 맨 앞 · 맨 뒤 (카페24 변수가 없어 이전 링크 주소의 page 만 바꿈)
        모듈 안에 a 를 더 넣으면 카페24가 반복 칸으로 잘못 읽어서, 이전 · 다음을 복사해 만듦
        번호가 10개를 다 채우면 뒤에 더 있을 수 있어서, 누를 때 범위 밖 페이지를 받아 끝 번호를 읽음 (카페24는 범위 밖이면 마지막 묶음을 보여 줌) */

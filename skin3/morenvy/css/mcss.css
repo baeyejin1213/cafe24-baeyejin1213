@@ -970,11 +970,16 @@ body.searchOn .quick_top {visibility: hidden; opacity: 0;}
     .f_nav .nav_my i {background-image: url(/morenvyimg/nav_user.svg);}
     .f_nav li.on a,
     .f_nav li.on button {color: #fff;}
-    .f_nav .nav_home.on i {background-image: url(/morenvyimg/nav_home_on.svg);}
-    .f_nav .nav_cate.on i {background-image: url(/morenvyimg/nav_all_on.svg);}
-    .f_nav .nav_search.on i {background-image: url(/morenvyimg/nav_search_on.svg);}
-    .f_nav .nav_wish.on i {background-image: url(/morenvyimg/nav_heart_on.svg);}
-    .f_nav .nav_my.on i {background-image: url(/morenvyimg/nav_user_on.svg);}
+    /* 켜진 아이콘은 처음부터 ::after 로 받아 두고 보이기만 바꿈 (팝업 열 때 그림을 새로 받느라 깜빡이던 것) */
+    .f_nav i {position: relative;}
+    .f_nav i::after {content: ""; position: absolute; inset: 0; background: no-repeat center / 100% 100%; opacity: 0;}
+    .f_nav .nav_home i::after {background-image: url(/morenvyimg/nav_home_on.svg);}
+    .f_nav .nav_cate i::after {background-image: url(/morenvyimg/nav_all_on.svg);}
+    .f_nav .nav_search i::after {background-image: url(/morenvyimg/nav_search_on.svg);}
+    .f_nav .nav_wish i::after {background-image: url(/morenvyimg/nav_heart_on.svg);}
+    .f_nav .nav_my i::after {background-image: url(/morenvyimg/nav_user_on.svg);}
+    .f_nav li.on i {background-image: none;}
+    .f_nav li.on i::after {opacity: 1;}
 }
 
 
@@ -2668,28 +2673,27 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 }
 
 /* 회원가입 완료 */
-#container #contents .join_done .joinComplete {display: flex; flex-direction: column; gap: 1.6rem; max-width: none; padding: 0; border: 0;}
-#container #contents .join_done .joinComplete .desc {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; text-align: center; color: #fff;}
-#container #contents .join_done .joinComplete :is(.memberSpecial, .memberEmail, .memberAge) {margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
-#container #contents .join_done .joinComplete .memberSpecial :is(p, li, span) {font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
-#container #contents .join_done .joinComplete .memberSpecial strong {font-weight: 500; color: #fff;}
-#container #contents .join_done .joinComplete .memberSpecial ul {margin: .8rem 0 0; padding: 0;}
-#container #contents .join_done .joinComplete .memberSpecial li {padding: 1.2rem 1.6rem; border: 0; border-radius: .8rem; background-color: var(--gray-1e);}
-#container #contents .join_done .joinComplete .memberSpecial li ~ li {margin-top: .8rem;}
-#container #contents .join_done .joinComplete .memberSpecial li.displaynone {display: none;}
-#container #contents .join_done .gMessage {margin: 0; padding: 2.4rem; border: 0; border-radius: .8rem; background-color: var(--gray-1e);}
+.join_done .join_inner {padding-bottom: 12rem;}
+#container #contents .join_done .joinComplete {display: flex; flex-direction: column; gap: 0; max-width: none; padding: 0; border: 0;}
+#container #contents .join_done .joinComplete .desc {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; text-align: center; color: #fff; word-break: keep-all;}
+.join_done .joinComplete .desc > span {display: block;}
+#container #contents .join_done .joinComplete :is(.done_coupon, .memberEmail, .memberAge) {margin: 1.6rem 0 0; padding: 0; font-size: 1.3rem; line-height: 2rem; text-align: center; color: var(--gray-a7);}
+#container #contents .join_done .joinComplete :is(.done_coupon, .memberAge) strong {font-weight: 700; color: #fff;}
+#container #contents .join_done .joinComplete :is(.done_coupon[hidden], .memberEmail.displaynone, .memberAge.displaynone) {display: none;}
+#container #contents .join_done .gMessage {margin: 2.4rem 0 0; padding: 2.4rem; border: 0; border-radius: .8rem; background-color: var(--gray-1e);}
 #container #contents .join_done .gMessage :is(.information, .description) {margin: 0; padding: 0; border: 0; background: none;}
+#container #contents .join_done .gMessage .ec-base-desc::after {display: none;}
 #container #contents .join_done .gMessage .ec-base-desc dt {font-size: 1.4rem; color: var(--gray-a7);}
 #container #contents .join_done .gMessage .ec-base-desc dd {font-size: 1.4rem; color: #fff; overflow-wrap: anywhere;}
-#container #contents .join_done .join_btn {gap: .8rem; max-width: none;}
+#container #contents .join_done .join_btn {gap: .8rem; max-width: none; margin-top: 5.6rem;}
 #container #contents .join_done .join_btn > a {flex: 1 1 0; min-width: 0; padding: 0 .8rem;}
 #container #contents .join_done .join_btn > .btnSubmit {border: 1px solid #fff;}
 #container #contents .join_done .join_btn > a.displaynone {display: none;}
-.join_done .join_coupon .couponSkinArea {margin: 0;}
+.join_done .join_coupon {display: none;}
 
 @media all and (max-width:1024px) {
     .join_done .join_inner {padding-top: 4rem;}
-    #container #contents .join_done .joinComplete .desc {font-size: 1.8rem; line-height: 2.4rem;}
+    #container #contents .join_done .joinComplete .desc {font-size: 1.8rem; line-height: 2.8rem;}
     #container #contents .join_done .gMessage {padding: 2rem 1.6rem;}
 }
 
