@@ -1,7 +1,7 @@
 <div id="myshopMain" module="myshop_main">
     <!--@css(/css/module/myshop/main.css)-->
     <div class="subTitle">
-        <h3>나의 쇼핑 정보</h3>
+        <h3>쇼핑 활동</h3>
     </div>
     <ul class="menu">
         <li>
@@ -10,36 +10,21 @@
         <li>
             <a href="/myshop/mileage/historyList.html">{$mileage_name} 내역<span class="my_cnt"><span id="xans_myshop_avail_mileage"></span></span></a>
         </li>
-        <li class="{$deposit_display|display}">
-            <a href="/myshop/deposits/historyList.html">{$deposit_name} 내역</a>
-        </li>
         <li class="{$coupon_display|display}">
             <a href="/myshop/coupon/coupon.html">쿠폰 내역</a>
         </li>
-        <li class="{$regular_delivery_display|display}">
-            <a href="/myshop/regular_delivery.html">정기배송 관리</a>
-        </li>
-        <li module="Myshop_InquiryDash">
-            <a href="/board/inquiry/list.html">대량구매 문의 관리</a>
-        </li>
-    </ul>
-    <div class="subTitle">
-        <h3>활동 정보</h3>
-    </div>
-    <ul class="menu">
         <li>
             <a href="/product/recent_view_product.html">최근 본 상품</a>
         </li>
         <li>
             <a href="/myshop/wish_list.html">찜한 상품</a>
         </li>
-        <li class="{$myLike_display|display}">
-            <a href="{$myLike_href}">좋아요</a>
-        </li>
-        <li class="{$board_display|display}">
-            <a href="/myshop/board_list.html">게시물 관리</a>
-        </li>
-        <li class="{$consult_display|display}">
+    </ul>
+    <div class="subTitle">
+        <h3>문의·참여</h3>
+    </div>
+    <ul class="menu">
+        <li>
             <a href="/board/consult/list.html">1:1 문의</a>
         </li>
         <li>
@@ -47,7 +32,7 @@
         </li>
     </ul>
     <div class="subTitle">
-        <h3>나의 활동 정보</h3>
+        <h3>내 정보 관리</h3>
     </div>
     <ul class="menu">
         <li>

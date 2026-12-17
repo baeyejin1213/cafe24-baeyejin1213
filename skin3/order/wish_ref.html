@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>관심상품</title>
+</head>
+<body>
+<!-- 장바구니 하트용 관심상품 목록 : 로그인했을 때만 장바구니가 숨은 iframe으로 불러옴 -->
+<div module="myshop_wishlist">
+    <!--
+        $count = 100
+    -->
+    <ul module="myshop_wishlistitem" class="wish_list">
+        <li><a href="{$link_product_detail}" class="prd"></a><a href="#none" class="del btnDelete {$class_del}" rel="{$rel_del}">삭제</a></li>
+        <li><a href="{$link_product_detail}" class="prd"></a><a href="#none" class="del btnDelete {$class_del}" rel="{$rel_del}">삭제</a></li>
+    </ul>
+</div>
+</body>
+</html>

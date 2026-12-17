@@ -1978,6 +1978,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_rows li {position: relative; display: flex; align-items: center; gap: 4rem; margin: 0; padding: 3.2rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
 .bd_rows li:not(.is_top) {padding-bottom: 3.1rem;}
 .bd_rows li.is_top {margin-bottom: .8rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
+.bd_rows:not(:has(:is(.xans-board-notice, .xans-board-fixed):not(.displaynone) li.is_top)) .xans-board-list li:first-child {border-top: 1px solid var(--gray-45);}  /* 공지 · 고정글이 없으면 첫 줄 위에 선 */
 #contents :is(.bd_free, .bd_faq) .xans-board-listpackage {margin-bottom: 0;}
 .bd_rows :is(.bd_no, .bd_ctg, .bd_hit) {flex: none; width: 9.6rem; text-align: center; overflow-wrap: anywhere;}
 .bd_rows .bd_no {display: flex; align-items: center; justify-content: center; gap: .4rem;}
@@ -2252,11 +2253,17 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #container #contents .bd_form .ec-base-table td .product,
 #container #contents .bd_form .ec-base-table td:is(.writer, .date) {color: var(--gray-a7);}
 #container #contents .bd_form .ec-base-table img[src*="/point0"] {filter: none;}
-#container #contents .bd_form .xans-board-secure .ec-base-box {padding: 4rem 2.4rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e); text-align: center;}
-#container #contents .bd_form .xans-board-secure fieldset {margin: 0; padding: 0; border: 0;}
-#container #contents .bd_form .xans-board-secure .headDesc {margin: 0 0 2.4rem; font-size: 1.4rem; line-height: 2.2rem; color: var(--gray-a7);}
-#container #contents .bd_form .xans-board-secure :is(.headDesc strong, .headDesc .txtEm) {color: #fff;}
-#container #contents .bd_form .xans-board-secure .ec-base-button.gBottom {justify-content: center; display: flex; gap: .8rem;}
+/* 비밀글 · 댓글 삭제 : 안내 → 비밀번호 → 버튼 */
+#container #contents .bd_form.bd_wrap .xans-board-commentdeletepackage {max-width: none; margin: 0;}  /* mcommon.css 의 48rem 폭 풀기 (제목 줄까지 좁아짐) */
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .ec-base-box {max-width: 40rem; margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: none; text-align: center;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) fieldset {margin: 0; padding: 0; border: 0;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) legend {display: none;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .headDesc {margin: 0; font-size: 1.5rem; line-height: 2.4rem; color: var(--gray-a7);}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) :is(.headDesc strong, .headDesc .txtEm) {font-weight: 600; color: #fff;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .password {margin: 2.4rem 0 0; padding: 0;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .password input {width: 100%; height: 4.8rem; margin: 0; padding: 0 1.6rem; box-sizing: border-box;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .ec-base-button.gBottom {display: flex; justify-content: center; gap: .8rem; max-width: 40rem; margin: 4rem auto 0; padding: 0;}
+#container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .ec-base-button.gBottom > :is(a, button) {flex: 1; min-width: 0; margin: 0;}
 #container #contents .bd_form .list_paging {padding-top: 8rem;}
 #container #contents .bd_form .xans-board-search {max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad); box-sizing: border-box;}
 #container #contents .bd_form .xans-board-search fieldset {margin: 0; padding: 0; border: 0;}
@@ -2266,6 +2273,12 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 /* 제안 게시판 : 글쓰기 · 접수 완료 */
 #container #contents .offer-board .offer_intro {margin-bottom: 4rem;}
 #container #contents .offer-board .offer_intro h3 {margin: 0; font-size: 2.4rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
+#container #contents .offer-board .offer_intro h3 font {color: inherit;}  /* 관리자 게시판 제목에 들어간 <font color> */
+#container #contents .offer-board tr.captcha .captcha_box {display: flex; align-items: center; gap: .8rem;}
+#container #contents .offer-board tr.captcha .captcha_box img {display: block; margin: 0;}
+#container #contents .offer-board tr.captcha .captcha_box a {display: block; flex: none;}
+#container #contents .offer-board tr.captcha p.gBlank5 {display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: .8rem 0 0; padding: 0;}
+#container #contents .offer-board tr.captcha #captcha {margin: 0;}
 #container #contents .offer-board .offer_intro .dsc {margin: .8rem 0 0; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
 #container #contents .offer-board :is(.ec-base-table.typeWrite, .offerResult) {display: grid; grid-template-columns: minmax(0, 1fr) 40rem; align-items: start; gap: 8rem; border: 0;}
 #container #contents .offer-board .leftInfoForm {min-width: 0;}
@@ -2287,9 +2300,10 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #container #contents .offer_done .fc-red {color: var(--point-red);}
 
 /* 긴급문의 */
-#container #contents .bd_form .xans-mall-urgencycall > p.info {margin: 0 0 1.6rem; font-size: 1.4rem; line-height: 2.2rem; color: var(--gray-a7);}
-#container #contents .bd_form .xans-mall-urgencycall > p.required {margin: 0 0 1.2rem; font-size: 1.3rem;}
-#container #contents .bd_form .xans-mall-urgencycall .ec-base-table.typeWrite {margin: 0; border: 0;}
+#container #contents .bd_form .xans-mall-urgencycall > p.info {margin-top: 0; margin-bottom: 1.6rem; font-size: 1.4rem; line-height: 2.2rem; color: var(--gray-a7);}
+#container #contents .bd_form .xans-mall-urgencycall > p.required {display: flex; align-items: center; justify-content: flex-end; gap: .4rem; margin-top: 0; margin-bottom: 1.2rem; font-size: 1.3rem; text-align: left;}
+#container #contents .bd_form .xans-mall-urgencycall > p.required img {display: block; margin: 0;}
+#container #contents .bd_form .xans-mall-urgencycall .ec-base-table.typeWrite {margin-top: 0; margin-bottom: 0; border: 0;}
 #container #contents .bd_form .xans-mall-urgencycall .ec-base-table.typeWrite th {width: 16rem; padding: 2rem 0; border: 0; border-bottom: 1px solid var(--gray-45); background: none; text-align: left; vertical-align: top;}
 #container #contents .bd_form .xans-mall-urgencycall .ec-base-table.typeWrite td {padding: 1.2rem 0; border: 0; border-bottom: 1px solid var(--gray-45);}
 #container #contents .bd_form .xans-mall-urgencycall .ec-base-button.gBottom {display: flex; justify-content: flex-end;}
@@ -2574,18 +2588,18 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .join_wrap .ec-base-table .ec-address #join_zipcodeNotFoundMsg_wrap {color: var(--point-red);}
 
 /* 아티스트 선택 (추가항목 1) : 그림은 mcommon.js 가 YG 캘린더 앱 파일에서 넣음 */
-#container #contents .join_wrap .ec-base-table td.artist_pick {display: grid; grid-template-columns: repeat(4, minmax(0, 6.8rem)); align-items: start; justify-content: start; gap: 2.4rem 3.2rem;}
-#container #contents .join_wrap .artist_pick label {position: relative; display: flex !important; flex-direction: column; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; letter-spacing: var(--en-ls); text-align: center; white-space: normal !important; word-break: keep-all; color: #fff; cursor: pointer;}
-#container #contents .join_wrap .artist_pick input[type="radio"] {position: absolute; top: 0; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0;}
-.join_wrap .artist_pick .pick_thumb {position: relative; display: block; width: 100%; max-width: 6.8rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background-color: var(--gray-2e); opacity: .4; transition: opacity .2s;}
-.join_wrap .artist_pick .pick_thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
-.join_wrap .artist_pick .pick_thumb.is-empty::before {content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 2.4rem; line-height: 1; color: #fff;}
-.join_wrap .artist_pick .pick_thumb::after {content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: 50%;}
-.join_wrap .artist_pick label:has(input:checked) .pick_thumb {opacity: 1;}
-.join_wrap .artist_pick label:has(input:checked) .pick_thumb::after {border-color: var(--point-red);}
-.join_wrap .artist_pick label:has(input:focus-visible) .pick_thumb {outline: 2px solid #fff; outline-offset: 2px;}
-.join_wrap .artist_pick:not(.has_thumb) label {opacity: .4;}
-.join_wrap .artist_pick:not(.has_thumb) label:has(input:checked) {opacity: 1; color: var(--point-red);}
+#container #contents :is(.join_wrap, .myshopArea) .ec-base-table td.artist_pick {display: grid; grid-template-columns: repeat(4, minmax(0, 6.8rem)); align-items: start; justify-content: start; gap: 2.4rem 3.2rem;}
+#container #contents :is(.join_wrap, .myshopArea) .artist_pick label {position: relative; display: flex !important; margin: 0; flex-direction: column; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; letter-spacing: var(--en-ls); text-align: center; white-space: normal !important; word-break: keep-all; color: #fff; cursor: pointer;}
+#container #contents :is(.join_wrap, .myshopArea) .artist_pick input[type="radio"] {position: absolute; top: 0; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0;}
+:is(.join_wrap, .myshopArea) .artist_pick .pick_thumb {position: relative; display: block; width: 100%; max-width: 6.8rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background-color: var(--gray-2e); opacity: .4; transition: opacity .2s;}
+:is(.join_wrap, .myshopArea) .artist_pick .pick_thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
+:is(.join_wrap, .myshopArea) .artist_pick .pick_thumb.is-empty::before {content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 2.4rem; line-height: 1; color: #fff;}
+:is(.join_wrap, .myshopArea) .artist_pick .pick_thumb::after {content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: 50%;}
+:is(.join_wrap, .myshopArea) .artist_pick label:has(input:checked) .pick_thumb {opacity: 1;}
+:is(.join_wrap, .myshopArea) .artist_pick label:has(input:checked) .pick_thumb::after {border-color: var(--point-red);}
+:is(.join_wrap, .myshopArea) .artist_pick label:has(input:focus-visible) .pick_thumb {outline: 2px solid #fff; outline-offset: 2px;}
+:is(.join_wrap, .myshopArea) .artist_pick:not(.has_thumb) label {opacity: .4;}
+:is(.join_wrap, .myshopArea) .artist_pick:not(.has_thumb) label:has(input:checked) {opacity: 1; color: var(--point-red);}
 
 /* 기타 추가항목 · 환불계좌 */
 #container #contents .join_wrap .ec-base-table .formMultiple dl {width: 100%; margin: 0;}
@@ -2647,7 +2661,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
     .join_tit {font-size: 1.8rem; line-height: 2rem;}
     .join_or {font-size: 1.4rem;}
     #container #contents .join_wrap .ec-base-table .auth_btn {font-size: 1.5rem;}
-    #container #contents .join_wrap .ec-base-table td.artist_pick {column-gap: 2.4rem;}
+    #container #contents :is(.join_wrap, .myshopArea) .ec-base-table td.artist_pick {column-gap: 2.4rem;}
     #container #contents .join_wrap .ec-base-table .formGroup.code select {width: 9.6rem; padding: 0 3.6rem 0 1.6rem; background-position: right 1.6rem center;}
     #container #contents .join_agree .agree_all label.check {font-size: 1.5rem;}
     #container #contents .join_wrap .ec-base-table :is(input:is([type="text"], [type="password"]), select) {font-size: 1.4rem;}
@@ -3220,6 +3234,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     장바구니
 ---------------------------------- */
 body:has(.cart_wrap) #wrap {background-color: #000;}
+#container #contents:has(.cart_wrap) {max-width: none !important; padding: 0 !important;}
 .cart_wrap {--terms-w: calc(128rem + var(--side-pad) * 2); font-family: var(--font-kr); color: #fff;}
 .cart_head .page_name {font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; letter-spacing: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage {max-width: var(--terms-w); margin: 0 auto; padding: 4rem var(--side-pad) 12rem; box-sizing: border-box; color: #fff; counter-reset: cart_sel;}
@@ -3229,7 +3244,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2.4rem; margin: 0 0 2.4rem; border: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu {display: flex; gap: 2.4rem; margin: 0; border: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li {float: none; width: auto; margin: 0; border: 0; background: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li a {display: block; padding: 0 0 .8rem; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
+#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li a {display: block; padding: 0 0 .8rem; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7); transition: color .2s;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li a:hover {background: none; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li.selected a {border-bottom-color: #fff; font-weight: 600; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .right {position: static; margin: 0; font-size: 1.2rem; line-height: 1.8rem; color: var(--gray-a7);}
 
@@ -3243,6 +3259,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_txt em {font-style: normal; color: var(--point-red);}
 .cart_empty .ce_artist {display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2.4rem 4rem; margin: 0; padding: 0; list-style: none;}
 .cart_empty .ce_artist li {margin: 0;}
+.cart_empty .ce_artist li[data-name="OTHER" i] {display: none;}
 .cart_empty .ce_artist a {display: flex; flex-direction: column; align-items: center; gap: 1.6rem; color: #fff;}
 .cart_empty .ce_artist .img {display: block; width: 12rem; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background-color: #000;}
 .cart_empty .ce_artist .img img {display: block; width: 100%; height: 100%; object-fit: cover;}
@@ -3251,9 +3268,14 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_recent:not(:has(.ce_list li)) {display: none;}
 .cart_empty .ce_tit {margin: 0 0 2.4rem; font-size: 2.8rem; line-height: 4rem; font-weight: 700; letter-spacing: -.04em; color: #fff;}
 .cart_empty .ce_slide {position: relative;}
-.cart_empty .ce_list ul {display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 9.6rem) / 5); gap: 2.4rem; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none;}
-.cart_empty .ce_list ul::-webkit-scrollbar {display: none;}
-.cart_empty .ce_list li {display: flex; flex-direction: column; gap: 2.4rem; margin: 0; padding: 4rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); scroll-snap-align: start;}
+/* 테두리 · 호버로 커진 카드가 잘리지 않게 바깥 여백 */
+.cart_empty .ce_list {margin: -1rem; padding: 1rem;}
+#contents .cart_empty .ce_list ul {margin: 0; padding: 0; border: 0; list-style: none;}
+.cart_empty .ce_list li {display: flex; flex-direction: column; gap: 2.4rem; margin: 0; padding: 4rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); box-sizing: border-box; height: auto;}
+@media (hover: hover) {
+    .cart_empty .ce_list li {transform-origin: 50% 80%; transition: transform .3s cubic-bezier(0, 0, .5, 1), border-color .3s; will-change: transform;}
+    .cart_empty .ce_list li:hover {border-color: rgba(255,255,255,.4); transform: scale(1.02);}
+}
 .cart_empty .ce_list .thumb {aspect-ratio: 1; overflow: hidden; border-radius: .8rem; background-color: #fff;}
 .cart_empty .ce_list .thumb a,
 .cart_empty .ce_list .thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
@@ -3268,8 +3290,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_arr svg {display: block; width: 100%; height: 100%;}
 .cart_empty .ce_arr.prev {left: max(-8rem, calc((100% - 100vw) / 2 + .8rem));}
 .cart_empty .ce_arr.next {right: max(-8rem, calc((100% - 100vw) / 2 + .8rem)); transform: rotate(180deg);}
-.cart_empty .ce_arr:disabled {opacity: .4; cursor: default;}
-.cart_empty .ce_slide.no_arr .ce_arr {display: none;}
+.cart_empty .ce_arr:is(:disabled, .swiper-button-disabled) {opacity: .4; cursor: default;}
+.cart_empty .ce_arr.swiper-button-lock {display: none;}
 
 /* 장바구니 상품 · 일반상품 제목 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .cart-container {margin: 0;}
@@ -3278,14 +3300,14 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .title::after {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .title h3 {font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .contents {padding: 0; border: 0; background: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .title.subTitle {margin: 2.4rem 0 0; padding: 0 1.6rem 2.4rem; border-bottom: 1px solid var(--gray-45); background: none;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .title.subTitle {margin: 2.4rem 0 0; padding: 0 1.6rem 2.4rem; border-bottom: 1px solid var(--gray-2e); background: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .title.subTitle h4 {margin: 0; padding: 0; background: none; font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .summary,
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-allotmentinfo:not(:has(img, .ec-base-help:not(.displaynone))) {display: none;}
 
 /* 상품 줄 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .displaynone {display: none !important;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo {margin: 2.4rem 0 0; padding: 0 0 2.4rem; border-bottom: 1px solid var(--gray-45);}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo {margin: 2.4rem 0 0; padding: 0 0 2.4rem; border-bottom: 1px solid var(--gray-2e); border-color: var(--gray-2e) !important;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo ~ .ec-base-prdInfo {margin: 2.4rem 0 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox {position: relative; isolation: isolate; display: grid; grid-template-columns: 2.4rem 14.8rem minmax(0, 1fr) auto auto 2.4rem; grid-template-rows: 1fr auto auto 1fr; gap: 0 1.6rem; min-height: 14.8rem; padding: 0 1.6rem 0 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:has(.ec-base-layer-area[style*="block"]) {z-index: 10000;}
@@ -3330,7 +3352,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price li:first-child {display: block; text-decoration: line-through;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price li > :not(strong) {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price li strong {font-weight: 400;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .sumPrice {grid-column: 5; grid-row: 1 / -1; align-self: center; display: block; min-width: 7rem; margin: 0 4.8rem; padding: 0; border: 0; text-align: right;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .sumPrice {grid-column: 5; grid-row: 1 / -1; align-self: center; display: block; width: auto !important; min-width: 7rem; margin: 0 4.8rem; padding: 0; border: 0; text-align: right;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo:has(.description .price > li + li:not(.displaynone)) .sumPrice {margin-top: 2rem;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .sumPrice .label,
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .sumPrice .txt > :not(strong) {display: none;}
@@ -3341,13 +3363,38 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup {position: absolute !important; width: auto !important; left: 14.8rem; top: 10.8rem; right: auto; bottom: auto; z-index: 1; display: block; margin: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a:first-child {display: block; width: 4rem; height: 4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: url(/morenvyimg/nav_heart.svg) no-repeat center / 2.4rem; font-size: 0 !important; text-indent: -999rem; overflow: hidden;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a:first-child.on {background-image: url(/morenvyimg/cart_heart_on.svg);}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .btnDelete {top: calc((100% - 2.4rem) / 2); right: 1.6rem; width: 2.4rem; height: 2.4rem; margin-top: -1.2rem; background: url(/morenvyimg/cart_close.svg) no-repeat center / 2.4rem;}
+
+/* 옵션 변경 팝업 */
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer {padding: 2.4rem; border: 1px solid var(--gray-45); border-radius: 1.2rem; background-color: var(--gray-1e); color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .header {margin: 0; padding: 0 3.2rem 1.6rem 0; border-bottom: 1px solid var(--gray-45); background: none;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .header h5 {margin: 0; font-size: 1.8rem; line-height: 2.4rem; font-weight: 600; color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .content {margin: 0; padding: 2rem 0 0; color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .content :is(p, li, span, strong, em, th, td, label, h6) {color: inherit;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdInfo {margin: 0; padding: 0;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdInfo li {font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; letter-spacing: -.02em; color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdInfo li:empty {display: none;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdModify {margin: 1.6rem 0 0; padding: 0; border: 0;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdModify .title {margin: 0 0 .8rem; font-size: 1.3rem; line-height: 2rem; font-weight: 600; color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdModify .optionDesc {font-size: 1.2rem; color: var(--gray-a7);}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer select {height: 4rem; padding: 0 4rem 0 1.2rem; border: 1px solid var(--gray-45); border-radius: .4rem; background: #000 url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.2rem center / 1.6rem; font-size: 1.3rem; color: #fff; -webkit-appearance: none; appearance: none;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer select option {background-color: var(--gray-1e); color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer input[type="text"], #wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer input[type="number"] {border-color: var(--gray-45); background-color: #000; color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button {display: flex; gap: .8rem; margin: 2.4rem 0 0; padding: 0; border: 0;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button a {flex: 1; display: flex; align-items: center; justify-content: center; width: auto; height: 4.8rem; margin: 0; border-radius: .8rem; font-size: 1.5rem !important; line-height: 2rem; font-weight: 600;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button a.btnNormalFix {border: 1px solid #fff; background: none; color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button a.btnSubmitFix {border: 1px solid var(--point-red); background-color: var(--point-red); color: #fff;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .btnClose {top: 2rem; right: 2rem; width: 2.4rem; height: 2.4rem; background: url(/morenvyimg/cart_close.svg) no-repeat center / 2.4rem;}
 
 /* 전체선택 · 선택삭제 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder {padding: 2.4rem 0 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder .gLeft {gap: 1.2rem;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder .gRight > a:not([onclick*="pickup"], [onclick*="Pickup"]) {display: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder [class^="btn"] {display: inline-flex; align-items: center; justify-content: center; width: auto; height: 4rem; padding: 0 2.4rem; border: 1px solid var(--gray-45); border-radius: .4rem; background: none; font-size: 1.4rem !important; line-height: 1.6rem; color: #fff;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder [class^="btn"] {display: inline-flex; align-items: center; justify-content: center; width: auto; height: 4rem; padding: 0 2.4rem; border: 1px solid var(--gray-45); border-radius: .4rem; background: none; font-size: 1.4rem !important; line-height: 1.6rem; color: #fff; transition: border-color .2s;}
+@media (hover: hover) {
+    #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder [class^="btn"]:hover {border-color: #fff;}
+}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder [class^="btn"].displaynone {display: none;}
 
 /* 합계 */
@@ -3367,6 +3414,9 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading {font-size: 1.6rem; line-height: 2rem; font-weight: 400; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading .data,
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading strong {font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; font-weight: 600; letter-spacing: -.04em; color: #fff;}
+/* 총 할인금액 : - 붙이고 포인트 레드 */
+#wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading :is(.data, strong) {color: var(--point-red);}
+#wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading strong::before {content: "-";}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents {margin: .4rem 0 0; padding: 0; border: 0; background: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents .item {display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents .item :is(.title, .data) {font-size: 1.3rem; line-height: 2rem; font-weight: 400; color: var(--gray-a7);}
@@ -3400,8 +3450,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 @media all and (min-width: 1280px) {
     #wrap #contents .cart_wrap .xans-order-basketpackage .cart-container {display: flex; align-items: flex-start; gap: 4rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .cart-product {flex: 1; min-width: 0;}
-    #wrap #contents .cart_wrap .xans-order-basketpackage .cart-total {flex: none; width: 30rem;}
-    #wrap #contents .cart_wrap .xans-order-basketpackage .cart-total .sticky {position: sticky; top: calc(var(--head-h) + 2.4rem);}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .cart-total {position: sticky; top: calc(var(--head-h) + 2.4rem); flex: none; width: 30rem;}
 }
 @media all and (max-width: 1279px) {
     #wrap #contents .cart_wrap .xans-order-basketpackage .cart-container {display: block;}
@@ -3415,7 +3464,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox::before {display: none;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox > .thumbnail {grid-row: 1 / span 5; align-self: start; width: 8rem; height: 8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox > .check {grid-row: 1 / span 5;}
-    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .prdName {grid-column: 3 / -1; grid-row: 1; height: auto; padding: 0 2.4rem 0 0; white-space: normal; font-size: 1.3rem; line-height: 1.8rem;}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .prdName {grid-column: 3 / -1; grid-row: 1; display: -webkit-box; height: auto; padding: 0 2.4rem 0 0; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 1.3rem; line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .prdName a {font-size: 1.3rem; line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description > .ec-base-help {grid-column: 3 / -1; grid-row: 2; padding: 0;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup {grid-column: 3 / -1; grid-row: 2 / 6; display: grid; grid-template-rows: subgrid; grid-template-columns: auto 1fr; column-gap: .4rem; margin: 0; padding: 0;}
@@ -3446,10 +3495,9 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage {padding: 2.4rem var(--side-pad) 2.4rem;}
     .cart_empty .ce_txt {font-size: 2rem; line-height: 2.8rem;}
     .cart_empty .ce_artist .name {font-size: 1.4rem; line-height: 2rem;}
-    .cart_empty .ce_recent {margin: 6.4rem calc(var(--side-pad) * -1) 0;}
-    .cart_empty .ce_tit {margin: 0 var(--side-pad) 2.4rem; font-size: 2rem; line-height: 3.6rem; letter-spacing: -.04em;}
-    .cart_empty .ce_list ul {grid-auto-columns: 16.4rem; gap: 1.2rem; padding: 0 var(--side-pad); scroll-padding: 0 var(--side-pad);}
-    .cart_empty .ce_list li {gap: 1.6rem; padding: 1.2rem; border-radius: .8rem;}
+    .cart_empty .ce_tit {margin: 0 0 2.4rem; font-size: 2rem; line-height: 3.6rem; letter-spacing: -.04em;}
+    .cart_empty .ce_list {margin: -1rem calc(var(--side-pad) * -1); padding: 1rem var(--side-pad);}
+    .cart_empty .ce_list li {width: 16.4rem; gap: 1.6rem; padding: 1.2rem; border-radius: .8rem;}
     .cart_empty .ce_list .name {font-size: 1.4rem; line-height: 2rem;}
     .cart_empty .ce_list .price {margin-top: -1.2rem; font-size: 1.4rem; line-height: 2rem;}
     .cart_empty .ce_arr {display: none;}

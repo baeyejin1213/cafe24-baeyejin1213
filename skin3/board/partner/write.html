@@ -5,10 +5,10 @@ var titleElement = document.querySelector("title");
 titleElement.textContent = yg_newTitle;
 </script>
 <div class="bd_wrap bd_form offer-board partner">
-	<div module="board_writePackage_1002">
+	<div module="board_writePackage_13">
 		<!--@css(/css/module/board/writePackage.css)-->
 		<!-- 게시판 01 : 제목 -->
-		<div module="board_title_1002" class="bd_head">
+		<div module="board_title_13" class="bd_head">
 		    <div class="page_title">
 		        <div module="Layout_MobileAction" class="page_back">
 		            <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
@@ -17,12 +17,12 @@ titleElement.textContent = yg_newTitle;
 		    </div>
 		</div>
 
-		<div module="board_title_1002" class="offer_intro">
+		<div module="board_title_13" class="offer_intro">
 			<h3>{$board_title}</h3>
 			<p class="dsc">다양한 파트너 분들을 기다리고 있습니다.</p>
 		</div>
 
-		<div module="board_write_1002">
+		<div module="board_write_13">
 			<!--
 				$login_page_url = /member/login.html
 				$deny_access_url = /index.html
@@ -76,7 +76,7 @@ titleElement.textContent = yg_newTitle;
 							<tr class="captcha {$config.use_captcha_write|display}">
 								<th scope="row">보안문자</th>
 								<td>
-									{$captcha_image} {$captcha_refresh}
+									<div class="captcha_box">{$captcha_image} {$captcha_refresh}</div>
 									<p class="gBlank5">{$form.captcha} <span class="ec-base-help txtInfo">영문, 숫자 조합을 공백없이 입력하세요(대소문자구분)</span></p>
 								</td>
 							</tr>

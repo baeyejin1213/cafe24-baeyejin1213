@@ -1,9 +1,9 @@
 <!--@layout(/layout/basic/layout.html)-->
 <div class="bd_wrap bd_form">
-<div module="board_CommentDeletePackage_1002">
+<div  module="board_CommentDeletePackage_13">
     <!--@css(/css/module/board/commentDeletePackage.css)-->
     <!-- 게시판 01 : 제목 -->
-    <div module="board_title_1002" class="bd_head">
+    <div module="board_title_13" class="bd_head">
         <div class="page_title">
             <div module="Layout_MobileAction" class="page_back">
                 <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
@@ -12,18 +12,17 @@
         </div>
     </div>
 
-    <div module="Board_CommentDel_1002" class="ec-base-box typeThin">
-        <div class="commentDel">
-            <h3 class="boxTitle">댓글삭제</h3>
+    <div module="Board_CommentDel_13">
+        <div class="ec-base-box typeThin gPadding center">
             <fieldset>
                 <legend>댓글삭제</legend>
-                <p class="info">댓글 등록 시 입력한 <strong class="txtEm">비밀번호를 입력하여 주십시요.</strong></p>
-                <p class="password"><label for="comment_password">비밀번호</label> {$form.comment_password}</p>
-                <div class="ec-base-button gColumn">
-                    <a href="/board/partner/list.html{$param_list}" class="btnNormal sizeM">목록</a>
-                    <button type="submit" class="btnEm sizeM">확인</button>
-                </div>
+                <p class="headDesc">댓글 등록 시 입력한 <strong class="txtEm">비밀번호</strong>를 입력하여 주십시요.</p>
+                <p class="password">{$form.comment_password}</p>
             </fieldset>
+        </div>
+        <div class="ec-base-button gBottom">
+            <a href="{$link_board_list}" class="btnNormalFix sizeM">목록</a>
+            <button type="submit" class="btnSubmitFix sizeM">확인</button>
         </div>
     </div>
 </div>

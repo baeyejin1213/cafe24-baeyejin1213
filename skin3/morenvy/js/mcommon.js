@@ -773,10 +773,12 @@ jQuery(function ($) {
                 el.setAttribute('aria-required', 'true');
             });
         });
+    })();
 
-        /* 아티스트 사진 : YG 캘린더 앱 파일(window.YGCAL_ARTISTS)에서 그룹 이름으로 찾음 (캘린더와 같은 방식) */
-        var pick = wrap.querySelector('.artist_pick');
-        if (!pick) return;
+    /* 회원가입 · 회원정보 수정 : 아티스트 사진 — YG 캘린더 앱 파일(window.YGCAL_ARTISTS)에서 그룹 이름으로 찾음 (캘린더와 같은 방식) */
+    (function () {
+        var picks = document.querySelectorAll('#contents .artist_pick');
+        if (!picks.length) return;
         function norm(s) { return String(s || '').toUpperCase().replace(/[\s·・.\-_/]/g, ''); }
         function safeUrl(u) {
             u = String(u || '').trim();
@@ -786,27 +788,29 @@ jQuery(function ($) {
         function drawThumbs() {
             var d = window.YGCAL_ARTISTS;
             if (!d || !Array.isArray(d.items)) return;
-            pick.querySelectorAll('label').forEach(function (lb) {
-                var input = lb.querySelector('input[type="radio"]');
-                if (!input || lb.querySelector('.pick_thumb')) return;
-                var key = norm(input.value), item = null;
-                d.items.forEach(function (it) { if (!item && (norm(it.group) === key || (it.name && norm(it.name) === key))) item = it; });
-                var thumb = document.createElement('span'), img = item && safeUrl(item.image);
-                thumb.className = 'pick_thumb';
-                thumb.setAttribute('aria-hidden', 'true');
-                if (img) {
-                    var im = document.createElement('img');
-                    im.src = img;
-                    im.alt = '';
-                    im.loading = 'lazy';
-                    thumb.appendChild(im);
-                } else {
-                    thumb.classList.add('is-empty');
-                    thumb.setAttribute('data-initial', (lb.textContent.trim() || input.value).charAt(0));
-                }
-                input.insertAdjacentElement('afterend', thumb);
+            picks.forEach(function (pick) {
+                pick.querySelectorAll('label').forEach(function (lb) {
+                    var input = lb.querySelector('input[type="radio"]');
+                    if (!input || lb.querySelector('.pick_thumb')) return;
+                    var key = norm(input.value), item = null;
+                    d.items.forEach(function (it) { if (!item && (norm(it.group) === key || (it.name && norm(it.name) === key))) item = it; });
+                    var thumb = document.createElement('span'), img = item && safeUrl(item.image);
+                    thumb.className = 'pick_thumb';
+                    thumb.setAttribute('aria-hidden', 'true');
+                    if (img) {
+                        var im = document.createElement('img');
+                        im.src = img;
+                        im.alt = '';
+                        im.loading = 'lazy';
+                        thumb.appendChild(im);
+                    } else {
+                        thumb.classList.add('is-empty');
+                        thumb.setAttribute('data-initial', (lb.textContent.trim() || input.value).charAt(0));
+                    }
+                    input.insertAdjacentElement('afterend', thumb);
+                });
+                pick.classList.add('has_thumb');
             });
-            pick.classList.add('has_thumb');
         }
         drawThumbs();
         document.addEventListener('ygcal:artists', drawThumbs);

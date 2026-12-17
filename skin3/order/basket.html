@@ -35,17 +35,17 @@
             <div class="ce_recent">
                 <h3 class="ce_tit">최근 본 상품</h3>
                 <div class="ce_slide">
-                    <div module="product_recentlist" class="ce_list">
+                    <div module="product_recentlist" class="ce_list swiper">
                         <!--
                             $count = 10
                         -->
-                        <ul module="product_listitem">
-                            <li>
+                        <ul module="product_listitem" class="swiper-wrapper">
+                            <li class="swiper-slide">
                                 <div class="thumb"><a href="{$link_product_detail}"><img src="{$image_medium}" alt="" loading="lazy"></a></div>
                                 <p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
                                 <p class="price"><span class="custom {$strike_custom_price} {$custom_price_display|display}">{$product_custom}</span> <strong class="{$discount}">{$price}</strong> <span class="sale {$product_sale_price_display|display}">{$product_sale_price}</span></p>
                             </li>
-                            <li>
+                            <li class="swiper-slide">
                                 <div class="thumb"><a href="{$link_product_detail}"><img src="{$image_medium}" alt="" loading="lazy"></a></div>
                                 <p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
                                 <p class="price"><span class="custom {$strike_custom_price} {$custom_price_display|display}">{$product_custom}</span> <strong class="{$discount}">{$price}</strong> <span class="sale {$product_sale_price_display|display}">{$product_sale_price}</span></p>
@@ -1358,28 +1358,59 @@
     </div>
 </div>
 
-<!-- 빈 장바구니 : 최근 본 상품 화살표 -->
+<!-- 장바구니 : 관심상품 하트 -->
+<script>
+/* 로그인했을 때만 관심상품 목록(wish_ref.html)을 숨은 iframe으로 불러 하트를 맞춤 */
+document.addEventListener("DOMContentLoaded", function () {
+    if (!document.querySelector(".xans-layout-statelogon")) return;
+    var re = /(?:product_no=|\/product\/[^\/]+\/)(\d+)/;
+    function no(a) { var m = a && (a.getAttribute("href") || "").match(re); return m ? m[1] : ""; }
+    var hearts = [];
+    document.querySelectorAll(".cart_wrap .ec-base-prdInfo").forEach(function (row) {
+        var group = row.querySelector(".buttonGroup"), heart = group && group.querySelector("a:first-child");
+        if (heart) hearts.push({group: group, el: heart, no: no(row.querySelector(".thumbnail a"))});
+    });
+    if (!hearts.length) return;
+    var frame = document.createElement("iframe");
+    frame.hidden = true;
+    frame.title = "관심상품";
+    frame.src = "/order/wish_ref.html";
+    frame.addEventListener("load", function () {
+        var items = {};
+        try {
+            frame.contentDocument.querySelectorAll(".wish_list li").forEach(function (li) { items[no(li.querySelector("a.prd"))] = li; });
+        } catch (e) { return; }
+        hearts.forEach(function (h) { h.li = items[h.no]; h.el.classList.toggle("on", !!h.li); });
+    });
+    hearts.forEach(function (h) {
+        /* 빨간 하트를 누르면 관심상품에서 빼기 (카페24 삭제 버튼을 대신 누름) */
+        h.group.addEventListener("click", function (e) {
+            if (e.target !== h.el) return;
+            /* 담은 뒤 관심상품 페이지로 가지 않고 장바구니에 남기 (카페24가 이 값이 T면 이동 안 함) */
+            if (!h.li) { window.sViewWishListBasket = "T"; return; }
+            e.preventDefault();
+            e.stopPropagation();
+            h.li.querySelector("a.del").click();
+        }, true);
+    });
+    document.body.appendChild(frame);
+});
+</script>
+
+<!-- 빈 장바구니 : 최근 본 상품 -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     var slide = document.querySelector(".cart_empty .ce_slide");
-    var list = slide && slide.querySelector(".ce_list ul");
-    if (!list) return;
-    var prev = slide.querySelector(".ce_arr.prev"), next = slide.querySelector(".ce_arr.next");
-    function step() {
-        var li = list.querySelector("li");
-        return li ? li.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : list.clientWidth;
-    }
-    function sync() {
-        var max = list.scrollWidth - list.clientWidth - 1;
-        prev.disabled = list.scrollLeft <= 0;
-        next.disabled = list.scrollLeft >= max;
-        slide.classList.toggle("no_arr", max <= 0);
-    }
-    prev.addEventListener("click", function () { list.scrollBy({left: -step(), behavior: "smooth"}); });
-    next.addEventListener("click", function () { list.scrollBy({left: step(), behavior: "smooth"}); });
-    list.addEventListener("scroll", sync, {passive: true});
-    window.addEventListener("resize", sync);
-    sync();
+    if (!slide || !slide.offsetParent || !slide.querySelector(".ce_list li") || typeof Swiper === "undefined") return;
+    new Swiper(slide.querySelector(".ce_list"), {
+        slidesPerView: "auto",
+        spaceBetween: 12,
+        speed: 600,
+        roundLengths: true,
+        grabCursor: true,
+        navigation: {prevEl: slide.querySelector(".ce_arr.prev"), nextEl: slide.querySelector(".ce_arr.next")},
+        breakpoints: {1025: {slidesPerView: 5, spaceBetween: 24}}
+    });
 });
 </script>
 

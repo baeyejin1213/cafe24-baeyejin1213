@@ -339,8 +339,8 @@
                         <td><div class="interest">{$form.inter_check}</div></td>
                     </tr>
                     <tr class="{$display_add1|display}">
-                        <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired {$display_required_add1|display}" alt="필수" />{$title_add1}</th>
-                        <td>{$form.add1}</td>
+                        <th scope="row" id="modifyAdd1"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired {$display_required_add1|display}" alt="필수" />{$title_add1}</th>
+                        <td class="artist_pick" role="radiogroup" aria-labelledby="modifyAdd1">{$form.add1}</td>
                     </tr>
                     <tr class="{$display_add2|display}">
                         <th scope="row"><img src="/morenvyimg/ico_required.svg" class="icon icoRequired {$display_required_add2|display}" alt="필수" />{$title_add2}</th>
@@ -604,3 +604,6 @@
         <!--@import(/myshop/myshop_main.html)-->
     </div>
 </div>
+
+<!-- 아티스트 사진 : YG 캘린더 앱이 올리는 파일 (calendar.html 과 같은 줄) -->
+<script>(function(w,d){if(w.__ygcalArtists)return;w.__ygcalArtists=1;var s=d.createElement('script');s.async=true;s.src="https://ygselect.com/web/upload/appfiles/d4WePcDBPKWXzfhbI4BxKI/62ac45286ebf50b0177c9db0809ef7d8.js?v="+Math.floor(Date.now()/60000);d.head.appendChild(s);})(window,document);</script>
