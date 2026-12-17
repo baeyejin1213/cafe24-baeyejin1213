@@ -585,7 +585,7 @@ jQuery(function ($) {
 
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title, .my_sub_head .page_title, .order_head .page_title, .cart_head .page_title'), left = $header[0].querySelector('.h_left');
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title, .my_sub_head .page_title, .order_head .page_title, .cart_head .page_title, .store_head .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
@@ -1290,6 +1290,131 @@ jQuery(function ($) {
     }
     document.addEventListener('mouseover', on);
     document.addEventListener('focusin', on);
+})();
+
+/* 매장안내 : PC 는 카드(4곳부터 Swiper), 모바일은 탭(Swiper)으로 매장 선택 */
+(function () {
+    function setup(area) {
+        var body = area.closest('.store_body'), tabs = body && body.querySelector('.store_tabs'), list = tabs && tabs.querySelector('.store_tab_list'), maps = body && body.querySelector('.store_maps');
+        if (!list || !maps || area.getAttribute('data-ready')) return;
+        var items = Array.prototype.slice.call(area.querySelectorAll('.store_item'));
+        if (!items.length) return;
+        area.setAttribute('data-ready', '1');
+        while (list.firstChild) list.removeChild(list.firstChild);
+
+        var box = area.parentNode, arrows = body.querySelector('.m_arrows'), pc = window.matchMedia('(min-width: 1025px)'), sw = null, tabSw = null, cur = 0;
+
+        /* 지도 : Swiper 밖 아래 칸으로 옮김 */
+        var mapEls = items.map(function (li) {
+            var m = li.querySelector('.store_map');
+            maps.appendChild(m);
+            return m;
+        });
+
+        function show(n) {
+            if (!sw) return;
+            if (n < sw.activeIndex || n > sw.activeIndex + 2) sw.slideTo(n);
+        }
+        function pick(n) {
+            cur = n;
+            items.forEach(function (li, i) {
+                var on = i === n;
+                li.classList.toggle('on', on);
+                mapEls[i].classList.toggle('on', on);
+                li.querySelector('.store_card').setAttribute('aria-pressed', on);
+                list.children[i].setAttribute('aria-pressed', on);
+                list.children[i].classList.toggle('on', on);
+            });
+            center(n, 300);
+            show(n);
+        }
+
+        /* 고른 탭을 가운데로 */
+        function center(n, speed) {
+            var t = list.children[n];
+            if (!tabSw) {
+                list.scrollLeft = t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2;
+                return;
+            }
+            tabSw.translateTo(-(t.offsetLeft + t.offsetWidth / 2 - tabSw.width / 2), speed, false, true);
+        }
+
+        /* 4곳 이상 · PC 에서만 Swiper */
+        function slider() {
+            var need = pc.matches && items.length > 3 && typeof Swiper !== 'undefined';
+            if (need && !sw) {
+                box.classList.add('swiper');
+                area.classList.add('swiper-wrapper');
+                items.forEach(function (li) { li.classList.add('swiper-slide'); });
+                arrows.hidden = false;
+                sw = new Swiper(box, {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                    speed: 600,
+                    roundLengths: true,
+                    grabCursor: true,
+                    initialSlide: Math.min(cur, items.length - 3),
+                    navigation: {prevEl: arrows.querySelector('.prev'), nextEl: arrows.querySelector('.next')}
+                });
+            } else if (!need && sw) {
+                sw.destroy(true, true);
+                sw = null;
+                box.classList.remove('swiper');
+                area.classList.remove('swiper-wrapper');
+                items.forEach(function (li) { li.classList.remove('swiper-slide'); });
+                arrows.hidden = true;
+            }
+
+            /* 모바일 탭 Swiper */
+            var mo = !pc.matches && typeof Swiper !== 'undefined';
+            if (mo && !tabSw) {
+                tabs.classList.add('swiper');
+                list.classList.add('swiper-wrapper');
+                Array.prototype.forEach.call(list.children, function (b) { b.classList.add('swiper-slide'); });
+                tabSw = new Swiper(tabs, {slidesPerView: 'auto', spaceBetween: 16, freeMode: true, watchOverflow: true});
+                center(cur, 0);
+            } else if (!mo && tabSw) {
+                tabSw.destroy(true, true);
+                tabSw = null;
+                tabs.classList.remove('swiper', 'swiper-backface-hidden');
+                list.classList.remove('swiper-wrapper');
+                Array.prototype.forEach.call(list.children, function (b) { b.classList.remove('swiper-slide'); });
+            }
+        }
+
+        items.forEach(function (li, i) {
+            /* 탭 이름 : 매장명의 괄호 앞 */
+            var full = li.querySelector('.store_name').textContent.trim(), b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = full.split(/\s*[(（]/)[0] || full;
+            b.addEventListener('click', function () { pick(i); });
+            b.addEventListener('focus', function () { center(i, 300); });
+            list.appendChild(b);
+            li.querySelector('.store_card').addEventListener('click', function () { pick(i); });
+            /* 키보드로 화면 밖 카드에 오면 그 카드까지 넘김 */
+            li.addEventListener('focusin', function () {
+                if (!sw) return;
+                box.scrollLeft = 0;
+                show(i);
+            });
+        });
+        tabs.hidden = false;
+        /* 키보드 포커스가 넘김 상자를 스크롤해 버리면 되돌림 */
+        tabs.addEventListener('scroll', function () { if (tabSw) tabs.scrollLeft = 0; });
+        pick(0);
+        slider();
+        if (pc.addEventListener) pc.addEventListener('change', slider);
+        else if (pc.addListener) pc.addListener(slider);
+    }
+    function find() {
+        var area = document.querySelector('.store_wrap .store_list.init');
+        if (area) setup(area);
+    }
+    document.addEventListener('after-morenvy-banner-area', function (e) {
+        if (e && e.elem && e.elem.classList && e.elem.classList.contains('store_list')) setup(e.elem);
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', find);
+    else find();
 })();
 
 /* 제안 게시판 : 이용 동의에 체크해야 제안하기 (등록 onclick 보다 먼저 잡음) */
