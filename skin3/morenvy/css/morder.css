@@ -196,3 +196,96 @@ input {box-sizing: border-box;}
 	.v2.orderResult #wrap #mCafe24Order .ec-base-button.gColumn [class*="btn"] {height: 5.2rem; border-radius: .8rem; font-size: 1.4rem;}
 	.v2.orderResult #footer.f_type01 .f_inner {padding-bottom: 4rem;}
 }
+
+
+/* -------------------------------------------------------------------
+    주문서 · 주문완료 : 어두운 톤
+    위 규칙의 색 변수(--c-*)를 #mCafe24Order 안에서 어둡게 바꾸고, 색이 박힌 곳만 따로 덮음
+---------------------------------------------------------------------- */
+body.v2,
+body.v2 #wrap {background-color: #000 !important;}
+.v2 #wrap #mCafe24Order {
+    --c-black: #fff; --c-grey: var(--gray-a7); --c-grey2: var(--gray-a7); --c-grey3: var(--gray-a7); --c-line: var(--gray-45); --c-bg: var(--gray-1e); --c-point: var(--point-red); --white: #000; --black01: #fff;
+    max-width: calc(128rem + var(--side-pad) * 2); padding: 4rem var(--side-pad) 16rem; color: #fff; color-scheme: dark;
+}
+.v2 #wrap #mCafe24Order .leftGroup {border-top: 0;}
+.v2 #wrap #mCafe24Order :is(a, button, input, select, textarea, label):focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+
+/* 제목 */
+.order_head {--terms-w: calc(128rem + var(--side-pad) * 2);}
+.order_head .page_name {font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; letter-spacing: 0;}
+
+/* 아이콘 : 카페24 검은 아이콘을 흰색으로 */
+.v2 #wrap #mCafe24Order :is(.ec-base-fold > .title, .deliveryInfo > .title)::after,
+.v2 #wrap #mCafe24Order .title h2::before,
+.v2 #wrap #mCafe24Order :is(.btnRemove, .btnAgree, .btnView) {filter: invert(1);}
+
+/* 입력칸 */
+.v2 #wrap #mCafe24Order input:is([type="text"], [type="password"], [type="number"], [type="tel"], [type="email"]),
+.v2 #wrap #mCafe24Order .directInput .directInput input[readonly],
+.v2 #wrap #mCafe24Order .discountDetail .displayFlex .control .discountPrice,
+.v2 #wrap #mCafe24Order textarea {border-color: var(--gray-45); background-color: var(--gray-1e); color: #fff;}
+.v2 #wrap #mCafe24Order :is(input, textarea)::placeholder {color: var(--gray-75);}
+.v2 #wrap #mCafe24Order :is(input, textarea):is([readonly], :disabled) {background-color: var(--gray-2e); color: var(--gray-a7);}
+.v2 #wrap #mCafe24Order :is(input, select, textarea):focus {border-color: #fff;}
+.v2 #wrap #mCafe24Order select {border-color: var(--gray-45); background: var(--gray-1e) url('/morenvyimg/detail_arr_d16.svg') no-repeat right 1.6rem center / 1.6rem; color: #fff;}
+.v2 #wrap #mCafe24Order select option {background-color: var(--gray-1e); color: #fff;}
+.v2 #wrap #mCafe24Order input:-webkit-autofill {-webkit-text-fill-color: #fff; box-shadow: inset 0 0 0 10rem var(--gray-1e); transition: background-color 600000s;}
+
+/* 체크박스 · 라디오 : 사이트 공통 모양 */
+.v2 #wrap #mCafe24Order input[type="checkbox"],
+.v2 #wrap #mCafe24Order input:not(:disabled):checked[type="checkbox"] {width: 2.4rem; height: 2.4rem; background: url('/morenvyimg/login_check_off.svg') no-repeat center / 100%;}
+.v2 #wrap #mCafe24Order input:checked[type="checkbox"] {background-image: url('/morenvyimg/login_check_on.svg');}
+.v2 #wrap #mCafe24Order input[type="radio"] {width: 2.4rem; height: 2.4rem; border: 0; background: radial-gradient(circle, #1e1e1e 0 .4rem, var(--gray-a7) .4rem .6rem, #1e1e1e .6rem); box-shadow: none;}
+.v2 #wrap #mCafe24Order input[type="radio"]:checked {border: 0; background: radial-gradient(circle, #fff 0 .4rem, var(--point-red) .4rem .6rem, #fff .6rem); box-shadow: none;}
+
+/* 버튼 */
+.v2 #wrap #mCafe24Order .btnNormal,
+.v2 #wrap #ec-jigsaw-area-paymethod .btnWrap .btnNormal,
+.v2 #wrap #mCafe24Order .ec-base-table .ec-address .ec-address-zipcode .btnBasic {border-color: var(--gray-45); background: transparent; color: #fff;}
+.v2 #wrap #mCafe24Order .btnNormal:hover,
+.v2 #wrap #mCafe24Order .ec-base-table .ec-address .ec-address-zipcode .btnBasic:hover,
+.v2 #wrap #ec-jigsaw-area-paymethod .btnWrap .btnNormal:is(.selected, .active) {border-color: #fff;}
+.v2 #wrap #mCafe24Order #orderFixItem.ec-base-button.gFull [class*="btn"] {background: #fff; color: var(--gray-2e);}
+
+/* 결제수단 */
+.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) {border-color: var(--gray-45); background-color: transparent;}
+.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal):has(> .ec-base-label input[type="radio"]:checked) {border-color: #fff; background-color: var(--gray-1e);}
+
+/* 안내 · 표 · 상자 */
+.v2 #wrap #mCafe24Order :is(p, li, span, strong, em, dt, dd, th, td, label, legend, caption, h2, h3, h4, h5, div) {border-color: var(--gray-45);}
+.v2 #wrap #mCafe24Order :is(.ec-base-help, .ec-base-box, .ec-base-table, .ec-base-table table, .ec-base-table th, .ec-base-table td) {border-color: var(--gray-45); background-color: transparent;}
+.v2 #wrap #mCafe24Order :is(.txtWarn, .segment .ec-base-table .txtRed) {color: var(--point-red);}
+.v2 #wrap #mCafe24Order .agreeArea .checkNone ul {border-radius: .8rem; background-color: var(--gray-2e);}
+
+/* 카페24 기본 CSS 가 흰 바탕 · 어두운 글자를 직접 쓰는 곳 */
+.v2 #wrap #mCafe24Order :is(.ec-base-prdInfo, tr.segment, .saveArea, .joinArea, .pannelArea) {background-color: transparent;}
+.v2 #wrap #mCafe24Order :is(.pannelArea > .title h2, .segment > label, .agreeJoin > label) {color: #fff;}
+.v2 #wrap #mCafe24Order :is(.optionItem, .totalPrice .title h3, .ec-base-help li, .checkNone label) {color: var(--gray-a7);}
+.v2 #wrap #mCafe24Order #ec-jigsaw-area-payment td :is(.price, .price *) {color: #fff;}
+.v2 #wrap #mCafe24Order .totalPay :is(.txtEm, .txtEm *) {color: #fff;}
+
+/* 배송지 탭 */
+.v2 #wrap #mCafe24Order .ec-base-tab li.selected,
+.v2 #wrap #mCafe24Order .ec-base-tab li.selected a {background-color: transparent;}
+
+/* 결제정보 상자 */
+.v2 #wrap #mCafe24Order .rightGroup .stickyTop {border-radius: 1.6rem; background: var(--gray-1e);}
+
+/* 주문완료 */
+.v2.orderResult #wrap #mCafe24Order {max-width: 80rem; padding: 8rem var(--side-pad) 16rem; box-sizing: content-box;}
+.v2.orderResult #wrap #mCafe24Order .resultArea .orderNumber {background-color: var(--gray-1e);}
+.v2.orderResult #wrap #mCafe24Order .ec-base-button.gColumn .btnEm {border-color: var(--gray-45); background: transparent; color: #fff;}
+.v2.orderResult #wrap #mCafe24Order .ec-base-button.gColumn .btnSubmit {border-color: #fff; background: #fff; color: var(--gray-2e);}
+
+@media (max-width: 1024px) {
+    body:has(.order_head) {--head-h: 7.2rem;}
+    body:has(.order_head) #header.h_type02 .h_left {min-width: 0;}
+    body:has(.order_head) #header.h_type02 .h_logo {display: none;}
+    body:has(.order_head) #header.h_type02 .h_page .page_name {font-family: var(--font-en); font-size: 2.2rem; letter-spacing: 0;}
+    .v2 #wrap #mCafe24Order {padding: 2.4rem var(--side-pad) 4rem;}
+    .v2.orderResult #wrap #mCafe24Order {max-width: none; padding: 4rem var(--side-pad);}
+    .v2 #wrap #mCafe24Order #orderFixItem.ec-base-button.gFull {border-top: 1px solid var(--gray-45); background: #000; box-shadow: none;}
+    .v2 #wrap #mCafe24Order .agree-msg {background: #000;}
+    .v2 #wrap #mCafe24Order .rightGroup .stickyTop {border-radius: 1.6rem;}
+}

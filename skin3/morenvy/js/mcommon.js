@@ -585,7 +585,7 @@ jQuery(function ($) {
 
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
-        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title, .my_sub_head .page_title'), left = $header[0].querySelector('.h_left');
+        var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title, .my_sub_head .page_title, .order_head .page_title, .cart_head .page_title'), left = $header[0].querySelector('.h_left');
         if (!t || !left || left.querySelector('.h_page')) return;
         var c = t.cloneNode(true);
         c.className = 'h_page';
@@ -1287,3 +1287,14 @@ jQuery(function ($) {
     document.addEventListener('mouseover', on);
     document.addEventListener('focusin', on);
 })();
+
+/* 제안 게시판 : 이용 동의에 체크해야 제안하기 (등록 onclick 보다 먼저 잡음) */
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.offer-board .btn-foot a');
+    var chk = document.getElementById('goods-proposition');
+    if (!btn || !chk || chk.checked) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    alert('이용 동의에 체크해 주세요.');
+    chk.focus();
+}, true);

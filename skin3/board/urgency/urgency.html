@@ -1,18 +1,18 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>긴급문의</strong></li>
-    </ol>
-</div>
+<div class="bd_wrap bd_form">
 <div module="Mall_Urgencycall">
     <!--@css(/css/module/board/urgencycall.css)-->
     <!--
         $login_page = /member/login.html
     -->
-    <div class="titleArea">
-        <h2>{$ucc_title}</h2>
+    <!-- 게시판 01 : 제목 -->
+    <div class="bd_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <h2 class="page_name">{$ucc_title}</h2>
+        </div>
     </div>
     <p class="info">{$ucc_info}</p>
     <p class="required"><img src="//img.echosting.cafe24.com/skin/skin/common/ico_required.svg" class="icon icoRequired" alt="필수" /> 필수입력사항</p>
@@ -111,4 +111,5 @@
     <div class="ec-base-button gBottom">
         <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_send}">등록</a>
     </div>
+</div>
 </div>

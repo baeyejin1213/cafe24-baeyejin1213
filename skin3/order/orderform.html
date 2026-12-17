@@ -27,6 +27,20 @@
     <!--@js(/morenvy/js/opencate.js)-->
     <!--@js(/morenvy/js/opencate2.js)-->
     <!--@js(/morenvy/js/recent.js)-->
+
+    <!-- 현장픽업 관련 css -->
+    <style>
+        .v2 #wrap #mCafe24Order.orderStore .ec-area-shipping-companies .ec-base-label:has(> #delivcompany_store) {margin-left: 0;}
+        .v2 #wrap #mCafe24Order .ec-area-shipping-companies .segment > span#delivery_app_list {margin-right: 0;}
+        .v2 #wrap #mCafe24Order .ec-area-shipping-companies .ec-base-label.dsStore,
+        .v2 #wrap #mCafe24Order .ec-area-shipping-companies .ec-base-label.dsStore + .ec-base-label {display: none;}
+        .v2 #wrap #mCafe24Order.orderStore #ec-jigsaw-title-shippingInfo,
+        .v2 #wrap #mCafe24Order.orderStore #ec-shippingInfo-newAddress,
+        .v2 #wrap #mCafe24Order.orderStore #ec-appshippingInfo + .ec-shippingInfo-shippingMessage,
+        .v2 #wrap #mCafe24Order.orderStore #simpleJoinByOrderForm,
+        .v2 #wrap #mCafe24Order.orderStore .ec-shippingInfo-newAddress-setMain {display: none !important;}
+    </style>
+    <!-- 현장픽업 관련 css end -->
 </head>
 
 <body id="userStyle" class="v2">
@@ -34,6 +48,16 @@
 	<!--@import(/mheader.html)-->
 	<span class="mh_empty"></span>
     <!--@import(/layout/basic/sidebar.html)-->
+
+    <!-- 주문서 : 제목 -->
+    <div class="terms_head order_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <p class="page_name">ORDER</p>
+        </div>
+    </div>
 
     <div id="mCafe24Order" class="typeHeader" module="Order_form" unroll="1">
         <!-- 이값은 지우면 안되는 값입니다. ($move_order_after 주문완료페이지 주소 / $move_basket 장바구니페이지 주소)
@@ -115,5 +139,40 @@
 	<div id="layoutDimmed" class="dimmed"></div>
 	<!--@import(/mfooter.html)-->
 </div>
+
+<!-- 현장픽업 관련 script -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    $("#btnStoreListOpen").hide();
+    var officeHourLi = $("#store_office_hour").closest("li");
+    officeHourLi.hide();
+    $('label[for="delivcompany_store"]').text("상품 수령 옵션");
+
+    /* 상품 수령 옵션이 있으면 그것만 남기고 자동 선택, 수령자는 주문자 정보로 채움 */
+    $(".ec-area-shipping-companies").each(function () {
+        var $area = $(this), $store = $area.find("#delivcompany_store");
+        if (!$store.length || $store.is(":disabled")) {
+            $store.parent().addClass("dsStore");
+            return;
+        }
+        var $form = $("#mCafe24Order").addClass("orderStore");
+        $store.trigger("click");
+        $area.find("[id^='delivcompany']").filter(function () { return /^delivcompany\d+$/.test(this.id); }).parent().hide();
+        $store.parent().siblings(".ec-base-label").each(function () {
+            if ($.trim($(this).text()) === "") $(this).hide();
+        });
+
+        var idMap = {oname: "#rname", ophone2_: "#rphone2_", ophone2_1: "#rphone2_1", ophone2_2: "#rphone2_2", ophone2_3: "#rphone2_3"};
+        var $inputs = $form.find("#oname, #ophone2_, #ophone2_1, #ophone2_2, #ophone2_3");
+        var copy = function () { var t = idMap[this.id]; if (t && $(t).val() !== $(this).val()) $(t).val($(this).val()); };
+        $inputs.on("input change", copy);
+        var count = 0, timer = setInterval(function () {
+            $inputs.each(copy);
+            if (++count >= 5) clearInterval(timer);
+        }, 1000);
+    });
+});
+</script>
+<!-- 현장픽업 관련 script end -->
 </body>
 </html>

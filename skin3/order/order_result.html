@@ -7,6 +7,7 @@
     <title>주문완료</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 	<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
@@ -39,8 +40,12 @@
         $product_weight_display=F
     -->
 
+
     <!-- [주문완료정보] -->
     <div class="resultArea">
+        <!-- 현장픽업 관련 주문번호 추가 -->
+        <input type="hidden" id="qr_order_id" value="{$order_id}">
+        <!--  현장픽업 관련 주문번호 end -->
         <p class="message"><strong>고객님의 주문이<br>정상적으로 완료되었습니다.</strong></p>
         <div class="resultInfo">
             <em class="orderNumber">주문번호 : {$order_id}</em>
@@ -51,6 +56,26 @@
                 </span>
             </p>
         </div>
+        <!--  현장픽업 관련 주문 QR 보이기 -->
+        <div module="Order_deliverylist" style="width:100% !important;">
+            <div class="deliveryInfo" id="qrcode_view_div" style="display:none;">
+                <input type="hidden" id="qrcode_view" value="{$sc_name}">
+                <input type="hidden" id="store_receive_addr" value="{$store_receive_addr}">
+                <input type="hidden" id="qrcode_check" value="{$rphone_2}">
+                <script>
+                    var qrCodeView = document.getElementById('qrcode_view').value;
+                    var qrCodeViewDiv = document.getElementById('qrcode_view_div');
+                    if (qrCodeView.includes('현장수령')) {
+                        qrCodeViewDiv.style.display = 'inline-block';
+                    } else {
+                        qrCodeViewDiv.style.display = 'none';
+                    }
+               </script>
+                <div id="qr-button" class="btnSubmitFix sizeM">픽업 QR코드</div>
+                <!--@import(/myshop/order/pickup.html)--> 
+            </div>
+        </div>
+        <!-- 현장픽업 관련 주문 QR 보이기 end -->
     </div>
 
     <!-- [구매상품] -->

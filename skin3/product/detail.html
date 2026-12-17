@@ -16,6 +16,52 @@
     <div class="pickup_chk" style="display:none">{$pickup_icon}</div>
     <!-- 현장 픽업 관련 hhshin 20261012 end -->
 
+    <!-- 현장픽업 관련 css -->
+    <style>
+        .infoArea .boothStock {margin-top: 2.4rem;}
+        .boothStock ul {margin: 0; padding: 0; list-style: none;}
+        .boothStock .bsHead {display: flex; flex-direction: column; gap: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--gray-45);}
+        .boothStock .bsTop,
+        .boothStock .bsMeta {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.2rem;}
+        .boothStock .bsTitle {font-size: 1.4rem; line-height: 2.4rem; font-weight: 500; letter-spacing: -.028rem; color: #fff;}
+        .boothStock .bsPay {padding: .4rem .8rem; border-radius: .4rem; background-color: #898989; font-size: 1.1rem; line-height: 1.2rem; font-weight: 600; letter-spacing: -.022rem; color: #fff;}
+        .boothStock .bsPlace {display: flex; align-items: center; gap: .4rem; font-size: 1.4rem; line-height: 1.8rem; letter-spacing: -.028rem; color: #fff;}
+        .boothStock .bsPlace::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/detail_pin.svg) no-repeat center / 100%;}
+        .boothStock .bsPlace:empty {display: none;}
+        .boothStock .bsUpdate {margin-left: auto; font-size: 1.2rem; line-height: 1.6rem; letter-spacing: -.024rem; color: var(--point-red);}
+        .boothStock .bsNotice {display: flex; flex-direction: column; gap: .8rem; margin-top: 1.6rem; padding: 1.6rem; border-radius: .8rem; background-color: var(--gray-2e);}
+        .boothStock .bsNotice:empty {display: none;}
+        .boothStock .bsNotice li {position: relative; padding-left: .8rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7); word-break: keep-all;}
+        .boothStock .bsNotice li::before {content: ""; position: absolute; left: 0; top: 1rem; width: .4rem; height: 1px; background-color: var(--gray-a7);}
+        .boothStock .bsStock {display: flex; align-items: flex-start; gap: 1.6rem; margin-top: 1.6rem;}
+        .boothStock .bsLabel {flex: none; width: 8rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7);}
+        .boothStock .bsList {display: flex; flex-direction: column; gap: 1.2rem; flex: 1; min-width: 0;}
+        .boothStock .bsRow,
+        .boothStock .bsSub li {display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem;}
+        .boothStock .bsName {min-width: 0; font-size: 1.3rem; line-height: 2rem; color: #fff; word-break: break-word;}
+        /* 재고 배지 : 있음 · 소량 · 품절 · 확인중 */
+        .boothStock .bsBadge {flex: none; box-sizing: border-box; width: 5.8rem; padding: .3rem 0; border: 1px solid transparent; border-radius: 1rem; font-size: 1.1rem; line-height: 1.2rem; font-weight: 500; letter-spacing: -.022rem; text-align: center; white-space: nowrap; color: #fff;}
+        .boothStock .bsBadge.in {background-color: var(--point-red);}
+        .boothStock .bsBadge.low {background-color: var(--gray-2e);}
+        .boothStock .bsBadge.out {color: var(--gray-a7);}
+        .boothStock .bsBadge.none {border-color: #fff;}
+        /* 옵션이 두 단계면 첫 단계로 묶어 접음 */
+        #contents .xans-product-detail .boothStock .bsGroupHead {display: flex; align-items: center; gap: .8rem; width: 100%; text-align: left;}
+        .boothStock .bsGroupName {flex: none; font-size: 1.3rem; line-height: 2rem; color: #fff;}
+        .boothStock .bsSummary {display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0;}
+        .boothStock .bsSummary em {padding: .2rem .6rem; border-radius: 1rem; font-size: 1rem; line-height: 1.2rem; font-style: normal; color: var(--gray-a7); border: 1px solid var(--gray-45);}
+        .boothStock .bsArrow {flex: none; width: .7rem; height: .7rem; margin: 0 .4rem; border-right: 1px solid var(--gray-a7); border-bottom: 1px solid var(--gray-a7); transform: rotate(45deg); transition: transform .2s;}
+        .boothStock .bsGroup.isOpen .bsArrow {transform: rotate(-135deg);}
+        .boothStock .bsSub {display: none; flex-direction: column; gap: .8rem; padding: 1.2rem 0 0 1.2rem;}
+        .boothStock .bsGroup.isOpen .bsSub {display: flex;}
+        .boothStock .bsSub .bsName {color: var(--gray-a7);}
+        #contents .xans-product-detail .infoArea:has(.boothStock:not([style*="none"])) .spec_box {margin-top: 1.6rem; border-top: 1px solid var(--gray-45);}
+        @media all and (max-width:1024px) {
+            .infoArea .boothStock {margin-top: 1.6rem;}
+        }
+    </style>
+    <!-- 현장픽업 관련 css end -->
+
     <!-- 모바일 : 뒤로가기 (헤더 로고 자리로 옮김) -->
     <button type="button" class="h_back" title="뒤로가기"><!--@import(/morenvyimg/ico_back.svg)--></button>
 
@@ -772,6 +818,7 @@
     </div><!-- //product_relation -->
 </div>
 
+<!-- 현장픽업 관련 script -->
 <script>
     // 현장 픽업 부스 재고 현황 hhshin 20261012 
     var BUY_CHK_API_URL = 'https://select.ygplus.com/product_buy_check.php'; 
@@ -1055,6 +1102,7 @@
     // 현장 픽업 부스 재고 현황 hhshin 20261012  end 
 
 </script>
+<!-- 현장픽업 관련 script end -->
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {

@@ -1,24 +1,12 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="layout1280">
-    <div class="section path">
-        <span>현재 위치</span>
-        <ol>
-            <li><a href="/">홈</a></li>
-            <li title="현재 위치"><strong>장바구니</strong></li>
-        </ol>
-    </div>
-    <div class="section titleArea">
-        <h2>장바구니</h2>
-        <div module="Layout_MobileAction">
-            <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
+<div class="cart_wrap">
+    <div class="terms_head cart_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <p class="page_name">CART</p>
         </div>
-    </div>
-    <div class="section ec-base-step">
-        <ol class="step">
-            <li class="selected">1. 장바구니</li>
-            <li>2. 주문서작성</li>
-            <li>3. 주문완료</li>
-        </ol>
     </div>
     <div module="Order_BasketPackage" class="section">
         <!--@css(/layout/basic/css/ec-base-layer.css)-->
@@ -34,6 +22,41 @@
         </div>
 
         <p module="Order_Empty" class="ec-base-prdEmpty"><!--@import(/morenvyimg/board_noResult.svg)-->장바구니가 비어 있습니다.</p>
+
+        <!-- 빈 장바구니 -->
+        <div class="cart_empty">
+            <div class="ce_top">
+                <p class="ce_txt">쇼핑백이 비었습니다 <em>:-(</em><br>구경하러 가볼까요?</p>
+                <!-- 앱스토어 - 배너관리자 - [공통 : 아티스트] 에서 수정가능합니다 -->
+                <ul class="ce_artist morenvy-banner-area" area_id="18aa">
+                    <li class="morenvy-banner" data-name="{#title}"><a href="{#link_1}" target="{#target_1}"><span class="img">{#imgTag_1}</span><span class="name">{#title}</span></a></li>
+                </ul>
+            </div>
+            <div class="ce_recent">
+                <h3 class="ce_tit">최근 본 상품</h3>
+                <div class="ce_slide">
+                    <div module="product_recentlist" class="ce_list">
+                        <!--
+                            $count = 10
+                        -->
+                        <ul module="product_listitem">
+                            <li>
+                                <div class="thumb"><a href="{$link_product_detail}"><img src="{$image_medium}" alt="" loading="lazy"></a></div>
+                                <p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
+                                <p class="price"><span class="custom {$strike_custom_price} {$custom_price_display|display}">{$product_custom}</span> <strong class="{$discount}">{$price}</strong> <span class="sale {$product_sale_price_display|display}">{$product_sale_price}</span></p>
+                            </li>
+                            <li>
+                                <div class="thumb"><a href="{$link_product_detail}"><img src="{$image_medium}" alt="" loading="lazy"></a></div>
+                                <p class="name"><a href="{$link_product_detail}">{$product_name}</a></p>
+                                <p class="price"><span class="custom {$strike_custom_price} {$custom_price_display|display}">{$product_custom}</span> <strong class="{$discount}">{$price}</strong> <span class="sale {$product_sale_price_display|display}">{$product_sale_price}</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" class="ce_arr prev" aria-label="이전 상품"><!--@import(/morenvyimg/btn_next.svg)--></button>
+                    <button type="button" class="ce_arr next" aria-label="다음 상품"><!--@import(/morenvyimg/btn_next.svg)--></button>
+                </div>
+            </div>
+        </div>
         <div class="cart-container">
             <div class="cart-product">
 
@@ -57,7 +80,7 @@
                             <div module="Order_list">
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -77,13 +100,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="product {$product_name_display|display}">{$product_name}</span><span class="optionStr">{$option_str}</span> <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="product {$product_name_display|display}">{$product_name}</span><span class="optionStr">{$option_str}</span> <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -119,7 +142,7 @@
                                 </div>
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -139,13 +162,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="product {$product_name_display|display}">{$product_name}</span><span class="optionStr">{$option_str}</span> <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="product {$product_name_display|display}">{$product_name}</span><span class="optionStr">{$option_str}</span> <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -191,7 +214,7 @@
                             <div module="Order_list">
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -211,13 +234,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -254,7 +277,7 @@
 
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -274,13 +297,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -331,7 +354,7 @@
 
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -351,13 +374,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -393,7 +416,7 @@
                                 </div>
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -413,13 +436,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -466,7 +489,7 @@
 
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -486,13 +509,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -528,7 +551,7 @@
                                 </div>
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -548,13 +571,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -605,7 +628,7 @@
 
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -625,13 +648,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -668,7 +691,7 @@
 
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -688,13 +711,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -741,7 +764,7 @@
                             <div module="Order_list">
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -761,13 +784,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -805,7 +828,7 @@
 
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -825,13 +848,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -881,7 +904,7 @@
                             <div module="Order_list">
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -901,13 +924,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -943,7 +966,7 @@
                                 </div>
                                 <div class="ec-base-prdInfo gCheck">
                                     <div class="prdBox">
-                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check">
+                                        <input type="checkbox" id="{$chk_id}" name="{$chk_name}" class="check" data-item-code="{$item_code}" data-product-no="{$product_no}" data-product-code="{$product_code}" data-row-qty="{$quantity}">
                                         <div class="thumbnail"><a href="/product/detail.html{$param}"><img src="{$img}" width="83" height="83"></a></div>
                                         <div class="description">
                                             <strong class="prdName" title="상품명" id="{$prod_id}">{$product_name_link} {$icon} {$today_arrival_icon} {$pickup_icon} {$benefit_icons}</strong>
@@ -963,13 +986,13 @@
                                         </div>
                                         <div class="info_box">
                                             <ul class="optionGroup" module="Order_optionAll">
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li data-item-code="{$item_code}" data-product-no="{$product_no}" data-opt-qty="{$qty}">
                                                     <div class="name">
                                                         <span class="{$product_name_display|display}">{$product_name} : </span>{$option_str} <span class="{$qty_display|display}">({$qty}개)</span>
                                                         <span class="{$nplusevent_hide_display|display}"><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a></span>
@@ -1167,7 +1190,7 @@
                             </div>
                         </div>
                         <div class="total">
-                            <h3 class="title">결제예정금액</h3>
+                            <h3 class="title">총 주문 예상 금액</h3>
                             <div class="paymentPrice">
                                 {$total_order_price_front_head}<strong id="{$total_order_price_front_id}">{$total_order_price_front}</strong>{$total_order_price_front_tail}
                                 <span class="refer {$total_order_price_ref_display|display}">{$total_order_price_back_head}<span id="{$total_order_price_back_id}">{$total_order_price_back}</span>{$total_order_price_back_tail}</span>
@@ -1261,12 +1284,13 @@
                     <div class="{$btn_order_display|display}" module="Order_TotalOrder" id="orderFixItem">
                         <div class="ec-base-button">
                             <a href="#none" onclick="{$action_order_all}" class="btnSubmit gFull sizeL {$buy_display|display}" link-order="/order/orderform.html{$param}" link-login="/member/login.html">전체상품주문</a>
-                            <a href="#none" onclick="{$action_order_select}" class="btnNormal gFull sizeL" link-order="/order/orderform.html{$param}" link-login="/member/login.html">선택상품주문</a>
+                            <a href="#none" onclick="{$action_order_select}" class="btnNormal gFull sizeL" link-order="/order/orderform.html{$param}" link-login="/member/login.html">주문하기</a>
                         </div>
                         <!-- 네이버 체크아웃 구매 버튼  -->
                         <div id="{$naver_checkout_button_id}"></div>
                         <div id="{$app_payment_button_box_id}"></div>
                     </div>
+                    <a href="/" class="cart_continue">쇼핑 계속하기</a>
 
                     <div module="Order_BasketPriceInfoGuide" class="gInnerMargin {$basket_price_info_guide_display|display}">
                         <ul class="ec-base-help">
@@ -1333,3 +1357,357 @@
         </div>
     </div>
 </div>
+
+<!-- 빈 장바구니 : 최근 본 상품 화살표 -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var slide = document.querySelector(".cart_empty .ce_slide");
+    var list = slide && slide.querySelector(".ce_list ul");
+    if (!list) return;
+    var prev = slide.querySelector(".ce_arr.prev"), next = slide.querySelector(".ce_arr.next");
+    function step() {
+        var li = list.querySelector("li");
+        return li ? li.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : list.clientWidth;
+    }
+    function sync() {
+        var max = list.scrollWidth - list.clientWidth - 1;
+        prev.disabled = list.scrollLeft <= 0;
+        next.disabled = list.scrollLeft >= max;
+        slide.classList.toggle("no_arr", max <= 0);
+    }
+    prev.addEventListener("click", function () { list.scrollBy({left: -step(), behavior: "smooth"}); });
+    next.addEventListener("click", function () { list.scrollBy({left: step(), behavior: "smooth"}); });
+    list.addEventListener("scroll", sync, {passive: true});
+    window.addEventListener("resize", sync);
+    sync();
+});
+</script>
+
+<!-- 현장픽업 관련 script : 장바구니 픽업 재고 체크 -->
+<script>
+/* ============================================================
+   장바구니 픽업 재고 체크 현작픽업
+   - 체크된 상품의 품목코드/상품번호/수량을 모아 재고 API로 확인
+   - 구매 불가 항목이 있으면 주문 진행을 막고 사유를 알린다
+   - 픽업 대상이 아닌 상품은 API가 그대로 통과시킨다
+   ============================================================ */
+(function () {
+    var BUY_CHK_API_URL = 'https://select.ygplus.com/product_buy_check.php';
+    var BUY_CHK_LANG = 'ko';
+    // 콘솔에 수집값/응답 출력. 운영 반영 시 false
+    var BUY_CHK_DEBUG = false;
+    // 화면 좌하단 디버그 패널. 변수 치환 여부를 눈으로 볼 때만 true
+    var BUY_CHK_PANEL = false;
+
+    function boot($) {
+        // 카페24가 치환하지 못한 변수는 "{$item_code}" 문자열 그대로 남는다
+        function clean(raw) {
+            var s = $.trim(String(raw === null || raw === undefined ? '' : raw));
+            return s.indexOf('{$') === 0 ? '' : s;
+        }
+
+        // {$product_no}가 치환되지 않아도 행의 상품 링크에서 얻을 수 있다
+        function productNoFromLink($row) {
+            var href = $row.find('a[href*="/product/detail.html"]').first().attr('href') || '';
+            var m = /[?&]product_no=(\d+)/.exec(href);
+            return m ? m[1] : '';
+        }
+
+        function readQty($row, $chk) {
+            var n = parseInt($row.find('input[name*="quantity"]').first().val(), 10);
+            if (isNaN(n) || n < 1) {
+                n = parseInt(clean($chk.attr('data-row-qty')), 10);
+            }
+            return (isNaN(n) || n < 1) ? 1 : n;
+        }
+
+        // 응답에는 상품명이 없으므로, 보낼 때 화면의 상품명을 기억해 둔다
+        var nameMap = {};
+
+        function rowName($row) {
+            return $.trim($row.find('.prdName, strong.name').first().text())
+                || $.trim($row.find('td.thumb img, .thumbnail img').first().attr('alt') || '');
+        }
+
+        function remember(code, no, name) {
+            if (!name) return;
+            if (code) nameMap['c:' + code] = name;
+            if (no) nameMap['p:' + no] = name;
+        }
+
+        function lookupName(item) {
+            return nameMap['c:' + item.item_code] || nameMap['p:' + item.product_no] || '';
+        }
+
+        function collect($rows) {
+            var items = [];
+            nameMap = {};
+            $rows.each(function () {
+                var $row = $(this);
+                var $chk = $row.find('input[type="checkbox"][data-item-code]').first();
+                if (!$chk.length) return;
+
+                var rowQty = readQty($row, $chk);
+                var rowNo = clean($chk.attr('data-product-no')) || productNoFromLink($row);
+                var rowCode = clean($chk.attr('data-item-code')) || clean($chk.attr('data-product-code'));
+                var baseName = rowName($row);
+
+                // 세트상품 등 한 행에 품목이 여러 개면 옵션 단위로 보낸다
+                var $opts = $row.find('li[data-item-code]').filter(function () {
+                    return clean($(this).attr('data-item-code')) !== '';
+                });
+
+                if ($opts.length) {
+                    $opts.each(function () {
+                        var $li = $(this);
+                        var optQty = parseInt(clean($li.attr('data-opt-qty')), 10);
+                        if (isNaN(optQty) || optQty < 1) optQty = 1;
+
+                        var code = clean($li.attr('data-item-code'));
+                        var no = clean($li.attr('data-product-no')) || rowNo;
+                        remember(code, no, $.trim($li.find('strong').first().text()) || baseName);
+
+                        items.push({ item_code: code, product_no: no, quantity: optQty * rowQty });
+                    });
+                    return;
+                }
+
+                // 코드도 상품번호도 못 얻으면 검사할 수 없으므로 건너뛴다
+                if (!rowCode && !rowNo) return;
+                remember(rowCode, rowNo, baseName);
+                items.push({ item_code: rowCode, product_no: rowNo, quantity: rowQty });
+            });
+            return items;
+        }
+
+        function shorten(text, max) {
+            text = $.trim(text);
+            return text.length > max ? text.slice(0, max) + '…' : text;
+        }
+
+        // 불가 항목을 상품명과 함께 한 건의 알림으로 합친다
+        function failMessage(res) {
+            var fallback = '구매할 수 없는 상품이 포함되어 있습니다.';
+            var lines = [];
+            var seen = {};
+
+            $.each((res && res.items) || [], function (i, item) {
+                if (item.available) return;
+
+                var reason = $.trim(String(item.message || ''));
+                var option = $.trim(String(item.option_value || ''));
+
+                // 서버 메시지 앞의 "[옵션명] "은 상품명 뒤로 옮겨 붙인다
+                var tag = '[' + option + ']';
+                if (option && reason.indexOf(tag) === 0) {
+                    reason = $.trim(reason.slice(tag.length));
+                }
+
+                var label = shorten(lookupName(item), 40)
+                    || item.item_code
+                    || ('상품번호 ' + item.product_no);
+                if (option) label += ' (' + option + ')';
+
+                var line = '· ' + label + '\n   → ' + (reason || '구매할 수 없습니다.');
+                if (seen[line]) return;
+                seen[line] = true;
+                lines.push(line);
+            });
+
+            if (!lines.length) return $.trim((res && res.message) || '') || fallback;
+            return '아래 상품은 구매하실 수 없습니다.\n\n' + lines.join('\n\n');
+        }
+
+        var busy = false;
+
+        function runCheck(items, proceed) {
+            //debugLog('요청 items', items);
+
+            // 선택된 상품이 없으면 카페24 기본 안내에 맡긴다
+            if (!items.length) {
+                proceed();
+                return;
+            }
+
+            // 요청이 겹치면 한쪽의 페이지 이동이 다른쪽 alert을 닫아버린다
+            if (busy) return;
+            busy = true;
+
+            $.ajax({
+                url: BUY_CHK_API_URL,
+                type: 'POST',
+                dataType: 'json',
+                contentType: 'application/json',
+                data: JSON.stringify({ items: items, lang: BUY_CHK_LANG }),
+                success: function (res) {
+                    debugLog('응답', res);
+                    if (res && res.result === 'success') {
+                        setTimeout(function () { busy = false; }, 5000);
+                        proceed();
+                        return;
+                    }
+                    alert(failMessage(res));
+                    busy = false;
+                },
+                error: function (xhr) {
+                    busy = false;
+                    debugLog('통신 오류', xhr ? xhr.status : '');
+                    alert('구매 가능 여부 확인에 실패했습니다. 잠시 후 다시 시도해주세요.');
+                }
+            });
+        }
+
+        // 인라인 onclick을 떼어내 재고 확인 뒤에만 실행되도록 바꾼다
+        function hijack($targets, collector) {
+            $targets.each(function () {
+                var el = this;
+                if (el.stockChkBound) return;
+
+                var original = el.onclick;
+                if (typeof original !== 'function') return;
+
+                el.stockChkBound = true;
+                el.onclick = null;
+
+                // 인라인 onclick과 동일하게 기본 동작만 막고 전파는 그대로 둔다
+                $(el).on('click', function (e) {
+                    e.preventDefault();
+                    runCheck(collector(el), function () {
+                        original.call(el, e.originalEvent || e);
+                    });
+                });
+            });
+        }
+
+        function bind() {
+            var checkedRows = function () {
+                return $('input[type="checkbox"][data-item-code]:checked')
+                    .closest('tr, .ec-base-prdInfo');
+            };
+            var allRows = function () {
+                return $('input[type="checkbox"][data-item-code]')
+                    .closest('tr, .ec-base-prdInfo');
+            };
+
+            // 선택상품 주문(PC/모바일)
+            hijack($(
+                'a.normalBuyBtn[onclick], ' +
+                '.xans-order-totalorder a.CSSbuttonBlack[onclick], ' +
+                '.xans-order-totalorder a.btnEm[onclick], ' +
+                '.xans-order-totalorder a.btmLink_link.action_order[onclick], ' +
+                '.xans-order-totalorder a.btnNormal[onclick]'
+            ), function () {
+                return collect(checkedRows());
+            });
+
+            // 모바일 전체상품 주문
+            hijack($('.xans-order-totalorder a.btnSubmit[onclick]'), function () {
+                return collect(allRows());
+            });
+
+            // 행별 주문 버튼
+            hijack($(
+                'td.button a.btnOrder[onclick], td.button a.btnSubmit[onclick], ' +
+                '.ec-base-prdInfo .btn-area a.btnStrong[onclick], ' +
+                '.ec-base-prdInfo .buttonGroup a.btnSubmit[onclick]'
+            ), function (el) {
+                return collect($(el).closest('tr, .ec-base-prdInfo'));
+            });
+        }
+
+        /* ---------- 테스트용 디버그 패널 ---------- */
+        var $panel = null;
+
+        function debugLog(label, data) {
+            if (!BUY_CHK_DEBUG) return;
+            if (window.console && console.log) console.log('[basket stock] ' + label, data);
+            if (!$panel) return;
+            var text;
+            if (typeof data === 'string') {
+                text = data;
+            } else {
+                try {
+                    text = JSON.stringify(data, null, 1);
+                } catch (err) {
+                    text = String(data);
+                }
+            }
+            $panel.find('.bscBody').prepend(
+                $('<pre></pre>')
+                    .css({ margin: '0 0 6px', padding: '0', color: '#dfe', whiteSpace: 'pre-wrap' })
+                    .text('▶ ' + label + '\n' + text)
+            );
+        }
+
+        function buildPanel() {
+            if (!BUY_CHK_PANEL) return;
+
+            var $chk = $('input[type="checkbox"][data-item-code]');
+            var resolved = 0;
+            $chk.each(function () {
+                if (clean($(this).attr('data-item-code'))) resolved++;
+            });
+
+            var summary = '장바구니 행 ' + $chk.length + '개 / {$item_code} 치환 ' + resolved + '개';
+            if ($chk.length && !resolved) {
+                summary += '\n※ item_code 미치환 → product_no로 대체 검사';
+            }
+
+            $panel = $(
+                '<div class="bscDebug">' +
+                '<div class="bscHead">재고체크 디버그 <a href="#none" class="bscClose">닫기</a></div>' +
+                '<div class="bscBody"></div>' +
+                '</div>'
+            ).css({
+                position: 'fixed', left: '10px', bottom: '10px', zIndex: 99999,
+                width: '340px', maxHeight: '46vh', overflow: 'auto',
+                background: 'rgba(17,17,17,.92)', color: '#fff', font: '11px/1.5 monospace',
+                padding: '8px 10px', borderRadius: '6px'
+            }).appendTo('body');
+
+            $panel.find('.bscClose').css({ color: '#8cf', float: 'right' }).on('click', function () {
+                $panel.remove();
+                $panel = null;
+                return false;
+            });
+
+            $panel.find('.bscBody').css({ whiteSpace: 'pre-wrap', wordBreak: 'break-all' });
+            debugLog('초기 상태', summary);
+
+            $chk.each(function (i) {
+                if (i > 2) return;
+                var $c = $(this);
+                var $r = $c.closest('tr, .ec-base-prdInfo');
+                debugLog('행 ' + (i + 1) + ' 원본값', {
+                    'data-item-code': $c.attr('data-item-code'),
+                    'data-product-no': $c.attr('data-product-no'),
+                    'data-product-code': $c.attr('data-product-code'),
+                    'data-row-qty': $c.attr('data-row-qty'),
+                    'li[data-item-code]': $r.find('li[data-item-code]').first().attr('data-item-code'),
+                    'link product_no': productNoFromLink($r)
+                });
+            });
+        }
+
+        $(function () {
+            buildPanel();
+            bind();
+            // 카페24 스크립트가 버튼을 늦게 손대는 경우 대비
+            setTimeout(bind, 1000);
+            setTimeout(bind, 3000);
+        });
+    }
+
+    // 카페24 jQuery 로딩을 기다린다
+    var waited = 0;
+    (function ready() {
+        if (window.jQuery) {
+            boot(window.jQuery);
+            return;
+        }
+        if ((waited += 100) > 10000) return;
+        setTimeout(ready, 100);
+    })();
+})();
+</script>
+<!-- 현장픽업 관련 script end -->

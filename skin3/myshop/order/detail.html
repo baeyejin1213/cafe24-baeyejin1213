@@ -44,6 +44,8 @@
                 </div>
                 <div class="contents">
                     <div class="ec-base-table">
+                        <!-- 현장픽업 관련 주문번호 추가 -->
+                        <input type="hidden" id="qr_order_id" value="{$order.order_id}">
                         <table border="1" >
                             <caption>주문정보</caption>
                             <colgroup>
@@ -1269,9 +1271,10 @@
                                     <strong>{$delivery.store_name}</strong>
                                     <ul class="list">
                                         <li>- 주소 : {$delivery.store_receive_addr}</li>
-                                        <li>- 전화번호 : {$delivery.store_main_phone}</li>
-                                        <li>- 영업시간 : {$delivery.store_office_hour}</li>
-                                        <li>- 수령 가능일 : {$delivery.store_receive_period}</li>
+                                        <!--현장픽업 주소-->
+                                        <li class="pickup_none">- 전화번호 : {$delivery.store_main_phone}</li>
+                                        <li class="pickup_none">- 영업시간 : {$delivery.store_office_hour}</li>
+                                        <li class="pickup_none">- 수령 가능일 : {$delivery.store_receive_period}</li>
                                         <li>- 수령지 안내 : {$delivery.store_receive_info}</li>
                                     </ul>
                                     <div class="map {$delivery.store_receive_map_display|display}">
@@ -1323,7 +1326,8 @@
                             </tr>
                             <tr>
                                 <th scope="row">휴대전화</th>
-                                <td>{$delivery.rphone_2}</td>
+                                <!--현장 픽업-->
+                                <td class="pickup_phone">{$delivery.rphone_2}</td>
                             </tr>
                             <tr>
                                 <th scope="row">배송메시지</th>
@@ -1614,6 +1618,31 @@
                 <a href="#none" onclick="{$action_print_store}" class="btnNormal sizeS RW {$delivery.print_store_display|display}">수령지정보 인쇄</a>
             </span>
             </div>
+
+            <!-- 현장픽업 관련 픽업 QR -->
+            <div class="deliveryInfo" id="qrcode_view_div" style="display:none;">
+                <input type="hidden" id="qrcode_view" value="{$delivery.sc_name}">
+                <input type="hidden" id="store_receive_addr" value="{$delivery.store_receive_addr}">
+                <input type="hidden" id="qrcode_check" value="">
+                <script>
+                    var qrCodeView = document.getElementById('qrcode_view').value;
+                    var qrCodeViewDiv = document.getElementById('qrcode_view_div');
+                    if (qrCodeView.includes('현장수령')) {
+                        qrCodeViewDiv.style.display = 'inline-block';
+                        document.querySelectorAll('.pickup_none').forEach(function(el) {
+                            el.style.display = 'none';
+                        });
+                    } else {
+                        qrCodeViewDiv.style.display = 'none';
+                    }
+                </script>
+
+                <div>
+                  <div id="qr-button" class="btnSubmitFix sizeM">QR코드</div>
+                </div>
+                <!--@import(/myshop/order/pickup.html)-->
+            </div>
+            <!-- 현장픽업 관련 픽업 end -->
 
             <div class="ec-base-button gBottom">
             <span class="gRight">
