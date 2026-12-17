@@ -1,7 +1,7 @@
 <!--@layout(/layout/basic/layout.html)-->
 <!--@js(/morenvy/js/board.js)-->
 
-<div class="bd_wrap bd_gallery">
+<div class="bd_wrap bd_gallery bd_news">
     <!-- 게시판 01 : 제목 -->
     <div module="board_title_8" class="bd_head">
         <div class="page_title">
@@ -12,11 +12,30 @@
         </div>
     </div>
 
-    <!-- 게시판 02 : 게시판 탭 -->
-    <!--@import(/section/bd_event_tab.html)-->
+    <!-- 게시판 02 : 상단 배너 -->
+    <!-- 앱스토어 - 배너관리자 - [NEWS : 상단 배너] 에서 수정가능합니다 -->
+    <section class="bd_banner">
+        <div class="slide_wrap">
+            <div class="swiper trend_slide">
+                <div class="swiper-wrapper morenvy-banner-area" area_id="b4a2">
+                    <div class="swiper-slide morenvy-banner">
+                        <a href="{#link_2}" target="{#target_2}">
+                            <span class="img">{#imgTag_1}<em class="artist_badge" style="color: {#text_3}; background-color: {#link_1};">{#text_2}</em></span>
+                            <strong class="tit">{#title}</strong>
+                            <span class="desc">{#text_1}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="m_arrows">
+                <button type="button" class="prev" title="이전"></button>
+                <button type="button" class="next" title="다음"></button>
+            </div>
+        </div>
+    </section>
 
     <div module="Board_ListPackage_8">
-        <!-- 게시판 03 : 분류 (board.js 가 select 의 분류로 버튼을 만듦) -->
+        <!-- 게시판 03 : 분류 -->
         <div class="boardSort">
             <span module="board_category_8">{$form.board_category}</span>
         </div>
@@ -28,7 +47,7 @@
 
         <div module="board_title_8"><p class="imgArea">{$board_top_image}</p></div>
 
-        <!-- 게시판 04 : 목록 (메인·분류 페이지 EVENT·NEWS 탭이 이 목록을 읽음 — a[data-status] · .subject_txt · .thumbnail img 유지) -->
+        <!-- 게시판 04 : 목록 (메인·분류 페이지 NEWS 탭이 이 목록을 읽음) -->
         <div class="bd_list">
             <div module="board_notice_8">
                 <!--
@@ -40,21 +59,25 @@
                         <a href="{$link_board_detail}" data-status="{$category_name}">
                             <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
                             <span class="summary">
-                                <em class="b_st">{$category_name}</em>
+                                <em class="b_st"></em>
                                 <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="bd_meta"></span>
                                 <span class="date">{$write_date}</span>
                             </span>
                         </a>
+                        <template class="bd_src">{$content}</template>
                     </li>
                     <li class="{$block_target_class}" {$block_data_attr}>
                         <a href="{$link_board_detail}" data-status="{$category_name}">
                             <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
                             <span class="summary">
-                                <em class="b_st">{$category_name}</em>
+                                <em class="b_st"></em>
                                 <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="bd_meta"></span>
                                 <span class="date">{$write_date}</span>
                             </span>
                         </a>
+                        <template class="bd_src">{$content}</template>
                     </li>
                 </ul>
             </div>
@@ -69,28 +92,32 @@
                         <a href="{$link_board_detail}" data-status="{$category_name}">
                             <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
                             <span class="summary">
-                                <em class="b_st">{$category_name}</em>
+                                <em class="b_st"></em>
                                 <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="bd_meta"></span>
                                 <span class="date">{$write_date}</span>
                             </span>
                         </a>
+                        <template class="bd_src">{$content}</template>
                     </li>
                     <li class="{$block_target_class}" {$block_data_attr}>
                         <a href="{$link_board_detail}" data-status="{$category_name}">
                             <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
                             <span class="summary">
-                                <em class="b_st">{$category_name}</em>
+                                <em class="b_st"></em>
                                 <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="bd_meta"></span>
                                 <span class="date">{$write_date}</span>
                             </span>
                         </a>
+                        <template class="bd_src">{$content}</template>
                     </li>
                 </ul>
             </div>
 
             <div module="board_list_8">
                 <!--
-                    $count = 9
+                    $count = 8
                     $login_page_url = /member/login.html
                     $deny_access_url = /index.html
                 -->
@@ -99,21 +126,25 @@
                         <a href="{$link_board_detail}" data-status="{$category_name}">
                             <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
                             <span class="summary">
-                                <em class="b_st">{$category_name}</em>
+                                <em class="b_st"></em>
                                 <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="bd_meta"></span>
                                 <span class="date">{$write_date}</span>
                             </span>
                         </a>
+                        <template class="bd_src">{$content}</template>
                     </li>
                     <li class="{$block_target_class}" {$block_data_attr}>
                         <a href="{$link_board_detail}" data-status="{$category_name}">
                             <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
                             <span class="summary">
-                                <em class="b_st">{$category_name}</em>
+                                <em class="b_st"></em>
                                 <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="bd_meta"></span>
                                 <span class="date">{$write_date}</span>
                             </span>
                         </a>
+                        <template class="bd_src">{$content}</template>
                     </li>
                 </ul>
             </div>
@@ -128,7 +159,7 @@
         </div>
     </div>
 
-    <!-- 게시판 05 : 페이지 번호 (맨 앞 · 맨 뒤는 mcommon.js 가 만듦 — 모듈 안에는 a 를 더 넣지 않음) -->
+    <!-- 게시판 05 : 페이지 번호 -->
     <div module="board_paging_8" class="ec-base-paginate list_paging">
         <a href="{$param_prev}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
         <ol>

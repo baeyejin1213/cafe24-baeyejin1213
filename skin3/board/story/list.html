@@ -1,151 +1,166 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="event-board story">
-	<div module="Board_ListPackage_8">
-		<!--@css(/css/module/board/listPackage_gallary.css)-->
-		<div class="contant_inner">
-			<div module="board_title_8">
-				<div class="path displaynone">
-					<span>현재 위치</span>
-					<ol>
-						<li><a href="/">홈</a></li>
-						<li title="현재 위치"><strong>{$board_name}</strong></li>
-					</ol>
-				</div>
+<!--@js(/morenvy/js/board.js)-->
 
-				<div class="titleArea">
-					<h2>STORY</h2>
-					<span>{$board_info}</span>
-				</div>
-				<p class="imgArea">{$board_top_image}</p>
-			</div>
+<div class="bd_wrap bd_gallery bd_story">
+    <!-- 게시판 01 : 제목 -->
+    <div module="board_title_8" class="bd_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <h2 class="page_name">{$board_title}</h2>
+        </div>
+    </div>
 
-			<div module="board_search_8" class="board-search">
-				<!--@css(/css/module/board/search.css)-->
-				<fieldset class="boardSearch">
-					<legend>게시물 검색</legend>
-					<p>{$form.search_date} {$form.search_key} {$form.search} <a href="#none" class="" onclick="{$action_search}">검색</a></p>
-				</fieldset>
-			</div>
-		</div>
-		<div class="contant_inner">
-			<div class="notice">
-				<div module="board_notice_8">
-					<!--
-						$login_page_url = /member/login.html
-						$deny_access_url = /index.html
-					-->
-					<ul>
-						<li>
-							<a href="/board/story/read.html{$param_read}" class="imgLink thumb"><img src="{$img_src}" onerror="this.src='//img.echosting.cafe24.com/thumb/198x198.gif'" alt="" /></a>
-							<div class="description">
-								<p class="subject">{$checkbox} {$notice_icon} {$category_name} <a href="/board/story/read.html{$param_read}"> {$subject} {$icon_new} {$comment_count}</a></p>
-								<strong>작성자 : {$member_icon}{$writer}</strong>
-								<em class="{$date_display|display}">작성일 : {$write_date}</em>
-							</div>
-						</li>
-						<li>
-							<a href="/board/story/read.html{$param_read}" class="imgLink thumb"><img src="{$img_src}" onerror="this.src='//img.echosting.cafe24.com/thumb/198x198.gif'" alt="" /></a>
-							<div class="description">
-								<p class="subject">{$checkbox} {$notice_icon} {$category_name} <a href="/board/story/read.html{$param_read}"> {$subject} {$icon_new} {$comment_count}</a></p>
-								<strong>작성자 : {$member_icon}{$writer}</strong>
-								<em class="{$date_display|display}">작성일 : {$write_date}</em>
-							</div>
-						</li>
-					</ul>
-				</div>
-				<div module="board_fixed_8">
-					<!--
-						$login_page_url = /member/login.html
-						$deny_access_url = /index.html
-					-->
-					<ul>
-						<li>
-							<a href="/board/story/read.html{$param_read}" class="imgLink thumb"><img src="{$img_src}" onerror="this.src='//img.echosting.cafe24.com/thumb/198x198.gif'" alt="" /></a>
-							<div class="description">
-								<p class="subject">{$checkbox} {$fixed_icon} {$category_name} <a href="/board/story/read.html{$param_read}"> {$subject} {$icon_new} {$comment_count}</a></p>
-								<strong>작성자 : {$member_icon}{$writer}</strong>
-								<em class="{$date_display|display}">작성일 : {$write_date}</em>
-							</div>
-						</li>
-						<li>
-							<a href="/board/story/read.html{$param_read}" class="imgLink thumb"><img src="{$img_src}" onerror="this.src='//img.echosting.cafe24.com/thumb/198x198.gif'" alt="" /></a>
-							<div class="description">
-								<p class="subject">{$checkbox} {$fixed_icon} {$category_name} <a href="/board/story/read.html{$param_read}"> {$subject} {$icon_new} {$comment_count}</a></p>
-								<strong>작성자 : {$member_icon}{$writer}</strong>
-								<em class="{$date_display|display}">작성일 : {$write_date}</em>
-							</div>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-		<div module="board_list_8">
-			<!--
-				$count = 12
-				$login_page_url = /member/login.html
-				$deny_access_url = /index.html
-			-->
-			<ul>
-				<li>
-					<a href="/board/story/read.html{$param_read}" class="imgLink thumb"><img src="{$img_src}" onerror="this.src='//img.echosting.cafe24.com/thumb/198x198.gif'" alt="" /></a>
-					{$checkbox}
-					<div class="prd-info-bx">
-						<div class="prd-info">
-							<div class="prd-name"><a href="/board/story/read.html{$param_read}" class="imgLink"> {$subject} {$comment_count}</a></div>
-						</div>
-					</div>
-				</li>
-				<li>
-					<a href="/board/story/read.html{$param_read}" class="imgLink thumb"><img src="{$img_src}" onerror="this.src='//img.echosting.cafe24.com/thumb/198x198.gif'" alt="" /></a>
-					{$checkbox}
-					<div class="prd-info-bx">
-						<div class="prd-info">
-							<div class="prd-name"><a href="/board/story/read.html{$param_read}" class="imgLink"> {$subject} {$comment_count}</a></div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-		<div class="contant_inner">
-			<div class="boardListEmpty {$empty_display|display}" module="board_empty_8">
-				<p>{$empty_message}</p>
-			</div>
-		</div>
-	</div>
 
-	<div class="contant_inner">
-		<div module="board_paging_8" class="ec-base-paginate">
-			<a href="{$param_prev}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_prev.gif" alt="이전 페이지" /></a>
-			<ol>
-				<li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
-				<li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
-			</ol>
-			<a href="{$param_next}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_page_next.gif" alt="다음 페이지" /></a>
-		</div>
-		<div module="board_ButtonList_8" class="{$write_display|display} ec-base-button typeBG">
-			<span class="gRight">
-				<a href="/board/story/write.html{$param_write}" class="btnSubmitFix sizeS {$write_display|display}">글쓰기</a>
-			</span>
-		</div>
+    <div module="Board_ListPackage_8">
+        <!-- 게시판 03 : 분류 (board.js 가 select 의 분류로 버튼을 만듦) -->
+        <div class="boardSort">
+            <span module="board_category_8">{$form.board_category}</span>
+        </div>
+        <div class="bd_cate">
+            <div class="swiper swiper_board_cate">
+                <ul class="board_cate_wrap swiper-wrapper"></ul>
+            </div>
+        </div>
 
-		<!-- 관리자 전용 메뉴 -->
-		<div module="board_catemove_8">
-			<!--@css(/css/module/board/catemove.css)-->
-			<p>
-				{$board_catemove_selectbox}
-				<a href="#none" class="btnNormal" onclick="{$action_category_move}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_move.gif" alt="" /> {$category_move}</a>
-			</p>
-		</div>
+        <div module="board_title_8"><p class="imgArea">{$board_top_image}</p></div>
 
-		<div module="board_function_8">
-			<!--@css(/css/module/board/function.css)-->
-			<p>
-				{$board_function_selectbox}
-				<a href="#none" class="btnNormal" onclick="{$action_article_move}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_move.gif" alt="" /> {$article_move}</a>
-				<a href="#none" class="btnNormal" onclick="{$action_article_copy}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_icon_copy.gif" alt="" /> {$article_copy}</a>
-				{$board_function_help}
-			</p>
-		</div>
-		<!-- // 관리자 전용 메뉴 -->
-	</div>
+        <!-- 게시판 04 : 목록 (메인 STORY 탭이 이 목록을 읽음 — a[data-status] · .subject_txt · .thumbnail img 유지) -->
+        <div class="bd_list">
+            <div module="board_notice_8">
+                <!--
+                    $login_page_url = /member/login.html
+                    $deny_access_url = /index.html
+                -->
+                <ul>
+                    <li class="{$block_target_class}" {$block_data_attr}>
+                        <a href="/board/story/read.html{$param_read}" data-status="{$category_name}">
+                            <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
+                            <span class="summary">
+                                <em class="b_st">{$category_name}</em>
+                                <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="date">{$write_date}</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="{$block_target_class}" {$block_data_attr}>
+                        <a href="/board/story/read.html{$param_read}" data-status="{$category_name}">
+                            <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
+                            <span class="summary">
+                                <em class="b_st">{$category_name}</em>
+                                <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="date">{$write_date}</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div module="board_fixed_8">
+                <!--
+                    $login_page_url = /member/login.html
+                    $deny_access_url = /index.html
+                -->
+                <ul>
+                    <li class="{$block_target_class}" {$block_data_attr}>
+                        <a href="/board/story/read.html{$param_read}" data-status="{$category_name}">
+                            <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
+                            <span class="summary">
+                                <em class="b_st">{$category_name}</em>
+                                <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="date">{$write_date}</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="{$block_target_class}" {$block_data_attr}>
+                        <a href="/board/story/read.html{$param_read}" data-status="{$category_name}">
+                            <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
+                            <span class="summary">
+                                <em class="b_st">{$category_name}</em>
+                                <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="date">{$write_date}</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div module="board_list_8">
+                <!--
+                    $count = 8
+                    $login_page_url = /member/login.html
+                    $deny_access_url = /index.html
+                -->
+                <ul>
+                    <li class="{$block_target_class}" {$block_data_attr}>
+                        <a href="/board/story/read.html{$param_read}" data-status="{$category_name}">
+                            <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
+                            <span class="summary">
+                                <em class="b_st">{$category_name}</em>
+                                <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="date">{$write_date}</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="{$block_target_class}" {$block_data_attr}>
+                        <a href="/board/story/read.html{$param_read}" data-status="{$category_name}">
+                            <span class="thumbnail"><img src="{$img_src|replace:gallery/,/}" onerror="this.style.visibility='hidden'" alt="" /></span>
+                            <span class="summary">
+                                <em class="b_st">{$category_name}</em>
+                                <strong class="subject {$block_content_class}">{$checkbox}<span class="subject_txt">{$subject}<span class="comment">{$comment_count}</span></span></strong>
+                                <span class="date">{$write_date}</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <p class="bd_empty {$empty_display|display}" module="board_empty_8">{$empty_message}</p>
+        </div>
+
+        <div module="board_ButtonList_8" class="{$write_display|display} ec-base-button gBottom">
+            <span class="gRight">
+                <a href="/board/story/write.html{$param_write}" class="btnSubmitFix sizeM {$write_display|display}">글쓰기</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- 게시판 05 : 페이지 번호 (맨 앞 · 맨 뒤는 mcommon.js 가 만듦 — 모듈 안에는 a 를 더 넣지 않음) -->
+    <div module="board_paging_8" class="ec-base-paginate list_paging">
+        <a href="{$param_prev}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
+        <ol>
+            <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+            <li><a href="{$param_num}" class="{$param_class}">{$page_num}</a></li>
+        </ol>
+        <a href="{$param_next}" class="next"><!--@import(/morenvyimg/list_page.svg)--><span>다음 페이지</span></a>
+    </div>
+
+    <div module="board_search_8">
+        <!--@css(/css/module/board/search.css)-->
+        <fieldset class="boardSearch">
+            <legend>게시물 검색</legend>
+            <div class="form">{$form.search_date} {$form.search_key} {$form.search} <a href="#none" class="btnNormal" onclick="{$action_search}">찾기</a></div>
+        </fieldset>
+    </div>
+
+    <!-- Admin only -->
+    <div class="board_move">
+        <div module="board_catemove_8" class="board-list">
+            <!--@css(/css/module/board/catemove.css)-->
+            <span class="gColumn">{$board_catemove_selectbox}</span>
+            <span class="gColumn"><a href="#none" class="btnNormal sizeS" onclick="{$action_category_move}">{$category_move}</a></span>
+        </div>
+
+        <div module="board_function_8" class="board-list">
+            <!--@css(/css/module/board/function.css)-->
+            <span class="gColumn">{$board_function_selectbox}</span>
+            <span class="gColumn">
+                <a href="#none" class="btnNormal sizeS" onclick="{$action_article_move}">{$article_move}</a>
+                <a href="#none" class="btnNormal sizeS" onclick="{$action_article_copy}">{$article_copy}</a>
+            </span>
+            <span class="ec-base-help">{$board_function_help|replace:*,}</span>
+        </div>
+    </div>
+    <!-- // Admin only -->
 </div>

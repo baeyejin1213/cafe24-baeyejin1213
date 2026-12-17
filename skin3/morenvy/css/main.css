@@ -449,3 +449,35 @@ body.is_main #wrap {background-color: #000;}
 
 body:has(.main_wrap) #wrap {background-color: #000;}  /* 흰 바탕이 비치지 않게 */
 
+/* ----------------------------------------------------------------
+    메인 04 : NEW 배경 사진 고정 (.new_fixed · .new_bg ← index.html)
+    스크롤해도 사진은 화면에 멈춰 있고 상품만 지나감. 사진 = /morenvyimg/bg_galaxy.jpg, 어두운 정도 .6 (0 = 원본, 1 = 검정)
+---------------------------------------------------------------- */
+/* 사진은 섹션 맨 앞의 .new_bg 에 깔고, 아래쪽은 투명해지게(mask) 해서 바로 아래 배경(.m_grad 그라데이션)이 그대로 비치게 함
+   (12-15) 전엔 아래 끝을 #0e0e0e 같은 색으로 맞췄는데, .m_grad 그라데이션은 전체 높이에 걸쳐 있어 그 자리 색이 화면 너비마다 달라 틈·색 차이가 생겼음
+   어두워질 자리를 두려고 아래 여백을 늘리고(3.6rem → PC 12rem·모바일 8rem), PC 다음 영역 위 여백은 그만큼 줄임(12.4rem → 4rem) */
+.m_sec04.new_fixed {position: relative; padding-bottom: 12rem;}
+.m_sec04.new_fixed .new_bg {position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 24rem), url(/morenvyimg/bg_galaxy.jpg) no-repeat center / cover; background-attachment: scroll, fixed; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28rem), transparent);}
+@media all and (min-width:1025px) {
+	.m_sec04.new_fixed + .m_sec05 {padding-top: 4rem;}
+}
+/* 아티스트 탭: 배경 사진 위에서 안 보여서, 선택 안 된 탭에도 검정 배경을 깜(선택된 탭은 그대로 회색).
+   버튼 전체 투명도(.4)를 빼고 글자·사진만 흐리게 해서 검정 배경은 진하게 보이게 */
+.m_sec04.new_fixed .m_tab:not(.on) {background-color: #000; opacity: 1; color: rgba(255,255,255,.4);}
+.m_sec04.new_fixed .m_tab:not(.on) .img {opacity: .5; transition: opacity .2s;}
+@media (hover:hover) {
+	.m_sec04.new_fixed .m_tab:not(.on):hover,
+	.m_sec04.new_fixed .m_tab:not(.on):focus-visible {background-color: #1a1a1a; opacity: 1; color: rgba(255,255,255,.8);}
+	.m_sec04.new_fixed .m_tab:not(.on):hover .img {opacity: .9;}
+}
+/* 모바일 : 아이폰은 background-attachment: fixed 가 안 돼서, 화면에 고정한 사진을 섹션 모양으로 오려서 같은 모습을 냄 */
+@media all and (max-width:1024px) {
+	.m_sec04.new_fixed {padding-bottom: 8rem;}
+	.m_sec04.new_fixed .new_bg {background: none; clip-path: inset(0); -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 18rem), transparent);}
+	.m_sec04.new_fixed .new_bg::before {content: ""; position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: url(/morenvyimg/bg_galaxy.jpg) no-repeat center / cover;}
+	.m_sec04.new_fixed .new_bg::after {content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #000, rgba(0,0,0,.6) 16rem);}
+	/* 위쪽 선 가림 : 섹션 위치가 소수점(299.7px 등)이면 고정 사진이 섹션 위 경계에 1px 비쳐 밝은 선이 됨 (clip-path 를 바꿔도 그대로)
+	   경계에 검정 3px 막대를 얹어 가림 — 그 자리는 원래 검정이라 티 안 남 */
+	.m_grad:has(> .new_fixed) {position: relative;}
+	.m_grad:has(> .new_fixed)::before {content: ""; position: absolute; left: 0; right: 0; top: -1px; z-index: 2; height: 3px; background: #000; pointer-events: none;}
+}

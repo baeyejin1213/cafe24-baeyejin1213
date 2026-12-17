@@ -1358,6 +1358,27 @@
     </div>
 </div>
 
+<!-- 장바구니 : 선택 상품 개수 -->
+<script>
+/* 일반상품 (선택/전체) : 체크박스와 전체선택 버튼을 누를 때마다 다시 셈 */
+document.addEventListener("DOMContentLoaded", function () {
+    var wrap = document.querySelector(".cart_wrap");
+    if (!wrap) return;
+    var heads = [];
+    wrap.querySelectorAll(".subTitle h4").forEach(function (h) {
+        var m = h.textContent.match(/^(.*)\((\d+)\)\s*$/), list = h.parentNode.nextElementSibling;
+        if (m && list) heads.push({el: h, label: m[1], total: m[2], list: list});
+    });
+    if (!heads.length) return;
+    function update() {
+        heads.forEach(function (h) { h.el.textContent = h.label + "(" + h.list.querySelectorAll(".prdBox > .check:checked").length + "/" + h.total + ")"; });
+    }
+    wrap.addEventListener("change", update);
+    wrap.addEventListener("click", function () { setTimeout(update, 0); });
+    update();
+});
+</script>
+
 <!-- 장바구니 : 관심상품 하트 -->
 <script>
 /* 로그인했을 때만 관심상품 목록(wish_ref.html)을 숨은 iframe으로 불러 하트를 맞춤 */

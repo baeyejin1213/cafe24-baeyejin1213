@@ -1437,3 +1437,304 @@ document.addEventListener('click', function (e) {
     alert('이용 동의에 체크해 주세요.');
     chk.focus();
 }, true);
+
+/* 게시판 : 위치 · 날짜 (본문 맨 앞 .post_meta 한 줄 "위치 ■ 시작일 ~ 종료일") */
+var mPostMeta = {
+    DATE: /(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/g,
+    find: function (root) {
+        var el = root.querySelector('.post_meta');
+        if (el) return el;
+        /* 에디터가 class 를 지운 경우 : 맨 앞 문단이 "위치 ■ 날짜" 모양 그대로일 때만 */
+        var first = [].filter.call(root.querySelectorAll('p, div'), function (p) {
+            return !p.querySelector('p, div') && p.textContent.trim();
+        })[0];
+        return first && /^[^■\n]{0,100}■\s*(\d{4}\.\d{2}\.\d{2} ~( \d{4}\.\d{2}\.\d{2})?)?$/.test(first.textContent.trim()) ? first : null;
+    },
+    parse: function (text) {
+        var parts = String(text || '').split('■'), place = parts.length > 1 ? parts.shift().trim() : '';
+        var dates = [], m, re = new RegExp(mPostMeta.DATE.source, 'g'), rest = parts.join(' ');
+        while ((m = re.exec(rest)) && dates.length < 2) dates.push({num: +m[1] * 10000 + +m[2] * 100 + +m[3], txt: m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2)});
+        return {place: place, start: dates[0] || null, end: dates[1] || null};
+    },
+    text: function (place, start, end) {
+        var d = function (v) { return (v || '').replace(/-/g, '.'); };
+        var date = start ? d(start) + ' ~' + (end ? ' ' + d(end) : '') : '';
+        return place || date ? (place + ' ■ ' + date).trim() : '';
+    }
+};
+
+/* 게시판 NEWS : 목록 위치 · 날짜 · 진행 상태, 상단 배너 */
+(function () {
+    var wrap = document.querySelector('.bd_news');
+    if (!wrap) return;
+    var k = new Date(Date.now() + 9 * 3600000), today = k.getUTCFullYear() * 10000 + (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
+
+    function draw(li, meta) {
+        var a = li.querySelector('a'), st = li.querySelector('.b_st'), box = li.querySelector('.bd_meta');
+        if (!a || !box || box.firstChild) return;
+        if (meta.start && st) {
+            var end = meta.end && meta.end.num < today, soon = meta.start.num > today;
+            st.textContent = end ? '종료' : soon ? '진행 예정' : '진행중';
+            st.classList.toggle('end', end);
+            st.classList.toggle('soon', soon);
+            a.classList.toggle('is_end', end);
+        }
+        function row(cls, txt) {
+            if (!txt) return;
+            var s = document.createElement('span'), t = document.createElement('span');
+            s.className = cls;
+            t.textContent = txt;
+            s.appendChild(t);
+            box.appendChild(s);
+        }
+        row('place', meta.place);
+        row('period', meta.start ? meta.start.txt + ' ~' + (meta.end ? ' ' + meta.end.txt : '') : '');
+    }
+    [].forEach.call(wrap.querySelectorAll('.bd_list li'), function (li) {
+        var src = li.querySelector('template.bd_src'), a = li.querySelector('a[href]');
+        var root = src && src.content;
+        if (root && root.childNodes.length && !/\{\$content\}/.test(root.textContent)) {
+            var el = mPostMeta.find(root);
+            if (el) draw(li, mPostMeta.parse(el.textContent));
+            return;
+        }
+        /* 목록에 본문이 안 나오면 글 화면에서 읽음 */
+        if (!a || !window.fetch || !window.DOMParser) return;
+        fetch(a.href, {credentials: 'same-origin'}).then(function (r) { return r.text(); }).then(function (html) {
+            var detail = new DOMParser().parseFromString(html, 'text/html').querySelector('.bd_view .detail'), el = detail && mPostMeta.find(detail);
+            if (el) draw(li, mPostMeta.parse(el.textContent));
+        }).catch(function () {});
+    });
+
+    /* 상단 배너 : 배너관리자 영역이 채워지면 보이고 슬라이드 */
+    var sec = wrap.querySelector('.bd_banner'), area = sec && sec.querySelector('.morenvy-banner-area'), done = false;
+    function init() {
+        if (done || !area || !/\binit\b/.test(area.className) || area.style.display === 'none' || !area.querySelector('.morenvy-banner')) return;
+        done = true;
+        sec.classList.add('on');
+        var n = area.querySelectorAll('.swiper-slide').length;
+        if (n <= 3) sec.querySelector('.m_arrows').classList.add('hide');
+        if (!window.Swiper) return;
+        new Swiper(sec.querySelector('.trend_slide'), {
+            slidesPerView: 'auto',
+            spaceBetween: 12,
+            loop: n > 3,
+            loopedSlides: n,
+            autoplay: n > 1 ? {delay: 3500, disableOnInteraction: false} : false,
+            navigation: {prevEl: sec.querySelector('.m_arrows .prev'), nextEl: sec.querySelector('.m_arrows .next')},
+            breakpoints: {1025: {spaceBetween: 22}}
+        });
+    }
+    document.addEventListener('after-morenvy-banner-area', init);
+    window.addEventListener('load', init);
+    init();
+})();
+
+/* 게시판 글쓰기 · 수정 : 위치 · 날짜 칸 ↔ 본문 맨 앞 .post_meta */
+(function () {
+    var row = document.querySelector('.post_meta_row');
+    if (!row) return;
+    var form = row.closest('.bd_form'), ta = form.querySelector('textarea[name="content"]');
+    var place = form.querySelector('.meta_place'), start = form.querySelector('.meta_start'), end = form.querySelector('.meta_end');
+
+    /* 에디터 입력 영역 : contenteditable, 없으면 같은 도메인 iframe 안 body */
+    function editable() {
+        var el = form.querySelector('[contenteditable="true"]');
+        if (el) return el;
+        function inFrames(doc) {
+            var frames = doc.querySelectorAll('iframe');
+            for (var i = 0; i < frames.length; i++) {
+                try {
+                    var d = frames[i].contentDocument;
+                    if (!d || !d.body) continue;
+                    if (d.body.isContentEditable || d.designMode === 'on') return d.body;
+                    var r = inFrames(d);
+                    if (r) return r;
+                } catch (e) {}
+            }
+            return null;
+        }
+        return inFrames(form);
+    }
+    function toInput(v) { return v ? v.txt.replace(/\./g, '-') : ''; }
+    function fill(el) {
+        var m = mPostMeta.parse(el.textContent);
+        place.value = m.place;
+        start.value = toInput(m.start);
+        end.value = toInput(m.end);
+        dates();
+    }
+    var RE = /<p[^>]*class="?[^">]*post_meta[^>]*>[\s\S]*?<\/p>\s*/i;
+
+    /* 날짜 칸 : 누르면 달력, 비면 흐리게, 종료일은 시작일부터 */
+    function dates() {
+        [start, end].forEach(function (d) { d.classList.toggle('is_empty', !d.value); });
+        end.min = start.value;
+    }
+    [start, end].forEach(function (d) {
+        d.addEventListener('click', function () { try { if (d.showPicker) d.showPicker(); } catch (e) {} });
+        d.addEventListener('change', dates);
+    });
+    dates();
+
+    /* 수정 : 있던 줄을 칸에 채우고 본문에서 뺌 (에디터는 본문이 늦게 채워져서 찾을 때까지 기다림) */
+    var filled = false, tries = 0;
+    function take(root) {
+        var el = root && mPostMeta.find(root);
+        if (el && !filled) { fill(el); filled = true; }
+        return el;
+    }
+    if (ta && ta.value && take(new DOMParser().parseFromString(ta.value, 'text/html').body)) ta.value = ta.value.replace(RE, '');
+    (function load() {
+        var el = take(editable());
+        if (el) return el.parentNode.removeChild(el);
+        if (++tries < 40) setTimeout(load, 300);
+    })();
+
+    /* 등록 · 수정 : 본문 맨 앞에 한 줄 넣음 (등록 onclick 보다 먼저) */
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.bd_form .btnSubmitFix');
+        if (!btn) return;
+        var txt = mPostMeta.text(place.value.trim(), start.value, end.value), ed = editable();
+        if (ed) {
+            var old = mPostMeta.find(ed);
+            if (old) old.parentNode.removeChild(old);
+            if (txt) {
+                var p = ed.ownerDocument.createElement('p');
+                p.className = 'post_meta';
+                p.textContent = txt;
+                ed.insertBefore(p, ed.firstChild);
+            }
+            ed.dispatchEvent(new Event('input', {bubbles: true}));
+            if (ta && ed.ownerDocument === document && !ed.closest('iframe')) ta.value = ed.innerHTML;
+        } else if (ta) {
+            var q = document.createElement('p');
+            q.className = 'post_meta';
+            q.textContent = txt;
+            ta.value = (txt ? q.outerHTML : '') + ta.value.replace(RE, '');
+        }
+    }, true);
+})();
+
+/* 게시판 상세 : 목록 버튼 게시판별 주소, 위치 · 날짜 줄 숨김, 템플릿 글 */
+(function () {
+    var view = document.querySelector('.bd_read .bd_view');
+    if (!view) return;
+    var m = location.search.match(/[?&]board_no=(\d+)/) || location.pathname.match(/\/(?:article|board)\/[^\/]+\/(\d+)(?:\/|$)/);
+    var no = m ? +m[1] : 0, pre = (location.pathname.match(/^\/skin-[^\/]+/) || [''])[0];
+
+    /* EVENT · STORY 글도 이 화면으로 열려서, 목록은 그 게시판 폴더로 */
+    var list = view.querySelector('.bd_list_btn');
+    if (list && !/\/board\/(event|story)\/list\.html/.test(list.getAttribute('href') || '')) {
+        if (no === 12 || (no >= 27 && no <= 32)) list.href = pre + '/board/event/list.html?board_no=' + no + '&category_no=1';
+        else if (no === 8) list.href = pre + '/board/story/list.html?board_no=8';
+    }
+
+    var detail = view.querySelector('.detail');
+    if (!detail) return;
+    var meta = mPostMeta.find(detail);
+    if (meta) meta.classList.add('post_meta');
+
+    /* 에디터가 주석을 지우며 남긴 글자 정리 */
+    var walk = document.createTreeWalker(detail, NodeFilter.SHOW_TEXT), t, rm = [];
+    while ((t = walk.nextNode())) if (/rmString/.test(t.nodeValue)) rm.push(t);
+    rm.forEach(function (n) { n.nodeValue = n.nodeValue.replace(/rmString/g, ''); });
+
+    var tpl = detail.querySelector('.post_tpl');
+    if (!tpl) return;
+
+    /* 화면 끝까지 · 고정 사진 위치 */
+    var header = document.getElementById('header');
+    function size() {
+        tpl.style.setProperty('--tpl-vw', document.documentElement.clientWidth + 'px');
+        if (header) tpl.style.setProperty('--tpl-top', header.offsetHeight + 'px');
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    /* 제목 : 비어 있으면 글 제목 */
+    var title = tpl.querySelector('.tpl_title'), h3 = document.querySelector('.bd_view_head h3');
+    if (title && !title.textContent.trim() && h3) {
+        var c = h3.cloneNode(true);
+        [].forEach.call(c.querySelectorAll('span'), function (s) { s.parentNode.removeChild(s); });
+        title.textContent = c.textContent.trim();
+    }
+
+    /* 아티스트 : 이 게시판의 같은 이름 분류로 링크 */
+    var artist = tpl.querySelector('.tpl_artist:not(a)');
+    if (artist && no && window.fetch && window.DOMParser) {
+        fetch(pre + '/board/gallery/list.html?board_no=' + no, {credentials: 'same-origin'}).then(function (r) { return r.text(); }).then(function (html) {
+            var key = function (t) { return t.replace(/\s+/g, '').toLowerCase(); }, name = key(artist.textContent);
+            var op = [].filter.call(new DOMParser().parseFromString(html, 'text/html').querySelectorAll('select#board_category option'), function (o) {
+                return o.value && key(o.textContent) === name;
+            })[0];
+            if (!op) return;
+            var a = document.createElement('a');
+            a.className = artist.className;
+            a.href = pre + '/board/gallery/list.html?board_no=' + no + '&category_no=' + encodeURIComponent(op.value);
+            while (artist.firstChild) a.appendChild(artist.firstChild);
+            artist.parentNode.replaceChild(a, artist);
+        }).catch(function () {});
+    }
+
+    /* 펼치기 : 링크가 아닌 .tpl_more 를 버튼으로, 그 줄 바로 뒤의 .tpl_fold(사진) · .tpl_hide(일정 · 지도)를 엶 */
+    var FOLD = '.tpl_fold, .tpl_hide';
+    [].forEach.call(tpl.querySelectorAll('.tpl_more:not(a)'), function (el, i) {
+        var target = null, sib = el.closest('.tpl_row, .tpl_head_row');
+        while (sib && !target && (sib = sib.nextElementSibling) && !sib.matches('.tpl_row, .tpl_head_row')) target = sib.matches(FOLD) ? sib : sib.querySelector(FOLD);
+        if (!target) {
+            var box = el.closest('.tpl_card') || el.closest('.tpl_sec');
+            target = box && box.querySelector(FOLD);
+        }
+        if (!target) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = el.className;
+        btn.textContent = el.textContent.trim();
+        target.id = target.id || 'tplFold' + i;
+        target.classList.add('is_fold');
+        btn.setAttribute('aria-controls', target.id);
+        btn.setAttribute('aria-expanded', 'false');
+        el.parentNode.replaceChild(btn, el);
+        btn.addEventListener('click', function () {
+            var open = target.classList.toggle('is_fold') === false;
+            btn.setAttribute('aria-expanded', open);
+        });
+    });
+
+    /* 영상 : Swiper 로 넘기고, 누르면 재생. 줄은 게시글 오른쪽 끝까지 */
+    [].forEach.call(tpl.querySelectorAll('.tpl_videos'), function (box) {
+        var slides = [].slice.call(box.querySelectorAll('.tpl_video'));
+        if (!slides.length) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'swiper-wrapper';
+        slides.forEach(function (v) {
+            v.classList.add('swiper-slide');
+            wrap.appendChild(v);
+            var f = v.querySelector('iframe');
+            if (!f) return;
+            var cover = document.createElement('button');
+            cover.type = 'button';
+            cover.className = 'tpl_cover';
+            cover.setAttribute('aria-label', '영상 재생');
+            v.appendChild(cover);
+            cover.addEventListener('click', function () {
+                var src = f.getAttribute('src') || '';
+                if (!/[?&]autoplay=1/.test(src)) f.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1');
+                v.removeChild(cover);
+            });
+        });
+        while (box.firstChild) box.removeChild(box.firstChild);
+        box.appendChild(wrap);
+        box.classList.add('swiper');
+        var sw = null;
+        function edge() {
+            box.style.marginRight = '0px';
+            box.style.marginRight = -Math.max(0, tpl.getBoundingClientRect().right - box.getBoundingClientRect().right) + 'px';
+            if (sw) sw.update();
+        }
+        edge();
+        window.addEventListener('resize', edge);
+        if (window.Swiper) sw = new Swiper(box, {slidesPerView: 'auto', spaceBetween: 16, grabCursor: true, slidesOffsetAfter: 16, watchOverflow: true});
+    });
+})();
