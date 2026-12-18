@@ -32,6 +32,8 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 .imgArea .swiper_keyimg .swiper-slide {display: flex; align-items: center; justify-content: center; height: auto;}
 .imgArea .swiper_keyimg .swiper-slide img {width: 100%; height: 100%; object-fit: cover;}
 .imgArea .swiper-pagination-keyimg {display: none;}
+.imgArea .swiper_keyimg > .prd_flag {height: 4rem; border-bottom-right-radius: 1.6rem; font-size: 1.8rem; line-height: 4rem; letter-spacing: -.072rem;}  /* 추가항목 1 배지 : 시안 PC 상세 */
+.imgArea .swiper_keyimg:has(> .prd_flag) {border-radius: 0; clip-path: inset(0 round 1.6rem); -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000);}  /* 곡선에 흰빛이 비치지 않게 한 번에 자름 (mcss.css 배지 주석) */
 
 /* 썸네일 */
 .imgArea .swiper_thumb {margin-top: 1.6rem;}
@@ -544,6 +546,8 @@ body #couponDownLayer {z-index: 1600;}
     #contents .xans-product-detail .detail_rest {margin-top: 8rem;}
 
     .imgArea .swiper_keyimg {border-radius: 0;}
+    .imgArea .swiper_keyimg > .prd_flag {height: 3.2rem; border-bottom-right-radius: .8rem; font-size: 1.4rem; line-height: 3.2rem; letter-spacing: -.056rem;}  /* 시안 MO 상세 */
+    .imgArea .swiper_keyimg:has(> .prd_flag) {clip-path: none; -webkit-mask-image: none; mask-image: none;}  /* 모바일 사진은 각진 모서리 */
     .imgArea .swiper_thumb {display: none;}
     .imgArea .swiper_keyimg > .swiper-pagination-keyimg {position: absolute; left: 0; right: 0; bottom: 1.6rem; z-index: 2; display: flex; justify-content: center; gap: .8rem;}
     .imgArea .swiper_keyimg > .swiper-pagination-keyimg .swiper-pagination-bullet {width: .6rem; height: .6rem; margin: 0; border-radius: 50%; background-color: var(--gray-2e); opacity: .4;}

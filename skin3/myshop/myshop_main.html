@@ -1,5 +1,6 @@
 <div id="myshopMain" module="myshop_main">
     <!--@css(/css/module/myshop/main.css)-->
+    <p class="my_menu_tit"><a href="/myshop/index.html">마이페이지</a></p>
     <div class="subTitle">
         <h3>쇼핑 활동</h3>
     </div>
@@ -45,4 +46,9 @@
             <a href="{$action_logout}">로그아웃</a>
         </li>
     </ul>
+</div>
+<!-- 메뉴 숫자 : 마이페이지 메인이 아닌 페이지에서 주문 수·적립금을 받는 곳 (화면에는 안 보임) -->
+<div module="myshop_asyncbankbook" class="my_bank_src" hidden>
+    <span>{$total_order_count}</span>
+    <span>{$avail_mileage}</span>
 </div>

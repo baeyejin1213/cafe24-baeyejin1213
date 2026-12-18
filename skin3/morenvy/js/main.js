@@ -691,7 +691,8 @@
             if (body) body.appendChild(arrows);
             /* 모바일 : 고른 탭이 가로 스크롤 안에 보이게 */
             var b = btns[i];
-            if (b && tabs.scrollWidth > tabs.clientWidth) {
+            if (tabs.mSwipe && tabs.classList.contains('swiper-initialized')) tabs.mSwipe(i);
+            else if (b && tabs.scrollWidth > tabs.clientWidth) {
                 var left = b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2;
                 try { tabs.scrollTo({left: left, behavior: 'smooth'}); } catch (err) { tabs.scrollLeft = left; }
             }
@@ -753,6 +754,7 @@
             go(cur + d);
             btns[cur].focus();
         });
+        if (window.mSwipeRow) window.mSwipeRow(tabs, '(max-width: 1280px)');
         $('.prev', arrows).addEventListener('click', function () { go(cur - 1); });
         $('.next', arrows).addEventListener('click', function () { go(cur + 1); });
         go(groups.indexOf(first));

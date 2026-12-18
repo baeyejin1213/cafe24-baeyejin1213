@@ -1,107 +1,150 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>출석 체크</strong></li>
-    </ol>
-</div>
 
-<div class="titleArea">
-    <h2>출석체크</h2>
-</div>
-
-<div module="Attend_calendarPackage">
-    <!--@css(/css/module/attend/calendarPackage.css)-->
-    <div module="attend_calendarhead">
-        <!--
-            $login_page = /member/login.html
-        -->
-        <div class="date">
-            <a href="{$prev_month}"><img src="//img.echosting.cafe24.com/skin/base/calendar/btn_date_prev.gif" alt="이전 달" /></a>
-            <span class="day">{$year}.{$month}</span>
-            <a href="{$next_month}"><img src="//img.echosting.cafe24.com/skin/base/calendar/btn_date_next.gif" alt="다음 달" /></a>
+<div class="my_wrap att_wrap">
+    <!-- 마이페이지 : 제목 -->
+    <div class="my_head terms_head">
+        <div class="page_title">
+            <div module="Layout_MobileAction" class="page_back">
+                <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
+            </div>
+            <p class="page_name">MY PAGE</p>
         </div>
     </div>
 
-    <table module="attend_calendar" border="1" summary="">
-        <!--
-            $login_page = /member/login.html
-        -->
-        <caption>출석체크 달력</caption>
-        <colgroup>
-            <col style="width:15%;" />
-            <col style="width:14%;" />
-            <col style="width:14%;" />
-            <col style="width:14%;" />
-            <col style="width:14%;" />
-            <col style="width:14%;" />
-            <col style="width:15%;" />
-        </colgroup>
-        <thead>
-            <tr>
-                <th scope="col" class="sun">SUN</th>
-                <th scope="col">MON</th>
-                <th scope="col">TUE</th>
-                <th scope="col">WED</th>
-                <th scope="col">THU</th>
-                <th scope="col">FRI</th>
-                <th scope="col" class="sat">SAT</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>{$sun}</p></td>
-                <td><p>{$mon}</p></td>
-                <td><p>{$the}</p></td>
-                <td><p>{$wed}</p></td>
-                <td><p>{$thu}</p></td>
-                <td><p>{$fri}</p></td>
-                <td><p>{$sat}</p></td>
-            </tr>
-            <tr>
-                <td><p>{$sun}</p></td>
-                <td><p>{$mon}</p></td>
-                <td><p>{$the}</p></td>
-                <td><p>{$wed}</p></td>
-                <td><p>{$thu}</p></td>
-                <td><p>{$fri}</p></td>
-                <td><p>{$sat}</p></td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="my_inner">
+        <div class="my_body">
+            <!-- 출석체크 -->
+            <div class="my_box att_box">
+                <h2 class="hide_txt">출석체크</h2>
+                <p class="att_sum"><span class="xans-member-var-name"></span>님 <em><span class="att_month"></span>월 총 <span class="att_cnt">0</span>회</em> 출석하였습니다.</p>
 
-    <div class="ec-base-box center gBlank20" module="attend_message">
-        <p>{$attend_message}</p>
-    </div>
+                <!-- 출석체크 : 이벤트 안내 -->
+                <div class="att_info">
+                    <div class="att_info_tit">
+                        <h3>YG SELECT 출석체크 이벤트</h3>
+                        <p>30일 연속 출석체크시 3,000원 할인쿠폰 지급!</p>
+                    </div>
+                    <div class="att_info_body">
+                        <ol class="att_step">
+                            <li><span class="att_badge">STEP 1</span><p>PC / MOBILE로 YG SELECT 접속 후 로그인 하기</p></li>
+                            <li><span class="att_badge">STEP 2</span><p>MY PAGE - 출석체크 페이지에 접속하여 출석 CHECK (보안문자 입력 필요)</p></li>
+                            <li><span class="att_badge">STEP 3</span><p>연속 30일 출석체크 완료시 자동으로 할인쿠폰 발급!</p></li>
+                        </ol>
+                        <div class="att_note">
+                            <p class="att_note_tit">※유의사항</p>
+                            <ul>
+                                <li>발급된 할인쿠폰은 쿠폰함에서 확인 가능합니다.</li>
+                                <li>할인쿠폰 유효기간은 발급일 기준 7일이며, 기간 경과시 자동 소멸됩니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
 
-    <div module="attend_button">
-        <!--
-            $login_page = /member/login.html
-        -->
-        <div class="ec-base-button">
-            <span class="gRight">
-                <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_attend}">출석체크</a>
-            </span>
-        </div>
+                <!-- 출석체크 : 달력 -->
+                <div module="Attend_calendarPackage">
+                    <!--@css(/css/module/attend/calendarPackage.css)-->
+                    <div module="attend_calendarhead">
+                        <!--
+                            $login_page = /member/login.html
+                        -->
+                        <div class="date">
+                            <a href="{$prev_month}"><!--@import(/morenvyimg/att_prev.svg)--><span class="hide_txt">이전 달</span></a>
+                            <span class="day">{$year}년 {$month}월</span>
+                            <a href="{$next_month}"><!--@import(/morenvyimg/att_next.svg)--><span class="hide_txt">다음 달</span></a>
+                        </div>
+                    </div>
 
-        <div class="{$attendSecurityLayer}" style="display:none; left:300px; top:700px; text-align:left;">
-            <h3>스팸방지 보안문자 입력</h3>
-            <div class="content">
-                <fieldset>
-                    <legend>보안문자 입력</legend>
-                    <p class="form">
-                        <img src="{$secure_img}" alt="보안문자" />
-                        {$form.secure_text}
-                    </p>
-                    <p class="ec-base-help txt11">보안문자를 공백없이 입력해주세요.(대소문자구분)</p>
-                </fieldset>
+                    <div module="attend_button">
+                        <!--
+                            $login_page = /member/login.html
+                        -->
+                        <div class="ec-base-button">
+                            <span class="gRight">
+                                <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_attend}">출석체크</a>
+                            </span>
+                        </div>
+
+                        <div class="{$attendSecurityLayer}" style="display:none; left:300px; top:700px; text-align:left;">
+                            <h3>스팸방지 보안문자 입력</h3>
+                            <div class="content">
+                                <fieldset>
+                                    <legend>보안문자 입력</legend>
+                                    <p class="form">
+                                        <img src="{$secure_img}" alt="보안문자" />
+                                        {$form.secure_text}
+                                    </p>
+                                    <p class="ec-base-help txt11">보안문자를 공백없이 입력해주세요.(대소문자구분)</p>
+                                </fieldset>
+                            </div>
+                            <div class="btnArea">
+                                <a href="#none" class="btnSubmitFix sizeS" onclick="{$action_capcha_do}">확인</a>
+                                <a href="#none" class="btnNormalFix sizeS" onclick="{$action_capcha_undo}">취소</a>
+                            </div>
+                            <div class="close"><a href="#none" onclick="$('.attendSecurityLayer').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a></div>
+                        </div>
+                    </div>
+
+                    <div class="ec-base-box center gBlank20" module="attend_message">
+                        <p>{$attend_message}</p>
+                    </div>
+
+                    <table module="attend_calendar" border="1" summary="">
+                        <!--
+                            $login_page = /member/login.html
+                        -->
+                        <caption>출석체크 달력</caption>
+                        <colgroup>
+                            <col style="width:15%;" />
+                            <col style="width:14%;" />
+                            <col style="width:14%;" />
+                            <col style="width:14%;" />
+                            <col style="width:14%;" />
+                            <col style="width:14%;" />
+                            <col style="width:15%;" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="sun">일</th>
+                                <th scope="col">월</th>
+                                <th scope="col">화</th>
+                                <th scope="col">수</th>
+                                <th scope="col">목</th>
+                                <th scope="col">금</th>
+                                <th scope="col" class="sat">토</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><p>{$sun}</p></td>
+                                <td><p>{$mon}</p></td>
+                                <td><p>{$the}</p></td>
+                                <td><p>{$wed}</p></td>
+                                <td><p>{$thu}</p></td>
+                                <td><p>{$fri}</p></td>
+                                <td><p>{$sat}</p></td>
+                            </tr>
+                            <tr>
+                                <td><p>{$sun}</p></td>
+                                <td><p>{$mon}</p></td>
+                                <td><p>{$the}</p></td>
+                                <td><p>{$wed}</p></td>
+                                <td><p>{$thu}</p></td>
+                                <td><p>{$fri}</p></td>
+                                <td><p>{$sat}</p></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="btnArea">
-                <a href="#none" class="btnSubmitFix sizeS" onclick="{$action_capcha_do}">확인</a>
-                <a href="#none" class="btnNormalFix sizeS" onclick="{$action_capcha_undo}">취소</a>
+
+            <!-- 마이페이지 : 메뉴 -->
+            <div class="my_side">
+                <p class="my_side_tit"><a href="/myshop/index.html">마이페이지</a></p>
+                <!--@import(/myshop/myshop_main.html)-->
             </div>
-            <div class="close"><a href="#none" onclick="$('.attendSecurityLayer').hide();"><img src="//img.echosting.cafe24.com/skin/base/common/btn_close.gif" alt="닫기" /></a></div>
+
+            <!-- 마이페이지 : 앱 설정 -->
+            <a href="plusygnext://pushsetting" class="my_app app_only"><!--@import(/morenvyimg/ico_cog.svg)--><span>앱 설정</span><!--@import(/morenvyimg/my_arr_r16.svg)--></a>
         </div>
     </div>
 </div>

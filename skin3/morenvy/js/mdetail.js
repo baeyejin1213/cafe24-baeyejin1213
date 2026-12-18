@@ -46,6 +46,19 @@ jQuery(function ($) {
         $(thumbList).on('click', 'li', function () { keySwiper.slideTo(Number(this.getAttribute('data-i')) || 0); });
     }
 
+    /* 대표 이미지 왼쪽 위 배지 : 상품 추가항목 1(#prdFlag), 비면 상품정보 표의 Flag 줄. 글자만 씀 */
+    (function () {
+        var holder = document.getElementById('prdFlag'), txt = window.mFlagText ? window.mFlagText(holder) : '';
+        if (!txt && window.mFlagText) txt = window.mFlagText($('.xans-product-detaildesign tr').filter(function () {
+            return (this.getAttribute('rel') || '').trim().toLowerCase() === window.M_FLAG_TITLE;
+        }).find('td')[0]);
+        if (!txt || /\{\$/.test(txt) || !$keyImg.length || $keyImg[0].querySelector('.prd_flag')) return;
+        var b = document.createElement('span');
+        b.className = 'prd_flag';
+        b.textContent = txt;
+        $keyImg[0].appendChild(b);
+    })();
+
     /* 판매 일정 · 배송 일정 : 값이 없으면 숨김 */
     $('.prd_sched dl').each(function () {
         var dd = this.querySelector('dd');

@@ -438,6 +438,81 @@ document.addEventListener('after-morenvy-banner-area', function (e) {
     } catch (e) {}
 })();
 
+/* 가로로 넘기는 탭 줄 : Swiper (줄 안에 swiper-wrapper를 넣고 항목을 옮김, mq가 맞지 않으면 원래대로)
+   간격은 CSS의 gap을 읽어 탭 오른쪽 여백(--sw-gap)으로 줌 — Swiper는 탭 폭에 여백까지 넣어 재므로 spaceBetween은 0 */
+window.mSwipeRow = function (list, mq) {
+    if (!list || !window.Swiper || list.getAttribute('data-swipe')) return;
+    list.setAttribute('data-swipe', '1');
+    var media = mq && window.matchMedia ? window.matchMedia(mq) : null, sw = null, wrap = null;
+    function gap() {
+        var g = parseFloat(getComputedStyle(list).columnGap) || 0;
+        list.style.setProperty('--sw-gap', g + 'px');
+        return g;
+    }
+    function current() {
+        var i = -1;
+        Array.prototype.some.call(wrap.children, function (el, k) {
+            if (el.matches('.selected, .on, [aria-selected="true"]') || el.querySelector('.on, [aria-selected="true"], [aria-current]')) { i = k; return true; }
+            return false;
+        });
+        return i;
+    }
+    function on() {
+        if (sw || !list.children.length) return;
+        wrap = document.createElement('div');
+        wrap.className = 'swiper-wrapper';
+        while (list.firstChild) wrap.appendChild(list.firstChild);
+        list.appendChild(wrap);
+        Array.prototype.forEach.call(wrap.children, function (el) {
+            el.classList.add('swiper-slide');
+            Array.prototype.forEach.call(el.querySelectorAll('a, img'), function (a) { a.setAttribute('draggable', 'false'); });
+        });
+        list.classList.add('swiper', 'm_swipe');
+        list.scrollLeft = 0;
+        gap();
+        sw = new Swiper(list, {
+            slidesPerView: 'auto', spaceBetween: 0, freeMode: true, watchOverflow: true, observer: true, observeParents: true, a11y: {enabled: false},
+            on: {beforeResize: gap}
+        });
+        var i = current();
+        if (i > 0) sw.slideTo(i, 0);
+    }
+    function off() {
+        if (!sw) return;
+        sw.destroy(true, true); sw = null;
+        Array.prototype.forEach.call(wrap.children, function (el) { el.classList.remove('swiper-slide'); });
+        while (wrap.firstChild) list.insertBefore(wrap.firstChild, wrap);
+        list.removeChild(wrap); wrap = null;
+        list.classList.remove('swiper', 'm_swipe', 'swiper-backface-hidden');
+        list.style.removeProperty('--sw-gap');
+    }
+    function apply() { if (!media || media.matches) on(); else off(); }
+    /* 키보드로 가려진 탭에 오면 그 탭이 보이게 (숨긴 줄이 저절로 스크롤되는 것도 막음) */
+    list.addEventListener('scroll', function () { if (sw) list.scrollLeft = 0; });
+    list.addEventListener('focusin', function (e) {
+        if (!sw) return;
+        var k = Array.prototype.indexOf.call(wrap.children, e.target.closest('.swiper-slide'));
+        var r = e.target.getBoundingClientRect(), b = list.getBoundingClientRect();
+        if (k > -1 && (r.left < b.left || r.right > b.right)) sw.slideTo(k);
+    });
+    apply();
+    if (media) { if (media.addEventListener) media.addEventListener('change', apply); else if (media.addListener) media.addListener(apply); }
+    list.mSwipe = function (i) { if (sw) sw.slideTo(i); };
+};
+(function () {
+    function init() {
+        Array.prototype.forEach.call(document.querySelectorAll('.ec-base-tab.typeNav .menu'), function (el) { window.mSwipeRow(el, '(max-width: 1024px)'); });
+        Array.prototype.forEach.call(document.querySelectorAll('.bd_group ul, .bd_faq .bd_cate .board_cate_wrap, .m_sec06 .board_tabs'), function (el) { window.mSwipeRow(el); });
+    }
+    /* 다른 스크립트(선택 표시·제목 등)가 끝난 뒤 */
+    if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+    /* 메인 NEW 탭 : 배너관리자가 그린 뒤 */
+    document.addEventListener('after-morenvy-banner-area', function (e) {
+        var el = e && e.elem;
+        if (el && el.classList && el.classList.contains('new_tabs') && el.querySelector('.m_tab')) setTimeout(function () { window.mSwipeRow(el); }, 0);
+    });
+})();
+
 /* 회원정보 수정 페이지에 오면 메인 MY PICK 의 선호 아티스트 저장값을 지움 (바꾼 값을 메인에서 바로 읽게) */
 if (/\/member\/modify/.test(location.pathname)) {
     try { sessionStorage.removeItem('my_artist_v2'); } catch (e) {}
@@ -449,6 +524,30 @@ function mStripWon(root) {
     Array.prototype.forEach.call(list, function (el) {
         var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n;
         while ((n = w.nextNode())) { if (n.nodeValue.indexOf('원') > -1) n.nodeValue = n.nodeValue.replace(/\s*원/g, ''); }
+    });
+    mFlagBadge(root);  // 카드를 새로 붙이는 곳마다 이 함수를 부르므로 같이 처리
+}
+
+/* 상품 추가항목 1 "Flag" 값을 썸네일 왼쪽 위 배지로 (이미지 꾸미기 자리, 시안 EXCLUSIVE). 관리자 값은 글자만 씀 */
+var M_FLAG_TITLE = 'flag';  // 상품정보 표시설정의 항목 이름(앞뒤 공백·대소문자 무시)
+function mFlagText(li) {
+    if (!li || li.classList.contains('displaynone')) return '';
+    return (li.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+}
+function mFlagBadge(root) {
+    var items = (root || document).querySelectorAll('.prd_item');
+    Array.prototype.forEach.call(items, function (item) {
+        var thumb = item.querySelector('.thumb');
+        if (!thumb || thumb.querySelector('.prd_flag')) return;
+        var li = Array.prototype.filter.call(item.querySelectorAll('.spec li[rel]'), function (el) {
+            return el.getAttribute('rel').trim().toLowerCase() === M_FLAG_TITLE;
+        })[0];
+        var txt = mFlagText(li);
+        if (!txt) return;
+        var b = document.createElement('span');
+        b.className = 'prd_flag';
+        b.textContent = txt;
+        thumb.appendChild(b);
     });
 }
 
@@ -593,6 +692,43 @@ jQuery(function ($) {
         var sub = t.closest('.my_sub_head') && document.querySelector('.myshopArea .titleArea--myshop h2'), name = c.querySelector('.page_name');
         if (sub && name) name.textContent = sub.textContent.replace(/\s+/g, ' ').trim();
         left.insertBefore(c, left.firstChild);
+    })();
+
+    /* 로그인 : 좌측 상품 벽. 메인분류 썸네일을 6줄 x 7장으로 차례로 되풀이해 깔고, 줄마다 한 벌 더 붙여 끊김 없이 흐르게 함 (PC 만) */
+    (function () {
+        var box = document.querySelector('.login_wrap .login_visual');
+        if (!box) return;
+        var pc = window.matchMedia('(min-width: 1025px)'), stage = null;
+        var ROWS = [[84, .066], [76, .069], [90, .989], [80, .982], [94, .957], [86, .016]], PER = 7;
+        var build = function () {
+            var srcs = [];
+            box.querySelectorAll('.login_wall_src img').forEach(function (img) {
+                var s = img.getAttribute('src');
+                if (s && srcs.indexOf(s) < 0) srcs.push(s);
+            });
+            if (!srcs.length) return false;
+            stage = document.createElement('div'); stage.className = 'login_wall_stage';
+            var plane = document.createElement('div'); plane.className = 'login_wall_plane';
+            ROWS.forEach(function (v, r) {
+                var row = document.createElement('div'); row.className = 'login_wall_row';
+                row.style.setProperty('--r', r); row.style.setProperty('--d', v[0] + 's'); row.style.setProperty('--p', v[1]);
+                for (var k = 0; k < PER * 2; k++) {
+                    var img = document.createElement('img');
+                    img.src = srcs[(r * PER + k % PER) % srcs.length]; img.alt = ''; img.decoding = 'async';
+                    row.appendChild(img);
+                }
+                plane.appendChild(row);
+            });
+            stage.appendChild(plane); box.appendChild(stage);
+            return true;
+        };
+        var fit = function () {
+            if (!pc.matches) return;
+            if (!stage && !build()) return;
+            stage.style.setProperty('--s', Math.max(box.clientWidth / 960, box.clientHeight / 1280));
+        };
+        fit();
+        window.addEventListener('resize', fit);
     })();
 
     /* 로그인 : 비회원 주문조회 화면, 입력칸 이름 · 자동완성, 최근 로그인 SNS, 모바일 키보드 */
@@ -964,9 +1100,10 @@ jQuery(function ($) {
         document.addEventListener('ygcal:artists', draw);
     })();
 
-    /* 마이페이지 : 메뉴 숫자 (모바일) — 구매내역 · 적립금 박스에 카페24가 채운 숫자를 메뉴에 같이 보여 줌 */
+    /* 마이페이지 : 메뉴 숫자 (모바일) — 구매내역 · 적립금 박스에 카페24가 채운 숫자를 메뉴에 같이 보여 줌
+       메인이 아닌 페이지는 myshop_main.html 아래 숨긴 박스(.my_bank_src)에서 받음 */
     (function () {
-        var bank = document.querySelector('.my_wrap .my_bank'), menu = document.querySelector('.my_wrap .my_side .xans-myshop-main');
+        var bank = document.querySelector('.my_wrap .my_bank') || document.querySelector('.my_bank_src'), menu = document.querySelector('.xans-myshop-main');
         if (!bank || !menu) return;
         function slot(href) {
             var a = menu.querySelector('a[href$="' + href + '"]');
@@ -992,6 +1129,37 @@ jQuery(function ($) {
         }
         sync();
         if (window.MutationObserver) new MutationObserver(sync).observe(bank, {childList: true, characterData: true, subtree: true});
+    })();
+
+    /* 출석체크 : 오늘 표시 · 보이는 달의 출석 수 (카페24 변수가 없어 달력의 출석 아이콘을 셈) · 이벤트 기간이 아니면 안내 문구만 */
+    (function () {
+        var box = document.querySelector('.att_box');
+        if (!box) return;
+        var day = box.querySelector('.xans-attend-calendarhead .day'), sum = box.querySelector('.att_sum');
+        var ym = day ? day.textContent.match(/(\d{4})\D+(\d{1,2})/) : null;
+        if (!ym) {
+            box.classList.add('is_off');
+            return;
+        }
+        if (sum) {
+            sum.querySelector('.att_month').textContent = +ym[2];
+            sum.querySelector('.att_cnt').textContent = box.querySelectorAll('.xans-attend-calendar td p img:not([alt="미출석"]):not([id])').length;
+            sum.classList.add('is_on');
+        }
+        /* 오늘 : 쇼핑몰 기준(한국 시간) 날짜 */
+        var now = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+        if (+ym[1] === now.getFullYear() && +ym[2] === now.getMonth() + 1) {
+            box.querySelectorAll('.xans-attend-calendar td p').forEach(function (p) {
+                if (parseInt(p.textContent, 10) === now.getDate()) p.classList.add('is_today');
+            });
+        }
+        /* 보안문자 창이 열리면 입력칸으로 */
+        var layer = box.querySelector('.attendSecurityLayer'), input = layer && layer.querySelector('#secure_text');
+        if (layer && input && window.MutationObserver) {
+            new MutationObserver(function () {
+                if (layer.style.display !== 'none') input.focus();
+            }).observe(layer, {attributes: true, attributeFilter: ['style']});
+        }
     })();
 
     /* 회원가입 완료 : 가입 쿠폰 수 (카페24 변수가 없어 숨긴 쿠폰 목록을 셈) */

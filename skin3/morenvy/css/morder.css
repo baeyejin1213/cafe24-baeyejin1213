@@ -255,6 +255,7 @@ body.v2 #wrap {background-color: #000 !important;}
 /* 안내 · 표 · 상자 */
 .v2 #wrap #mCafe24Order :is(p, li, span, strong, em, dt, dd, th, td, label, legend, caption, h2, h3, h4, h5, div) {border-color: var(--gray-45);}
 .v2 #wrap #mCafe24Order :is(.ec-base-help, .ec-base-box, .ec-base-table, .ec-base-table table, .ec-base-table th, .ec-base-table td) {border-color: var(--gray-45); background-color: transparent;}
+.v2 #wrap #mCafe24Order .ec-area-shipping-companies .ec-base-help {margin-left: 0;}
 .v2 #wrap #mCafe24Order :is(.txtWarn, .segment .ec-base-table .txtRed) {color: var(--point-red);}
 .v2 #wrap #mCafe24Order .agreeArea .checkNone ul {border-radius: .8rem; background-color: var(--gray-2e);}
 

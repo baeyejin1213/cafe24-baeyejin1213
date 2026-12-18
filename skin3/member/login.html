@@ -9,10 +9,18 @@
 </div>
 
 <div class="login_wrap">
-    <!-- 로그인 01 : 좌측 배너 -->
-    <!-- 앱스토어 - 배너관리자 - [로그인 : 좌측 배너] 에서 수정가능합니다 -->
-    <div class="login_visual morenvy-banner-area" area_id="1701">
-        <div class="morenvy-banner">{#imgTag_1}</div>
+    <!-- 로그인 01 : 좌측 상품 벽 -->
+    <!-- 관리자 - 상품 - 메인분류 에 진열한 상품 썸네일이 흐름 (벽은 mcommon.js 가 만듦) -->
+    <div class="login_visual" aria-hidden="true">
+        <div class="login_wall_src" module="product_listmain_392">
+            <!--
+                $count = 42
+            -->
+            <ul>
+                <li><img src="{$image_medium}" alt="" loading="lazy" /></li>
+                <li><img src="{$image_medium}" alt="" loading="lazy" /></li>
+            </ul>
+        </div>
     </div>
 
     <div class="left">
