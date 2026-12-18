@@ -1456,6 +1456,18 @@ var mPostMeta = {
         while ((m = re.exec(rest)) && dates.length < 2) dates.push({num: +m[1] * 10000 + +m[2] * 100 + +m[3], txt: m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2)});
         return {place: place, start: dates[0] || null, end: dates[1] || null};
     },
+    /* 줄이 없는 글 : 템플릿의 장소 · 날짜 */
+    fromTpl: function (root) {
+        var tpl = root.querySelector('.post_tpl'), p = tpl && tpl.querySelector('.tpl_place strong'), d = tpl && tpl.querySelector('.tpl_date strong');
+        if (!p && !d) return null;
+        var m = mPostMeta.parse('■ ' + (d ? d.textContent : ''));
+        m.place = p ? p.textContent.trim() : '';
+        return m;
+    },
+    get: function (root) {
+        var el = mPostMeta.find(root);
+        return el ? mPostMeta.parse(el.textContent) : mPostMeta.fromTpl(root);
+    },
     text: function (place, start, end) {
         var d = function (v) { return (v || '').replace(/-/g, '.'); };
         var date = start ? d(start) + ' ~' + (end ? ' ' + d(end) : '') : '';
@@ -1494,15 +1506,15 @@ var mPostMeta = {
         var src = li.querySelector('template.bd_src'), a = li.querySelector('a[href]');
         var root = src && src.content;
         if (root && root.childNodes.length && !/\{\$content\}/.test(root.textContent)) {
-            var el = mPostMeta.find(root);
-            if (el) draw(li, mPostMeta.parse(el.textContent));
+            var meta = mPostMeta.get(root);
+            if (meta) draw(li, meta);
             return;
         }
         /* 목록에 본문이 안 나오면 글 화면에서 읽음 */
         if (!a || !window.fetch || !window.DOMParser) return;
         fetch(a.href, {credentials: 'same-origin'}).then(function (r) { return r.text(); }).then(function (html) {
-            var detail = new DOMParser().parseFromString(html, 'text/html').querySelector('.bd_view .detail'), el = detail && mPostMeta.find(detail);
-            if (el) draw(li, mPostMeta.parse(el.textContent));
+            var detail = new DOMParser().parseFromString(html, 'text/html').querySelector('.bd_view .detail'), meta = detail && mPostMeta.get(detail);
+            if (meta) draw(li, meta);
         }).catch(function () {});
     });
 
@@ -1557,11 +1569,11 @@ var mPostMeta = {
         return inFrames(form);
     }
     function toInput(v) { return v ? v.txt.replace(/\./g, '-') : ''; }
-    function fill(el) {
-        var m = mPostMeta.parse(el.textContent);
-        place.value = m.place;
-        start.value = toInput(m.start);
-        end.value = toInput(m.end);
+    var base = {place: '', start: '', end: ''};
+    function fill(m) {
+        place.value = base.place = m.place;
+        start.value = base.start = toInput(m.start);
+        end.value = base.end = toInput(m.end);
         dates();
     }
     var RE = /<p[^>]*class="?[^">]*post_meta[^>]*>[\s\S]*?<\/p>\s*/i;
@@ -1577,19 +1589,34 @@ var mPostMeta = {
     });
     dates();
 
-    /* 수정 : 있던 줄을 칸에 채우고 본문에서 뺌 (에디터는 본문이 늦게 채워져서 찾을 때까지 기다림) */
+    /* 수정 : 있던 줄(없으면 템플릿의 장소 · 날짜)을 칸에 채우고 줄은 본문에서 뺌 (에디터는 본문이 늦게 채워져서 기다림) */
     var filled = false, tries = 0;
     function take(root) {
-        var el = root && mPostMeta.find(root);
-        if (el && !filled) { fill(el); filled = true; }
+        if (!root) return null;
+        var el = mPostMeta.find(root), m = el ? mPostMeta.parse(el.textContent) : mPostMeta.fromTpl(root);
+        if (m && !filled) { fill(m); filled = true; }
         return el;
     }
     if (ta && ta.value && take(new DOMParser().parseFromString(ta.value, 'text/html').body)) ta.value = ta.value.replace(RE, '');
     (function load() {
-        var el = take(editable());
+        var ed = editable(), el = take(ed);
         if (el) return el.parentNode.removeChild(el);
+        if (ed && ed.querySelector('.post_tpl')) return;
         if (++tries < 40) setTimeout(load, 300);
     })();
+
+    /* 칸을 고치면 템플릿의 장소 · 날짜 글자도 같이 바꿈 */
+    function day(v) {
+        var p = v.split('-'), w = '일월화수목금토'.charAt(new Date(+p[0], p[1] - 1, +p[2]).getDay());
+        return p.join('.') + '(' + w + ')';
+    }
+    function syncTpl(ed) {
+        var tp = ed.querySelector('.post_tpl');
+        if (!tp) return;
+        var ps = tp.querySelector('.tpl_place strong'), ds = tp.querySelector('.tpl_date strong'), pv = place.value.trim();
+        if (ps && pv && pv !== base.place) ps.textContent = pv;
+        if (ds && start.value && (start.value !== base.start || end.value !== base.end)) ds.textContent = day(start.value) + (end.value ? ' - ' + day(end.value) : '');
+    }
 
     /* 등록 · 수정 : 본문 맨 앞에 한 줄 넣음 (등록 onclick 보다 먼저) */
     document.addEventListener('click', function (e) {
@@ -1599,6 +1626,7 @@ var mPostMeta = {
         if (ed) {
             var old = mPostMeta.find(ed);
             if (old) old.parentNode.removeChild(old);
+            syncTpl(ed);
             if (txt) {
                 var p = ed.ownerDocument.createElement('p');
                 p.className = 'post_meta';
@@ -1736,5 +1764,38 @@ var mPostMeta = {
         edge();
         window.addEventListener('resize', edge);
         if (window.Swiper) sw = new Swiper(box, {slidesPerView: 'auto', spaceBetween: 16, grabCursor: true, slidesOffsetAfter: 16, watchOverflow: true});
+    });
+
+    /* 공지 : 게시글 링크만 넣으면 그 글의 제목 · 작성일을 채움 */
+    function part(a, cls) {
+        var el = a.querySelector('.' + cls);
+        if (!el) {
+            el = document.createElement('span');
+            el.className = cls;
+            a.appendChild(el);
+        }
+        return el;
+    }
+    [].slice.call(tpl.querySelectorAll('.tpl_notice a[href]'), 0, 10).forEach(function (a) {
+        if (!a.querySelector('.tpl_notice_tit')) {
+            var txt = a.textContent.trim();
+            while (a.firstChild) a.removeChild(a.firstChild);
+            part(a, 'tpl_notice_tit').textContent = txt;
+        }
+        part(a, 'tpl_notice_date');
+        if (a.hostname !== location.hostname || !/\/article\/|\/read\.html/.test(a.pathname) || !window.fetch || !window.DOMParser) return;
+        var url = pre && a.pathname.indexOf(pre + '/') !== 0 ? pre + a.pathname + a.search : a.href;
+        fetch(url, {credentials: 'same-origin'}).then(function (r) { return r.text(); }).then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html'), h = doc.querySelector('.bd_view_head h3');
+            if (!h || !h.textContent.trim()) return;
+            a.querySelector('.tpl_notice_tit').textContent = h.textContent.trim();
+            [].some.call(doc.querySelectorAll('.bd_view_head .bd_info li'), function (li) {
+                var m = li.textContent.match(/(\d{4})-(\d{2})-(\d{2})/);
+                if (!m) return false;
+                var w = '일월화수목금토'.charAt(new Date(+m[1], m[2] - 1, +m[3]).getDay());
+                a.querySelector('.tpl_notice_date').textContent = m[1] + '.' + m[2] + '.' + m[3] + '(' + w + ')';
+                return true;
+            });
+        }).catch(function () {});
     });
 })();
