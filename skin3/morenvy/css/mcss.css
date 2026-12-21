@@ -663,6 +663,7 @@ html.is_app .app_only {display: block !important;}
 body.searchOn .h_dim {opacity: 1; visibility: visible;}
 html {scrollbar-gutter: stable;}
 body.searchOn {overflow: hidden;}
+body.searchOn #footer {z-index: 97;}  /* 푸터(99)가 검색창·딤 위로 올라오지 않게 */
 
 #searchBarForm {position: fixed; top: calc(var(--ban-h) + var(--head-h)); left: 0; right: auto; z-index: 99; width: 100%; max-width: none; height: auto; max-height: calc(100% - var(--ban-h) - var(--head-h)); margin: 0; padding: 0; border-radius: 0; background-color: #000; overflow-y: auto; opacity: 1; visibility: hidden; transform: translateY(-1rem); transition: transform .3s, visibility .3s, opacity .3s; opacity: 0;}
 #searchBarForm.active {right: auto; max-width: none; visibility: visible; opacity: 1; transform: none;}
@@ -1805,6 +1806,21 @@ body.h_hide .list_project .pj_tab {top: 0;}
 .list_search .ls_top .cate_prd {margin-top: 4rem;}
 .list_search .ls_top + .cate_prd {margin-top: 0;}
 .list_search .searchOrder {margin: 0; padding: 0; border: 0;}
+/* 검색미노출(추가항목 17 = Y) 상품 : search.js 가 숨기고 개수를 맞추기 전(.srch_ready 전)엔 검색창만 보임.
+   준비되면 인기 검색어 → 개수 → 목록 순으로 살짝 올라오며 보이고, 카드는 하나씩(--i, search.js). JS 가 멈춰도 3초 뒤엔 보임 */
+.list_search :is(.ls_hot, .cate_prd, .ls_none) {transition: opacity .5s ease, translate .5s ease;}
+.list_search .ls_top .cate_prd,
+.list_search .ls_none {transition-delay: .08s;}
+.list_search .ls_top + .cate_prd {transition-delay: .16s;}
+.list_search:not(.srch_ready) :is(.ls_hot, .cate_prd, .ls_none) {visibility: hidden; opacity: 0; translate: 0 1.6rem; animation: srchShow 0s 3s forwards;}
+@keyframes srchShow {to {visibility: visible; opacity: 1; translate: none;}}
+.list_search .prd_item.srch_in {animation: srchIn .5s ease calc(.16s + var(--i, 0) * .05s) both;}
+@keyframes srchIn {from {opacity: 0; translate: 0 1.6rem;}}
+.list_search .prd_item.srch_off {display: none !important;}
+@media (prefers-reduced-motion: reduce) {
+    .list_search :is(.ls_hot, .cate_prd, .ls_none) {transition: none; translate: none !important;}
+    .list_search .prd_item.srch_in {animation: none;}
+}
 /* 결과 없음 : 안내 + "이런 검색어는 어떠세요?" 인기 검색어 # 태그 */
 .list_search .ls_none {margin-top: 4rem;}
 .list_search .ls_none.displaynone {display: none;}
