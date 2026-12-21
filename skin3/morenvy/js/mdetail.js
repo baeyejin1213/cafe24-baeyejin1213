@@ -316,6 +316,51 @@ jQuery(function ($) {
         }).catch(function () {});
     })();
 
+    /* 음반 판매량 집계 안내 : ALBUM 분류 상품만. 분류 경로에 없으면 ALBUM 분류 안에서 상품을 검색 */
+    (function () {
+        var box = document.querySelector('.chart_box');
+        var no = $('.product_seq').val() || '';
+        var name = $.trim($('.infoArea .prd_name').text());
+        if (!box) return;
+
+        function isAlbum(v) { return $.trim(v).toUpperCase() === 'ALBUM'; }
+        function show() { box.classList.add('on'); }
+
+        var path = $('.prd_artist li:not(.displaynone) a').map(function () {
+            var href = this.getAttribute('href') || '';
+            return {name: $.trim(this.textContent), no: (href.match(/\/category\/[^\/]+\/(\d+)/) || href.match(/cate_no=(\d+)/) || [])[1]};
+        }).get();
+        if (path.some(function (p) { return isAlbum(p.name); })) return show();
+        if (!/^\d+$/.test(no) || !name || !window.fetch || !window.DOMParser || !window.Promise) return;
+
+        var KEY = 'album_chart_' + no, saved = null;
+        try { saved = sessionStorage.getItem(KEY); } catch (err) {}
+        if (saved) { if (saved === 'Y') show(); return; }
+
+        function get(url) {
+            return fetch(url, {credentials: 'same-origin'}).then(function (r) { if (!r.ok) throw r.status; return r.text(); });
+        }
+
+        get('/exec/front/Product/SubCategory').then(function (txt) {
+            var albums = JSON.parse(txt).filter(function (c) { return isAlbum(String(c.name).replace(/<[^>]*>/g, '')); });
+            /* 아티스트를 알면 그 아티스트의 ALBUM 과 최상위 ALBUM 만 */
+            if (path.length > 1 && path[0].name.toUpperCase() === 'ARTIST') {
+                albums = albums.filter(function (c) {
+                    return Number(c.parent_cate_no) === 1 || path.some(function (p) { return p.no === String(c.parent_cate_no); });
+                });
+            }
+            return Promise.all(albums.map(function (c) {
+                return get('/product/search.html?category_no=' + Number(c.cate_no) + '&keyword=' + encodeURIComponent(name)).then(function (html) {
+                    return !!new DOMParser().parseFromString(html, 'text/html').getElementById('anchorBoxId_' + no);
+                });
+            }));
+        }).then(function (found) {
+            var yes = found.indexOf(true) > -1;
+            if (yes) show();
+            try { sessionStorage.setItem(KEY, yes ? 'Y' : 'N'); } catch (err) {}
+        }).catch(function () {});
+    })();
+
     /* MORE VIEW : 안내 + 상세정보를 합친 높이로 판단, 이미지가 늦게 떠도 다시 잼 */
     (function () {
         var view = document.querySelector('#prdDetail .detail_view');
