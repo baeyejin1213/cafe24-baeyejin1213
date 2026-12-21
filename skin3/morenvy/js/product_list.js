@@ -589,14 +589,14 @@ $(document).ready(function () { // 시작 코드블럭
     }
 
     /* 게시판 목록 페이지를 받아 글 주소·사진·제목·분류·기간만 꺼내 새로 그림 */
-    function boardRows(doc) {
+    function boardRows(doc, type) {
         var out = [];
         each(doc.querySelectorAll('[class*="xans-board-list-"] li'), function (li) {
             var a = li.querySelector('a[href]');
             if (!a) return;
             var href = (a.getAttribute('href') || '').trim();
             if (!SAFE_PATH.test(href)) return;
-            var sub = li.querySelector('.subject_txt, .subject') || a;
+            var sub = li.querySelector('.subject_txt') || li.querySelector('.subject') || a;
             var period = '';
             each(sub.querySelectorAll('span:not(.comment)'), function (s) { if (!period) period = (s.textContent || '').replace(/\s+/g, ' ').trim(); });
             var t = sub.cloneNode(true);
@@ -605,7 +605,15 @@ $(document).ready(function () { // 시작 코드블럭
             var imgEl = li.querySelector('.thumbnail img, img');
             var img = imgEl ? safeUrl(imgEl.getAttribute('src')) : '';
             if (/198x198\.gif$/.test(img)) img = '';
-            if (title) out.push({href: href, title: title, img: img, period: period, status: (a.getAttribute('data-status') || '').trim().slice(0, 20)});
+            var it = {href: href, title: title, img: img, period: period, place: '', status: (a.getAttribute('data-status') || '').trim().slice(0, 20)};
+            if (type === 'news') {
+                /* NEWS : data-status 는 아티스트 이름이라, 상태 · 장소 · 기간은 본문(template)에서 (mcommon.js mPostMeta) */
+                var src = li.querySelector('template.bd_src'), pm = window.mPostMeta, meta = src && pm && pm.status ? pm.get(src.content) : null;
+                it.status = meta ? pm.status(meta) : '';
+                it.period = meta ? pm.period(meta) : '';
+                it.place = meta ? meta.place.slice(0, 100) : '';
+            }
+            if (title) out.push(it);
         });
         return out;
     }
@@ -613,12 +621,13 @@ $(document).ready(function () { // 시작 코드블럭
         var li = document.createElement('li'), a = document.createElement('a');
         var imgBox = document.createElement('span'), txt = document.createElement('span'), tit = document.createElement('strong');
         a.setAttribute('href', it.href);
+        if (it.status === '종료') li.className = 'end';
         imgBox.className = 'b_img';
         if (it.img) { var img = document.createElement('img'); img.src = it.img; img.alt = ''; img.loading = 'lazy'; imgBox.appendChild(img); }
         txt.className = 'b_txt';
-        if (type === 'event' && it.status) {
+        if (it.status) {
             var st = document.createElement('em');
-            st.className = 'b_st' + (it.status === '종료' ? ' end' : '');
+            st.className = 'b_st' + (it.status === '종료' ? ' end' : it.status === '진행 예정' ? ' soon' : '');
             st.textContent = it.status;
             txt.appendChild(st);
         }
@@ -630,6 +639,19 @@ $(document).ready(function () { // 시작 코드블럭
             d.className = 'b_date';
             d.textContent = it.period;
             txt.appendChild(d);
+        }
+        if (type === 'news' && (it.place || it.period)) {
+            var box = document.createElement('span');
+            box.className = 'b_meta';
+            [['place', it.place], ['period', it.period]].forEach(function (m) {
+                if (!m[1]) return;
+                var row = document.createElement('span'), t = document.createElement('span');
+                row.className = m[0];
+                t.textContent = m[1];
+                row.appendChild(t);
+                box.appendChild(row);
+            });
+            txt.appendChild(box);
         }
         a.appendChild(imgBox);
         a.appendChild(txt);
@@ -655,7 +677,7 @@ $(document).ready(function () { // 시작 코드블럭
                         if (/^\d+$/.test(v)) st.cats[norm(o.textContent)] = v;
                     });
                 }
-                return boardRows(doc);
+                return boardRows(doc, st.type);
             })['catch'](function (e) { delete st.cache[key]; throw e; }));
     }
     function cateNo(st, v) { return /^\d+$/.test(v) ? v : (st.cats && st.cats[norm(v)]) || ''; }
@@ -670,7 +692,8 @@ $(document).ready(function () { // 시작 코드블럭
             if (st.type === 'news') {
                 var n = cateNo(st, st.fixed);
                 link = n;
-                return n ? boardFetch(st, n) : all;
+                if (n) return boardFetch(st, n);
+                return st.fixed ? [] : all;  /* 정한 분류가 게시판에 없으면 다른 아티스트 글을 보이지 않게 비움 */
             }
             /* EVENT : 게시판에 없는 분류 버튼은 숨김 */
             each(st.panel.querySelectorAll('.board_cate [data-cate]'), function (b) {
@@ -720,6 +743,18 @@ $(document).ready(function () { // 시작 코드블럭
         return has;
     }
 
+    /* 검색미노출(추가항목 17 = Y) 상품 숨기고 개수 맞추기 (mcommon.js mNoSearch)
+       이 분류의 상품정보 표시설정에서 "검색미노출"을 켜야 숨겨짐 */
+    var noSearch = null;
+    function initNoSearch() {
+        if (!window.mNoSearch) { wrap.classList.add('srch_ready'); return; }
+        noSearch = window.mNoSearch(wrap, 'nosearch_cate.html', {cate_no: curCate()}, function () {
+            wrap.querySelector('.cate_empty').hidden = false;
+            wrap.classList.add('is_empty');
+        });
+        noSearch.start();
+    }
+
     /* MORE VIEW : 다음 페이지 상품을 받아 이어 붙임 (실패하면 그 페이지로 이동) */
     function pageOf(href) {
         try { return parseInt(new URL(href, location.href).searchParams.get('page'), 10) || 1; } catch (e) { return 1; }
@@ -732,18 +767,14 @@ $(document).ready(function () { // 시작 코드블럭
         wrap.classList.add('is_more');
         btn.hidden = cur >= last;
         btn.addEventListener('click', function () {
-            if (btn.disabled) return;
+            if (btn.disabled || (noSearch && !noSearch.next())) return;
             var u = new URL(location.href);
             u.searchParams.set('page', String(cur + 1));
             u.hash = '';
             if (u.origin !== location.origin) return;
             btn.disabled = true;
-            fetch(u.href, {credentials: 'same-origin'})
-                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-                .then(function (html) {
-                    var doc = new DOMParser().parseFromString(html, 'text/html');
-                    var items = doc.querySelectorAll('.list_cate .cate_list .prd_list > li[id^="anchorBoxId_"]');
-                    if (!items.length) throw new Error('empty');
+            window.mFetchList(u.href, '.list_cate .cate_list .prd_list > li[id^="anchorBoxId_"]')
+                .then(function (items) {
                     each(items, function (li) {
                         if (!document.getElementById(li.id)) list.appendChild(document.importNode(li, true));
                     });
@@ -753,7 +784,11 @@ $(document).ready(function () { // 시작 코드블럭
                     if (window.mStripWon) window.mStripWon(list);
                     btn.hidden = cur >= last;
                     btn.disabled = false;
-                })['catch'](function () { location.href = u.href; });
+                    if (noSearch) noSearch.done(cur >= last);  // 버튼을 푼 뒤에 (모자라면 다음 쪽을 이어 받음)
+                })['catch'](function () {
+                    btn.disabled = false;
+                    if (!noSearch || !noSearch.fail()) location.href = u.href;
+                });
         });
     }
 
@@ -918,6 +953,7 @@ $(document).ready(function () { // 시작 코드블럭
         onInfo(initTabs);
         initNav();
         if (initEmpty()) initMore();
+        initNoSearch();  // MORE VIEW 버튼 보임 여부를 정한 뒤
         initSticky();
         if (window.mStripWon) window.mStripWon(wrap);
         window.addEventListener('load', function () { if (window.mStripWon) window.mStripWon(wrap); });

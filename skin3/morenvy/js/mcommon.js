@@ -1278,6 +1278,160 @@ jQuery(function ($) {
 });
 
 
+/* 공통 : 검색미노출(상품 추가항목 17 = Y) 상품 숨기기 — 분류 목록(product_list.js) · 검색 결과(search.js)
+   목록 : 카드에 찍힌 "검색미노출" 줄을 보고 숨긴 뒤 바로 보임 (wrap.srch_ready → CSS 가 가려 둔 것이 보임)
+   개수 : 데이터 파일(file)에서 전체를 받아(200개씩) 세고, 그동안 개수 글자만 가려 둠 (.srch_count)
+   file = 분류 nosearch_cate.html(그 분류의 표시설정) · 검색 nosearch_data.html(검색 결과 표시설정)
+   params = 조건(분류 번호나 검색어), onEmpty = 보일 상품이 하나도 없을 때
+   한 번에 보이는 개수(20개)는 숨긴 만큼 다음 쪽에서 미리 받아 채우고, 남는 카드는 .srch_wait 로 두었다가 다음 MORE VIEW 때 보임
+   돌려주는 것 : start() 시작 · next() MORE VIEW 눌렀을 때(true 면 다음 쪽을 받아야 함) · done(끝 쪽인지) 붙인 뒤 · fail() 못 받았을 때(true 면 여기서 처리함) */
+window.mFetchList = function (url, sel, retry) {
+    /* 다른 쪽 상품을 받아 sel 에 맞는 것만 돌려줌. 서버가 바쁘면 가끔 빈 목록이 와서 두 번까지(retry) 다시 받음 */
+    var left = retry === undefined ? 2 : retry;
+    function go() {
+        var final = false;
+        return fetch(url, {credentials: 'same-origin'})
+            .then(function (r) { if (!r.ok) { final = r.status < 500; throw new Error(r.status); } return r.text(); })
+            .then(function (html) {
+                var li = new DOMParser().parseFromString(html, 'text/html').querySelectorAll(sel);
+                if (!li.length) throw new Error('empty');
+                return li;
+            })['catch'](function (e) {
+                if (final || left-- <= 0) throw e;
+                return new Promise(function (ok) { setTimeout(ok, 700); }).then(go);
+            });
+    }
+    return go();
+};
+window.mNoSearch = function (wrap, file, params, onEmpty) {
+    var MAX_PAGE = 15, KEEP = 5 * 60 * 1000;
+    var num = wrap.querySelector('.cate_sort .prdCount strong');
+    var total = num ? parseInt(num.textContent.replace(/\D/g, ''), 10) || 0 : 0;
+    var hide = {}, full = null;  // full = 전체를 받아 센 숨길 개수 (못 받으면 null)
+    var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+    function isY(el) {
+        return Array.prototype.some.call(el.querySelectorAll('li[rel]'), function (r) {
+            return r.getAttribute('rel').replace(/\s/g, '') === '검색미노출' && r.textContent.trim().toUpperCase() === 'Y';
+        });
+    }
+    var btn = wrap.querySelector('.cate_prd .cate_more');
+    var cards = function () { return wrap.querySelectorAll('.cate_list .prd_list > li[id^="anchorBoxId_"]'); };
+    var end = !btn || btn.hidden || !wrap.classList.contains('is_more');  // 더 받을 쪽이 없음
+    var per = cards().length, want = per;  // want = 지금까지 보여야 할 개수
+    var auto = false, stop = false;  // auto = 채우려고 스스로 누른 것, stop = 채우다 실패함
+
+    function apply() {
+        var ok = [];
+        each(cards(), function (li) {
+            var no = li.id.replace('anchorBoxId_', '');
+            if (isY(li)) hide[no] = 1;
+            li.classList.toggle('srch_off', !!hide[no]);
+            if (!hide[no]) ok.push(li);
+        });
+        var left = Math.max(0, total - (full === null ? Object.keys(hide).length : full));
+        if (num && total) num.textContent = String(left);
+        if (full !== null && ok.length >= left) end = true;  // 남은 게 숨길 상품뿐
+        ok.forEach(function (li, i) {
+            li.classList.toggle('srch_wait', i >= want);
+        });
+        if (btn) btn.hidden = end && ok.length <= want;
+        if (ok.length < want && !end && !stop) {  // 모자라면 다음 쪽에서 채움
+            auto = true;
+            btn.click();
+            auto = false;
+            if (!ok.length) return;  // 보일 게 하나도 없을 때만 기다림
+        }
+        if (!ok.length && Object.keys(hide).length) onEmpty();
+        if (shown) return;
+        shown = true;
+        wrap.classList.add('srch_ready');
+        if (window.mFadeAgain) window.mFadeAgain();  // 가려 둔 동안 기다린 페이드인 시작
+    }
+    var shown = false, filling = false;
+    var api = {
+        next: function () {
+            filling = auto;
+            if (auto) return true;
+            stop = false;
+            want += per;
+            var have = 0;
+            each(cards(), function (li) { if (!li.classList.contains('srch_off')) have++; });
+            if (!end && have < want) return true;
+            apply();
+            return false;
+        },
+        done: function (last) { end = end || last; apply(); },
+        fail: function () {
+            if (!filling || !wrap.querySelector('.cate_list .prd_list > li:not(.srch_off)')) return false;
+            stop = true;
+            apply();
+            return true;
+        }
+    };
+
+    /* 데이터 파일이 비어 올 때(일부 검색어는 늘 0개로 옴) : 목록 쪽을 직접 모두 받음. 10쪽까지만 */
+    var first = Array.prototype.slice.call(cards());
+    function listPages() {
+        var u = new URL(location.href), last = Math.ceil(total / (per || 1)), jobs = [];
+        if (!per || last > 10 || /[?&]page=(?!1(&|$))/.test(u.search)) return Promise.reject(new Error('many'));
+        u.hash = '';
+        for (var n = 2; n <= last; n++) {
+            u.searchParams.set('page', String(n));
+            jobs.push(window.mFetchList(u.href, '.list_cate .cate_list .prd_list > li[id^="anchorBoxId_"]'));
+        }
+        return Promise.all(jobs).then(function (rest) { return [first].concat(rest); });
+    }
+
+    /* 숨길 번호 모두 받기 (같은 조건은 5분 동안 다시 안 받음) */
+    function load() {
+        var q = new URLSearchParams(params);
+        q['delete']('page');
+        q.sort();
+        var key = 'm_nosearch_' + file + '?' + q, old = null;
+        try { old = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+        if (old && old.total === total && Date.now() - old.t < KEEP && Array.isArray(old.no) && old.cnt >= 0) return Promise.resolve(old);
+        var base = (location.pathname.match(/^(?:\/shop\d+)?(?:\/skin-[^\/]+)?(?=\/)/) || [''])[0];  // 스킨 미리보기 주소에서도 같은 스킨 파일
+        var page = function (n) {
+            q.set('page', String(n));
+            return window.mFetchList(base + '/product/' + file + '?' + q, '.ns_list > li[data-no]', total > per * 10 ? 2 : 0);  // 많으면 아래 listPages 를 못 쓰니 다시 받아 봄
+        };
+        /* 200개씩이라 보고 한꺼번에 받음. 첫 쪽이 그보다 적게 오면 모자란 쪽을 더 받음 */
+        var guess = Math.ceil(total / 200), jobs = [];
+        if (guess > MAX_PAGE) return Promise.reject(new Error('many'));
+        for (var n = 1; n <= guess; n++) jobs.push(page(n));
+        return Promise.all(jobs).then(function (lists) {
+            var last = lists[0].length > 190 ? guess : Math.ceil(total / lists[0].length), more = [];  // 200개 중 한두 개 빠져 오기도 함
+            if (last > MAX_PAGE) throw new Error('many');
+            for (var n = guess + 1; n <= last; n++) more.push(page(n));
+            return Promise.all(more).then(function (rest) { return lists.concat(rest); });
+        })['catch'](listPages).then(function (lists) {
+            /* 개수는 번호가 아니라 줄 수로 : 카페24 가 쪽을 나눌 때 같은 상품을 두 쪽에 주기도 함 */
+            var no = {}, cnt = 0;
+            lists.forEach(function (list) { each(list, function (li) { if (isY(li)) { no[li.getAttribute('data-no') || li.id.replace('anchorBoxId_', '')] = 1; cnt++; } }); });
+            var res = {t: Date.now(), total: total, no: Object.keys(no), cnt: cnt};
+            try { sessionStorage.setItem(key, JSON.stringify(res)); } catch (e) {}
+            return res;
+        });
+    }
+
+    api.start = function () {
+        /* 한 쪽뿐이면 카드만 보고도 개수가 맞음 → 더 받지 않음. (2쪽 이상 주소로 바로 들어온 때는 받음) */
+        var one = total <= per;
+        if (one || !total || !window.fetch || !window.URLSearchParams || !window.DOMParser) { apply(); return; }
+        var showCnt = function () { wrap.classList.remove('srch_count'); };
+        wrap.classList.add('srch_count');
+        setTimeout(showCnt, 12000);  // 늦어도 12초
+        load().then(function (res) {
+            res.no.forEach(function (no) { hide[no] = 1; });
+            full = res.cnt;
+        })['catch'](function () {}).then(function () { apply(); showCnt(); });
+        apply();
+    };
+    return api;
+};
+
+
 /* 공통 : 스크롤 페이드인 — 화면에 들어오면 아래에서 살짝 올라오며 나타남 (CSS 는 mcss.css "스크롤 페이드인")
    한 번에 들어온 것끼리 0.08초씩 차례로. 다 나타나면 클래스를 떼서 원래 transition(호버 등)이 그대로 돌아옴
    메인 · 상품 목록 · 상품 상세만. 슬라이드 안 낱개는 슬라이드(.swiper) 묶음째 (낱개로 하면 옆으로 벗어난 건 안 보인 채 남음) */
@@ -1308,13 +1462,20 @@ jQuery(function ($) {
        window.mFadeKeep() = 6초를 넘겨도 계속 기다림 (인트로처럼 사용자가 닫을 때까지 — 닫을 때 꼭 mFadeRecheck) */
     var t0 = Date.now(), keep = false;
     function held() { return html.classList.contains('fade_hold') && (keep || Date.now() - t0 < 6000); }
+    /* 상품 숨기기(mNoSearch)로 가려 둔 목록 안은 보일 때까지 기다림 — 안 그러면 안 보이는 동안 효과가 끝나 버림 (최대 6초) */
+    function covered(el) {
+        var w = el.closest('.list_cate:not(.srch_ready)');
+        return !!w && !!el.closest('.cate_prd') && Date.now() - t0 < 6000;
+    }
     window.mFadeKeep = function () { keep = true; html.classList.add('fade_hold'); };
     var io = new IntersectionObserver(function (es) {
         if (held()) return;
         var n = 0;
         es.forEach(function (e) {
             if (!e.isIntersecting) return;
-            var el = e.target, i = Math.min(n++, 8);
+            var el = e.target;
+            if (covered(el)) return;
+            var i = Math.min(n++, 8);
             io.unobserve(el);
             el.style.setProperty('--fade-i', i);
             el.classList.add('fade_in');
@@ -1340,16 +1501,20 @@ jQuery(function ($) {
         added.forEach(function (el) { el.style.removeProperty('transition'); io.observe(el); });
     }
     /* 기다리던 것 다시 확인 (observe 를 다시 걸면 지금 보이는 것부터 바로 알려 줌) */
+    function again() {
+        Array.prototype.forEach.call(document.querySelectorAll('.fade_rv:not(.fade_in)'), function (el) { io.unobserve(el); io.observe(el); });
+    }
     function recheck() {
         keep = false;
         html.classList.remove('fade_hold');
-        Array.prototype.forEach.call(document.querySelectorAll('.fade_rv:not(.fade_in)'), function (el) { io.unobserve(el); io.observe(el); });
+        again();
     }
     window.mFadeRecheck = recheck;
+    window.mFadeAgain = again;
     function start() {
+        html.classList.add('fade_ready');  // scan 보다 먼저 — 나중에 붙이면 보이던 게 천천히 흐려졌다가 다시 나타남
         scan();
-        html.classList.add('fade_ready');
-        setTimeout(function () { if (!keep && html.classList.contains('fade_hold')) recheck(); }, 6000);
+        setTimeout(function () { if (!keep && html.classList.contains('fade_hold')) recheck(); else again(); }, 6050);
         /* MORE VIEW·탭·게시판 불러오기로 새로 붙는 것도 —
            다음 화면을 그리기 전에 숨김을 걸어, 붙자마자 잠깐 보였다 사라지는 깜빡임이 없게 */
         var t = 0, box = document.getElementById('contents') || document.body;
@@ -1636,6 +1801,13 @@ var mPostMeta = {
         var el = mPostMeta.find(root);
         return el ? mPostMeta.parse(el.textContent) : mPostMeta.fromTpl(root);
     },
+    /* 진행 상태 · 기간 글자 (한국 날짜 기준) : NEWS 목록과 분류 페이지 NEWS 탭이 같이 씀 */
+    status: function (meta) {
+        if (!meta.start) return '';
+        var k = new Date(Date.now() + 9 * 3600000), today = k.getUTCFullYear() * 10000 + (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
+        return meta.end && meta.end.num < today ? '종료' : meta.start.num > today ? '진행 예정' : '진행중';
+    },
+    period: function (meta) { return meta.start ? meta.start.txt + ' ~' + (meta.end ? ' ' + meta.end.txt : '') : ''; },
     text: function (place, start, end) {
         var d = function (v) { return (v || '').replace(/-/g, '.'); };
         var date = start ? d(start) + ' ~' + (end ? ' ' + d(end) : '') : '';
@@ -1647,17 +1819,15 @@ var mPostMeta = {
 (function () {
     var wrap = document.querySelector('.bd_news');
     if (!wrap) return;
-    var k = new Date(Date.now() + 9 * 3600000), today = k.getUTCFullYear() * 10000 + (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
 
     function draw(li, meta) {
         var a = li.querySelector('a'), st = li.querySelector('.b_st'), box = li.querySelector('.bd_meta');
         if (!a || !box || box.firstChild) return;
         if (meta.start && st) {
-            var end = meta.end && meta.end.num < today, soon = meta.start.num > today;
-            st.textContent = end ? '종료' : soon ? '진행 예정' : '진행중';
-            st.classList.toggle('end', end);
-            st.classList.toggle('soon', soon);
-            a.classList.toggle('is_end', end);
+            var s = st.textContent = mPostMeta.status(meta);
+            st.classList.toggle('end', s === '종료');
+            st.classList.toggle('soon', s === '진행 예정');
+            a.classList.toggle('is_end', s === '종료');
         }
         function row(cls, txt) {
             if (!txt) return;
@@ -1668,7 +1838,7 @@ var mPostMeta = {
             box.appendChild(s);
         }
         row('place', meta.place);
-        row('period', meta.start ? meta.start.txt + ' ~' + (meta.end ? ' ' + meta.end.txt : '') : '');
+        row('period', mPostMeta.period(meta));
     }
     [].forEach.call(wrap.querySelectorAll('.bd_list li'), function (li) {
         var src = li.querySelector('template.bd_src'), a = li.querySelector('a[href]');

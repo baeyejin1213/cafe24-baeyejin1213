@@ -1424,10 +1424,16 @@ body.h_hide:has(.list_cate) #header.h_type02 {top: calc(var(--head-h) * -1);}
 .list_cate .cate_list {margin-top: 4rem; padding: 0;}
 .list_cate .prd_list {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem;}
 .list_cate .cate_empty {margin: 0; padding: 12rem 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
-.list_cate .cate_more {display: flex; align-items: center; gap: .8rem; margin: 8rem auto 0; padding: 1.1rem 1.9rem 1.1rem 2.3rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; background: none; font-family: var(--font-en); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600; color: #fff; cursor: pointer; letter-spacing: var(--en-ls);}
+.list_cate .cate_more {display: flex; align-items: center; gap: .8rem; margin: 8rem auto 0; padding: 1.2rem 2rem 1.2rem 2.4rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; background: none; font-family: var(--font-en); font-size: 1.4rem; line-height: 2.4rem; font-weight: 600; color: #fff; cursor: pointer; letter-spacing: var(--en-ls);}
 .list_cate .cate_more::after {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat center / 100% 100%;}
 .list_cate .cate_prd .cate_more::after {transform: rotate(90deg);}
 .list_cate .cate_more:disabled {opacity: .4; cursor: default;}
+
+/* 검색미노출(추가항목 17 = Y) 상품 : mcommon.js mNoSearch 가 숨기고 개수를 맞춘 뒤(.srch_ready) 보임. JS 가 멈춰도 5초 뒤엔 보임 (srchShow 는 검색 결과 쪽) */
+.list_cate:not(.list_search, .srch_ready) .cate_prd {visibility: hidden; animation: srchShow 0s 5s forwards;}
+.list_cate .prd_item:is(.srch_off, .srch_wait) {display: none !important;}  /* srch_wait = 미리 받아 둔 다음 상품 (검색 결과도 같이 씀) */
+.list_cate .prdCount {transition: opacity .4s ease;}
+.list_cate.srch_count .prdCount {opacity: 0;}  /* 맞는 개수를 셀 때까지 */
 
 /* 분류 05 : 페이지 번호 (MORE VIEW 를 못 쓸 때만) */
 .list_cate.is_more .list_paging,
@@ -1442,6 +1448,9 @@ body.h_hide:has(.list_cate) #header.h_type02 {top: calc(var(--head-h) * -1);}
 .list_cate .cate_ban[hidden] + .cate_tabs {margin-top: 4rem;}
 .list_cate .cate_tabs button {padding: 1.6rem 2.4rem; border: 0; border-radius: 10rem; background: none; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; color: rgba(255,255,255,.2); cursor: pointer; transition: background-color .2s, color .2s; letter-spacing: var(--en-ls);}
 .list_cate .cate_tabs button.on {padding: 1.6rem 3.2rem; background-color: #fff; font-weight: 600; color: var(--gray-2e); cursor: default;}
+/* 안 고른 탭 둘이 붙으면 사이만 좁게 */
+.list_cate .cate_tabs button:not(.on):has(+ button:not(.on)) {padding-right: 1.2rem;}
+.list_cate .cate_tabs button:not(.on) + button:not(.on) {padding-left: 1.2rem;}
 /* 흰 알약이 고른 탭으로 미끄러짐 (product_list.js initTabs 가 .ct_pill 을 넣고 --x --w 를 줌 — JS 없으면 위 .on 흰 배경 그대로)
    여백(padding)도 알약과 같은 시간·곡선으로 바뀌어 글자가 끊기지 않고 따라감. 도착할 때 튕김 없이 부드럽게 멈춤 */
 .list_cate .cate_tabs.has_pill {position: relative;}
@@ -1461,13 +1470,23 @@ body.h_hide:has(.list_cate) #header.h_type02 {top: calc(var(--head-h) * -1);}
 .list_cate .is_loading .board_list {opacity: .5;}
 .list_cate .board_list a {display: flex; align-items: center; gap: 2.4rem; height: 100%; padding: 2.4rem; border-radius: 1.2rem; background-color: var(--gray-2e); color: #fff; transition: background-color .2s;}
 .list_cate .b_img {flex: none; width: 13.6rem; aspect-ratio: 1; overflow: hidden; border-radius: .8rem; background-color: var(--gray-45);}
-.list_cate [data-panel="news"] .b_img {width: 12rem;}
+.list_cate [data-panel="news"] .b_img {width: 12rem; aspect-ratio: 120 / 167;}
 .list_cate .b_img img {display: block; width: 100%; height: 100%; object-fit: cover;}
 .list_cate .b_txt {display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .4rem; min-width: 0;}
 :is(.list_cate, .bd_wrap) .b_st {margin-bottom: 1.2rem; padding: .3rem .7rem; border: 1px solid #fff; border-radius: 10rem; font-family: var(--font-kr); font-size: 1.2rem; line-height: 1.6rem; font-weight: 500; font-style: normal; letter-spacing: -.048rem; color: #fff;}
-:is(.list_cate, .bd_wrap) .b_st.end {border-color: var(--gray-75); background-color: var(--gray-75);}
+:is(.list_cate, .bd_wrap) .b_st.end {border-color: #939393; background-color: #939393;}
+.list_cate .b_st {padding: .4rem .8rem;}
+.list_cate .b_st.end {padding: .3rem .7rem;}
+.list_cate .board_list .end a {background-color: var(--gray-1e);}  /* 종료 */
 .list_cate .b_tit {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-kr); font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; letter-spacing: -.032rem;}
 .list_cate .b_date {font-family: var(--font-kr); font-size: 1.4rem; line-height: 2.4rem; font-weight: 500; letter-spacing: -.028rem; color: var(--gray-a7);}
+.list_cate .b_st.soon {border-color: var(--gray-a7); color: var(--gray-a7);}  /* NEWS 진행 예정 */
+/* NEWS : 장소 · 날짜 */
+.list_cate .b_meta {display: flex; flex-direction: column; gap: .8rem; width: 100%; margin-top: 1.2rem;}
+.list_cate .b_meta > span {display: flex; align-items: center; gap: .8rem; min-width: 0; font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; letter-spacing: -.028rem; color: var(--gray-75);}
+.list_cate .b_meta > span::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_calendar_blank.svg) no-repeat center / 100%;}
+.list_cate .b_meta .place::before {background-image: url(/morenvyimg/ico_location.svg);}
+.list_cate .b_meta .place span {overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
 .list_cate .board_more {width: max-content;}
 .list_cate .board_empty {margin: 0; padding: 8rem 0; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-align: center;}
 @media (hover: hover) and (min-width: 1025px) {
@@ -1605,17 +1624,25 @@ body.intro_open {overflow: hidden;}
     .list_cate .cate_ban[hidden] + .cate_tabs {margin-top: 2.4rem;}
     .list_cate .cate_tabs button {padding: 1.2rem 1.6rem; font-size: 1.4rem;}
     .list_cate .cate_tabs button.on {padding: 1.2rem 2.4rem;}
-    .list_cate .cate_board {margin-top: 4rem;}
-    .list_cate .board_cate {gap: 1.6rem; margin: -1.6rem 0 2.4rem;}
+    .list_cate .cate_tabs button:not(.on):has(+ button:not(.on)) {padding-right: .8rem;}
+    .list_cate .cate_tabs button:not(.on) + button:not(.on) {padding-left: .8rem;}
+    .list_cate .cate_board {margin-top: 4.8rem;}
+    .list_cate .board_cate {gap: 1.6rem; margin: -3.2rem 0 4.8rem;}
     .list_cate .board_cate button {font-size: 1.4rem; line-height: 2.4rem; letter-spacing: -.028rem;}
     .list_cate .board_list {grid-template-columns: minmax(0, 1fr);}
     .list_cate .board_list a {gap: 1.6rem; padding: 1.2rem;}
     .list_cate .b_img {width: 12rem; border-radius: .4rem;}
-    .list_cate [data-panel="news"] .b_img {width: 8rem;}
+    .list_cate [data-panel="news"] .b_img {width: 8.8rem; aspect-ratio: 88 / 122; border-radius: .8rem;}
     :is(.list_cate, .bd_wrap) .b_st {margin-bottom: .8rem; font-size: 1.1rem; letter-spacing: -.044rem;}
-    .list_cate .b_tit {font-size: 1.2rem; line-height: 2rem; letter-spacing: -.024rem;}
-    .list_cate .b_date {font-size: 1.1rem; line-height: 2rem; font-weight: 400; letter-spacing: -.022rem;}
-    .list_cate .board_more {margin-top: 4rem;}
+    .list_cate .b_st,
+    .list_cate .b_st.end {margin-bottom: .4rem; padding: .4rem .8rem; line-height: 1.4rem;}
+    .list_cate .b_tit {font-size: 1.3rem; line-height: 2rem; letter-spacing: -.026rem;}
+    .list_cate .b_meta {gap: .4rem; margin-top: .4rem;}
+    .list_cate .b_meta > span {gap: .4rem; font-size: 1.1rem; line-height: 1.6rem; letter-spacing: -.022rem;}
+    .list_cate .b_meta > span::before {width: 1.2rem; height: 1.2rem;}
+    .list_cate .b_date {display: flex; align-items: center; gap: .4rem; margin-top: .4rem; font-size: 1.1rem; line-height: 1.6rem; font-weight: 400; letter-spacing: -.022rem; color: var(--gray-75);}
+    .list_cate .b_date::before {content: ""; flex: none; width: 1.2rem; height: 1.2rem; background: url(/morenvyimg/ico_calendar_blank.svg) no-repeat center / 100%;}
+    .list_cate .cate_more.board_more {margin-top: 4rem;}
 
     .artist_pop {align-items: flex-end;}
     /* 아래 시트 = 레고트 카운트다운과 같은 유리 테두리 (빛 -45° : 135° 그라데이션, 왼쪽 위가 가장 밝고 가운데 흐리고 오른쪽 아래 다시 밝게)
@@ -1818,20 +1845,15 @@ body.h_hide .list_project .pj_tab {top: 0;}
 .list_search .ls_top .cate_prd {margin-top: 4rem;}
 .list_search .ls_top + .cate_prd {margin-top: 0;}
 .list_search .searchOrder {margin: 0; padding: 0; border: 0;}
-/* 검색미노출(추가항목 17 = Y) 상품 : search.js 가 숨기고 개수를 맞추기 전(.srch_ready 전)엔 검색창만 보임.
-   준비되면 인기 검색어 → 개수 → 목록 순으로 살짝 올라오며 보이고, 카드는 하나씩(--i, search.js). JS 가 멈춰도 3초 뒤엔 보임 */
-.list_search :is(.ls_hot, .cate_prd, .ls_none) {transition: opacity .5s ease, translate .5s ease;}
-.list_search .ls_top .cate_prd,
-.list_search .ls_none {transition-delay: .08s;}
-.list_search .ls_top + .cate_prd {transition-delay: .16s;}
-.list_search:not(.srch_ready) :is(.ls_hot, .cate_prd, .ls_none) {visibility: hidden; opacity: 0; translate: 0 1.6rem; animation: srchShow 0s 3s forwards;}
-@keyframes srchShow {to {visibility: visible; opacity: 1; translate: none;}}
-.list_search .prd_item.srch_in {animation: srchIn .5s ease calc(.16s + var(--i, 0) * .05s) both;}
-@keyframes srchIn {from {opacity: 0; translate: 0 1.6rem;}}
-.list_search .prd_item.srch_off {display: none !important;}
+/* 검색미노출(추가항목 17 = Y) 상품 : mcommon.js mNoSearch 가 숨기고 개수를 맞추기 전(.srch_ready 전)엔 검색창만 보임. JS 가 멈춰도 5초 뒤엔 보임
+   개수·상품은 공통 스크롤 페이드인(.fade_rv)이 띄우고, 거기 없는 인기 검색어·결과 없음만 같은 느낌으로 여기서 */
+.list_search:not(.srch_ready) :is(.ls_hot, .cate_prd, .ls_none) {visibility: hidden; animation: srchShow 0s 5s forwards;}
+.list_search.srch_ready :is(.ls_hot, .ls_none) {animation: srchFade .8s ease both, srchUp 1s cubic-bezier(.16, 1, .3, 1) both;}
+@keyframes srchShow {to {visibility: visible;}}
+@keyframes srchFade {from {opacity: 0;}}
+@keyframes srchUp {from {translate: 0 3rem;}}
 @media (prefers-reduced-motion: reduce) {
-    .list_search :is(.ls_hot, .cate_prd, .ls_none) {transition: none; translate: none !important;}
-    .list_search .prd_item.srch_in {animation: none;}
+    .list_search.srch_ready :is(.ls_hot, .ls_none) {animation: none;}
 }
 /* 결과 없음 : 안내 + "이런 검색어는 어떠세요?" 인기 검색어 # 태그 */
 .list_search .ls_none {margin-top: 4rem;}

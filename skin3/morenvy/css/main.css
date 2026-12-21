@@ -288,7 +288,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec06 .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
 .m_sec06 .badge {position: absolute; top: 0; left: 0; padding: .8rem 1.2rem; border-radius: 0 0 .8rem 0; font-family: var(--font-en); font-size: 1.1rem; line-height: 1.6rem; font-weight: 600; font-style: italic; color: #fff;}
 .m_sec06 .badge.event {background-color: #2d70ff;}
-.m_sec06 .badge.news {background-color: #c2c2c2;}
+.m_sec06 .badge.news {background: linear-gradient(57deg, #de260a, #000);}
 .m_sec06 .badge.story {background-color: var(--point-red);}
 .m_sec06 .tit {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; word-break: keep-all;}
 .m_sec06 .board_empty {padding: 8rem 0; font-size: 1.6rem; color: var(--gray-a7); text-align: center;}

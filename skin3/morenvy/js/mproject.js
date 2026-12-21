@@ -20,7 +20,8 @@
         if (vis) each(vis.querySelectorAll('img[usemap]'), function (img) {
             var name = img.getAttribute('usemap').replace(/^#/, '');
             each(vis.querySelectorAll('map'), function (map) {
-                if (map.name !== name) return;
+                if (map.name.replace(/^#/, '') !== name) return;
+                map.name = name;   /* 카페24 모바일은 이름 앞에 # 이 붙어 나옴 */
                 each(map.querySelectorAll('area[coords]'), function (area) {
                     maps.push({img: img, area: area, base: area.getAttribute('coords').split(',').map(Number)});
                 });

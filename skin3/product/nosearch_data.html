@@ -1,0 +1,22 @@
+<!-- 검색 결과 : 검색미노출(추가항목 17) 확인용 데이터. 화면에 안 보임, mcommon.js mNoSearch 가 불러와 숨길 상품 번호와 총 개수를 맞춤
+     상품정보 표시설정 "검색 결과"의 값을 씀 (분류 페이지는 nosearch_cate.html). 상품명·가격은 일부러 안 넣음 -->
+<div module="Search_Result">
+    <!--
+        $count = 200
+        $cache = no
+    -->
+    <ul class="ns_list">
+        <li data-no="{$product_no}">
+            <ul module="search_ListItem">
+                <li class="{$item_display|display}" rel="{$item_title|striptag}">{$item_content}</li>
+                <li class="{$item_display|display}" rel="{$item_title|striptag}">{$item_content}</li>
+            </ul>
+        </li>
+        <li data-no="{$product_no}">
+            <ul module="search_ListItem">
+                <li class="{$item_display|display}" rel="{$item_title|striptag}">{$item_content}</li>
+                <li class="{$item_display|display}" rel="{$item_title|striptag}">{$item_content}</li>
+            </ul>
+        </li>
+    </ul>
+</div>
