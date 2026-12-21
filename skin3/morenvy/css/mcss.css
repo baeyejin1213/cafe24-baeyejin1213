@@ -556,6 +556,18 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
 #header.h_type02 .h_logo {margin: 0; font-size: 0; line-height: 0;}
 #header.h_type02 .h_logo a {display: block; width: 17rem; height: 1.8rem;}
 #header.h_type02 .h_logo svg {width: 100%; height: 100%;}
+/* 로고 애니메이션 : YG 마크가 오른쪽에서 왼쪽으로 → 선·글자가 차례로 (디자이너 Lottie 파일의 시간·이동값, 1초 = 29.97프레임, --f = 시작 프레임)
+   한 번만 움직임. 계속 반복하지 않음 */
+.logo_ani .la_mark {animation: laMark .8s cubic-bezier(.5,0,.3,1) .334s backwards;}
+.logo_ani .la_line {animation: laFade .2s cubic-bezier(.33,0,.83,1) .834s backwards;}
+.logo_ani .la_ch {--t: .2s; --d: calc(var(--f) * 1s / 29.97); animation: laFade var(--t) cubic-bezier(.5,0,.3,1) var(--d) backwards, laMove var(--t) cubic-bezier(0,0,.3,1) var(--d) backwards;}
+.logo_ani .la_y {--t: .334s;}
+@keyframes laMark {from {transform: translateX(133.9px);}}
+@keyframes laMove {from {transform: translateX(-9.33px);}}
+@keyframes laFade {from {opacity: 0;}}
+@media (prefers-reduced-motion: reduce) {
+    .logo_ani :is(.la_mark, .la_line, .la_ch) {animation: none;}
+}
 
 /* 메뉴 */
 #header.h_type02 .h_gnb {display: flex; gap: 2.4rem;}
@@ -728,7 +740,7 @@ body.searchOn #footer {z-index: 97;}  /* 푸터(99)가 검색창·딤 위로 올
 #footer.f_type02 .f_inner {display: flex; flex-direction: column; gap: 12rem; max-width: 192rem; margin: 0 auto; padding: 8rem var(--side-pad) 4rem;}
 #footer.f_type02 .f_top,
 #footer.f_type02 .f_bottom {display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem;}
-#footer.f_type02 .f_left {display: flex; flex-direction: column; gap: 4rem;}
+#footer.f_type02 .f_left {display: flex; flex: 0 1 auto; flex-direction: column; gap: 4rem; min-width: 0; max-width: none;}
 #footer.f_type02 .f_cs {display: flex; flex-direction: column; gap: 4rem;}
 #footer.f_type02 .f_logo {display: block; width: 18.9rem; height: 2rem;}
 #footer.f_type02 .f_logo svg {width: 100%; height: 100%;}
@@ -756,7 +768,7 @@ body.searchOn #footer {z-index: 97;}  /* 푸터(99)가 검색창·딤 위로 올
 #footer.f_type02 .f_sns svg {display: block; width: 100%; height: 100%;}
 
 /* 메뉴 */
-#footer.f_type02 .f_menu {display: flex; gap: 12rem;}
+#footer.f_type02 .f_menu {display: flex; flex: none; gap: 12rem;}
 #footer.f_type02 .f_col h3 {margin: 0;}
 #footer.f_type02 .f_col h3 button {display: block; padding: 0; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff; text-align: left; cursor: default; letter-spacing: var(--en-ls);}
 #footer.f_type02 .f_col ul {display: flex; flex-direction: column; gap: .8rem; margin-top: 1.6rem;}

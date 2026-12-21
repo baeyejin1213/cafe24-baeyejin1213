@@ -15,6 +15,34 @@
         var vis = wrap.querySelector('.pj_visual');
         if (vis && !vis.querySelector('img')) vis.hidden = true;
 
+        /* 상단 이미지맵 : 좌표(원본 이미지 px 기준)를 화면에 보이는 크기에 맞춤 */
+        var maps = [];
+        if (vis) each(vis.querySelectorAll('img[usemap]'), function (img) {
+            var name = img.getAttribute('usemap').replace(/^#/, '');
+            each(vis.querySelectorAll('map'), function (map) {
+                if (map.name !== name) return;
+                each(map.querySelectorAll('area[coords]'), function (area) {
+                    maps.push({img: img, area: area, base: area.getAttribute('coords').split(',').map(Number)});
+                });
+            });
+        });
+        function fitMaps() {
+            maps.forEach(function (m) {
+                var nw = m.img.naturalWidth, nh = m.img.naturalHeight, w = m.img.clientWidth, h = m.img.clientHeight;
+                if (!nw || !nh || !w || !h) return;
+                var r = Math.min(w / nw, h / nh), pad = [(w - nw * r) / 2, (h - nh * r) / 2];
+                m.area.setAttribute('coords', m.base.map(function (v, i) {
+                    var radius = m.area.shape === 'circle' && i === 2;
+                    return Math.round(v * r + (radius ? 0 : pad[i % 2]));
+                }).join(','));
+            });
+        }
+        if (maps.length) {
+            fitMaps();
+            window.addEventListener('load', fitMaps);
+            window.addEventListener('resize', fitMaps);
+        }
+
         /* 내릴 땐 상단 헤더를 숨기고 탭만 위에 고정, 올리면 헤더 다시 */
         var lastY = window.pageYOffset, busy = false;
         function checkHead() {
