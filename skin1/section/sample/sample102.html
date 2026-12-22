@@ -1,0 +1,720 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<!-- 아래 코드부터 복사하기 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+
+<div id="promotion_box" class="promotion_box">
+    <!-- 기획전 키비주얼 -->
+    <div class="p_keyvisual">
+        <div class="pin">
+            <picture class="kv_bg">
+                <source srcset="/morenvyimg/promotion/261222_PufferWeather/kv_bg_m.webp" media="(max-width: 1024px)">
+                <img src="/morenvyimg/promotion/261222_PufferWeather/kv_bg_pc.webp" alt="">
+            </picture>
+            <div class="kv_tit outfit" aria-hidden="true">
+                <p class="t_puffer ov">PUFFER</p>
+                <p class="t_puffer sl">PUFFER</p>
+                <p class="t_weather ov">WEATHER</p>
+                <p class="t_weather sl">WEATHER</p>
+            </div>
+            <span class="kv_size"></span>
+            <div class="kv_media">
+                <img class="kv_poster" src="/morenvyimg/promotion/261222_PufferWeather/kv_poster.webp" alt="차 트렁크 너머로 보이는 패딩 입은 모델">
+                <video class="kv_video" data-pc="https://player-api.charlla.io/mp4/f8fn44pko2c" data-mo="https://player-api.charlla.io/mp4/f8fn44pko2c" muted loop playsinline preload="auto"></video>
+                <img class="kv_film" src="/morenvyimg/promotion/261222_PufferWeather/kv_film.webp" alt="">
+            </div>
+            <div class="kv_dim"></div>
+            <p class="kv_cap"><span class="outfit">PUFFER WEATHER</span><br>루프 텀블러 모듈 윈터 에디션</p>
+            <div class="kv_copy">
+                <div class="inner">
+                    <h2 class="t01">요즘 같은 날엔<br>텀블러도 패딩 필수!</h2>
+                    <p class="t02">루프 텀블러 모듈 리미티드 에디션</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기획전 섹션 01 -->
+    <div class="p_sec01">
+        <div class="inner">
+            <div class="sec_head center fadeEl">
+                <p class="label outfit fadeCh fadeInUp">WINTER EDITION</p>
+                <h3 class="tit fadeCh fadeInUp" style="animation-delay: .1s;">텀블러랑 패딩까지<br>맞춰 입는 사이</h3>
+                <p class="desc fadeCh fadeInUp" style="animation-delay: .2s;">아담한 <span class="outfit">414ml</span>엔 숏패딩을,<br>넉넉한 <span class="outfit">591ml</span>엔 롱패딩을 입혔어요.<br>오늘은 루프 텀블러 모듈이랑 커플 패딩 어때요?</p>
+            </div>
+
+            <div class="gift_box fadeEl">
+                <div class="gift_head fadeCh fadeInUp">
+                    <span class="chip outfit">GIFT</span>
+                    <p>루프 텀블러 모듈 윈터 에디션 구매 시<br class="mo"> 모듈 슬리브 1개 증정</p>
+                </div>
+                <ul class="sleeve">
+                    <li style="animation-delay: .3s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift01.webp" alt="블루 슬리브"></li>
+                    <li style="animation-delay: .38s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift02.webp" alt="피치 슬리브"></li>
+                    <li style="animation-delay: .46s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift03.webp" alt="민트 그레이 슬리브"></li>
+                    <li style="animation-delay: .54s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift04.webp" alt="라임 슬리브"></li>
+                    <li style="animation-delay: .62s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift05.webp" alt="베이지 슬리브"></li>
+                    <li style="animation-delay: .7s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift06.webp" alt="핑크 슬리브"></li>
+                    <li style="animation-delay: .78s;"><img src="/morenvyimg/promotion/261222_PufferWeather/gift07.webp" alt="민트 슬리브"></li>
+                </ul>
+                <div class="notice fadeCh fadeIn" style="animation-delay: .4s;">
+                    <button type="button" class="notice_toggle"><span>유의사항</span><i></i></button>
+                    <ul>
+                        <li>윈터 에디션 상품 1개당 사은품을 1개씩 증정합니다.</li>
+                        <li>사은품 증정 대상 주문의 경우, 주문서 페이지에서 선택할 수 있으며, 사은품을 체크해주셔야 정상 참여가 진행됩니다.</li>
+                        <li>사은품이 표시되지 않는다면 증정 대상이 아니거나 재고가 소진된 상태이므로 참고 부탁드립니다.</li>
+                        <li>사은품은 교환 및 환불이 불가하며, 주문 건 반품 시 사은품도 함께 반품해주셔야 합니다.</li>
+                        <li>사은품 조기 품절 시 사전 공지 없이 이벤트가 종료될 수 있습니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기획전 섹션 02 -->
+    <div class="p_sec02">
+        <div class="scroller">
+            <div class="pin">
+                <div class="inner">
+                    <div class="sec_head row fadeEl">
+                        <h3 class="tit outfit fadeCh fadeInUp">Winter Roll</h3>
+                        <p class="desc fadeCh fadeInUp" style="animation-delay: .1s;">하나, 둘, 셋 하면 눈밭에 풍덩!<br>루프 텀블러 모듈 윈터 에디션과 떠난 겨울 여행</p>
+                    </div>
+                </div>
+                <div class="roll fadeEl">
+                    <div class="roll_track fadeCh fadeIn" style="animation-delay: .2s;">
+                        <div class="still s01"><img src="/morenvyimg/promotion/261222_PufferWeather/still01.webp" alt="리프트 앞에서 어깨동무한 세 친구"></div>
+                        <div class="still s02"><img src="/morenvyimg/promotion/261222_PufferWeather/still02.webp" alt="텀블러를 들어 보이는 모델"></div>
+                        <div class="still s03"><img src="/morenvyimg/promotion/261222_PufferWeather/still03.webp" alt="눈밭에 누운 모델과 텀블러"></div>
+                        <div class="still s04"><img src="/morenvyimg/promotion/261222_PufferWeather/still04.webp" alt="눈밭에 함께 누운 세 친구"></div>
+                        <div class="still s05"><img src="/morenvyimg/promotion/261222_PufferWeather/still05.webp" alt="눈밭에 누워 웃는 모델"></div>
+                        <img class="frame" src="/morenvyimg/promotion/261222_PufferWeather/roll_strip.webp" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기획전 섹션 03 -->
+    <div class="p_sec03">
+        <div class="inner">
+            <div class="sec_head row fadeEl">
+                <div class="h_l">
+                    <p class="label outfit fadeCh fadeInUp">COLOR FORECAST</p>
+                    <h3 class="tit fadeCh fadeInUp" style="animation-delay: .1s;">겨울을 닮은 두 가지 컬러</h3>
+                </div>
+                <p class="desc fadeCh fadeInUp" style="animation-delay: .2s;">맑게 갠 하늘부터 소복이 쌓인 눈까지.<br>겨울의 풍경을 두 가지 컬러에 담았어요.</p>
+            </div>
+
+            <div class="color_list">
+                <div class="color_item c01 fadeEl">
+                    <div class="mask_img par fadeCh maskOpen"><img src="/morenvyimg/promotion/261222_PufferWeather/color01.webp" alt="스키장에서 들어 보인 아이스 블루 텀블러"></div>
+                    <div class="txt fadeCh fadeInUp" style="animation-delay: .3s;">
+                        <p class="name outfit">Ice Blue</p>
+                        <p class="sub"><span class="outfit">591ml</span> 롱패딩 · 눈이 그친 뒤 한층 맑아진 하늘빛</p>
+                    </div>
+                </div>
+                <div class="color_item c02 fadeEl">
+                    <div class="mask_img par fadeCh maskOpen"><img src="/morenvyimg/promotion/261222_PufferWeather/color02.webp" alt="캐리어 위에 놓인 스노우 크림 텀블러"></div>
+                    <div class="txt fadeCh fadeInUp" style="animation-delay: .3s;">
+                        <p class="name outfit">Snow Cream</p>
+                        <p class="sub"><span class="outfit">414ml</span> 숏패딩 · 밤사이 쌓인 눈처럼 포근한 아이보리</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기획전 섹션 04 -->
+    <div class="p_sec04">
+        <div class="inner">
+            <div class="sec_head fadeEl">
+                <p class="label outfit fadeCh fadeInUp">PICK YOUR PUFFER,<br class="mo"> SHORT or LONG</p>
+                <h3 class="tit fadeCh fadeInUp" style="animation-delay: .1s;">짧게 입을까, 길게 입을까?</h3>
+            </div>
+
+            <div class="pick_list">
+                <div class="pick fadeEl">
+                    <div class="pick_in fadeCh fadeInUp">
+                        <div class="info">
+                            <p class="size outfit">414ml</p>
+                            <p class="sub">숏패딩처럼 짧고 봉긋하게</p>
+                            <span class="color_chip c_snow outfit"><i></i>Snow Cream</span>
+                            <p class="desc">도톰한 슬리브에 동글동글한 퀼팅을 더해<br class="mo"> 루프의 아담한 실루엣을 살렸어요.</p>
+                        </div>
+                        <div class="media">
+                            <div class="prd">
+                                <div class="prd_float">
+                                    <picture class="prd_img">
+                                        <source srcset="/morenvyimg/promotion/261222_PufferWeather/prd414_m.webp" media="(max-width: 1024px)">
+                                        <img src="/morenvyimg/promotion/261222_PufferWeather/prd414_pc.webp" alt="루프 텀블러 모듈 414ml 스노우 크림 숏패딩">
+                                    </picture>
+                                </div>
+                            </div>
+                            <div class="subs">
+                                <div class="sub_img par"><img src="/morenvyimg/promotion/261222_PufferWeather/sub414_1.webp" alt="하늘을 배경으로 든 414ml 텀블러"></div>
+                                <div class="sub_img par"><img src="/morenvyimg/promotion/261222_PufferWeather/sub414_2.webp" alt="414ml 텀블러로 커피를 따르는 모습"></div>
+                            </div>
+                        </div>
+                        <a href="/product/detail.html?product_no=594" class="btn_buy">구매하기</a>
+                    </div>
+                </div>
+                <div class="pick fadeEl">
+                    <div class="pick_in fadeCh fadeInUp" style="animation-delay: .15s;">
+                        <div class="info">
+                            <p class="size outfit">591ml</p>
+                            <p class="sub">롱패딩처럼 길고 포근하게</p>
+                            <span class="color_chip c_ice outfit"><i></i>Ice Blue</span>
+                            <p class="desc">바디를 길게 감싸는 패딩 슬리브에<br class="mo"> 스트랩을 달면 텀블러백이 돼요.</p>
+                        </div>
+                        <div class="media">
+                            <div class="prd">
+                                <div class="prd_float">
+                                    <picture class="prd_img">
+                                        <source srcset="/morenvyimg/promotion/261222_PufferWeather/prd591_m.webp" media="(max-width: 1024px)">
+                                        <img src="/morenvyimg/promotion/261222_PufferWeather/prd591_pc.webp" alt="루프 텀블러 모듈 591ml 아이스 블루 롱패딩">
+                                    </picture>
+                                </div>
+                            </div>
+                            <div class="subs">
+                                <div class="sub_img par"><img src="/morenvyimg/promotion/261222_PufferWeather/sub591_1.webp" alt="591ml 텀블러로 음료를 마시는 모델"></div>
+                                <div class="sub_img par"><img src="/morenvyimg/promotion/261222_PufferWeather/sub591_2.webp" alt="눈 위에 놓인 591ml 텀블러"></div>
+                            </div>
+                        </div>
+                        <a href="/product/detail.html?product_no=593" class="btn_buy">구매하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기획전 섹션 05 -->
+    <div class="p_sec05">
+        <div class="stack st01 fadeEl">
+            <div class="lying par_m fadeCh maskOpen"><img src="/morenvyimg/promotion/261222_PufferWeather/lying.webp" alt="눈밭에 엎드려 웃는 친구들과 텀블러"></div>
+        </div>
+        <div class="stack st02">
+            <picture class="mix_photo">
+                <source srcset="/morenvyimg/promotion/261222_PufferWeather/mix_m.webp" media="(max-width: 1024px)">
+                <img src="/morenvyimg/promotion/261222_PufferWeather/mix_bg_pc.webp" alt="텀블러를 들고 웃는 두 친구">
+            </picture>
+            <div class="mix_cont inner">
+                <div class="sec_head col fadeEl">
+                    <p class="label outfit fadeCh fadeInUp">MIX &amp; MATCH</p>
+                    <h3 class="tit fadeCh fadeInUp" style="animation-delay: .1s;">슬리브 하나로<br>바꾸는 루프의 옷차림</h3>
+                    <p class="desc fadeCh fadeInUp" style="animation-delay: .2s;">핸들, 리드, 바디, 슬리브를 각각 바꿀 수 있어요.<br>날이 풀리면 패딩 슬리브를 쏙 빼고<br>좋아하는 컬러의 슬리브로 갈아입혀 보세요.</p>
+                </div>
+                <div class="parts fadeEl">
+                    <div class="parts_box fadeCh fadeInUp">
+                        <picture>
+                            <source srcset="/morenvyimg/promotion/261222_PufferWeather/parts_m.webp" media="(max-width: 1024px)">
+                            <img src="/morenvyimg/promotion/261222_PufferWeather/parts_pc.webp" alt="핸들, 리드, 바디, 슬리브로 나뉜 스노우 크림·아이스 블루 텀블러">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="stack st03">
+            <picture class="end_img"><img src="/morenvyimg/promotion/261222_PufferWeather/end.webp" alt="눈밭에 나란히 누운 세 친구와 텀블러"></picture>
+            <div class="end_txt fadeEl">
+                <div class="inner">
+                    <p class="fadeCh fadeInUp">루프 텀블러 모듈<br>윈터 에디션과 함께 떠나요</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 공통 */
+    html {overflow-x: clip;}
+    #container #contents {max-width: 100%; width: 100%; padding: 0;}
+    #promotion_box *,
+    #promotion_box *::before,
+    #promotion_box *::after {box-sizing: border-box;}
+    #promotion_box {color: #1A1A1A; background-color: #EFEEEB; font-family: "SUIT Variable", sans-serif; letter-spacing: -0.03em; word-break: keep-all; overflow-x: clip;}
+    #promotion_box .outfit {font-family: "Outfit", "SUIT Variable", sans-serif; letter-spacing: -0.01em;}
+    #promotion_box p, #promotion_box h2, #promotion_box h3 {margin: 0; padding: 0; font-weight: inherit;}
+    #promotion_box img {display: block; width: 100%; max-width: none;}
+    #promotion_box picture {display: block; height: auto; overflow: visible;}
+    #promotion_box button {margin: 0; padding: 0; border: 0; background: none; font-family: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; cursor: pointer;}
+    #promotion_box a {color: inherit; text-decoration: none;}
+    #promotion_box ul {margin: 0; padding: 0; list-style: none;}
+    #promotion_box .mo {display: none;}
+    #promotion_box .inner {width: 66.667vw; max-width: 128rem; margin: 0 auto;}
+
+    /* 기획전 키비주얼 */
+    #promotion_box .p_keyvisual {position: relative; background-color: #DDE5EE;}
+    #promotion_box .p_keyvisual .pin {position: relative; height: 100vh; overflow: hidden;}
+    #promotion_box .kv_bg {position: absolute; inset: 0; height: 100%;}
+    #promotion_box .kv_bg img {height: 100%; object-fit: cover;}
+    #promotion_box .kv_tit p {position: absolute; top: calc(50% - clamp(2.55rem, 2.656vw, 5.1rem)); font-size: clamp(6rem, 6.25vw, 12rem); line-height: 1; font-weight: 700; color: #16191E; -webkit-text-stroke: 2px #16191E; text-align: center; white-space: nowrap;}
+    #promotion_box .kv_tit .t_puffer {left: calc(50% - clamp(39.75rem, 41.406vw, 79.5rem)); width: clamp(28.7rem, 29.896vw, 57.4rem); letter-spacing: 0.2em; text-indent: 0.2em;}
+    #promotion_box .kv_tit .t_weather {left: calc(50% + clamp(10.1rem, 10.521vw, 20.2rem)); width: clamp(29.4rem, 30.625vw, 58.8rem); letter-spacing: 0;}
+    #promotion_box .kv_tit .ov {mix-blend-mode: overlay; filter: blur(4px);}
+    #promotion_box .kv_tit .sl {mix-blend-mode: soft-light; opacity: .4;}
+    #promotion_box .kv_size {position: absolute; width: clamp(22.5rem, 23.438vw, 45rem); height: clamp(29.55rem, 30.781vw, 59.1rem); visibility: hidden; pointer-events: none;}
+    #promotion_box .kv_media {position: absolute; left: 50%; top: 50%; z-index: 1; width: clamp(22.5rem, 23.438vw, 45rem); height: clamp(29.55rem, 30.781vw, 59.1rem); transform: translate(-50%, -50%); background-color: #1A1A1A;}
+    #promotion_box .kv_poster,
+    #promotion_box .kv_video {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
+    #promotion_box .kv_video {opacity: 0; transition: opacity .4s;}
+    #promotion_box .kv_video.on {opacity: 1;}
+    #promotion_box .kv_film {position: absolute; inset: 0; height: 100%; pointer-events: none;}
+    #promotion_box .kv_dim {position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, .2) 100%); opacity: 0; transition: opacity .6s ease; pointer-events: none;}
+    #promotion_box .kv_dim.on {opacity: 1; transition-duration: 1.2s;}
+    #promotion_box .kv_cap {position: absolute; left: 0; right: 0; bottom: clamp(3rem, 3.125vw, 6rem); z-index: 2; font-size: clamp(1.44rem, 1.25vw, 2.4rem); line-height: 1.4; font-weight: 500; color: #092237; text-align: center; opacity: .85;}
+    #promotion_box .kv_cap .outfit {letter-spacing: -0.03em;}
+    #promotion_box .kv_copy {position: absolute; left: 0; right: 0; bottom: clamp(6rem, 6.25vw, 12rem); z-index: 3; color: #fff;}
+    #promotion_box .kv_copy .t01 {font-size: clamp(2.88rem, 2.5vw, 4.8rem); line-height: 1.4; font-weight: 800;}
+    #promotion_box .kv_copy .t02 {margin-top: clamp(1rem, 1.042vw, 2rem); font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.6;}
+    #promotion_box .kv_copy .inner > * {opacity: 0; transform: translateY(40px); transition: opacity .6s ease, transform .6s ease;}
+    #promotion_box .kv_copy.on .inner > * {opacity: 1; transform: translateY(0); transition-duration: 1.2s;}
+    #promotion_box .kv_copy.on .t02 {transition-delay: .1s;}
+
+    /* 섹션 공통 */
+    #promotion_box .sec_head .label {font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1; font-weight: 600; color: #4A719F;}
+    #promotion_box .sec_head .tit {margin-top: clamp(1rem, 1.042vw, 2rem); font-size: clamp(2.88rem, 2.5vw, 4.8rem); line-height: 1.4; font-weight: 800; color: #1A1A1A;}
+    #promotion_box .sec_head .desc {font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.5; color: #666;}
+    #promotion_box .sec_head .desc .outfit {letter-spacing: inherit;}
+    #promotion_box .sec_head.center {text-align: center;}
+    #promotion_box .sec_head.center .desc,
+    #promotion_box .sec_head.col .desc {margin-top: clamp(2rem, 2.083vw, 4rem);}
+    #promotion_box .sec_head.row {display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(2rem, 2.083vw, 4rem);}
+    #promotion_box .sec_head.row .desc {text-align: right;}
+
+    /* 기획전 섹션 01 */
+    #promotion_box .p_sec01 {padding: clamp(6rem, 6.25vw, 12rem) 0; background-color: #EEF7FF;}
+    #promotion_box .gift_box {display: flex; flex-direction: column; align-items: center; gap: clamp(1rem, 1.042vw, 2rem); margin-top: clamp(3rem, 3.125vw, 6rem); padding: clamp(2.8rem, 2.917vw, 5.6rem) 0; background-color: #fff; border-radius: clamp(1rem, 1.042vw, 2rem);}
+    #promotion_box .gift_head {display: flex; align-items: center; gap: clamp(0.5rem, 0.521vw, 1rem);}
+    #promotion_box .gift_head .chip {display: inline-flex; align-items: center; justify-content: center; flex: none; height: clamp(1.8rem, 1.875vw, 3.6rem); padding: 0 clamp(0.7rem, 0.729vw, 1.4rem); border-radius: 100px; background-color: #B2A747; font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1; font-weight: 600; color: #fff;}
+    #promotion_box .gift_head p {font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.4; font-weight: 700;}
+    #promotion_box .sleeve {display: flex; flex-wrap: wrap; justify-content: center; align-items: center; height: clamp(6rem, 6.25vw, 12rem);}
+    #promotion_box .sleeve li {flex: none; width: clamp(8rem, 8.333vw, 16rem); margin: 0 clamp(-0.7rem, -0.365vw, -0.35rem); opacity: 0;}
+    #promotion_box .gift_box.on .sleeve li {animation: sleevePop .7s cubic-bezier(.34, 1.56, .64, 1) both;}
+    #promotion_box .notice {display: flex; flex-direction: column; align-items: center; width: 100%;}
+    #promotion_box .notice_toggle {display: inline-flex; align-items: center; gap: clamp(0.3rem, 0.313vw, 0.6rem); border-bottom: 1px solid #666; font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.4; color: #666;}
+    #promotion_box .notice_toggle i {position: relative; flex: none; width: clamp(0.8rem, 0.833vw, 1.6rem); height: clamp(0.8rem, 0.833vw, 1.6rem);}
+    #promotion_box .notice_toggle i::before,
+    #promotion_box .notice_toggle i::after {content: ""; position: absolute; left: 50%; top: 50%; background-color: #666; transform: translate(-50%, -50%);}
+    #promotion_box .notice_toggle i::before {width: 50%; height: 1px;}
+    #promotion_box .notice_toggle i::after {width: 1px; height: 50%;}
+    #promotion_box .notice_toggle.on i::after {display: none;}
+    #promotion_box .notice ul {display: none; width: 100%; max-width: clamp(34rem, 35.417vw, 68rem); margin-top: clamp(1rem, 1.042vw, 2rem); padding: 0 clamp(1rem, 1.042vw, 2rem);}
+    #promotion_box .notice li {display: flex; gap: clamp(0.4rem, 0.417vw, 0.8rem); font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1.4; color: #666; text-align: left;}
+    #promotion_box .notice li + li {margin-top: clamp(0.3rem, 0.313vw, 0.6rem);}
+    #promotion_box .notice li::before {content: ""; flex: none; width: 3px; height: 3px; margin-top: calc(.7em - 1.5px); border-radius: 50%; background-color: #666;}
+
+    /* 기획전 섹션 02 */
+    #promotion_box .p_sec02 {background-color: #507695;}
+    #promotion_box .p_sec02 .scroller {position: relative;}
+    #promotion_box .p_sec02 .pin {position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100vh; padding: clamp(3rem, 3.125vw, 6rem) 0; overflow: hidden; background: #507695 url("/morenvyimg/promotion/261222_PufferWeather/roll_bg_pc.webp") center / cover no-repeat;}
+    #promotion_box .p_sec02 .tit {margin-top: 0; font-weight: 700; color: #fff;}
+    #promotion_box .p_sec02 .desc {color: #fff;}
+    #promotion_box .roll {margin-top: clamp(3rem, 3.125vw, 6rem); padding-left: calc((100% - min(66.667vw, 128rem)) / 2);}
+    #promotion_box .roll_track {position: relative; flex: none; width: clamp(122.25rem, 127.344vw, 244.5rem); aspect-ratio: 2445 / 620; will-change: transform;}
+    #promotion_box .still {position: absolute; top: 2.742%; height: 94.194%; width: 16.155%; overflow: hidden; background-color: #fff;}
+    #promotion_box .still.s01 {left: .9%;}
+    #promotion_box .still.s02 {left: 17.628%;}
+    #promotion_box .still.s03 {left: 33.947%;}
+    #promotion_box .still.s04 {left: 50.429%; width: 32.229%;}
+    #promotion_box .still.s05 {left: 82.904%;}
+    #promotion_box .still img {height: 100%; object-fit: cover; transition: transform .6s ease;}
+    #promotion_box .roll_track .frame {position: absolute; inset: 0; z-index: 1; height: 100%; pointer-events: none;}
+
+    /* 기획전 섹션 03 */
+    #promotion_box .p_sec03 {padding: clamp(6rem, 6.25vw, 12rem) 0; background: linear-gradient(to bottom, #EEF7FF, #EFEEEB);}
+    #promotion_box .color_list {display: flex; align-items: flex-start; gap: clamp(2rem, 2.083vw, 4rem); margin-top: clamp(3rem, 3.125vw, 6rem);}
+    #promotion_box .color_item {flex: 1; min-width: 0;}
+    #promotion_box .color_item.c02 {margin-top: clamp(4.5rem, 4.688vw, 9rem);}
+    #promotion_box .mask_img {position: relative; aspect-ratio: 620 / 820; border-radius: clamp(1rem, 1.042vw, 2rem); overflow: hidden; box-shadow: 0 1px 1px rgba(0, 0, 0, .1);}
+    #promotion_box .mask_img::after {content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 1px rgba(255, 255, 255, .25); pointer-events: none;}
+    #promotion_box .par {position: relative; overflow: hidden;}
+    #promotion_box .par img {position: absolute; left: 0; top: 0; height: 115%; object-fit: cover; will-change: transform;}
+    #promotion_box .color_item .txt {margin-top: clamp(1.5rem, 1.563vw, 3rem);}
+    #promotion_box .color_item .name {font-size: clamp(1.32rem, 1.146vw, 2.2rem); line-height: 1.4; font-weight: 700;}
+    #promotion_box .color_item .sub {margin-top: clamp(0.6rem, 0.625vw, 1.2rem); font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.4; color: #666;}
+    #promotion_box .color_item .sub .outfit {letter-spacing: inherit;}
+
+    /* 기획전 섹션 04 */
+    #promotion_box .p_sec04 {padding: 0 0 clamp(6rem, 6.25vw, 12rem); background-color: #EFEEEB;}
+    #promotion_box .pick_list {display: flex; gap: clamp(2rem, 2.083vw, 4rem); margin-top: clamp(3rem, 3.125vw, 6rem);}
+    #promotion_box .pick {flex: 1; min-width: 0;}
+    #promotion_box .pick_in {display: flex; flex-direction: column; align-items: center; gap: clamp(1.7rem, 1.771vw, 3.4rem); padding: clamp(2.35rem, 2.448vw, 4.7rem) clamp(1.5rem, 1.563vw, 3rem); background-color: #fff; border-radius: clamp(1rem, 1.042vw, 2rem);}
+    #promotion_box .pick .info {width: clamp(25rem, 26.042vw, 50rem);}
+    #promotion_box .pick .size {font-size: clamp(3.24rem, 2.813vw, 5.4rem); line-height: .926; font-weight: 700; letter-spacing: -0.03em;}
+    #promotion_box .pick .sub {margin-top: clamp(1rem, 1.042vw, 2rem); font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.15; font-weight: 700;}
+    #promotion_box .color_chip {display: inline-flex; align-items: center; gap: clamp(0.4rem, 0.417vw, 0.8rem); margin-top: clamp(1.5rem, 1.563vw, 3rem); height: clamp(1.8rem, 1.875vw, 3.6rem); padding: 0 clamp(0.7rem, 0.729vw, 1.4rem); border-radius: 100px; font-size: clamp(1.2rem, 0.833vw, 1.6rem); line-height: 1; font-weight: 600;}
+    #promotion_box .color_chip i {flex: none; width: clamp(0.7rem, 0.729vw, 1.4rem); height: clamp(0.7rem, 0.729vw, 1.4rem); border-radius: 50%;}
+    #promotion_box .color_chip.c_snow {background-color: #BED4F5;}
+    #promotion_box .color_chip.c_snow i {background-color: #EFEEEB;}
+    #promotion_box .color_chip.c_ice {background-color: #EFEEEB;}
+    #promotion_box .color_chip.c_ice i {background-color: #ADCCF9;}
+    #promotion_box .pick .desc {margin-top: clamp(1rem, 1.042vw, 2rem); font-size: clamp(1.2rem, 0.938vw, 1.8rem); line-height: 1.5; color: #666;}
+    #promotion_box .pick .media {width: clamp(26rem, 27.083vw, 52rem);}
+    #promotion_box .prd {position: relative; aspect-ratio: 520 / 440;}
+    #promotion_box .prd_float {position: absolute; inset: 0; will-change: transform;}
+    #promotion_box .prd_img {height: 100%; transform-origin: 50% 85%; cursor: pointer;}
+    #promotion_box .prd_img img {height: 100%; object-fit: contain;}
+    #promotion_box .prd_img.boing {animation: boing .9s ease-out both;}
+    #promotion_box .subs {display: flex; gap: clamp(1rem, 1.042vw, 2rem); margin-top: clamp(1rem, 1.042vw, 2rem);}
+    #promotion_box .sub_img {flex: 1; aspect-ratio: 1; border-radius: clamp(1rem, 1.042vw, 2rem); background-color: #F5F5F5;}
+    #promotion_box .btn_buy {display: flex; align-items: center; justify-content: center; width: clamp(20rem, 20.833vw, 40rem); height: clamp(2.8rem, 2.917vw, 5.6rem); border-radius: 100px; background-color: #ADCCF9; font-size: clamp(1.2rem, 1.042vw, 2rem); line-height: 1.4; font-weight: 700; transition: transform .3s ease, box-shadow .3s ease;}
+
+    /* 기획전 섹션 05 */
+    #promotion_box .p_sec05 {background-color: #EFEEEB;}
+    #promotion_box .stack {position: sticky; top: 0; height: 52.083vw; overflow: hidden;}
+    #promotion_box .lying {position: absolute; inset: 0; overflow: hidden;}
+    #promotion_box .lying img {height: 100%; object-fit: cover;}
+    #promotion_box .mix_photo {position: absolute; inset: 0; height: 100%;}
+    #promotion_box .mix_photo img {height: 100%; object-fit: cover;}
+    #promotion_box .mix_cont {position: relative; z-index: 1; padding-top: clamp(8.3rem, 8.646vw, 16.6rem);}
+    #promotion_box .mix_cont .label {color: #9DD6FF;}
+    #promotion_box .mix_cont .tit,
+    #promotion_box .mix_cont .desc {color: #fff;}
+    #promotion_box .parts_box {width: clamp(25.85rem, 26.927vw, 51.7rem); margin-top: clamp(3rem, 3.125vw, 6rem); padding: clamp(1.2rem, 1.25vw, 2.4rem) 0; background-color: rgba(255, 255, 255, .95); border-radius: clamp(1rem, 1.042vw, 2rem);}
+    #promotion_box .end_img {position: absolute; inset: 0; height: 100%;}
+    #promotion_box .end_img img {height: 100%; object-fit: cover;}
+    #promotion_box .end_img::after {content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 20.6%, rgba(0, 0, 0, .2) 100%);}
+    #promotion_box .end_txt {position: absolute; left: 0; right: 0; bottom: clamp(6rem, 6.25vw, 12rem); z-index: 1;}
+    #promotion_box .end_txt p {font-size: clamp(2.88rem, 2.5vw, 4.8rem); line-height: 1.4; font-weight: 800; color: #fff;}
+
+    /* animation */
+    #promotion_box .fadeEl {animation-play-state: paused !important;}
+    #promotion_box .fadeEl.on {animation-play-state: running !important;}
+    #promotion_box .fadeEl .fadeCh {animation-play-state: paused !important; opacity: 0;}
+    #promotion_box .fadeEl.on .fadeCh {animation-play-state: running !important;}
+
+    #promotion_box .fadeIn {animation: fadeIn 1.2s ease both;}
+    #promotion_box .fadeInUp {animation: fadeInUp 1.2s ease both;}
+    #promotion_box .maskOpen {animation: maskOpen 1.4s cubic-bezier(.65, 0, .35, 1) both;}
+    #promotion_box .lying.maskOpen {animation-name: maskOpenFull;}
+
+    @keyframes fadeIn {
+        0% {opacity: 0;}
+        100% {opacity: 1;}
+    }
+
+    @keyframes fadeInUp {
+        0% {opacity: 0; transform: translateY(40px);}
+        100% {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes maskOpen {
+        0% {opacity: 1; clip-path: inset(30% round clamp(1rem, 1.042vw, 2rem));}
+        100% {opacity: 1; clip-path: inset(-4px round calc(clamp(1rem, 1.042vw, 2rem) + 4px));}
+    }
+
+    @keyframes maskOpenM {
+        0% {opacity: 1; clip-path: inset(30% round clamp(0.85rem, 2.778vw, 1.5rem));}
+        100% {opacity: 1; clip-path: inset(-4px round calc(clamp(0.85rem, 2.778vw, 1.5rem) + 4px));}
+    }
+
+    @keyframes maskOpenFull {
+        0% {opacity: 1; clip-path: inset(30% round clamp(1rem, 1.042vw, 2rem));}
+        100% {opacity: 1; clip-path: inset(0 round 0);}
+    }
+
+    @keyframes maskOpenFullM {
+        0% {opacity: 1; clip-path: inset(30% round clamp(0.85rem, 2.778vw, 1.5rem));}
+        100% {opacity: 1; clip-path: inset(0 round 0);}
+    }
+
+    @keyframes sleevePop {
+        0% {opacity: 0; transform: translateY(30%) scale(.5);}
+        100% {opacity: 1; transform: translateY(0) scale(1);}
+    }
+
+    @keyframes boing {
+        0% {transform: scale(1, 1);}
+        18% {transform: scale(1.08, .82);}
+        36% {transform: scale(.94, 1.1);}
+        52% {transform: scale(1.05, .92);}
+        68% {transform: scale(.98, 1.05);}
+        84% {transform: scale(1.01, .98);}
+        100% {transform: scale(1, 1);}
+    }
+
+    @media (hover: hover) {
+        #promotion_box .still:hover img {transform: scale(1.06);}
+        #promotion_box .btn_buy:hover {transform: translateY(-4px); box-shadow: 0 8px 16px rgba(74, 113, 159, .25);}
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #promotion_box .gift_box.on .sleeve li {animation: none; opacity: 1;}
+        #promotion_box .prd_img.boing {animation: none;}
+    }
+
+
+    /* 반응형 */
+    @media all and (max-width: 1024px) {
+        /* 공통 */
+        #promotion_box .pc {display: none;}
+        #promotion_box .mo {display: block;}
+        #promotion_box br.mo {display: inline;}
+        #promotion_box .inner {width: auto; max-width: none; padding: 0 clamp(1.7rem, 5.556vw, 3rem);}
+
+        /* 기획전 키비주얼 */
+        #promotion_box .p_keyvisual .pin {height: 100vh; height: 100svh;}
+        #promotion_box .kv_tit p {left: 0; width: 100%; font-size: clamp(5.1rem, 16.667vw, 9rem);}
+        #promotion_box .kv_tit .t_puffer {top: calc(50% - clamp(15.3rem, 50vw, 27rem)); left: 0; width: 100%;}
+        #promotion_box .kv_tit .t_weather {top: calc(50% + clamp(10.2rem, 33.333vw, 18rem)); left: 0; width: 100%; color: #2E3239; -webkit-text-stroke-color: #2E3239;}
+        #promotion_box .kv_size,
+        #promotion_box .kv_media {width: clamp(18.53rem, 60.556vw, 32.7rem); height: clamp(24.31rem, 79.444vw, 42.9rem);}
+        #promotion_box .kv_cap {bottom: clamp(3.4rem, 11.111vw, 6rem); font-size: clamp(1.36rem, 4.444vw, 2.4rem);}
+        #promotion_box .kv_copy {bottom: clamp(3.4rem, 11.111vw, 6rem);}
+        #promotion_box .kv_copy .t01 {font-size: clamp(2.21rem, 7.222vw, 3.9rem);}
+        #promotion_box .kv_copy .t02 {margin-top: clamp(0.85rem, 2.778vw, 1.5rem); font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
+
+        /* 섹션 공통 */
+        #promotion_box .sec_head .label {font-size: clamp(1.02rem, 3.333vw, 1.8rem); line-height: 1.2;}
+        #promotion_box .sec_head .tit {margin-top: clamp(0.85rem, 2.778vw, 1.5rem); font-size: clamp(2.21rem, 7.222vw, 3.9rem);}
+        #promotion_box .sec_head .desc {font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
+        #promotion_box .sec_head.center .desc,
+        #promotion_box .sec_head.col .desc {margin-top: clamp(1.7rem, 5.556vw, 3rem);}
+        #promotion_box .sec_head.row {display: block;}
+        #promotion_box .sec_head.row .desc {margin-top: clamp(1.7rem, 5.556vw, 3rem); text-align: left;}
+
+        /* 기획전 섹션 01 */
+        #promotion_box .p_sec01 {padding: clamp(5.1rem, 16.667vw, 9rem) 0;}
+        #promotion_box .gift_box {gap: clamp(2.55rem, 8.333vw, 4.5rem); margin-top: clamp(3.4rem, 11.111vw, 6rem); padding: clamp(2.55rem, 8.333vw, 4.5rem) 0; border-radius: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #promotion_box .gift_head {gap: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .gift_head .chip {height: clamp(2.04rem, 6.667vw, 3.6rem); padding: 0 clamp(0.85rem, 2.778vw, 1.5rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #promotion_box .gift_head p {font-size: clamp(1.275rem, 4.167vw, 2.25rem);}
+        #promotion_box .sleeve {width: clamp(22.61rem, 73.889vw, 39.9rem); height: auto;}
+        #promotion_box .sleeve li {width: clamp(6.8rem, 22.222vw, 12rem); margin: clamp(-3rem, -5.556vw, -1.7rem) clamp(-1.05rem, -1.944vw, -0.595rem);}
+        #promotion_box .notice_toggle {gap: clamp(0.51rem, 1.667vw, 0.9rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #promotion_box .notice_toggle i {width: clamp(1.36rem, 4.444vw, 2.4rem); height: clamp(1.36rem, 4.444vw, 2.4rem);}
+        #promotion_box .notice ul {max-width: none; margin-top: clamp(1.7rem, 5.556vw, 3rem); padding: 0 clamp(1.7rem, 5.556vw, 3rem);}
+        #promotion_box .notice li {gap: clamp(0.51rem, 1.667vw, 0.9rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #promotion_box .notice li + li {margin-top: clamp(0.51rem, 1.667vw, 0.9rem);}
+
+        /* 기획전 섹션 02 */
+        #promotion_box .p_sec02 .pin {height: 100vh; height: 100svh; padding: clamp(3.4rem, 11.111vw, 6rem) 0; background-image: url("/morenvyimg/promotion/261222_PufferWeather/roll_bg_m.webp");}
+        #promotion_box .p_sec02 .tit {margin-top: 0;}
+        #promotion_box .p_sec02 .inner {width: 100%;}
+        #promotion_box .roll {margin-top: clamp(3.4rem, 11.111vw, 6rem); padding-left: clamp(1.7rem, 5.556vw, 3rem);}
+        #promotion_box .roll_track {width: clamp(134.045rem, 438.056vw, 236.55rem);}
+
+        /* 기획전 섹션 03 */
+        #promotion_box .p_sec03 {padding: clamp(5.1rem, 16.667vw, 9rem) 0;}
+        #promotion_box .color_list {flex-direction: column; align-items: stretch; gap: clamp(3.4rem, 11.111vw, 6rem); margin-top: clamp(3.4rem, 11.111vw, 6rem);}
+        #promotion_box .color_item.c02 {margin-top: 0;}
+        #promotion_box .mask_img {aspect-ratio: 320 / 400; border-radius: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .color_item .txt {margin-top: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .color_item .name {font-size: clamp(1.275rem, 4.167vw, 2.25rem);}
+        #promotion_box .color_item .sub {margin-top: clamp(0.51rem, 1.667vw, 0.9rem); font-size: clamp(1.105rem, 3.611vw, 1.95rem);}
+
+        /* 기획전 섹션 04 */
+        #promotion_box .p_sec04 {padding: 0 0 clamp(5.1rem, 16.667vw, 9rem);}
+        #promotion_box .pick_list {flex-direction: column; gap: clamp(3.4rem, 11.111vw, 6rem); margin-top: clamp(3.4rem, 11.111vw, 6rem);}
+        #promotion_box .pick_in {align-items: stretch; gap: clamp(1.7rem, 5.556vw, 3rem); padding: clamp(2.55rem, 8.333vw, 4.5rem) clamp(1.7rem, 5.556vw, 3rem); border-radius: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .pick .info {width: auto;}
+        #promotion_box .pick .size {font-size: clamp(3.4rem, 11.111vw, 6rem); line-height: .85;}
+        #promotion_box .pick .sub {margin-top: clamp(0.85rem, 2.778vw, 1.5rem); font-size: clamp(1.275rem, 4.167vw, 2.25rem); line-height: 1.4;}
+        #promotion_box .color_chip {gap: clamp(0.51rem, 1.667vw, 0.9rem); margin-top: clamp(1.7rem, 5.556vw, 3rem); height: clamp(2.21rem, 7.222vw, 3.9rem); padding: 0 clamp(1.02rem, 3.333vw, 1.8rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+        #promotion_box .color_chip i {width: clamp(0.68rem, 2.222vw, 1.2rem); height: clamp(0.68rem, 2.222vw, 1.2rem);}
+        #promotion_box .pick .desc {margin-top: clamp(0.85rem, 2.778vw, 1.5rem); font-size: clamp(1.105rem, 3.611vw, 1.95rem);}
+        #promotion_box .pick .media {width: auto;}
+        #promotion_box .prd {aspect-ratio: 1;}
+        #promotion_box .subs {gap: clamp(0.85rem, 2.778vw, 1.5rem); margin-top: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .sub_img {border-radius: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .btn_buy {width: 100%; height: clamp(3.485rem, 11.389vw, 6.15rem); font-size: clamp(1.275rem, 4.167vw, 2.25rem);}
+
+        /* 기획전 섹션 05 */
+        #promotion_box .p_sec05 {padding-bottom: 0;}
+        #promotion_box .stack {position: relative; top: auto; height: auto; overflow: visible;}
+        #promotion_box .st01 {aspect-ratio: 360 / 261; overflow: hidden;}
+        #promotion_box .st02 {padding: clamp(1.7rem, 5.556vw, 3rem) 0 clamp(5.1rem, 16.667vw, 9rem);}
+        #promotion_box .par_m {overflow: hidden;}
+        #promotion_box .par_m img {position: absolute; left: 0; top: 0; height: 115%; object-fit: cover; will-change: transform;}
+        #promotion_box .mix_photo {position: relative; inset: auto; width: auto; height: auto; margin: 0 clamp(1.7rem, 5.556vw, 3rem); aspect-ratio: 320 / 420; border-radius: clamp(0.85rem, 2.778vw, 1.5rem); overflow: hidden; box-shadow: 0 1px 1px rgba(0, 0, 0, .1);}
+        #promotion_box .mix_photo img {position: absolute; left: 0; top: 0; width: 100%; height: 100%;}
+        #promotion_box .mix_cont {padding-top: clamp(3.4rem, 11.111vw, 6rem);}
+        #promotion_box .mix_cont .label {color: #4A719F;}
+        #promotion_box .mix_cont .tit {color: #1A1A1A;}
+        #promotion_box .mix_cont .desc {color: #666;}
+        #promotion_box .parts_box {width: 100%; margin-top: clamp(3.4rem, 11.111vw, 6rem); padding: clamp(2.04rem, 6.667vw, 3.6rem) 0; background-color: #fff; border-radius: clamp(0.85rem, 2.778vw, 1.5rem);}
+        #promotion_box .parts_box picture {width: clamp(17.17rem, 56.111vw, 30.3rem); margin: 0 auto;}
+        #promotion_box .st03 {aspect-ratio: 360 / 270; overflow: hidden;}
+        #promotion_box .end_img::after {background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, .2) 100%);}
+        #promotion_box .end_txt {bottom: clamp(1.7rem, 5.556vw, 3rem);}
+        #promotion_box .end_txt p {font-size: clamp(2.21rem, 7.222vw, 3.9rem);}
+
+        /* animation */
+        #promotion_box .maskOpen {animation-name: maskOpenM;}
+        #promotion_box .lying.maskOpen {animation-name: maskOpenFullM;}
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        var isMo = function () { return window.matchMedia("(max-width: 1024px)").matches; };
+        var mq = window.matchMedia("(max-width: 1024px)");
+        var onMqChange = function (fn) { if (mq.addEventListener) mq.addEventListener("change", fn); else mq.addListener(fn); };
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+        /* 키비주얼 영상 */
+        var $video = $("#promotion_box .kv_video");
+        var setVideo = function () {
+            var v = $video[0];
+            var src = $video.attr(isMo() ? "data-mo" : "data-pc") || $video.attr("data-pc") || $video.attr("data-mo");
+
+            if (!v || !src) return;
+            if (v.getAttribute("src") !== src) v.setAttribute("src", src);
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+        };
+        $video.on("playing", function () { $(this).addClass("on"); });
+        setVideo();
+        onMqChange(setVideo);
+
+
+        /* 유의사항 */
+        $("#promotion_box .notice_toggle").on("click", function () {
+            $(this).toggleClass("on").next("ul").stop().slideToggle(function () {
+                if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+            });
+        });
+
+
+        /* 누끼 바운스 */
+        $("#promotion_box .prd_img").on("mouseenter click", function () {
+            if (!reduce) $(this).addClass("boing");
+        }).on("animationend", function (e) {
+            if (e.originalEvent.animationName === "boing") $(this).removeClass("boing");
+        });
+
+
+        /* 스틸컷 띠 : 화면 고정 + 가로 스크롤 */
+        var $roll = $("#promotion_box .p_sec02");
+        var $scroller = $roll.find(".scroller");
+        var $rollPin = $roll.find(".pin");
+        var $track = $roll.find(".roll_track");
+        var rollTop = 0, rollShift = 0, rollTick = false, lastW = 0, lastH = 0;
+
+        var headerHeight = function () {
+            var h = document.getElementById("header");
+            if (!h) return 0;
+            var pos = window.getComputedStyle(h).position;
+            return (pos === "fixed" || pos === "sticky") ? h.offsetHeight : 0;
+        };
+        var moveRoll = function () {
+            rollTick = false;
+            var moved = Math.min(rollShift, Math.max(0, rollTop - $scroller[0].getBoundingClientRect().top));
+            $track[0].style.transform = "translate3d(" + (-moved) + "px, 0, 0)";
+        };
+        var sizeRoll = function () {
+            var padL = parseFloat($track.parent().css("padding-left")) || 0;
+            var pinH = window.innerHeight - headerHeight();
+
+            rollTop = headerHeight();
+            rollShift = Math.max(0, $track.outerWidth() + padL * 2 - $roll.width());
+            $rollPin.css({top: rollTop, height: pinH});
+            $scroller.css("height", pinH + rollShift);
+            lastW = window.innerWidth;
+            lastH = window.innerHeight;
+            moveRoll();
+        };
+        sizeRoll();
+        $(window).on("scroll", function () {
+            if (!rollTick) { rollTick = true; window.requestAnimationFrame(moveRoll); };
+        });
+        $(window).on("resize", function () {
+            if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) return;
+            sizeRoll();
+            if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+        });
+        $(window).on("load", sizeRoll);
+
+
+        /* gsap */
+        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+
+            /* 키비주얼 : 필름 프레임 → 화면 가득 확장 */
+            var $kv = $("#promotion_box .p_keyvisual");
+            var $pin = $kv.find(".pin");
+            var $media = $kv.find(".kv_media");
+            var $size = $kv.find(".kv_size");
+
+            var showCopy = function (on) { $kv.find(".kv_dim, .kv_copy").toggleClass("on", on); };
+
+            gsap.set($media, {xPercent: -50, yPercent: -50, x: 0, y: 0});
+            gsap.timeline({
+                defaults: {ease: "none"},
+                scrollTrigger: {
+                    trigger: $kv[0], start: "top top", end: "+=160%", pin: $pin[0], scrub: true, invalidateOnRefresh: true,
+                    onUpdate: function (self) { showCopy(self.progress >= .75 / 1.05); },
+                    onLeave: function () { showCopy(true); },
+                },
+            })
+                .to($kv.find(".kv_cap"), {autoAlpha: 0, y: -20, duration: .15}, 0)
+                .to($kv.find(".t_puffer"), {
+                    x: function () { return isMo() ? 0 : $pin.outerWidth() * -.35; },
+                    y: function () { return isMo() ? $pin.outerHeight() * -.3 : 0; },
+                    autoAlpha: 0, duration: .5,
+                }, 0)
+                .to($kv.find(".t_weather"), {
+                    x: function () { return isMo() ? 0 : $pin.outerWidth() * .35; },
+                    y: function () { return isMo() ? $pin.outerHeight() * .3 : 0; },
+                    autoAlpha: 0, duration: .5,
+                }, 0)
+                .fromTo($media, {
+                    width: function () { return $size.outerWidth(); },
+                    height: function () { return $size.outerHeight(); },
+                }, {
+                    width: function () { return $pin.outerWidth(); },
+                    height: function () { return $pin.outerHeight(); },
+                    duration: .75, ease: "power1.inOut",
+                }, 0)
+                .to($kv.find(".kv_film"), {autoAlpha: 0, duration: .3}, .3)
+                .to({}, {duration: .3}, .75);
+
+            if (!reduce) {
+                /* 패럴랙스 */
+                var parallax = function (el) {
+                    return gsap.fromTo($(el).find("img"), {yPercent: -13}, {
+                        yPercent: 0, ease: "none",
+                        scrollTrigger: {trigger: el, start: "top bottom", end: "bottom top", scrub: true},
+                    });
+                };
+                $("#promotion_box .par").each(function () { parallax(this); });
+                gsap.matchMedia().add("(max-width: 1024px)", function () {
+                    $("#promotion_box .par_m").each(function () { parallax(this); });
+                });
+
+                /* 누끼 : 떠오르며 기울어짐 */
+                $("#promotion_box .prd_float").each(function (i) {
+                    gsap.fromTo(this, {yPercent: 6, rotation: 0}, {
+                        yPercent: -6, rotation: i % 2 ? 5 : -5, ease: "none",
+                        scrollTrigger: {trigger: $(this).closest(".prd")[0], start: "top bottom", end: "bottom top", scrub: true},
+                    });
+                });
+            };
+
+            $(window).on("load", function () { ScrollTrigger.refresh(); });
+        } else {
+            $("#promotion_box .kv_dim, #promotion_box .kv_copy").addClass("on");
+        };
+
+
+        /* animation */
+        $(window).on("load scroll", function () {
+            var offset = isMo() ? 200 : 300;
+
+            $("#promotion_box .fadeEl").each(function () {
+                if (!$(this).hasClass("on") && $(window).scrollTop() + $(window).innerHeight() - offset >= $(this).offset().top) {
+                    $(this).addClass("on");
+                };
+            });
+        });
+    });
+</script>
