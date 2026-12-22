@@ -1928,7 +1928,7 @@ body.h_hide .list_project .pj_tab {top: 0;}
     공통 : 카페24 기본 팝업 (.ec-base-layer)
     상세 쿠폰 · 공유 팝업(mdetail.css .layer_pop)과 같은 모양. 마이페이지 하위 페이지의 어두운 색 변수도 팝업 안에서는 되돌림
 ---------------------------------------------------------------------- */
-.ec-base-layer-area {background: rgba(0,0,0,.8);}
+body .ec-base-layer-area {background: rgba(0,0,0,.8);}
 :is(#container #contents .myshopArea, body) .ec-base-layer {
     --c-black: #1a1a1a; --c-grey: #999; --c-grey2: #7a7a7a; --c-grey3: #4a4a4a; --c-line: #e5e5e5; --c-bg: #f8f8f8; --white: #fff; --black01: #1a202c; --font-color-heading: var(--gray-2e);
     padding: 2.4rem; border: 0; border-radius: 2.4rem; background-color: #fff; box-shadow: none; font-family: var(--font-kr); color: var(--gray-2e); color-scheme: light;
@@ -1940,6 +1940,10 @@ body.h_hide .list_project .pj_tab {top: 0;}
 :is(#container #contents .myshopArea, body) .ec-base-layer.gAlert > .header {position: absolute; padding: 0; border: 0;}
 :is(#container #contents .myshopArea, body) .ec-base-layer > .content {min-height: 0; padding: 2.4rem 0 0; font-size: 1.4rem; line-height: 2.2rem; color: var(--gray-2e);}
 :is(#container #contents .myshopArea, body) .ec-base-layer.gAlert > .content {padding: 4rem 0 1.6rem;}
+/* 알림 팝업 안내 글 : 16px 로 통일 */
+:is(#container #contents .myshopArea, body) .ec-base-layer.gAlert > .content p {font-size: 1.6rem; line-height: 2.4rem;}
+/* 장바구니 담기 : 글을 제목 아래 ~ 버튼 사이 가운데로 (위는 떠 있는 제목 높이만큼 더 띄움) */
+:is(#container #contents .myshopArea, body) .xans-product-basketadd .ec-base-layer.gAlert > .content {padding: 7.6rem 0 2rem !important;}
 :is(#container #contents .myshopArea, body) .ec-base-layer :is(p, li, span, strong, dt, dd, th, td, label, legend, caption, h4, h5, h6) {border-color: #e5e5e5; color: inherit;}
 :is(#container #contents .myshopArea, body) .ec-base-layer :is(.txtInfo, .txtDesc, .info, .optionDesc, .txtList) {color: var(--gray-75);}
 :is(#container #contents .myshopArea, body) .ec-base-layer :is(.txtEm, .txtWarn) {color: var(--point-red);}
@@ -1958,10 +1962,10 @@ body.h_hide .list_project .pj_tab {top: 0;}
 :is(#container #contents .myshopArea, body) .ec-base-layer > .ec-base-button > span {display: flex; flex: 1; flex-wrap: wrap; gap: .8rem; float: none; margin: 0;}
 :is(#container #contents .myshopArea, body) .ec-base-layer > .ec-base-button [class^='btn'] {display: inline-flex; flex: 1; align-items: center; justify-content: center; width: auto; min-width: 0; height: 5.6rem; margin: 0; padding: 0 1.6rem; border-radius: .8rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
 :is(#container #contents .myshopArea, body) .ec-base-layer [class^='btnSubmit'],
-:is(#container #contents .myshopArea, body) .ec-base-layer [class^='btnStrong'] {border: 1px solid var(--gray-2e); background-color: var(--gray-2e); color: #fff;}
+:is(#container #contents .myshopArea, body) .ec-base-layer [class^='btnStrong'] {border: 1px solid var(--gray-1e); background-color: var(--gray-1e); color: #fff;}
 :is(#container #contents .myshopArea, body) .ec-base-layer :is([class^='btnNormal'], [class^='btnBasic'], [class^='btnEm']) {border: 1px solid #e5e5e5; background-color: #fff; color: var(--gray-2e);}
 @media (hover: hover) {
-    :is(#container #contents .myshopArea, body) .ec-base-layer :is([class^='btnSubmit'], [class^='btnStrong']):hover {border-color: var(--gray-2e); background-color: var(--gray-2e); color: #fff;}
+    :is(#container #contents .myshopArea, body) .ec-base-layer :is([class^='btnSubmit'], [class^='btnStrong']):hover {border-color: var(--gray-1e); background-color: var(--gray-1e); color: #fff;}
     :is(#container #contents .myshopArea, body) .ec-base-layer :is([class^='btnNormal'], [class^='btnBasic'], [class^='btnEm']):hover {border-color: var(--gray-2e); background-color: #fff; color: var(--gray-2e);}
 }
 
@@ -1976,6 +1980,7 @@ body.h_hide .list_project .pj_tab {top: 0;}
     :is(#container #contents .myshopArea, body) .ec-base-layer .btnClose {top: 2rem; right: 2rem;}
     :is(#container #contents .myshopArea, body) .ec-base-layer > .header > :is(h1, h2, h3, h4, h5) {font-size: 1.6rem; line-height: 2.4rem;}
     :is(#container #contents .myshopArea, body) .ec-base-layer .btnClose {height: 2.4rem;}
+    :is(#container #contents .myshopArea, body) .xans-product-basketadd .ec-base-layer.gAlert > .content {padding-top: 6.8rem !important;}
     :is(#container #contents .myshopArea, body) .ec-base-layer > .ec-base-button [class^='btn'] {height: 4.8rem; font-size: 1.5rem !important;}
 }
 @media all and (min-width:1025px) {

@@ -363,6 +363,10 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 
 /* 게시판 읽기 */
 #contents .xans-board-readpackage .xans-board-read {margin-top: 0;}
+/* 신고 버튼 숨김 (회원·비회원 모두) */
+[class*="xans-board-read-"] .report-button {display: none !important;}
+/* 비회원 : 비밀번호 칸 · 수정 · 삭제 숨김 (로그인 전에만 상단에 Layout_statelogoff 가 있음) */
+body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:has(> input[name="password"]), tr:has(input[name="password"]), a[href*="modify.html"], a[onclick*="article_delete"]) {display: none !important;}
 #contents .xans-board-readpackage .xans-board-read .ec-base-table {padding: 0; border: 0; border-top: 1px solid var(--c-black); border-bottom: 1px solid var(--c-line);}
 #contents .xans-board-readpackage .xans-board-read .ec-base-table .head {display: flex; flex-direction: column; align-items: center; padding: 4rem 0; border-bottom: 1px solid var(--c-line);}
 #contents .xans-board-readpackage .xans-board-read .ec-base-table .head h3 {margin: 0; font-size: 2rem; line-height: 2.8rem; font-weight: 600; text-align: center; color: var(--c-black);}
@@ -509,6 +513,8 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 
 
 /* 게시판 댓글 */
+/* 댓글 영역 숨김 (회원·비회원 모두) */
+[class*="xans-board-commentpackage"] {display: none !important;}
 #contents .xans-board-commentlist {margin: 6.4rem 0 0; border: 0;}
 #contents .xans-board-commentlist ul {border-top: 1px solid var(--c-black);}
 #contents .xans-board-commentlist ul li {margin: 0; padding: 2.4rem 0; border: 0; border-bottom: 1px solid var(--c-line); overflow: hidden;}
@@ -1103,7 +1109,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .info_box {flex: none; display: flex; flex-direction: column; gap: 1.2rem; width: 26rem; margin: 3.2rem 0 0; padding: 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .info_box > * {margin: 0; padding: 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .optionGroup {margin: 0; padding: 1.2rem 1.6rem; background-color: var(--c-bg); font-size: 1.2rem; line-height: 1.8rem; color: var(--c-grey3);}
-#wrap #contents .xans-order-basketpackage .ec-base-prdInfo .info_box .name span {font-size: 1.2rem; color: var(--c-grey3);}
+#wrap #contents .xans-order-basketpackage .ec-base-prdInfo .info_box .name > span {font-size: 1.2rem; color: var(--c-grey3);}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .info_box a.btnText[onclick*="showOptionChangeLayer"] {display: flex; align-items: center; justify-content: center; height: 3.6rem; margin: 0; border: 1px solid var(--c-line); border-radius: .8rem; background: #fff; font-size: 1.2rem !important; color: var(--c-black); text-decoration: none;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .quantity {display: flex; align-items: center; justify-content: space-between;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .quantity .label,
@@ -1123,16 +1129,6 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .buttonGroup {display: flex; gap: .8rem; margin: 0;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a {flex: 1; width: auto; height: 4rem; margin: 0; font-size: 1.3rem !important;}
 #wrap #contents .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a.displaynone {display: none;}
-
-#wrap #contents .xans-order-basketpackage .ec-base-layer {border: 0; border-radius: 0; box-shadow: 0 0 1.6rem rgba(0,0,0,.1); font-family: var(--font-kr);}
-#wrap #contents .xans-order-basketpackage .ec-base-layer .header {margin: 0; padding: 1.6rem 6.4rem 1.6rem 2rem; border-bottom: 1px solid var(--c-line);}
-#wrap #contents .xans-order-basketpackage .ec-base-layer .header h5 {margin: 0; font-size: 1.6rem; line-height: 2.4rem; font-weight: 500; color: var(--c-black);}
-#wrap #contents .xans-order-basketpackage .ec-base-layer .content {padding: 2.4rem 2rem;}
-#wrap #contents .xans-order-basketpackage .ec-base-layer > .ec-base-button {display: flex; gap: .8rem; padding: 0 2rem 2.4rem;}
-#wrap #contents .xans-order-basketpackage .ec-base-layer > .ec-base-button [class^='btn'] {flex: 1; height: 4.4rem; margin: 0;}
-#wrap #contents .xans-order-basketpackage .ec-base-layer .btnClose {top: 1.6rem; right: 2rem; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 0; background: url(/morenvyimg/list_close24.svg) no-repeat center / 2.4rem; font-size: 0; transform: none;}
-#wrap #contents .xans-order-basketpackage .ec-base-layer .btnClose::before,
-#wrap #contents .xans-order-basketpackage .ec-base-layer .btnClose::after {display: none;}
 
 #wrap #contents .xans-order-basketpackage .xans-order-selectorder {display: flex; justify-content: space-between; gap: .8rem; margin: 0; padding: 2.4rem 0 0; border: 0;}
 #wrap #contents .xans-order-basketpackage .xans-order-selectorder::after {display: none;}
@@ -1202,6 +1198,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 /* 마이페이지 :최근 본 상품 ,위시리스트 */
 #contents .xans-product-recentlist  .xans-product-listitem, 
 #contents .xans-myshop-wishlist .xans-myshop-wishlistitem {border-top: 1px solid var(--c-line);}
+#contents .xans-myshop-wishlist .optionModifyLayer .prdModify h5 {font-size: 1.3rem;}
 #contents .xans-product-recentlist .ec-base-prdInfo .description .price .strike strong {color:var(--c-grey);}
 #contents .xans-product-recentlist .ec-base-prdInfo .optionSelect {display:none;}
 
@@ -1892,7 +1889,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_faq .bd_cate {max-width: var(--bd-w); margin: 2.4rem auto 0; padding: 0 var(--side-pad); background: none;}
 #contents .bd_faq .bd_cate .board_cate_wrap {display: flex; justify-content: flex-start; gap: 1.6rem; max-width: none; margin: 0; padding: 2.4rem 0; overflow-x: auto; scrollbar-width: none;}
 #contents .bd_faq .bd_cate .board_cate_wrap::-webkit-scrollbar {display: none;}
-#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide {flex: none; width: auto; height: auto; margin: 0 !important;}
+#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide {flex: none; width: auto; height: auto;}  /* 탭 사이 간격은 공통 탭 줄(m_swipe)이 줄의 gap 을 읽어 줌 */
 #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button {padding: 0; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; color: #898989; white-space: nowrap; transition: color .2s; cursor: pointer;}
 #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide.selected button {font-weight: 600; color: #fff;}
 
@@ -2993,7 +2990,7 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 #container #contents .att_box .attendSecurityLayer .ec-base-help::before {display: none;}
 #container #contents .att_box .attendSecurityLayer .btnArea {display: flex; gap: .8rem; margin: 0; padding: 2.4rem 0 0; border: 0; background: none;}
 #container #contents .att_box .attendSecurityLayer .btnArea a {display: flex; flex: 1 1 0; align-items: center; justify-content: center; width: auto; height: 5.6rem; margin: 0; padding: 0 1.6rem; border-radius: .8rem; font-family: var(--font-kr); font-size: 1.6rem; line-height: 2.4rem; font-weight: 700;}
-#container #contents .att_box .attendSecurityLayer .btnArea .btnSubmitFix {border: 1px solid var(--gray-2e); background-color: var(--gray-2e); color: #fff;}
+#container #contents .att_box .attendSecurityLayer .btnArea .btnSubmitFix {border: 1px solid var(--gray-1e); background-color: var(--gray-1e); color: #fff;}
 #container #contents .att_box .attendSecurityLayer .btnArea .btnNormalFix {border: 1px solid #e5e5e5; background-color: #fff; color: var(--gray-2e);}
 #container #contents .att_box .attendSecurityLayer .close {position: absolute; top: 2.4rem; right: 2.4rem; margin: 0;}
 #container #contents .att_box .attendSecurityLayer .close a {display: block; width: 2.4rem; height: 3.2rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M19 5L5 19M5 5L19 19' stroke='%232e2e2e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 2.4rem;}
@@ -3197,44 +3194,47 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 /* 찜한 상품 : 옵션 */
 #container #contents .myshopArea .ec-base-prdInfo .optionStr {color: #fff;}
 
-/* 1:1 문의 글쓰기 */
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite {border-top: 0;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite table {border-top: 1px solid #fff;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite th {padding: 2.2rem 0; border-bottom: 1px solid var(--gray-45); background-color: transparent; font-size: 1.4rem; line-height: 2rem; font-weight: 500; text-align: left; vertical-align: top; color: #fff;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td {padding: 1.2rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.4rem; line-height: 2rem; vertical-align: middle; color: #fff;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td :is(input[type="text"], select) {height: 4.4rem; margin: 0; vertical-align: middle; box-sizing: border-box;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #board_category {width: 20rem; margin-right: .8rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #subject {width: calc(100% - 20.8rem);}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #board_category.displaynone + #subject {width: 100%;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #email1 {width: 16rem; margin-right: .6rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #email2 {width: 16rem; margin-left: .6rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #email3 {width: 16rem; margin-left: .8rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5 {display: block; margin-top: 1.2rem; color: var(--gray-a7);}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5 input[type="radio"] {margin: 0 .8rem 0 1.6rem; vertical-align: middle;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5 label {margin: 0; vertical-align: middle; white-space: nowrap; color: #fff;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha td {display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha td.displaynone, #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha.displaynone {display: none;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha td img {display: block; margin: 0; border-radius: .4rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha td input[type="text"] {width: 24rem;}
-#container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha .ec-base-help {flex-basis: 100%; margin: 0; padding: 0 0 0 2.4rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7);}
-#container #contents .myshopArea .xans-board-write ~ .ec-base-button.gBottom, #container #contents .myshopArea .xans-board-write .ec-base-button.gBottom {margin-top: 4rem;}
+/* 1:1 문의 목록 : 분류 탭 왼쪽 정렬 */
+#container #contents .myshopArea .xans-board-listpackage .board_cate_wrap {justify-content: flex-start;}
+
+/* 1:1 문의 글쓰기 · 수정 */
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite {border-top: 0;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite table {border-top: 1px solid #fff;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite th {padding: 2.2rem 0; border-bottom: 1px solid var(--gray-45); background-color: transparent; font-size: 1.4rem; line-height: 2rem; font-weight: 500; text-align: left; vertical-align: top; color: #fff;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td {padding: 1.2rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.4rem; line-height: 2rem; vertical-align: middle; color: #fff;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td :is(input[type="text"], select) {height: 4.4rem; margin: 0; vertical-align: middle; box-sizing: border-box;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #board_category {width: 20rem; margin-right: .8rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #subject {width: calc(100% - 20.8rem);}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #board_category.displaynone + #subject {width: 100%;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email1 {width: 16rem; margin-right: .6rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email2 {width: 16rem; margin-left: .6rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email3 {width: 16rem; margin-left: .8rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 {display: block; margin-top: 1.2rem; color: var(--gray-a7);}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 input[type="radio"] {margin: 0 .8rem 0 1.6rem; vertical-align: middle;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 label {margin: 0; vertical-align: middle; white-space: nowrap; color: #fff;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha td {display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha td.displaynone, #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha.displaynone {display: none;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha td img {display: block; margin: 0; border-radius: .4rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha td input[type="text"] {width: 24rem;}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha .ec-base-help {flex-basis: 100%; margin: 0; padding: 0 0 0 2.4rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7);}
+#container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) ~ .ec-base-button.gBottom, #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-button.gBottom {margin-top: 4rem;}
 
 @media all and (max-width:1024px) {
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite th {padding: 2rem 0 .8rem; border-bottom: 0;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td {padding: 0 0 2rem;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #board_category {width: 100%; margin: 0 0 .8rem;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #subject {width: 100%;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td :is(#email1, #email2) {width: calc(50% - 1.6rem);}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #email1 {margin-right: .4rem;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #email2 {margin-left: .4rem;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td #email3 {width: 100%; margin: .8rem 0 0;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite th {padding: 2rem 0 .8rem; border-bottom: 0;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td {padding: 0 0 2rem;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #board_category {width: 100%; margin: 0 0 .8rem;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #subject {width: 100%;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td :is(#email1, #email2) {width: calc(50% - 1.6rem);}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email1 {margin-right: .4rem;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email2 {margin-left: .4rem;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email3 {width: 100%; margin: .8rem 0 0;}
     /* 답변 메일 : 질문 다음 줄에 예·아니오 */
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5 {display: flex; flex-wrap: wrap; align-items: center; row-gap: .8rem;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5::after {content: ""; order: 1; flex-basis: 100%;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5 :is(input, label) {order: 2;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite td .gBlank5 #cons_re0 {margin-left: 0;}
-    #container #contents .myshopArea .xans-board-write .ec-base-table.typeWrite tr.captcha td input[type="text"] {flex: 1 1 0; width: auto; min-width: 0;}
-    #container #contents .myshopArea .xans-board-write ~ .ec-base-button.gBottom,     #container #contents .myshopArea .xans-board-write .ec-base-button.gBottom {margin-top: 2.4rem;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 {display: flex; flex-wrap: wrap; align-items: center; row-gap: .8rem;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5::after {content: ""; order: 1; flex-basis: 100%;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 :is(input, label) {order: 2;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 #cons_re0 {margin-left: 0;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite tr.captcha td input[type="text"] {flex: 1 1 0; width: auto; min-width: 0;}
+    #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) ~ .ec-base-button.gBottom,     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-button.gBottom {margin-top: 2.4rem;}
 }
 
 
@@ -3250,6 +3250,9 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 #container #contents .xans-myshop-boardlistsearch .form select {width: 12rem; min-width: 0;}
 #container #contents .xans-myshop-boardlistsearch .form #search {width: 24rem; min-width: 0; padding: 0 1.6rem;}
 #container #contents .xans-myshop-boardlistsearch .form a {display: flex; align-items: center; justify-content: center; width: 8rem; min-width: 0; padding: 0; border-radius: .8rem;}
+/* 배송지 관리 : 고정 · 해제 버튼을 수정 버튼 크기로 */
+#container #contents .myshopArea .xans-myshop-addrlist td:nth-child(2) a {display: inline-flex; width: auto; height: 3.2rem; margin: 0;}
+#container #contents .myshopArea .xans-myshop-addrlist td:nth-child(2) a.btnEm {color: #fff !important;}
 
 @media all and (max-width:1024px) {
     #container #contents .myshopArea .regularDeliveryPayInfo .ec-base-box {padding: 2rem;}
@@ -3261,6 +3264,13 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents .xans-myshop-boardlistsearch .form select {flex: 1 1 100%; width: auto;}
     #container #contents .xans-myshop-boardlistsearch .form #search {flex: 1; width: auto;}
     #container #contents .xans-myshop-boardlistsearch .form a {flex: none; width: 7.2rem;}
+    #container #contents .myshopArea .xans-myshop-addrlist td:nth-child(2) a {height: auto; margin: .8rem 0 .4rem;}
+    /* 회원정보 수정 : 휴대전화 — 번호 칸 한 줄, 수정 버튼은 아래 줄 */
+    #container #contents .myshopArea td.formGroup:has(> #mobile1) {flex-wrap: wrap; align-items: center; gap: .8rem;}
+    #container #contents .myshopArea td.formGroup > :is(#mobile1, #mobile2, #mobile3) {flex: 1 1 0; width: auto; min-width: 0; height: 4.4rem; margin: 0; box-sizing: border-box;}
+    #container #contents .myshopArea td.formGroup:has(> #mobile1) > :is(button, .txtInfo) {flex: 1 1 100%; margin: 0 !important;}
+    #container #contents .myshopArea td.formGroup:has(> #mobile1) > button {display: flex; align-items: center; justify-content: center; height: 4.4rem; padding: 0; border-radius: .8rem;}
+    #container #contents .myshopArea td.formGroup:has(> #mobile1) > button.displaynone {display: none;}
 }
 
 
@@ -3350,14 +3360,18 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 /* 옵션 · 옵션변경 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box > * {margin: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup {grid-column: 3; grid-row: 3; margin: .8rem 0 0; padding: 0 0 0 1.6rem; border: 0; background: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup li {margin: 0; padding: 0; border: 0;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup li + li {margin-top: .4rem;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name {display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; font-size: 1.3rem; line-height: 1.6rem; color: var(--gray-a7);}
-#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box .optionGroup .name span {font-size: 1.3rem; line-height: 1.6rem; color: var(--gray-a7);}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li {margin: 0; padding: 0; border: 0;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li + li {margin-top: .4rem;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li > .name {display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; font-size: 1.3rem; line-height: 1.6rem; color: var(--gray-a7);}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box .optionGroup .name > span {font-size: 1.3rem; line-height: 1.6rem; color: var(--gray-a7);}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span:last-child {flex: 0 0 100%;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span:last-child:has(a:not(.displaynone)) {margin-top: 2.4rem;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box a.btnText[onclick*="showOptionChangeLayer"] {display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; height: 3.2rem; padding: 0 2rem; border: 1px solid #fff; border-radius: .4rem; background: none; font-size: 1.2rem !important; line-height: 1.6rem; color: #fff; text-decoration: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box a.btnText.displaynone {display: none;}
+
+/* 옵션 변경 팝업 */
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .prdModify .title {margin: 0; font-size: 1.3rem;}
+#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .prdModify li {margin: 0;}
 
 /* 수량 : - 숫자 + 누르면 바로 바뀜 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity {grid-column: 4; grid-row: 1 / -1; align-self: center; display: block;}
@@ -3389,27 +3403,6 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a:first-child {display: block; width: 4rem; height: 4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: url(/morenvyimg/nav_heart.svg) no-repeat center / 2.4rem; font-size: 0 !important; text-indent: -999rem; overflow: hidden;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a:first-child.on {background-image: url(/morenvyimg/cart_heart_on.svg);}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .btnDelete {top: calc((100% - 2.4rem) / 2); right: 1.6rem; width: 2.4rem; height: 2.4rem; margin-top: -1.2rem; background: url(/morenvyimg/cart_close.svg) no-repeat center / 2.4rem;}
-
-/* 옵션 변경 팝업 */
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer {padding: 2.4rem; border: 1px solid var(--gray-45); border-radius: 1.2rem; background-color: var(--gray-1e); color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .header {margin: 0; padding: 0 3.2rem 1.6rem 0; border-bottom: 1px solid var(--gray-45); background: none;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .header h5 {margin: 0; font-size: 1.8rem; line-height: 2.4rem; font-weight: 600; color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .content {margin: 0; padding: 2rem 0 0; color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .content :is(p, li, span, strong, em, th, td, label, h6) {color: inherit;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdInfo {margin: 0; padding: 0;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdInfo li {font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; letter-spacing: -.02em; color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdInfo li:empty {display: none;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdModify {margin: 1.6rem 0 0; padding: 0; border: 0;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdModify .title {margin: 0 0 .8rem; font-size: 1.3rem; line-height: 2rem; font-weight: 600; color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .prdModify .optionDesc {font-size: 1.2rem; color: var(--gray-a7);}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer select {height: 4rem; padding: 0 4rem 0 1.2rem; border: 1px solid var(--gray-45); border-radius: .4rem; background: #000 url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.2rem center / 1.6rem; font-size: 1.3rem; color: #fff; -webkit-appearance: none; appearance: none;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer select option {background-color: var(--gray-1e); color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer input[type="text"], #wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer input[type="number"] {border-color: var(--gray-45); background-color: #000; color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button {display: flex; gap: .8rem; margin: 2.4rem 0 0; padding: 0; border: 0;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button a {flex: 1; display: flex; align-items: center; justify-content: center; width: auto; height: 4.8rem; margin: 0; border-radius: .8rem; font-size: 1.5rem !important; line-height: 2rem; font-weight: 600;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button a.btnNormalFix {border: 1px solid #fff; background: none; color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .ec-base-button a.btnSubmitFix {border: 1px solid var(--point-red); background-color: var(--point-red); color: #fff;}
-#wrap #contents .cart_wrap #ec-basketOptionModifyLayer .ec-base-layer .btnClose {top: 2rem; right: 2rem; width: 2.4rem; height: 2.4rem; background: url(/morenvyimg/cart_close.svg) no-repeat center / 2.4rem;}
 
 /* 전체선택 · 선택삭제 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder {padding: 2.4rem 0 0;}
@@ -3492,9 +3485,9 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .prdName a {font-size: 1.3rem; line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description > .ec-base-help {grid-column: 3 / -1; grid-row: 2; padding: 0;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup {grid-column: 3 / -1; grid-row: 2 / 6; display: grid; grid-template-rows: subgrid; grid-template-columns: auto 1fr; column-gap: .4rem; margin: 0; padding: 0;}
-    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup :is(li, .name) {display: contents;}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li, #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li > .name {display: contents;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span {grid-row: 1; align-self: start;}
-    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box .optionGroup .name span {font-size: 1.2rem; line-height: 1.6rem;}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box .optionGroup .name > span {font-size: 1.2rem; line-height: 1.6rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span:last-child {grid-row: 4; grid-column: 1 / -1; margin: 0;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span:last-child:has(a:not(.displaynone)) {margin: 0;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box a.btnText[onclick*="showOptionChangeLayer"] {height: 3rem; padding: 0 1.6rem; line-height: 1.4rem;}
@@ -3589,7 +3582,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
     body:has(.store_head) {--head-h: 7.2rem;}
     body:has(.store_head) #header.h_type02 .h_left {min-width: 0;}
     body:has(.store_head) #header.h_type02 .h_logo {display: none;}
-    .store_wrap {padding-bottom: 2.4rem;}
+    .store_wrap {padding-bottom: 6.4rem;}
     .store_head {display: none;}
     .store_body {padding: 0;}
     .store_tabs:not([hidden]) {display: block; padding: 1.6rem var(--side-pad);}

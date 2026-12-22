@@ -5,7 +5,7 @@
  * 하는 일
  *  1) 아티스트 탭 = 카페24 캘린더 그룹(1:1). 사진·SNS는 window.YGCAL_ARTISTS(앱이 올리는 파일)에서 그룹 이름으로 찾음
  *  2) 유형 = 일정 제목 머리말 [MD] [MV] [이벤트] … (아티스트 AND 유형, 단일 선택)
- *  3) 일정·상품 검색(제목·설명·연결 상품 이름), 일정 건수, 월간/주간(모바일 처음은 주간)
+ *  3) 일정·상품 검색(보이는 달과 상관없이 전체 기간 — 카페24 기본 검색처럼 서버에 물음, 검색창 아래 목록에서 고르면 그 날짜로), 일정 건수, 월간/주간(모바일 처음은 주간)
  *  4) 날짜를 누르면 오른쪽(모바일은 아래)에 그날 일정 카드: 진행중/진행예정/종료, 펼치면 설명·연결 상품·링크·MORE VIEW
  *  5) 로그인 회원은 회원정보 선호 아티스트 항목(이름은 앱에서 저장, 기본 "아티스트")으로 기본 선택 + MY PICK, 비로그인으로 달력이 안 나오면 로그인 안내
  *
@@ -53,6 +53,7 @@ function ygCalMain() {
     myPick: [],
     loggedIn: null,
     filtered: [],
+    matched: [],          // filtered 가운데 검색어에 걸리는 일정(검색창 아래 목록)
     artistTouched: false,
     setupFor: null
   };
@@ -148,34 +149,211 @@ function ygCalMain() {
     return s.join(' ').toLowerCase();
   }
 
+  // ───────── 검색: 보이는 달과 상관없이 전체 기간 ─────────
+  // 카페24 eventList는 지금 보이는 달(주)의 일정만 갖고 있다. 카페24 기본 검색(searchData)처럼
+  // 검색어로 서버에 따로 물어(제목 검색 + 상품명 검색) 그 결과를 보이는 달 일정에 더한다.
+  var search = { q: '', ids: {}, list: [], loading: false, seq: 0, cache: {} };
+
+  function fetchSearch(q) {
+    if (search.cache[q]) return search.cache[q];
+    if (typeof CAC_DATA === 'undefined' || !CAC_DATA.loadRemoteCalendarData) return Promise.resolve([]);
+    var lists = function (r) { return (r && Array.isArray(r.lists)) ? r.lists : []; };
+    var byText = CAC_DATA.loadRemoteCalendarData('', '', q).then(lists).catch(function () { return []; });
+    var pq = q.replace(/[&#?]/g, ' ').trim();
+    var byPrd = (pq && typeof CAC_CAFE24API !== 'undefined' && CAC_CAFE24API.getProductsByKeyword && CAC_DATA.loadRemoteCalendarDataByProductsNo)
+      ? CAC_CAFE24API.getProductsByKeyword(pq).then(function (ps) {
+        if (!ps || !ps.length) return [];
+        return CAC_DATA.loadRemoteCalendarDataByProductsNo(ps.map(function (p) { return p.product_no; })).then(lists);
+      }).catch(function () { return []; })
+      : Promise.resolve([]);
+    var p = Promise.all([byText, byPrd]).then(function (r) {
+      var seen = {};
+      var raw = r[0].concat(r[1]).filter(function (ev) {
+        if (!ev || !ev._id || seen[ev._id] || ev.display_front === 'F') return false;
+        return (seen[ev._id] = true);
+      });
+      try { return CAC_VIEW.parseEvent(raw); } catch (e) { return []; }
+    });
+    search.cache[q] = p;
+    p.then(function (list) { if (!list.length) delete search.cache[q]; }); // 빈 결과·실패는 다음에 다시 물음
+    return p;
+  }
+
+  function runSearch(value) {
+    state.query = value;
+    var q = value.trim(), seq = ++search.seq;
+    if (!q) {
+      search.q = ''; search.ids = {}; search.list = []; search.loading = false;
+      CAC_VIEW.applyEventFilter();
+      return;
+    }
+    search.loading = true;
+    CAC_VIEW.applyEventFilter(); // 보이는 달 결과 먼저
+    fetchSearch(q).then(function (list) {
+      if (seq !== search.seq) return; // 그새 검색어가 바뀜
+      search.q = q;
+      search.list = list;
+      search.ids = {};
+      list.forEach(function (ev) { search.ids[ev._id] = true; });
+      search.loading = false;
+      CAC_VIEW.applyEventFilter();
+    });
+  }
+
   CAC_VIEW.applyEventFilter = function () {
     if (!this.calendar) return;
     var ids = artistGroups().map(function (g) { return g._id; });
     var q = state.query.trim().toLowerCase();
 
-    var list = (this.eventList || [])
+    var base = this.eventList || [];
+    var hit = {}; // 서버 검색이 찾은 일정은 글자 비교 없이 '걸림'(설명 등 우리가 안 보는 칸에서 찾았을 수 있음)
+    if (q && search.q && search.q.toLowerCase() === q) {
+      var have = {};
+      base.forEach(function (ev) { have[ev._id] = true; });
+      base = base.concat(search.list.filter(function (ev) { return !have[ev._id]; }));
+      hit = search.ids;
+    }
+
+    var list = base
       .filter(function (ev) { return ids.indexOf(ev.calendar_group_id) > -1; })
       .map(function (ev) {
         var p = parseTitle(ev.title);
         var copy = Object.assign({}, ev, { title: p.title, yg_type: p.type, yg_raw_title: ev.title });
         copy.classNames = ['yg-type-' + p.type.toLowerCase()];
+        // 검색어가 있어도 일정은 다 보이고, 걸리는 일정만 표시(12-22 사용자)
+        copy.yg_hit = !!q && (!!hit[ev._id] || searchText(copy).indexOf(q) > -1);
+        if (copy.yg_hit) copy.classNames.push('yg-hit');
         copy.backgroundColor = copy.borderColor = 'transparent'; // 그룹 색 대신 시안 색
         return copy;
       })
       .filter(function (ev) {
         if (state.artist !== 'ALL' && ev.calendar_group_id !== state.artist) return false;
         if (state.type !== 'ALL' && ev.yg_type !== state.type) return false;
-        if (q && searchText(ev).indexOf(q) < 0) return false;
         return true;
       });
 
     state.filtered = list;
+    state.matched = list.filter(function (ev) { return ev.yg_hit; });
     this.calendar.removeAllEvents();
     this.calendar.addEventSource(list);
     this.calendar.render();
     renderCount();
     renderDayList(false);
+    renderSuggest();
+    markSelected();
   };
+
+  // 고른 날짜 칸에 연한 회색 테두리(12-22 사용자). FullCalendar가 칸을 다시 그리면 class를 덮으므로 dayCellClassNames로도 넣는다
+  function markSelected() {
+    var root = CAC.getRoot && CAC.getRoot();
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.fc-daygrid-day.yg-sel').forEach(function (td) { if (td.getAttribute('data-date') !== state.date) td.classList.remove('yg-sel'); });
+    var td = root.querySelector('.fc-daygrid-day[data-date="' + state.date + '"]');
+    if (td) td.classList.add('yg-sel');
+  }
+
+  // ───────── 검색창 아래 목록(포털 연관 검색어처럼) ─────────
+  // 입력하는 동안 검색어가 들어간 일정을 검색창 바로 아래에 보여 주고, 고르면 오른쪽 검색 결과에서 그 일정을 펼친다
+  var sg = { open: false, idx: -1, box: null };
+
+  function suggestBox() {
+    if (sg.box && sg.box.isConnected) return sg.box;
+    var form = $('ygCalSearchForm');
+    if (!form) return null;
+    sg.box = document.createElement('div');
+    sg.box.id = 'ygCalSuggest';
+    sg.box.className = 'ygCal-suggest';
+    sg.box.setAttribute('role', 'listbox');
+    sg.box.hidden = true;
+    form.appendChild(sg.box);
+    var input = $('ygCalSearch');
+    if (input) { input.setAttribute('aria-controls', 'ygCalSuggest'); input.setAttribute('aria-autocomplete', 'list'); }
+    return sg.box;
+  }
+
+  // 검색어 부분만 <mark>로 (글자는 모두 esc)
+  function hl(text, q) {
+    text = String(text || '');
+    if (!q) return esc(text);
+    var low = text.toLowerCase(), out = '', i = 0, k;
+    while ((k = low.indexOf(q, i)) > -1) {
+      out += esc(text.slice(i, k)) + '<mark>' + esc(text.slice(k, k + q.length)) + '</mark>';
+      i = k + q.length;
+    }
+    return out + esc(text.slice(i));
+  }
+
+  function byStart(a, b) { return String(a.start_datetime).localeCompare(String(b.start_datetime)); }
+  function suggestList() { return state.matched.slice().sort(byStart); }
+
+  function renderSuggest() {
+    var box = suggestBox();
+    if (!box) return;
+    var q = state.query.trim();
+    if (!sg.open || !q) { box.hidden = true; box.innerHTML = ''; sg.idx = -1; return; }
+    var ql = q.toLowerCase(), list = suggestList();
+    if (sg.idx >= list.length) sg.idx = -1;
+    var html = list.map(function (ev, i) {
+      var g = groupById(ev.calendar_group_id);
+      return '<button type="button" class="ygCal-sgItem' + (i === sg.idx ? ' is-on' : '') + '" role="option" data-id="' + esc(ev._id) + '"'
+        + ' aria-selected="' + (i === sg.idx) + '">'
+        + '<span class="ygCal-sgTitle"><span class="ygCal-sgBadge">' + esc(typeBadge(ev.yg_type)) + '</span><strong>' + hl(ev.title, ql) + '</strong></span>'
+        + '<span class="ygCal-sgMeta">' + esc(g ? displayName(g) : '') + '<i></i>' + esc(moment(ev.start_datetime).format('YYYY.MM.DD')) + '</span>'
+        + '</button>';
+    }).join('');
+    if (search.loading) html += '<p class="ygCal-sgNote">전체 일정에서 찾는 중…</p>';
+    else if (!list.length) html = '<p class="ygCal-sgNote">\u2018' + esc(q) + '\u2019 일정이 없어요.</p>';
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  function closeSuggest() { sg.open = false; sg.idx = -1; renderSuggest(); }
+
+  function pickSuggest(id) {
+    var ev = state.filtered.filter(function (x) { return x._id === id; })[0];
+    if (!ev) return;
+    closeSuggest();
+    var input = $('ygCalSearch');
+    if (input) input.blur();
+    var d = evStart(ev), cal = CAC_VIEW.calendar;
+    selectDate(d, isMobile(), id);
+    if (cal && cal.view) {
+      var vs = moment(cal.view.activeStart).format('YYYY-MM-DD'), ve = moment(cal.view.activeEnd).subtract(1, 'day').format('YYYY-MM-DD');
+      if (d < vs || d > ve) cal.gotoDate(d);   // 달을 옮기면 카페24가 그 달 일정을 받아 applyEventFilter를 다시 부름
+    }
+  }
+
+  function bindSuggest(input, form) {
+    if (!input || !form) return;
+    suggestBox();
+    input.addEventListener('focus', function () { if (input.value.trim()) { sg.open = true; renderSuggest(); } });
+    input.addEventListener('keydown', function (e) {
+      if (!sg.open) return;
+      var n = sg.box ? sg.box.querySelectorAll('.ygCal-sgItem').length : 0;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!n) return;
+        e.preventDefault();
+        sg.idx = e.key === 'ArrowDown' ? (sg.idx + 1) % n : (sg.idx <= 0 ? n - 1 : sg.idx - 1);
+        renderSuggest();
+        var on = sg.box.querySelector('.ygCal-sgItem.is-on');
+        if (on) on.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && sg.idx > -1) {
+        var it = sg.box.querySelectorAll('.ygCal-sgItem')[sg.idx];
+        if (it) { e.preventDefault(); pickSuggest(it.getAttribute('data-id')); }
+      } else if (e.key === 'Escape') {
+        closeSuggest();
+      }
+    });
+    // 누르는 순간 입력칸이 blur돼도 목록이 먼저 닫히지 않게 mousedown 기본 동작을 막음
+    sg.box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    sg.box.addEventListener('click', function (e) {
+      var it = e.target.closest('.ygCal-sgItem');
+      if (it) pickSuggest(it.getAttribute('data-id'));
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (sg.open && !form.contains(e.target)) closeSuggest();
+    });
+  }
 
   // ───────── 위쪽 UI ─────────
   function renderArtists() {
@@ -283,9 +461,18 @@ function ygCalMain() {
       else c[nav]();
     });
     var input = $('ygCalSearch'), form = $('ygCalSearchForm'), timer = null;
-    function runSearch() { state.query = input.value; CAC_VIEW.applyEventFilter(); }
-    input && input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(runSearch, 250); });
-    form && form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); runSearch(); input.blur(); });
+    input && input.addEventListener('input', function () {
+      sg.open = !!input.value.trim();
+      sg.idx = -1;
+      clearTimeout(timer); timer = setTimeout(function () { runSearch(input.value); }, 400);
+    });
+    bindSuggest(input, form);
+    form && form.addEventListener('submit', function (e) {
+      // Enter: 고른 줄이 없으면 바로 찾고 아래 목록을 연다(오른쪽은 날짜 목록 그대로)
+      e.preventDefault(); clearTimeout(timer);
+      sg.open = !!input.value.trim();
+      runSearch(input.value);
+    });
     document.addEventListener('ygcal:artists', function () { renderArtists(); renderDayList(false); recheckMyPick(); });
   }
 
@@ -339,7 +526,7 @@ function ygCalMain() {
 
   function cardHtml(ev) {
     var g = groupById(ev.calendar_group_id), st = evStatus(ev), open = state.openId === ev._id, body = hasBody(ev);
-    var h = '<li class="ygCal-card' + (open && body ? ' is-open' : '') + '" data-id="' + esc(ev._id) + '">'
+    var h = '<li class="ygCal-card' + (open && body ? ' is-open' : '') + (ev.yg_hit ? ' is-hit' : '') + '" data-id="' + esc(ev._id) + '">'
       + '<div class="ygCal-cardHead"><span class="ygCal-status' + st.cls + '">' + st.label + '</span>'
       + '<span class="ygCal-cardArtist">' + esc(g ? displayName(g) : '') + '</span>'
       + '<span class="ygCal-typeBadge">' + esc(typeBadge(ev.yg_type)) + '</span></div>'
@@ -441,6 +628,7 @@ function ygCalMain() {
     state.date = d;
     state.openId = openId || null;
     renderDayList(scroll);
+    markSelected();
     if (openId) {
       var c = document.querySelector('#ygCalDay .ygCal-card.is-open');
       if (c && !isMobile()) c.scrollIntoView({ block: 'nearest' });
@@ -471,12 +659,13 @@ function ygCalMain() {
     '.fc .fc-daygrid-day:last-child{border-right:0}',
     '.fc .fc-daygrid-day:first-child{border-left:0}',
     '.fc .fc-daygrid-body tr:last-child td{border-bottom:0}',
-    '@media (hover:hover){.fc .fc-daygrid-day:hover{background:#000}}', // 고른 날짜는 칠하지 않고, 마우스를 올렸을 때만 검정(12-11 사용자). 터치 화면은 눌린 채로 남지 않게 hover 되는 기기만
+    '@media (hover:hover){.fc .fc-daygrid-day:hover{background:#000}}', // 고른 날짜는 칠하지 않고(테두리만, 아래 yg-sel), 마우스를 올렸을 때만 검정(12-11 사용자). 터치 화면은 눌린 채로 남지 않게 hover 되는 기기만
     '.fc .fc-daygrid-day-frame{min-height:160px}',
     '.fc .fc-daygrid-day-top{flex-direction:row!important;justify-content:flex-start!important;padding:16px 16px 0}', // 앱 CSS가 가운데로 보냄 → 피그마처럼 왼쪽 위
     '.fc .fc-daygrid-day-number{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-width:28px;height:28px;margin:-2px 0 0 -9px;padding:0 4px!important;border-radius:14px;font-family:' + EN + ';font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.02em;color:#a7a8aa!important;text-decoration:none}',
     '.fc .fc-day-sun .fc-daygrid-day-number{color:' + RED + '!important}',
     '.fc .fc-day-sat .fc-daygrid-day-number{color:#2d70ff!important}',
+    '.fc .fc-daygrid-day.yg-sel{box-shadow:inset 0 0 0 1px #a7a8aa}', // 고른 날짜: 연한 회색 테두리(12-22 사용자)
     '.fc .fc-day-today .fc-daygrid-day-number{background:' + RED + ';color:#fff!important}',
     '.fc .fc-day-other .fc-daygrid-day-top,.fc .fc-day-other .fc-daygrid-day-events{visibility:hidden}',
     '.fc .fc-day-disabled{background:#1e1e1e}',
@@ -551,12 +740,15 @@ function ygCalMain() {
     cal.setOption('eventContent', function (arg) {
       var t = arg.event.extendedProps && arg.event.extendedProps.yg_type;
       return { html: '<div class="yg-ev">' + (t ? '<span class="yg-badge">' + esc(typeBadge(t)) + '</span>' : '')
-        + '<span class="yg-evTitle">' + esc(arg.event.title) + '</span></div>' };
+        + '<span class="yg-evTitle">' + esc(arg.event.title) + '</span></div>' }; // 달력 막대엔 검색어 표시 안 함(12-22 사용자)
     });
 
     var DOW = ['일', '월', '화', '수', '목', '금', '토'];
     cal.setOption('dayHeaderContent', function (arg) {
       return DOW[arg.date.getDay()];
+    });
+    cal.setOption('dayCellClassNames', function (arg) {
+      return moment(arg.date).format('YYYY-MM-DD') === state.date ? ['yg-sel'] : [];
     });
     cal.setOption('dayCellContent', function (arg) { return String(arg.date.getDate()); }); // 주간도 월간처럼 칸 안 왼쪽 위에 날짜(12-11 사용자)
 
@@ -566,6 +758,7 @@ function ygCalMain() {
       renderViews();
       renderTitle();
       renderCount();
+      markSelected();
     });
 
     if (!state.setupFor) {

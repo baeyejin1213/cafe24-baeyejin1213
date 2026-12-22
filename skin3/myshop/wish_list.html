@@ -242,3 +242,16 @@
 
     </div>
 </div>
+<!-- 찜한 상품 : 옵션 변경 팝업 상품명 -->
+<script>
+/* 옵션 모듈 안에서는 상품명이 비어 나와서 상품 줄의 이름을 넣음 */
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".xans-myshop-wishlistitem .prdBox").forEach(function (box) {
+        var name = box.querySelector(".prdName");
+        if (!name) return;
+        box.querySelectorAll(".optionModifyLayer .prdInfo > li:first-child").forEach(function (li) {
+            if (!li.textContent.trim()) li.textContent = name.textContent.trim();
+        });
+    });
+});
+</script>

@@ -74,11 +74,11 @@
 .ygCal-main{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:24px;align-items:start}
 .ygCal-calCol{min-width:0}
 /* 카페24 달력이 우리 색을 입기 전 흰 화면이 번쩍이지 않게: 꾸밈이 끝나면(is-calReady) 보임. JS가 안 돌아도 4초 뒤엔 보임 */
-.ygCal-calCol cafe24-app-calendar{display:block;visibility:hidden;animation:ygCalShow 0s 4s forwards}
+.ygCal-calCol cafe24-app-calendar{display:block;visibility:hidden;animation:ygCalShow 0s 4s forwards;position:relative;z-index:0} /* z-index 0: 달력 안쪽 z-index를 이 안에 가둠 → 검색창 아래 목록이 달력 위로 */
 .ygCal.is-calReady .ygCal-calCol cafe24-app-calendar{visibility:visible;animation:none}
 @keyframes ygCalShow{to{visibility:visible}}
 
-.ygCal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:48px;margin-bottom:24px}
+.ygCal-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;height:48px;margin-bottom:24px}
 .ygCal-nav{display:flex;align-items:center;gap:16px}
 .ygCal-arrow{width:36px;height:36px;background:var(--ic-prev) center/100% 100% no-repeat}
 .ygCal-arrow.is-next{background-image:var(--ic-next)}
@@ -89,7 +89,19 @@
 .ygCal-search input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:transparent;color:#fff;font-family:var(--yc-kr);font-size:12px;line-height:20px;letter-spacing:-.04em;-webkit-appearance:none;appearance:none}
 .ygCal-search input::placeholder{color:#fff;opacity:1}
 .ygCal-search input::-webkit-search-cancel-button{-webkit-appearance:none;width:12px;height:12px;background:var(--ic-close) center/10px no-repeat;cursor:pointer}
-.ygCal-search button{flex:0 0 16px;width:16px;height:16px;background:var(--ic-search) center/contain no-repeat}
+.ygCal-search > button{flex:0 0 16px;width:16px;height:16px;background:var(--ic-search) center/contain no-repeat}
+/* 검색창 아래 목록(포털 연관 검색어처럼). 넘치면 그 안에서 스크롤 */
+.ygCal-suggest{position:absolute;top:calc(100% + 8px);left:0;z-index:20;display:flex;flex-direction:column;width:360px;max-height:320px;padding:8px;overflow-y:auto;overscroll-behavior:contain;border-radius:16px;background:var(--yc-g2e);box-shadow:0 8px 24px rgba(0,0,0,.5);scrollbar-width:thin;scrollbar-color:var(--yc-g45) transparent}
+.ygCal-suggest[hidden]{display:none}
+.ygCal-sgItem{display:flex;flex-direction:column;gap:4px;width:100%;padding:10px 12px;border-radius:10px;background:transparent;text-align:left;cursor:pointer}
+.ygCal-sgItem:hover,.ygCal-sgItem.is-on{background:var(--yc-g45)}
+.ygCal-sgTitle{display:flex;align-items:center;gap:6px;min-width:0}
+.ygCal-sgTitle strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:20px;font-weight:500;letter-spacing:-.02em;color:#fff}
+.ygCal-sgTitle mark{background:transparent;color:var(--yc-red);font-weight:700}
+.ygCal-sgBadge{flex:0 0 auto;padding:2px 4px;border-radius:4px;background:var(--yc-g89);font-size:10px;line-height:12px;font-weight:600;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.ygCal-sgMeta{display:flex;align-items:center;gap:6px;font-size:11px;line-height:14px;letter-spacing:-.02em;color:var(--yc-ga7)}
+.ygCal-sgMeta i{width:1px;height:8px;background:var(--yc-g45)}
+.ygCal-sgNote{margin:0;padding:10px 12px;font-size:12px;line-height:18px;color:var(--yc-ga7)}
 .ygCal-count{font-size:14px;line-height:20px;letter-spacing:-.04em;white-space:nowrap}
 .ygCal-count b{font-family:var(--yc-en);font-weight:500;color:var(--yc-red)}
 .ygCal-views{display:flex;border-radius:24px;background:var(--yc-g45)}
@@ -195,6 +207,10 @@
   .ygCal-today{height:28px;padding:0 16px;margin-left:auto}
   .ygCal-tools{flex:1 0 100%;justify-content:space-between;gap:8px}
   .ygCal-search{width:156px;background:var(--yc-g1e)}
+  .ygCal-tools{position:relative}
+  .ygCal-search{position:static}
+  .ygCal-suggest{left:0;right:0;width:auto;max-height:280px;background:var(--yc-g1e);box-shadow:0 0 0 1px var(--yc-g45),0 8px 24px rgba(0,0,0,.6)}
+  .ygCal-sgItem:hover,.ygCal-sgItem.is-on{background:var(--yc-g2e)}
   .ygCal-tools .ygCal-count{margin-left:auto;font-size:13px}
   .ygCal-views{background:var(--yc-g2e)}
   .ygCal-view{padding:8px 12px;font-size:13px}

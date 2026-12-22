@@ -293,6 +293,8 @@ body.is_main #wrap {background-color: #000;}
 .m_sec06 .badge.event {background-color: #2d70ff;}
 .m_sec06 .badge.news {background: linear-gradient(57deg, #de260a, #000);}
 .m_sec06 .badge.story {background-color: var(--point-red);}
+/* 뱃지가 있는 사진은 둥근 모서리를 한 번에 자름 : overflow + border-radius 는 사진·뱃지를 따로 잘라, 밝은 사진이면 뱃지 위·왼쪽 끝에 흰 1px 이 비침 (상품 Flag 배지와 같은 방법, mcss.css) */
+.m_sec06 .img:has(> .badge) {border-radius: 0; clip-path: inset(0 round .8rem); -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000);}
 .m_sec06 .tit {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; word-break: keep-all;}
 .m_sec06 .board_empty {padding: 8rem 0; font-size: 1.6rem; color: var(--gray-a7); text-align: center;}
 

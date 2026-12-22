@@ -1366,6 +1366,22 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<!-- 장바구니 : 스토어픽업 상품 선택 -->
+<script>
+/* 카페24 기본 기능은 체크만 바꾸고 금액을 다시 계산하지 않아서, 체크박스를 누를 때와 같은 계산을 부름 */
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof Basket === "undefined" || !Basket.orderStorePickupSelectBasket || !Basket._callCalcAjax) return;
+    var pickupSelect = Basket.orderStorePickupSelectBasket;
+    Basket.orderStorePickupSelectBasket = function () {
+        var result = pickupSelect.apply(this, arguments);
+        var all = EC$('[id^="' + BASKET_CHK_ID_PREFIX + '"]'), on = all.filter(":checked");
+        window.sAllChecked = (on.length === all.length || on.length === 0) ? "T" : "F";
+        Basket._callCalcAjax({ checked_product: Basket._getCheckedProductList().join(","), all_checked: window.sAllChecked });
+        return result;
+    };
+});
+</script>
+
 <!-- 장바구니 : 관심상품 하트 -->
 <script>
 /* 로그인했을 때만 관심상품 목록(wish_ref.html)을 숨은 iframe으로 불러 하트를 맞춤 */

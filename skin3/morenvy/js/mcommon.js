@@ -471,7 +471,7 @@ window.mSwipeRow = function (list, mq) {
         list.scrollLeft = 0;
         gap();
         sw = new Swiper(list, {
-            slidesPerView: 'auto', spaceBetween: 0, freeMode: true, watchOverflow: true, observer: true, observeParents: true, a11y: {enabled: false},
+            slidesPerView: 'auto', spaceBetween: 0, watchOverflow: true, observer: true, observeParents: true, a11y: {enabled: false},
             on: {beforeResize: gap}
         });
         var i = current();
@@ -1635,11 +1635,28 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
 
         var box = area.parentNode, arrows = body.querySelector('.m_arrows'), pc = window.matchMedia('(min-width: 1025px)'), sw = null, tabSw = null, cur = 0;
 
-        /* 지도 : Swiper 밖 아래 칸으로 옮김 */
+        /* 지도 : Swiper 밖 아래 칸으로 옮김 (iframe 은 주소를 떼어 두었다가 보일 때 불러옴) */
         var mapEls = items.map(function (li) {
             var m = li.querySelector('.store_map');
+            Array.prototype.forEach.call(m.querySelectorAll('iframe[src]'), function (f) {
+                f.setAttribute('data-src', f.getAttribute('src'));
+                f.removeAttribute('src');
+            });
             maps.appendChild(m);
             return m;
+        });
+
+        /* 구글 지도는 불러올 때의 칸 크기로 그려져서, 처음 보일 때와 칸 폭이 바뀌었을 때 다시 불러옴 */
+        function loadMap() {
+            var f = mapEls[cur].querySelector('iframe[data-src]'), w = Math.round(maps.clientWidth);
+            if (!f || !w || f.getAttribute('data-w') === String(w)) return;
+            f.setAttribute('data-w', w);
+            f.setAttribute('src', f.getAttribute('data-src'));
+        }
+        var mapTimer;
+        window.addEventListener('resize', function () {
+            clearTimeout(mapTimer);
+            mapTimer = setTimeout(loadMap, 300);
         });
 
         function show(n) {
@@ -1658,6 +1675,7 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
             });
             center(n, 300);
             show(n);
+            loadMap();
         }
 
         /* 고른 탭을 가운데로 */
