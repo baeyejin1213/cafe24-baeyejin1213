@@ -31,6 +31,7 @@ body.sideOn #aside {opacity: 1; visibility: visible;}
 #aside .side_info .btns::before,
 #aside .side_info .btns a + a::before {content: ""; display: inline-block; width: 1px; height: 1rem; margin-right: .8rem; background-color: var(--gray-b7);}
 #aside .side_info .btns a + a::before {vertical-align: -.1rem;}
+#aside .side_info .btns::before {margin-right: 0;}  /* 첫 구분선은 flex 칸이라 gap(.8rem)만 — margin 까지 더하면 Login 왼쪽만 1.6rem 으로 넓어짐 */
 
 /* 메뉴 */
 #aside .side_cate {margin-top: 4rem; padding: 0 1.6rem;}

@@ -13,14 +13,6 @@
         <!--@css(/css/module/order/basketPackage.css)-->
         <!--@js(/js/module/order/basket.js)-->
 
-        <div module="Order_TabInfo" class="ec-base-tab {$tab_info_display|display} typeNav">
-            <ul class="menu">
-                <li class="{$domestic_select} {$domestic_display|display}"><a href="/order/basket.html">국내배송상품 ({$basket_count})</a></li>
-                <li class="{$oversea_select} {$oversea_display|display}"><a href="/order/basket.html?delvtype=B">해외배송상품 ({$basket_oversea_count})</a></li>
-            </ul>
-            <p class="right {$basket_perd_display|display} RW">장바구니에 담긴 상품은 {$basket_remove_perd}일 동안 보관됩니다.</p>
-        </div>
-
         <p module="Order_Empty" class="ec-base-prdEmpty"><!--@import(/morenvyimg/board_noResult.svg)-->장바구니가 비어 있습니다.</p>
 
         <!-- 빈 장바구니 -->
@@ -1360,18 +1352,13 @@
 
 <!-- 장바구니 : 선택 상품 개수 -->
 <script>
-/* 일반상품 (선택/전체) : 체크박스와 전체선택 버튼을 누를 때마다 다시 셈 */
+/* 장바구니 상품 (선택/전체) : 체크박스와 전체선택 버튼을 누를 때마다 다시 셈 */
 document.addEventListener("DOMContentLoaded", function () {
-    var wrap = document.querySelector(".cart_wrap");
-    if (!wrap) return;
-    var heads = [];
-    wrap.querySelectorAll(".subTitle h4").forEach(function (h) {
-        var m = h.textContent.match(/^(.*)\((\d+)\)\s*$/), list = h.parentNode.nextElementSibling;
-        if (m && list) heads.push({el: h, label: m[1], total: m[2], list: list});
-    });
-    if (!heads.length) return;
+    var wrap = document.querySelector(".cart_wrap"), head = wrap && wrap.querySelector(".ec-base-fold > .title h3");
+    if (!head) return;
+    var label = head.textContent.trim();
     function update() {
-        heads.forEach(function (h) { h.el.textContent = h.label + "(" + h.list.querySelectorAll(".prdBox > .check:checked").length + "/" + h.total + ")"; });
+        head.textContent = label + " (" + wrap.querySelectorAll(".prdBox > .check:checked").length + "/" + wrap.querySelectorAll(".prdBox > .check").length + ")";
     }
     wrap.addEventListener("change", update);
     wrap.addEventListener("click", function () { setTimeout(update, 0); });

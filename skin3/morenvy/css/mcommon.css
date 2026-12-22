@@ -3274,21 +3274,11 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage {max-width: var(--terms-w); margin: 0 auto; padding: 4rem var(--side-pad) 12rem; box-sizing: border-box; color: #fff; counter-reset: cart_sel;}
 #wrap #contents .cart_wrap .xans-order-basketguide {display: none;}
 
-/* 국내 · 해외 탭 */
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2.4rem; margin: 0 0 2.4rem; border: 0;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu {display: flex; gap: 2.4rem; margin: 0; border: 0;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li {float: none; width: auto; margin: 0; border: 0; background: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li a {display: block; padding: 0 0 .8rem; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7); transition: color .2s;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li a:hover {background: none; color: #fff;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li.selected a {border-bottom: 0; font-weight: 600; color: #fff;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .menu li.selected a::after {background-color: #fff;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-tabinfo .right {position: static; margin: 0; font-size: 1.2rem; line-height: 1.8rem; color: var(--gray-a7);}
-
 /* 빈 장바구니 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdEmpty {display: none;}
 .cart_wrap .cart_empty {display: none;}
 .cart_wrap .xans-order-empty + .cart_empty {display: block;}
-#wrap #contents .cart_wrap .xans-order-basketpackage:has(.xans-order-empty) :is(.cart-container, .xans-order-tabinfo, #orderFixArea) {display: none !important;}
+#wrap #contents .cart_wrap .xans-order-basketpackage:has(.xans-order-empty) :is(.cart-container, #orderFixArea) {display: none !important;}
 .cart_empty .ce_top {display: flex; align-items: center; justify-content: space-between; gap: 4rem; padding-bottom: 6.4rem; border-bottom: 1px solid var(--gray-45);}
 .cart_empty .ce_txt {flex: none; margin: 0; font-size: 2.4rem; line-height: 4rem; color: #fff;}
 .cart_empty .ce_txt em {font-style: normal; color: var(--point-red);}
@@ -3335,8 +3325,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .title::after {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .title h3 {font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .contents {padding: 0; border: 0; background: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .title.subTitle {margin: 2.4rem 0 0; padding: 0 1.6rem 2.4rem; border-bottom: 1px solid var(--gray-2e); background: none;}
-#wrap #contents .cart_wrap .xans-order-basketpackage .title.subTitle h4 {margin: 0; padding: 0; background: none; font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: #fff;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .title.subTitle {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .summary,
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-allotmentinfo:not(:has(img, .ec-base-help:not(.displaynone))) {display: none;}
 
@@ -3451,7 +3440,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading strong {font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; font-weight: 600; letter-spacing: -.04em; color: #fff;}
 /* 총 할인금액 : - 붙이고 포인트 레드 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading :is(.data, strong) {color: var(--point-red);}
-#wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading strong::before {content: "-";}
+#wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading strong::before {content: "- ";}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents {margin: .4rem 0 0; padding: 0; border: 0; background: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents .item {display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents .item :is(.title, .data) {font-size: 1.3rem; line-height: 2rem; font-weight: 400; color: var(--gray-a7);}
@@ -3498,7 +3487,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox {grid-template-columns: 2.4rem 8rem auto minmax(0, 1fr); grid-template-rows: auto; gap: .8rem 1.2rem; min-height: 0; padding: 0;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox::before {display: none;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox > .thumbnail {grid-row: 1 / span 5; align-self: start; width: 8rem; height: 8rem;}
-    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox > .check {grid-row: 1 / span 5;}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox > .check {grid-row: 1 / span 2;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .prdName {grid-column: 3 / -1; grid-row: 1; display: -webkit-box; height: auto; padding: 0 2.4rem 0 0; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 1.3rem; line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .prdName a {font-size: 1.3rem; line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description > .ec-base-help {grid-column: 3 / -1; grid-row: 2; padding: 0;}
@@ -3517,6 +3506,10 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price li {line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity {grid-column: 3 / -1; grid-row: 4; justify-self: start;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity .ec-base-qty {height: 3rem;}
+    /* 옵션 없는 상품 : 옵션 줄 없이 가격 · 수량을 올림 */
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:not(:has(.optionGroup, .description > .ec-base-help:not(.displaynone))) > .thumbnail {grid-row: 1 / span 3;}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:not(:has(.optionGroup, .description > .ec-base-help:not(.displaynone))) :is(.sumPrice, .description .price) {grid-row: 2;}
+    #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:not(:has(.optionGroup, .description > .ec-base-help:not(.displaynone))) .quantity {grid-row: 3;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity .ec-base-qty a {width: 2.9rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup {left: 9.2rem; top: 5.6rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a:first-child {width: 2.4rem; height: 2.4rem; background-size: 1.6rem;}

@@ -798,19 +798,25 @@
         /* 폭 0(숨긴 채 만들어짐)이면 시안 폭으로 셈 — 보이면 refit 이 다시 맞춤 */
         function unitPx() { var w = body ? body.getBoundingClientRect().width : 0; return w ? w / 358 : 1; }
         function offsetBefore() { var u = unitPx(); return Math.round(u * 22 + u * 48 * (SLOTS - 1)); }
+        /* 스와이프 중 매 프레임 불림 → 칸 폭은 한 번만 재고(쓰고 읽기를 번갈아 하면 칸마다 레이아웃 계산), 바뀐 값만 씀.
+           멀리 있는 칸(복제 포함 최대 120칸)은 안 보이게(visibility) 해서 그리지 않음 */
         function stripEffect(sw) {
+            var step = sw.fxStep || (sw.fxStep = (sw.slides[0] && sw.slides[0].offsetWidth) || 1);
+            var off = (sw.params.slidesOffsetBefore || 0) / step;
             for (var k = 0; k < sw.slides.length; k++) {
-                var el = sw.slides[k], th = el.querySelector('.thumb');
-                var step = el.offsetWidth || 1;
+                var el = sw.slides[k], fx = el.fx || (el.fx = {th: el.querySelector('.thumb')});
                 /* q : 큰 칸에서 떨어진 칸 수 (+ 왼쪽, - 오른쪽). progress 는 앞 여백만큼 밀려 있어 되돌림 */
-                var q = (el.progress || 0) + (sw.params.slidesOffsetBefore || 0) / step;
-                q = Math.round(q * 1000) / 1000;
+                var q = Math.round(((el.progress || 0) + off) * 1000) / 1000;
                 if (Math.abs(q) < 0.05) q = 0;
-                var t = Math.max(0, 1 - Math.abs(q));
-                el.style.opacity = q < 0 ? Math.max(0, 1 + q).toFixed(3) : (q > VIS - 1 ? Math.max(0, VIS - q).toFixed(3) : 1);
-                el.style.zIndex = 100 - Math.round(Math.abs(q) * 10);
-                if (th) th.style.transform = 'scale(' + (1 + 0.25 * t).toFixed(4) + ')';
-                el.classList.toggle('big', Math.abs(q) < 0.5);
+                var far = q <= -1 || q >= VIS;
+                var op = far ? '0' : String(q < 0 ? +(1 + q).toFixed(3) : (q > VIS - 1 ? +(VIS - q).toFixed(3) : 1));
+                var z = far ? '0' : String(100 - Math.round(Math.abs(q) * 10));
+                var sc = 'scale(' + (1 + 0.25 * Math.max(0, 1 - Math.abs(q))).toFixed(4) + ')';
+                var big = Math.abs(q) < 0.5;
+                if (fx.op !== op) { el.style.opacity = op; el.style.visibility = far ? 'hidden' : ''; fx.op = op; }
+                if (fx.z !== z) { el.style.zIndex = z; fx.z = z; }
+                if (fx.th && fx.sc !== sc) { fx.th.style.transform = sc; fx.sc = sc; }
+                if (fx.big !== big) { el.classList.toggle('big', big); fx.big = big; }
             }
         }
         function stripSpeed(sw, ms) {
@@ -846,7 +852,8 @@
             ul.classList.remove('swiper-wrapper');
             items.forEach(function (li) {
                 li.classList.remove('swiper-slide', 'big');
-                li.style.transform = li.style.zIndex = li.style.opacity = li.style.transitionDuration = '';
+                li.style.transform = li.style.zIndex = li.style.opacity = li.style.visibility = li.style.transitionDuration = '';
+                li.fx = null;
                 var th = li.querySelector('.thumb');
                 if (th) th.style.transform = th.style.transitionDuration = '';
             });
@@ -866,6 +873,7 @@
             clearTimeout(rt);
             rt = setTimeout(function () {
                 if (!stripSw || !body || !body.offsetWidth) return;
+                stripSw.fxStep = 0;  /* 칸 폭 다시 재기 */
                 stripSw.params.slidesOffsetBefore = offsetBefore();
                 stripSw.update();
                 stripSw.slideToLoop(stripSw.realIndex, 0, false);
@@ -936,6 +944,7 @@
         news.idx = idx;
         newDisplays().forEach(function (d, i) { d.classList.toggle('on', i === idx); });
         $$('.new_tabs .m_tab', sec).forEach(function (t, i) { t.classList.toggle('on', i === idx); });
+        if (news.tabSw) news.tabSw.slideTo(idx);  /* 고른 탭이 화면 밖이면 보이게 */
         news.shown = newFirst();
         renderMore();
     }
@@ -956,8 +965,32 @@
         var area = getArea(sec);
         if (news.tabsDone || !areaReady(area)) return;
         news.tabsDone = true;
+        newTabSwiper(area);
         /* 진열 번호가 틀리면 카페24가 진열을 지워서, 짝이 없는 탭은 빈 안내 */
         showDisplay(0);
+    }
+
+    /* NEW 탭 한 줄 넘김 : 배너관리자가 그린 .morenvy-banner 를 swiper-wrapper 로 감쌈 (Swiper 없으면 CSS 가로 스크롤 그대로) */
+    function newTabSwiper(area) {
+        if (!window.Swiper) return;
+        var wrapEl = document.createElement('div');
+        wrapEl.className = 'swiper-wrapper';
+        $$('.morenvy-banner', area).forEach(function (b) { b.classList.add('swiper-slide'); wrapEl.appendChild(b); });
+        area.appendChild(wrapEl);
+        area.classList.add('swiper');
+        news.tabSw = new Swiper(area, {
+            slidesPerView: 'auto',
+            spaceBetween: 8,
+            watchOverflow: true,
+            grabCursor: true,
+            breakpoints: {1025: {spaceBetween: 16}}
+        });
+        /* 키보드로 화면 밖 탭에 오면 그 탭까지 넘김 (브라우저가 상자를 직접 스크롤한 것은 되돌림) */
+        area.addEventListener('focusin', function (e) {
+            var s = closest(e.target, '.swiper-slide');
+            area.scrollLeft = 0;
+            if (s) news.tabSw.slideTo($$('.swiper-slide', area).indexOf(s));
+        });
     }
 
     /* 메인 05 : FIND YOUR ARTIST */

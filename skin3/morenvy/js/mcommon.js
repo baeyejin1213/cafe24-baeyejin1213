@@ -1534,17 +1534,6 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
         return m ? m[1] : '';
     }
     function dir(path) { return path.replace(/[^\/]*$/, ''); }
-    /* CALENDAR 메뉴 : 배너관리자 [공통 : 수동 카테고리] 링크가 비어 있으면(#none) 캘린더 페이지로. 관리자에 주소를 넣으면 그게 우선 */
-    var CAL_URL = '/calendar/calendar.html';
-    function calLink() {
-        Array.prototype.forEach.call(document.querySelectorAll('[area_id="5a97"] a'), function (a) {
-            var raw = a.getAttribute('href') || '';
-            if ((raw && raw.charAt(0) !== '#') || a.textContent.trim().toUpperCase() !== 'CALENDAR') return;
-            /* 미리보기(/skin-skin○○○/)에서는 카페24가 JS 안의 '/calendar/...' 글자에도 스킨 경로를 붙여 줌 — 여기서 또 붙이면 두 번 붙음 */
-            a.setAttribute('href', CAL_URL);
-            a.removeAttribute('target');
-        });
-    }
     /* 게시판 묶음 탭(section/bd_event_tab.html)에 같이 있는 게시판은 같은 메뉴로 봄 (EVENT = 12 · 27~32) */
     function sameGroup(a, b) {
         var nav = document.querySelector('.bd_group');
@@ -1562,7 +1551,6 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
     }
     function mark() {
         var here = location, hb = boardNo(here);
-        calLink();
         hSub();
         Array.prototype.forEach.call(document.querySelectorAll('#header .h_add > li > a[href]'), function (a) {
             var u, raw = a.getAttribute('href') || '';
