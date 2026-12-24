@@ -159,6 +159,8 @@
 
             <!-- 게시판 URL 값 (이벤트 안내 박스가 읽음) -->
             <div id="detailEventLink" hidden>{$custom_option7}</div>
+            <!-- 한터차트 안내 표시 값 (추가항목 2 HANTEO) -->
+            <div id="detailHtChk" hidden>{$custom_option2}</div>
             <!-- 대표 이미지 왼쪽 위 배지 값 : 상품 추가항목 1 (mdetail.js가 글자만 옮김) -->
             <div id="prdFlag" hidden>{$custom_option1}</div>
 
@@ -730,6 +732,13 @@
                         <li class="select"><a href="#prdDetail">상품정보</a></li>
                         <li><a href="#prdInfo">유의사항</a></li>
                     </ul>
+
+                    <!-- 상세 : 한터차트 안내 (#detailHtChk 값이 ht 일 때) -->
+                    <div class="chart_ban" hidden>
+                        <p>YG SELECT에서 구매하신 음반은</p>
+                        <span class="chart_ban_logo"><img src="/morenvyimg/detail_hanteo.svg" alt="HANTEO"><img src="/morenvyimg/detail_circlechart.png" alt="CIRCLE CHART"></span>
+                        <p>판매량 집계에 반영됩니다.</p>
+                    </div>
 
                     <div class="detail_view">
                         <div class="view_con">

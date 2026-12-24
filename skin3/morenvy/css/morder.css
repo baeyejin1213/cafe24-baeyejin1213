@@ -37,6 +37,8 @@ input {box-sizing: border-box;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .description .prdName a {color: inherit;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .description .info {margin-top: .4rem; font-size: 1.3rem; line-height: 2rem; color: var(--c-grey);}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .description .proPrice {margin-top: .8rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; font-weight: 600; color: var(--c-black);}
+.v2 #wrap #mCafe24Order .ec-base-prdInfo .btnRemove {height: 2rem;}
+.v2 #wrap #mCafe24Order .ec-base-prdInfo + .ec-base-prdInfo .btnRemove {top: 1.6rem;}
 .v2 #wrap #mCafe24Order .orderArea .totalPrice {margin-top: 2.4rem;}
 .v2 #wrap #mCafe24Order .orderArea .totalPrice .title {padding: 1.4rem 1.6rem; border-radius: 0; background-color: var(--c-bg); font-size: 1.3rem; color: var(--c-grey2);}
 .v2 #wrap #mCafe24Order .orderArea .totalPrice .deliveryFee {font-family: var(--font-en); font-size: 1.4rem; font-weight: 600; line-height: 2rem; color: var(--c-black);}
@@ -134,7 +136,7 @@ input {box-sizing: border-box;}
 	.RTMB {display: none !important;}
 	.v2 #wrap #mCafe24Order #ec-jigsaw-area-payment .contents {padding-bottom: 2.4rem;}
 	.v2 #wrap #mCafe24Order #orderFixItem.ec-base-button.gFull {padding: 0 2.4rem;}
-	.v2 #wrap #mCafe24Order .agree-msg {padding: 0 2.4rem; background: transparent;}
+	.v2 #wrap #mCafe24Order .agree-msg {margin-top: -1.2rem; padding: 0 2.4rem; background: transparent;}
 	.v2 #wrap #mCafe24Order .agree-msg p {padding: 0 0 1.2rem; border: 0; text-align: center;}
 	#zipcodeLayer {left: 50% !important; border: 1px solid var(--c-line); transform: translateX(-50%);}
 }
@@ -154,7 +156,7 @@ input {box-sizing: border-box;}
 	.v2 #wrap #mCafe24Order #ec-jigsaw-area-payment .totalPay.paymentPrice .txtStrong {font-size: 2rem; line-height: 2.8rem;}
 	.v2 #wrap #mCafe24Order #ec-jigsaw-area-agreement {padding: 1.6rem 2rem 0;}
 	.v2 #wrap #mCafe24Order .agreeArea .checkNone ul {padding: 1.6rem 2rem;}
-	.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) {padding: 0 2rem 1.4rem; border: 0;}
+	.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) {padding: 0 2rem;}
 	.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod #payment_input_cash {margin-bottom: 0;}
 	.v2 #wrap #mCafe24Order .ec-orderform-NoMemberPasswdRow {margin: 2rem 0;}
 	.v2 #wrap #mCafe24Order .ec-orderform-NoMemberPasswdRow .contents {padding: 1.6rem 0 0;}
@@ -235,7 +237,8 @@ body.v2 #wrap {background-color: #000 !important;}
 /* 체크박스 · 라디오 : 사이트 공통 모양 */
 .v2 #wrap #mCafe24Order input[type="checkbox"],
 .v2 #wrap #mCafe24Order input:not(:disabled):checked[type="checkbox"] {width: 2.4rem; height: 2.4rem; background: url('/morenvyimg/login_check_off.svg') no-repeat center / 100%;}
-.v2 #wrap #mCafe24Order input:checked[type="checkbox"] {background-image: url('/morenvyimg/login_check_on.svg');}
+.v2 #wrap #mCafe24Order input:checked[type="checkbox"],
+.v2 #wrap #mCafe24Order input:not(:disabled):checked[type="checkbox"] {background-image: url('/morenvyimg/login_check_on.svg');}
 .v2 #wrap #mCafe24Order input[type="radio"] {width: 2.4rem; height: 2.4rem; border: 0; background: radial-gradient(circle, #1e1e1e 0 .4rem, var(--gray-a7) .4rem .6rem, #1e1e1e .6rem); box-shadow: none;}
 .v2 #wrap #mCafe24Order input[type="radio"]:checked {border: 0; background: radial-gradient(circle, #fff 0 .4rem, var(--point-red) .4rem .6rem, #fff .6rem); box-shadow: none;}
 
@@ -265,6 +268,10 @@ body.v2 #wrap {background-color: #000 !important;}
 .v2 #wrap #mCafe24Order :is(.optionItem, .totalPrice .title h3, .ec-base-help li, .checkNone label) {color: var(--gray-a7);}
 .v2 #wrap #mCafe24Order #ec-jigsaw-area-payment td :is(.price, .price *) {color: #fff;}
 .v2 #wrap #mCafe24Order .totalPay :is(.txtEm, .txtEm *) {color: #fff;}
+.v2 #wrap #mCafe24Order :is(.discountDetail .heading, .totalPay .heading, .discountDetail .discountStrong, .discountDetail .discountStrong *, #ec-jigsaw-area-benefit td, #ec-jigsaw-area-benefit td *) {color: #fff;}
+.v2 #wrap #mCafe24Order :is(#ec-jigsaw-heading-billingInfo, .discountDetail .summary, #ec-jigsaw-area-benefit th) {color: var(--gray-a7);}
+.v2 #wrap #mCafe24Order .discountDetail .summary .txtEm {color: #fff;}
+.v2 #wrap #mCafe24Order :is(.ec-base-help a, #payment_input_icash label) {color: #fff;}
 
 /* 배송지 탭 */
 .v2 #wrap #mCafe24Order .ec-base-tab li.selected,
@@ -289,4 +296,9 @@ body.v2 #wrap {background-color: #000 !important;}
     .v2 #wrap #mCafe24Order #orderFixItem.ec-base-button.gFull {border-top: 1px solid var(--gray-45); background: #000; box-shadow: none;}
     .v2 #wrap #mCafe24Order .agree-msg {background: #000;}
     .v2 #wrap #mCafe24Order .rightGroup .stickyTop {border-radius: 1.6rem;}
+}
+/* 약관 동의 문구 : 하단 고정 바 안 */
+@media (max-width: 1023px) {
+    .v2 #wrap #mCafe24Order .agree-msg {padding: 1.2rem 2rem .4rem; border-top: 1px solid var(--gray-45); background: #000;}
+    .v2 #wrap #mCafe24Order #agreeMsg[style*="block"] ~ #orderFixItem.ec-base-button.gFull {padding-top: .8rem; border-top-color: transparent;}
 }

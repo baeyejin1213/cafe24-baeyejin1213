@@ -59,6 +59,9 @@ jQuery(function ($) {
         $keyImg[0].appendChild(b);
     })();
 
+    /* 한터차트 안내 이미지 : 추가항목 2(HANTEO) 값이 ht 일 때 */
+    if ($.trim($('#detailHtChk').text()).toLowerCase() === 'ht') $('#prdDetail .chart_ban').prop('hidden', false);
+
     /* 판매 일정 · 배송 일정 : 값이 없으면 숨김 */
     $('.prd_sched dl').each(function () {
         var dd = this.querySelector('dd');
@@ -259,10 +262,45 @@ jQuery(function ($) {
             var img = a.querySelector('img');
             return SHOP.test(a.textContent) || /^show(Pc|Mo|Mb)$/i.test(a.className) || !!(img && SHOP.test((img.getAttribute('src') || '') + ' ' + (img.getAttribute('alt') || '')));
         }
-        function copy(from, to) {
+        /* 글자색 · 배경색 : 어두운 바탕에 맞춰 검정 글자는 흰색, 검정 배경은 흰 배경 + 검정 글자 (게시판 본문과 같은 규칙) */
+        function rgb(v) {
+            var m = (v || '').match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
+            if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+            return {black: [0, 0, 0, 1], white: [255, 255, 255, 1], transparent: [0, 0, 0, 0]}[v] || null;
+        }
+        function isDark(c) { return !!c && c[3] > 0 && c[0] === c[1] && c[1] === c[2] && c[0] <= 34; }
+        function isWhite(c) { return !!c && c[3] > 0 && c[0] === 255 && c[1] === 255 && c[2] === 255; }
+        /* 값은 setProperty 로만 넣어 브라우저가 걸러 냄. 돌려주는 값 = 자식이 배경 위에 있는지 */
+        function paint(n, el, onBg) {
+            var s = n.style, color = s.color || (n.tagName.toUpperCase() === 'FONT' ? n.getAttribute('color') || '' : ''), bg = s.backgroundColor, c, b;
+            if (s.display === 'inline-block') el.style.display = 'inline-block';
+            ['font-weight', 'font-style', 'text-decoration-line', 'text-align'].forEach(function (k) {
+                if (s.getPropertyValue(k)) el.style.setProperty(k, s.getPropertyValue(k));
+            });
+            ['top', 'right', 'bottom', 'left'].forEach(function (k) {
+                var p = s.getPropertyValue('padding-' + k);
+                if (/^\d{1,2}(\.\d+)?px$/.test(p)) el.style.setProperty('padding-' + k, p);
+            });
+            b = rgb(bg);
+            if (bg && !(b && b[3] === 0)) {
+                el.style.setProperty('background-color', isDark(b) ? '#fff' : bg);
+                c = rgb(color);
+                el.style.setProperty('color', !color || isDark(c) || (isDark(b) && isWhite(c)) ? '#000' : color);
+                return true;
+            }
+            if (color) {
+                c = rgb(color);
+                if (!isDark(c)) el.style.setProperty('color', color);
+                else if (!onBg) el.style.setProperty('color', '#fff');
+            }
+            return onBg;
+        }
+        function copy(from, to, onBg) {
             Array.prototype.forEach.call(from.childNodes, function (n) {
                 if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.nodeValue)); return; }
                 if (n.nodeType !== 1) return;
+                /* 비어 있는 안내 줄 (원본 글에 None 으로 찍힘) */
+                if (n.classList.contains('event-notice') && /^(none|null|undefined)?$/i.test($.trim(n.textContent)) && !n.querySelector('img')) return;
                 var tag = n.tagName.toUpperCase(), el, v;
                 if (DROP.test(tag) || (tag === 'A' && isShop(n))) return;
                 if (/^H[1-6]$/.test(tag)) {
@@ -271,7 +309,9 @@ jQuery(function ($) {
                 } else if (KEEP.test(tag)) {
                     el = document.createElement(tag);
                     if (n.classList.contains('event-notice')) el.className = 'n_sub';
-                } else { copy(n, to); return; }
+                } else if (tag === 'FONT') {
+                    el = document.createElement('span');
+                } else { copy(n, to, onBg); return; }
                 if (tag === 'A') {
                     v = $.trim(n.getAttribute('href'));
                     if (SAFE.test(v)) el.setAttribute('href', v);
@@ -287,7 +327,7 @@ jQuery(function ($) {
                         if (/^\d{1,2}$/.test(n.getAttribute(k) || '')) el.setAttribute(k, n.getAttribute(k));
                     });
                 }
-                copy(n, el);
+                copy(n, el, paint(n, el, onBg));
                 to.appendChild(el);
             });
         }

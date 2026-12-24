@@ -205,7 +205,30 @@ html.look_open body{overflow:hidden;}
             return (prd.price > prd.sale ? '<del>' + won(prd.price) + '</del>' : '') + won(prd.sale);
         }
 
-        /* 상품 정보 : 상세페이지 메타(og:title, og:image, product:price) */
+        /* 상품명 : 카페24가 상세페이지에 넣어 주는 "product_name" 값 (검색엔진 설정과 상관없이 상품명만 있음) */
+        function productName(html, doc) {
+            var json = html.match(/"product_name"\s*:\s*("(?:\\.|[^"\\])*")/);
+
+            if (json) {
+                try { return $.trim(JSON.parse(json[1])); } catch (e) {}
+            }
+
+            // 없으면 og:title 에서 사이트명을 뗌 ("사이트명 - 상품명" / "상품명 - 사이트명" 둘 다)
+            var meta = doc.querySelector('meta[property="og:title"]');
+            var site = doc.querySelector('meta[property="og:site_name"]');
+            var name = meta ? meta.getAttribute('content') : '';
+
+            site = site ? site.getAttribute('content') : '';
+
+            if (site) {
+                if (name.indexOf(site + ' - ') === 0) name = name.slice(site.length + 3);
+                if (name.slice(-(site.length + 3)) === ' - ' + site) name = name.slice(0, -(site.length + 3));
+            }
+
+            return $.trim(name);
+        }
+
+        /* 상품 정보 : 상세페이지 (상품명, og:image, product:price) */
         function getProduct(no) {
             if (prdCache[no]) return prdCache[no];
 
@@ -217,13 +240,7 @@ html.look_open body{overflow:hidden;}
                         var el = doc.querySelector('meta[property="' + name + '"]');
                         return el ? el.getAttribute('content') : '';
                     };
-                    var name = meta('og:title');
-                    var site = meta('og:site_name');
-
-                    // og:title = "상품명 - 사이트명"
-                    if (site && name.slice(-(site.length + 3)) === ' - ' + site) {
-                        name = name.slice(0, -(site.length + 3));
-                    }
+                    var name = productName(html, doc);
 
                     if (!name) return null;
 

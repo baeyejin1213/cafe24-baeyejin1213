@@ -682,6 +682,16 @@ jQuery(function ($) {
         wrap.classList.add('is_named');
     })();
 
+    /* 게시판 본문 : 관리자가 깐 배경이 진하면 .is_dark_bg (그 글자는 검정으로 바꾸지 않음, mcommon.css) */
+    (function () {
+        var els = document.querySelectorAll('.bd_view .detail [style*="background"], .bd_faq .bd_a_cont [style*="background"]');
+        Array.prototype.forEach.call(els, function (el) {
+            var c = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+            if (c.length < 3 || (c.length > 3 && c[3] < .5)) return;  /* 투명·반투명은 건너뜀 */
+            if (.299 * c[0] + .587 * c[1] + .114 * c[2] < 128) el.classList.add('is_dark_bg');
+        });
+    })();
+
     /* 모바일 : 약관·게시판 페이지 제목(뒤로 · 제목)을 상단 헤더 자리에 */
     (function () {
         var t = document.querySelector('.terms_wrap .page_title, .bd_wrap .page_title, .login_wrap .page_title, .join_wrap .page_title, .my_wrap .page_title, .my_sub_head .page_title, .order_head .page_title, .cart_head .page_title, .store_head .page_title'), left = $header[0].querySelector('.h_left');
@@ -1449,8 +1459,8 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
         '.list_project .pj_visual', '.list_project .pj_tab', '.list_project .pj_tit', '.list_project .prd_item',
         /* 상품 목록(검색 · 랭킹 등) */
         '.list_wrap .list_title', '.list_wrap .ec-base-product .prdList > li', '.list_wrap .ec-base-paginate',
-        /* 상품 상세 */
-        '.detailArea .imgArea', '.detailArea .infoArea > *', '#prdDetail', '#prdReview', '#prdQnA', '.product_relation'
+        /* 상품 상세 : 첫 화면(사진 · 정보 칸)은 바로 보이고, 아래 덩어리만 */
+        '#prdDetail', '#prdReview', '#prdQnA', '.product_relation'
     ].join(',');
     /* 안에 화면에 고정되는 것(하단 구매 바·옵션 창·레이어)이 있으면 뺌 — 움직이는 동안 translate 가 고정 위치를 깨뜨림 */
     var FIXED = '#orderFixArea, #pop_option_box, .ec-base-layer, .layer_pop';

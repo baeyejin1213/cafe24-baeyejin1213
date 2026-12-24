@@ -1961,9 +1961,12 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is(td, th) {overflow-wrap: anywhere;}
 /* 관리자 검정·#222 글자 → 흰색. 카페24 묶음 CSS 가 [style*="…"] 안의 띄어쓰기까지 지워서 공백은 \000020 으로 씀 */
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: #fff !important;}
-/* 관리자가 배경색(흰색·형광 등)을 깐 글자는 원래 색 그대로 */
-:is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]) {color: #000 !important;}
-:is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: inherit !important;}
+/* 관리자가 배경색(흰색·형광 등)을 깐 글자는 원래 색 그대로. 진한 배경(.is_dark_bg, mcommon.js)은 빼서 흰 글자가 그대로 보이게 */
+:is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]):not(.is_dark_bg) {color: #000 !important;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]):not(.is_dark_bg) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: inherit !important;}
+/* 관리자가 검정 배경을 깐 곳(라벨 등)은 흰 배경 · 검정 글자로 뒤집음. #000 · #222 는 뒤에 ; ! 공백 이 오거나 끝날 때만(#0000ff 같은 파랑 제외) */
+:is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="background-color:#000;"], [style*="background-color:#000!"], [style*="background-color:#000\000020"], [style*="background-color:#000000"], [style$="background-color:#000"], [style*="background-color:#222;"], [style*="background-color:#222!"], [style*="background-color:#222\000020"], [style*="background-color:#222222"], [style$="background-color:#222"], [style*="background-color:black" i], [style*="background-color:rgb(0,0,0)"], [style*="background-color:rgb(0,\0000200,\0000200)"], [style*="background-color:rgb(34,34,34)"], [style*="background-color:rgb(34,\00002034,\00002034)"], [style*="background-color:\000020#000;"], [style*="background-color:\000020#000!"], [style*="background-color:\000020#000\000020"], [style*="background-color:\000020#000000"], [style$="background-color:\000020#000"], [style*="background-color:\000020#222;"], [style*="background-color:\000020#222!"], [style*="background-color:\000020#222\000020"], [style*="background-color:\000020#222222"], [style$="background-color:\000020#222"], [style*="background-color:\000020black" i], [style*="background-color:\000020rgb(0,0,0)"], [style*="background-color:\000020rgb(0,\0000200,\0000200)"], [style*="background-color:\000020rgb(34,34,34)"], [style*="background-color:\000020rgb(34,\00002034,\00002034)"], [style*="background:#000;"], [style*="background:#000!"], [style*="background:#000\000020"], [style*="background:#000000"], [style$="background:#000"], [style*="background:#222;"], [style*="background:#222!"], [style*="background:#222\000020"], [style*="background:#222222"], [style$="background:#222"], [style*="background:black" i], [style*="background:rgb(0,0,0)"], [style*="background:rgb(0,\0000200,\0000200)"], [style*="background:rgb(34,34,34)"], [style*="background:rgb(34,\00002034,\00002034)"], [style*="background:\000020#000;"], [style*="background:\000020#000!"], [style*="background:\000020#000\000020"], [style*="background:\000020#000000"], [style$="background:\000020#000"], [style*="background:\000020#222;"], [style*="background:\000020#222!"], [style*="background:\000020#222\000020"], [style*="background:\000020#222222"], [style$="background:\000020#222"], [style*="background:\000020black" i], [style*="background:\000020rgb(0,0,0)"], [style*="background:\000020rgb(0,\0000200,\0000200)"], [style*="background:\000020rgb(34,34,34)"], [style*="background:\000020rgb(34,\00002034,\00002034)"]) {background-color: #fff !important; color: #000 !important;}
+:is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="background-color:#000;"], [style*="background-color:#000!"], [style*="background-color:#000\000020"], [style*="background-color:#000000"], [style$="background-color:#000"], [style*="background-color:#222;"], [style*="background-color:#222!"], [style*="background-color:#222\000020"], [style*="background-color:#222222"], [style$="background-color:#222"], [style*="background-color:black" i], [style*="background-color:rgb(0,0,0)"], [style*="background-color:rgb(0,\0000200,\0000200)"], [style*="background-color:rgb(34,34,34)"], [style*="background-color:rgb(34,\00002034,\00002034)"], [style*="background-color:\000020#000;"], [style*="background-color:\000020#000!"], [style*="background-color:\000020#000\000020"], [style*="background-color:\000020#000000"], [style$="background-color:\000020#000"], [style*="background-color:\000020#222;"], [style*="background-color:\000020#222!"], [style*="background-color:\000020#222\000020"], [style*="background-color:\000020#222222"], [style$="background-color:\000020#222"], [style*="background-color:\000020black" i], [style*="background-color:\000020rgb(0,0,0)"], [style*="background-color:\000020rgb(0,\0000200,\0000200)"], [style*="background-color:\000020rgb(34,34,34)"], [style*="background-color:\000020rgb(34,\00002034,\00002034)"], [style*="background:#000;"], [style*="background:#000!"], [style*="background:#000\000020"], [style*="background:#000000"], [style$="background:#000"], [style*="background:#222;"], [style*="background:#222!"], [style*="background:#222\000020"], [style*="background:#222222"], [style$="background:#222"], [style*="background:black" i], [style*="background:rgb(0,0,0)"], [style*="background:rgb(0,\0000200,\0000200)"], [style*="background:rgb(34,34,34)"], [style*="background:rgb(34,\00002034,\00002034)"], [style*="background:\000020#000;"], [style*="background:\000020#000!"], [style*="background:\000020#000\000020"], [style*="background:\000020#000000"], [style$="background:\000020#000"], [style*="background:\000020#222;"], [style*="background:\000020#222!"], [style*="background:\000020#222\000020"], [style*="background:\000020#222222"], [style$="background:\000020#222"], [style*="background:\000020black" i], [style*="background:\000020rgb(0,0,0)"], [style*="background:\000020rgb(0,\0000200,\0000200)"], [style*="background:\000020rgb(34,34,34)"], [style*="background:\000020rgb(34,\00002034,\00002034)"]) :is([style*="color:#fff"], [style*="color:\000020#fff"], [style*="color:white" i], [style*="color:\000020white" i], [style*="color:rgb(255,255,255)"], [style*="color:\000020rgb(255,255,255)"], [style*="color:rgb(255,\000020255,\000020255)"], [style*="color:\000020rgb(255,\000020255,\000020255)"], font[color="#fff" i], font[color="#ffffff" i], font[color="white" i]) {color: inherit !important;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) a:not([style*="color"]) {color: inherit; text-decoration: underline;}
 /* 관리자 본문 버튼 이미지 : PC 는 showPc, 모바일은 showMo (대표디자인과 같게) */
 .bd_view .detail a.showPc {display: block !important;}
@@ -3194,6 +3197,10 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 /* 찜한 상품 : 옵션 */
 #container #contents .myshopArea .ec-base-prdInfo .optionStr {color: #fff;}
 
+/* 최근 본 상품 · 찜한 상품 : 썸네일 모서리 */
+#container #contents .myshopArea :is(.xans-product-recentlist, .xans-myshop-wishlist) .thumbnail {border-radius: .8rem; overflow: hidden;}
+#container #contents .myshopArea :is(.xans-product-recentlist, .xans-myshop-wishlist) .thumbnail img {border-radius: .8rem;}
+
 /* 1:1 문의 목록 : 분류 탭 왼쪽 정렬 */
 #container #contents .myshopArea .xans-board-listpackage .board_cate_wrap {justify-content: flex-start;}
 
@@ -3844,4 +3851,73 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 @media all and (max-width: 1024px) {
     #container #contents .myshopArea .xans-myshop-orderhistoryhead fieldset {min-width: 0; margin-top: 1.6rem; border-radius: 1.6rem;}
     #container #contents .myshopArea .xans-myshop-orderhistoryhead .period a {flex: 1; min-width: 0; padding: 0 .4rem;}
+}
+
+
+/* -------------------------------------------------------------------
+    옵션 선택 레이어 : 사이트 팝업 톤
+    popup.html 로 따로 열려 mcss 변수가 없어 값을 직접 씀
+---------------------------------------------------------------------- */
+@font-face {font-family: "Klavika"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/klavika/klavika-regular-webfont.woff) format("woff");}
+@font-face {font-family: "Klavika"; font-weight: 500 600; font-style: normal; font-display: swap; src: url(/fonts/klavika/klavika-medium-webfont.woff) format("woff");}
+#custom_option, #custom_option * {font-family: "Pretendard Variable", Pretendard, "SUIT", sans-serif;}
+#custom_option :is(.inner .name, .inner .name strong, #totalProducts .right span, #totalProducts .quantity input, #totalPrice .total strong, #totalPrice .total em) {font-family: "Klavika", "Pretendard Variable", Pretendard, sans-serif;}
+
+/* 제목 · 닫기 */
+#custom_option.ec-base-layer > .header {display: flex; align-items: center; justify-content: space-between; height: 7.2rem; padding: 0 2.4rem; border-bottom: 1px solid #e5e5e5; box-sizing: border-box;}
+#custom_option.ec-base-layer > .header h2 {margin: 0; font-size: 1.8rem; line-height: 3.2rem; font-weight: 500; color: #2e2e2e;}
+#custom_option.ec-base-layer > .header .btnClose {position: static; flex: none; width: 2.4rem; height: 2.4rem; margin: 0; transform: none;}
+#custom_option.ec-base-layer > .header .btnClose svg {display: block; width: 100%; height: 100%;}
+#custom_option.ec-base-layer > .header .btnClose svg path {stroke: #2e2e2e;}
+
+/* 상품 */
+#custom_option .productNormal {border-bottom-color: #e5e5e5;}
+#custom_option .productNormal .thumbnail {border: 0; border-radius: .8rem; overflow: hidden;}
+#custom_option .inner .name,
+#custom_option .inner .name strong {font-size: 1.6rem; line-height: 2rem; font-weight: 500; color: #2e2e2e;}
+
+/* 옵션 */
+#custom_option .content .xans-product-option th {font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #2e2e2e;}
+#custom_option .content .xans-product-option select {height: 4.8rem; padding: 0 4rem 0 1.6rem; border: 1px solid #e5e5e5; border-radius: .8rem; font-size: 1.4rem; color: #2e2e2e;}
+
+/* 고른 옵션 */
+#custom_option .content #totalProducts tbody.option_products tr,
+#custom_option .content #totalProducts tbody.add_products tr {border-radius: .8rem; background-color: #f8f8f8;}
+#custom_option .content #totalProducts td .product,
+#custom_option .content #totalProducts td .product strong,
+#custom_option .content #totalProducts td .product span {color: #2e2e2e;}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) {display: inline-flex; align-items: center; width: auto !important; height: 2.6rem; margin: 0; padding: 0; border: 0; border-radius: .4rem; background: none; font-size: 0; overflow: visible;}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) input {order: 2; width: 3.2rem; height: 2.6rem; margin: 0 -1px; padding: 0 .4rem; border: 1px solid #e5e5e5; border-radius: 0; background: #fff; font-size: 1.3rem; line-height: 2.4rem; text-align: center; color: #2e2e2e; box-sizing: border-box; -moz-appearance: textfield; appearance: textfield;}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) input::-webkit-inner-spin-button,
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) input::-webkit-outer-spin-button {margin: 0; -webkit-appearance: none;}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) a {position: relative; inset: auto; display: block; width: 2.6rem; height: 2.6rem; margin: 0; border: 1px solid #e5e5e5; border-radius: 0; background: #fff no-repeat center / 1.6rem; font-size: 0; overflow: hidden; transform: none; box-sizing: border-box;}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) a.down {order: 1; border-radius: .4rem 0 0 .4rem; background-image: url(/morenvyimg/detail_qty_minus.svg);}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) a.up {order: 3; border-radius: 0 .4rem .4rem 0; background-image: url(/morenvyimg/detail_qty_plus.svg);}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) a::before,
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) a::after {content: none !important;}
+#popup #custom_option .content #totalProducts :is(.quantity, p:has(> .quantity_opt)) a img {position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0;}
+#custom_option .content #totalProducts .right {width: auto; text-align: right; white-space: nowrap;}
+#custom_option .content #totalProducts .right span {color: #2e2e2e;}
+#custom_option .content #totalProducts .mileage {display: none !important;}
+
+/* 합계 */
+#custom_option #totalPrice {border-top-color: #e5e5e5;}
+#custom_option #totalPrice .title {font-weight: 500; color: #2e2e2e;}
+#custom_option #totalPrice .title span {color: #757575;}
+#custom_option #totalPrice .total strong,
+#custom_option #totalPrice .total em {font-size: 1.8rem; color: #2e2e2e;}
+
+/* 장바구니 · 구매하기 */
+#popup #custom_option .ec-base-button[class*="gColumn"] > a {border-color: #e5e5e5; border-radius: .8rem;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal,
+#popup #custom_option .ec-base-button[class*="gColumn"] > a span {font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700; color: #2e2e2e;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnSubmit {border-color: #1e1e1e; background-color: #1e1e1e;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnSubmit span {color: #fff;}
+
+@media all and (max-width:479px) {
+    #custom_option.ec-base-layer > .header {height: 5.6rem; padding: 0 2rem;}
+    #custom_option.ec-base-layer > .header h2 {font-size: 1.6rem; line-height: 2.4rem;}
+    #popup #custom_option .ec-base-button[class*="gColumn"] > a {border-radius: .8rem;}
+    #popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal,
+    #popup #custom_option .ec-base-button[class*="gColumn"] > a span {font-size: 1.5rem !important;}
 }

@@ -147,7 +147,7 @@
                             <p class="size outfit">414ml</p>
                             <p class="sub">숏패딩처럼 짧고 봉긋하게</p>
                             <span class="color_chip c_snow outfit"><i></i>Snow Cream</span>
-                            <p class="desc">도톰한 슬리브에 동글동글한 퀼팅을 더해<br class="mo"> 루프의 아담한 실루엣을 살렸어요.</p>
+                            <p class="desc">도톰한 슬리브에 동글동글한 퀼팅을 더해<br> 루프의 아담한 실루엣을 살렸어요.</p>
                         </div>
                         <div class="media">
                             <div class="prd">
@@ -172,7 +172,7 @@
                             <p class="size outfit">591ml</p>
                             <p class="sub">롱패딩처럼 길고 포근하게</p>
                             <span class="color_chip c_ice outfit"><i></i>Ice Blue</span>
-                            <p class="desc">바디를 길게 감싸는 패딩 슬리브에<br class="mo"> 스트랩을 달면 텀블러백이 돼요.</p>
+                            <p class="desc">바디를 길게 감싸는 패딩 슬리브에<br> 스트랩을 달면 텀블러백이 돼요.</p>
                         </div>
                         <div class="media">
                             <div class="prd">
@@ -215,7 +215,7 @@
                     <div class="parts_box fadeCh fadeInUp">
                         <picture>
                             <source srcset="/morenvyimg/promotion/261222_PufferWeather/parts_m.webp" media="(max-width: 1024px)">
-                            <img src="/morenvyimg/promotion/261222_PufferWeather/parts_pc.webp" alt="핸들, 리드, 바디, 슬리브로 나뉜 스노우 크림·아이스 블루 텀블러">
+                            <img src="/morenvyimg/promotion/261222_PufferWeather/parts_pc_v2.webp" alt="핸들, 리드, 바디, 슬리브로 나뉜 스노우 크림·아이스 블루 텀블러">
                         </picture>
                     </div>
                 </div>
@@ -695,7 +695,7 @@
                 $("#promotion_box .prd_float").each(function (i) {
                     gsap.fromTo(this, {yPercent: 6, rotation: 0}, {
                         yPercent: -6, rotation: i % 2 ? 5 : -5, ease: "none",
-                        scrollTrigger: {trigger: $(this).closest(".prd")[0], start: "top bottom", end: "bottom top", scrub: true},
+                        scrollTrigger: {trigger: this, start: "center 65%", end: "bottom top", scrub: true},
                     });
                 });
             };
