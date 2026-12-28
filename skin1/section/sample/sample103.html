@@ -95,6 +95,46 @@
             </div>
         </div>
 
+        <!-- 기획전 섹션 03-2 -->
+        <div class="p_sec03 p_sec03_2">
+            <div class="inner fadeEl">
+                <p class="date nova fadeCh fadeInUp"><span>1.1 (Fri)</span><i></i><span>1.17 (Sun)</span></p>
+                <h3 class="tit freight fadeCh fadeInUp" style="animation-delay: .15s;"><em>New Member Exclusive</em><br><span class="times">Welcome Credit</span></h3>
+                <p class="desc pc fadeCh fadeInUp" style="animation-delay: .3s;">정미년 새해, 브룩스브라더스와의 첫 만남을 기념하며<br>웰컴 혜택에 5,000원의 특별 적립금을 더했습니다.</p>
+                <p class="desc mo fadeCh fadeInUp" style="animation-delay: .3s;">새해, 첫 만남을 위한 특별한 선물.<br>기존 신규 회원 혜택에<br>새해 한정 적립금 5,000원을 더했습니다.</p>
+                <div class="ticket credit fadeCh fadeInUp" style="animation-delay: .45s;">
+                    <div class="t_item">
+                        <p class="price nova">+5,000<span>원</span></p>
+                        <p class="t_label">신규 가입 시 적립금</p>
+                    </div>
+                    <div class="t_gift">
+                        <img src="/web/promotion/project/270101_TheYearOfRedFleece/gift_fleece.webp" alt="" class="fleece">
+                        <img src="/web/promotion/project/270101_TheYearOfRedFleece/gift_txt.webp" alt="A New Year’s Gift" class="gift">
+                    </div>
+                </div>
+                <p class="always fadeCh fadeInUp" style="animation-delay: .6s;">신규 회원 상시 혜택</p>
+                <div class="ticket fadeCh fadeInUp" style="animation-delay: .6s;">
+                    <div class="t_item">
+                        <p class="price nova">20% OFF</p>
+                        <p class="t_label">주문서 쿠폰 (최대 3만원)</p>
+                    </div>
+                    <div class="t_item">
+                        <p class="price nova">3,000<span>원</span></p>
+                        <p class="t_label">마케팅 수신 동의 적립금</p>
+                    </div>
+                </div>
+                <a href="/member/join.html" class="btn fadeCh fadeInUp" style="animation-delay: .75s;">회원가입하기</a>
+                <div class="notice fadeCh fadeInUp" style="animation-delay: .9s;">
+                    <button type="button" class="notice_toggle" aria-expanded="false">유의사항 <i></i></button>
+                    <ul>
+                        <li>본 혜택은 2027년 1월 1일(금)부터 1월 17일(일)까지 브룩스브라더스 공식 온라인 스토어에 신규 가입한 회원에게 제공됩니다.</li>
+                        <li>지급된 특별 적립금은 2027년 1월 21일(목)에 일괄 소멸되며, 소멸된 적립금은 복구되지 않습니다.</li>
+                        <li>본 프로모션은 당사 사정에 따라 변경되거나 조기 종료될 수 있습니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
         <!-- 기획전 섹션 04 -->
         <div class="p_sec04">
             <div class="inner fadeEl">
@@ -315,6 +355,31 @@
         #project_wrap .p_sec03 .coupon.is_end .left, #project_wrap .p_sec03 .coupon.is_end .right {background-color: #b2b2b2;}
         #project_wrap .p_sec03 .coupon.is_end .t02 {opacity: 1; font-family: var(--font-kor, "Gothic A1"), sans-serif; font-size: clamp(12px, .833vw, 1.6rem);}
 
+        /* 기획전 섹션 03-2 */
+        #project_wrap .p_sec03_2 {position: relative; padding-top: calc(clamp(6rem, 6.25vw, 12rem) + 1px);}
+        #project_wrap .p_sec03_2 .times {letter-spacing: 0;}
+        #project_wrap .p_sec03_2::before {content: ""; position: absolute; left: 50%; top: 0; width: clamp(360px, 26.042vw, 50rem); height: 1px; background-color: rgba(255, 255, 255, .2); transform: translateX(-50%);}
+        #project_wrap .p_sec03_2 .ticket {display: flex; width: clamp(360px, 26.042vw, 50rem); height: clamp(69.12px, 5vw, 9.6rem); margin-top: clamp(17.28px, 1.25vw, 2.4rem); font-size: 0; line-height: 0; text-align: left;}
+        #project_wrap .p_sec03_2 .ticket.credit {height: clamp(86.4px, 6.25vw, 12rem); margin-top: clamp(2rem, 2.083vw, 4rem);}
+        #project_wrap .p_sec03_2 .t_item {flex: none; display: flex; flex-direction: column; justify-content: center; width: 50%; padding: 0 clamp(17.28px, 1.25vw, 2.4rem); border-radius: 6px 12px 12px 6px; background-color: rgba(255, 255, 255, .1); white-space: nowrap;}
+        #project_wrap .p_sec03_2 .t_item + .t_item {border-radius: 12px 6px 6px 12px;}
+        #project_wrap .p_sec03_2 .credit .t_item {width: 70%; background-color: #fff; color: #081f2d;}
+        #project_wrap .p_sec03_2 .price {display: flex; align-items: center; font-size: clamp(17.28px, 1.25vw, 2.4rem); line-height: 1.2; font-weight: 600; letter-spacing: -.02em;}
+        #project_wrap .p_sec03_2 .price span {margin-left: 2px; font-family: var(--font-kor, "Gothic A1"), sans-serif; font-size: .833em;}
+        #project_wrap .p_sec03_2 .credit .price {font-size: clamp(28.8px, 2.083vw, 4rem);}
+        #project_wrap .p_sec03_2 .credit .price span {font-size: .8em;}
+        #project_wrap .p_sec03_2 .t_label {margin-top: clamp(2.88px, .208vw, .4rem); font-size: clamp(12px, .833vw, 1.6rem); line-height: 1.4; letter-spacing: -.02em; opacity: .7;}
+        #project_wrap .p_sec03_2 .credit .t_label {opacity: .6;}
+        #project_wrap .p_sec03_2 .t_gift {position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 30%; border-radius: 12px 6px 6px 12px; background-color: #7a1721;}
+        #project_wrap .p_sec03_2 .t_gift::after {content: ""; position: absolute; inset: clamp(4.32px, .313vw, .6rem); border: 1px solid rgba(253, 240, 220, .35); border-radius: 8px 3px 3px 8px;}
+        #project_wrap .p_sec03_2 .fleece {width: clamp(21.51px, 1.556vw, 2.99rem);}
+        #project_wrap .p_sec03_2 .gift {width: clamp(72.6px, 5.252vw, 10.08rem); margin-top: clamp(9.56px, .692vw, 1.33rem);}
+        #project_wrap .p_sec03_2 .always {display: flex; align-items: center; justify-content: center; width: clamp(360px, 26.042vw, 50rem); margin-top: clamp(17.28px, 1.25vw, 2.4rem); font-size: clamp(12px, .729vw, 1.4rem); line-height: 1.4; font-weight: 500; letter-spacing: -.02em;}
+        #project_wrap .p_sec03_2 .always::before, #project_wrap .p_sec03_2 .always::after {content: ""; flex: 1; height: 1px; background-color: rgba(255, 255, 255, .2);}
+        #project_wrap .p_sec03_2 .always::before {margin-right: clamp(11.52px, .833vw, 1.6rem);}
+        #project_wrap .p_sec03_2 .always::after {margin-left: clamp(11.52px, .833vw, 1.6rem);}
+        #project_wrap .p_sec03_2 .btn {width: clamp(144px, 10.417vw, 20rem); height: clamp(34.56px, 2.5vw, 4.8rem); margin-top: clamp(2rem, 2.083vw, 4rem); border: 1px solid #fff; background-color: transparent; font-size: clamp(12px, .833vw, 1.6rem); line-height: 1.2; font-weight: 500; letter-spacing: -.02em;}
+
         /* 유의사항 */
         #project_wrap .notice {margin-top: clamp(2rem, 2.083vw, 4rem);}
         #project_wrap .notice_toggle {display: inline-flex; align-items: center; font-size: clamp(12px, .833vw, 1.6rem); line-height: 1.4; letter-spacing: -.02em;}
@@ -451,6 +516,30 @@
             #project_wrap .p_sec03 .coupon .t02 {margin-top: clamp(.34rem, 1.111vw, .6rem); font-size: clamp(1.19rem, 3.889vw, 2.1rem);}
             #project_wrap .p_sec03 .coupon.is_end .t02 {font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
 
+            /* 기획전 섹션 03-2 */
+            #project_wrap .p_sec03_2 {padding-top: calc(clamp(5.44rem, 17.778vw, 9.6rem) + 1px);}
+            #project_wrap .p_sec03_2 .times {font-family: inherit; letter-spacing: inherit;}
+            #project_wrap .p_sec03_2::before {width: 88.889%; max-width: clamp(27.2rem, 88.889vw, 48rem);}
+            #project_wrap .p_sec03_2 .ticket {width: 100%; max-width: clamp(27.2rem, 88.889vw, 48rem); height: clamp(6.8rem, 22.222vw, 12rem); margin-top: clamp(1.7rem, 5.556vw, 3rem);}
+            #project_wrap .p_sec03_2 .ticket.credit {height: clamp(8.16rem, 26.667vw, 14.4rem); margin-top: clamp(2.72rem, 8.889vw, 4.8rem);}
+            #project_wrap .p_sec03_2 .t_item {padding: 0 clamp(1.19rem, 3.889vw, 2.1rem); border-radius: 4px 8px 8px 4px;}
+            #project_wrap .p_sec03_2 .t_item + .t_item {border-radius: 8px 4px 4px 8px;}
+            #project_wrap .p_sec03_2 .credit .t_item {width: 68.125%; padding: 0 clamp(1.53rem, 5vw, 2.7rem);}
+            #project_wrap .p_sec03_2 .price {font-size: clamp(1.7rem, 5.556vw, 3rem);}
+            #project_wrap .p_sec03_2 .price span {font-size: .8em;}
+            #project_wrap .p_sec03_2 .credit .price {font-size: clamp(2.72rem, 8.889vw, 4.8rem);}
+            #project_wrap .p_sec03_2 .credit .price span {font-size: .78em;}
+            #project_wrap .p_sec03_2 .t_label {margin-top: clamp(.34rem, 1.111vw, .6rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+            #project_wrap .p_sec03_2 .credit .t_label {font-size: clamp(1.105rem, 3.611vw, 1.95rem);}
+            #project_wrap .p_sec03_2 .t_gift {width: 31.875%; border-radius: 8px 4px 4px 8px;}
+            #project_wrap .p_sec03_2 .t_gift::after {inset: clamp(.425rem, 1.389vw, .75rem); border-radius: 5px 2px 2px 5px;}
+            #project_wrap .p_sec03_2 .fleece {width: clamp(2.016rem, 6.589vw, 3.558rem);}
+            #project_wrap .p_sec03_2 .gift {width: clamp(6.12rem, 20vw, 10.8rem); margin-top: clamp(.816rem, 2.667vw, 1.44rem);}
+            #project_wrap .p_sec03_2 .always {width: 100%; max-width: clamp(27.2rem, 88.889vw, 48rem); margin-top: clamp(1.7rem, 5.556vw, 3rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+            #project_wrap .p_sec03_2 .always::before {margin-right: clamp(1.36rem, 4.444vw, 2.4rem);}
+            #project_wrap .p_sec03_2 .always::after {margin-left: clamp(1.36rem, 4.444vw, 2.4rem);}
+            #project_wrap .p_sec03_2 .btn {width: clamp(10.2rem, 33.333vw, 18rem); height: clamp(2.72rem, 8.889vw, 4.8rem); margin-top: clamp(2.04rem, 6.667vw, 3.6rem); font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
+
             /* 유의사항 */
             #project_wrap .notice {width: 100%; max-width: clamp(27.2rem, 88.889vw, 48rem); margin-top: clamp(2.04rem, 6.667vw, 3.6rem);}
             #project_wrap .notice_toggle {font-size: clamp(1.02rem, 3.333vw, 1.8rem);}
@@ -537,18 +626,18 @@
                 const $visual = $fades.filter(".p_sec01 .txt");
                 $fades.not($visual).each(observeFade);
 
-                /* 키비주얼은 화면이 뜬 뒤에 시작 */
-                const visualImg = $("#project_wrap .p_sec01 .bg img")[0];
+                /* 키비주얼은 스크롤과 상관없이 화면이 뜨면 바로 시작 */
                 let waited = 0;
-                const visualTimer = setInterval(function () {
-                    waited += 100;
-                    const isPaint = performance.getEntriesByName("first-contentful-paint").length > 0;
-                    if (!(isPaint && visualImg.complete) && waited < 4000) return;
-                    clearInterval(visualTimer);
-                    setTimeout(function () {
-                        $visual.each(observeFade);
-                    }, 300);
-                }, 100);
+                const startVisual = function () {
+                    const isPaint = !window.PerformancePaintTiming || performance.getEntriesByName("first-contentful-paint").length > 0;
+                    if (isPaint || waited >= 3000) {
+                        $visual.addClass("on");
+                        return;
+                    }
+                    waited += 30;
+                    setTimeout(startVisual, 30);
+                };
+                startVisual();
             } else {
                 $fades.addClass("on");
             };

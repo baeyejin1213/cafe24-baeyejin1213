@@ -1923,6 +1923,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_view .detail .fr-view {color: inherit;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) * {max-width: 100%;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is(img, video) {height: auto;}
+.bd_view .detail .fr-view img:not(.fr-fil, .fr-fir) {display: block; margin-left: auto; margin-right: auto;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) iframe:is([src*="youtube"], [src*="youtu.be"], [src*="vimeo"]) {height: auto; aspect-ratio: 16 / 9;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) pre {white-space: pre-wrap;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) table {width: 100% !important; table-layout: auto;}
@@ -3690,7 +3691,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 /* 사진 */
 .bd_view .detail .post_tpl .tpl_visual {position: relative; grid-column: 1 / 3; background-color: var(--tpl-visual);}
 .bd_view .detail .post_tpl .tpl_visual .fr-video {display: contents;}
-.bd_view .detail .post_tpl .tpl_visual :is(img, video) {display: block; position: sticky; width: var(--tpl-vis-w) !important; max-width: 100%; height: auto !important; margin-left: auto; top: var(--tpl-top, var(--head-h)); aspect-ratio: 3 / 4; object-fit: cover;}
+.bd_view .detail .post_tpl .tpl_visual :is(img, video) {display: block; position: sticky; width: var(--tpl-vis-w) !important; max-width: 100%; height: auto !important; margin: 0 0 0 auto; top: var(--tpl-top, var(--head-h)); aspect-ratio: 3 / 4; object-fit: cover;}
 
 /* 본문 */
 .bd_view .detail .post_tpl .tpl_body {display: flex; flex-direction: column; gap: 6.4rem; grid-column: 4; min-width: 0; padding: 8rem 0 12rem;}
