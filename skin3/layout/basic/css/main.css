@@ -84,7 +84,6 @@ main#contents {display: block;}
 .snsItem-item{flex: 1; }
 .snsItem-item img{width: 100%;}
 
-/********************* Mobile *********************/
 @media all and (max-width:767px) {
     .gInner {margin: 0 16px;}
     .mainTitle {margin-top: 70px;}
@@ -107,7 +106,6 @@ main#contents {display: block;}
     main#contents .ec-base-product ul.grid3 > li { width: 50%; }
 }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     .mainTitle h2 {margin-bottom: 20px;}
 	.swiper-button-next, .swiper-button-prev{ display: none; }
@@ -128,7 +126,6 @@ main#contents {display: block;}
     .item-wrapper .ec-base-product .prdList .prdList__item {margin: 0; }
 }
 
-/********************* Tablet *********************/
 @media all and (min-width:768px) and (max-width:1024px) {
     .gInner {margin: 0 24px;}
     .mainTitle {margin: 115px 0 0;}
@@ -149,12 +146,10 @@ main#contents {display: block;}
     .snsItem-item a{display: block; margin: 5px; }
 }
 
-/********************* Tablet / PC *********************/
 @media all and (min-width:1025px) {
     .mainTitle h2 { font-size:30px; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
 	#contents { max-width:100% !important;}
     .mainTitle h2 { margin-bottom: 52px;  }

@@ -4,9 +4,6 @@ $(function() {
     });
 });
 
-/**
- * Resizing Popup
- */
 function setResizePopup() {
     var ePopup = document.querySelector('#popup');
 
@@ -26,9 +23,6 @@ function setResizePopup() {
     }
 }
 
-/**
- * Detech Mobile Device
- */
 function detectMobileDevice(agent) {
   var mobileRegex = [
     /Android/i,

@@ -37,7 +37,6 @@
 /* gScroll */
 .ec-base-tab.gScroll{ overflow-x: auto; overflow-y: hidden; box-sizing: border-box; }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     /* typeNav */
     .ec-base-tab.typeNav .menu { display:flex; border-bottom: 1px solid #868686; }
@@ -49,7 +48,6 @@
     .ec-base-tab.typeMenu .menu { position:absolute; top:0; width:100%; height:100%; overflow-x:auto; overflow-y:hidden; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     /* typeNav */
     .ec-base-tab.typeNav .menu { margin:0 0 20px; }

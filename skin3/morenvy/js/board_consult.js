@@ -6,17 +6,17 @@ document.addEventListener("DOMContentLoaded", function () {
     let displayText = "";
     if (text === "O") {
       divClass = "icon_ok";
-      displayText = "´äº¯¿Ï·á";
+      displayText = "ï¿½äº¯ï¿½Ï·ï¿½";
     } else if (text === "X") {
       divClass = "icon_no";
-      displayText = "´äº¯´ë±â";
+      displayText = "ï¿½äº¯ï¿½ï¿½ï¿½";
     }
     if (divClass) {
       const div = document.createElement("div");
       div.classList.add(divClass);
-      div.textContent = displayText; // ¿©±â¼­ ÅØ½ºÆ® º¯°æµÊ
-      item.textContent = ""; // ±âÁ¸ ÅØ½ºÆ® Á¦°Å
-      item.appendChild(div); // »õ div »ðÀÔ
+      div.textContent = displayText;
+      item.textContent = "";
+      item.appendChild(div);
     }
   });
 });

@@ -1,6 +1,5 @@
 @charset "utf-8";
 
-/* **************************** //필수 CSS 수정 및 삭제 불가 **************************** */
 
 /* tag reset */
 html,body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,fieldset,legend,input,textarea,p,blockquote,th,td,img { margin:0; padding:0; }
@@ -52,4 +51,3 @@ a:active { text-decoration:none; }
 
 #zipcodeLayer {z-index: 999999 !important;}
 
-/* **************************** 필수 CSS 수정 및 삭제 불가 **************************** */

@@ -1,13 +1,7 @@
-/**
- * hasClass
- */
 function hasClass(element, className){
     return (' ' + element.className + ' ').indexOf(' ' + className+ ' ') > -1;
 };
 
-/**
- *  toggle
- */
 function toggleClassAll(element, handler, className){
     var _handler = document.querySelector(handler);
     document.querySelectorAll(handler).forEach(function(item){
@@ -22,9 +16,6 @@ function toggleClassAll(element, handler, className){
     })
 };
 
-/**
- *  findElements
- */
 function findElements(element, findElement){
     var resultElements = [];
     document.querySelectorAll(element).forEach(function(item){
@@ -35,18 +26,12 @@ function findElements(element, findElement){
     return resultElements;
 };
 
-/**
- *  setAttributeAl
- */
 function setAttributeAll(elements, name, value){
     elements.forEach(function(item){
         item.setAttribute(name, value);
     })
 };
 
-/**
- *  tooltip
- */
 function setTooltipEvent(){
     var input = findElements('.eTooltip', 'input');
     input.forEach(function(item){
@@ -61,13 +46,10 @@ function setTooltipEvent(){
     });
 }
 
-/**
- *  tooltip input focus
- */
 function returnTargetName(_this){
     var ePlacename = _this.parentElement.getAttribute("class");
     var targetName;
-    if(ePlacename == "ePlaceholder"){ //ePlaceholder supported
+    if(ePlacename == "ePlaceholder"){
         targetName = _this.parentElement;
     }else{
         targetName = _this;
@@ -75,9 +57,6 @@ function returnTargetName(_this){
     return targetName;
 }
 
-/**
- * window load
- */
 window.addEventListener('load', function(){
     if (document.querySelector('.eTooltip')){
         setAttributeAll(findElements('.eTooltip', '.btnClose'),'tabIndex','-1');

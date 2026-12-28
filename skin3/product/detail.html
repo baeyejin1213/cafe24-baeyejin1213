@@ -39,13 +39,12 @@
         .boothStock .bsRow,
         .boothStock .bsSub li {display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem;}
         .boothStock .bsName {min-width: 0; font-size: 1.3rem; line-height: 2rem; color: #fff; word-break: break-word;}
-        /* 재고 배지 : 있음 · 소량 · 품절 · 확인중 */
+        /* 재고 배지 */
         .boothStock .bsBadge {flex: none; box-sizing: border-box; width: 5.8rem; padding: .3rem 0; border: 1px solid transparent; border-radius: 1rem; font-size: 1.1rem; line-height: 1.2rem; font-weight: 500; letter-spacing: -.022rem; text-align: center; white-space: nowrap; color: #fff;}
         .boothStock .bsBadge.in {background-color: var(--point-red);}
         .boothStock .bsBadge.low {background-color: var(--gray-2e);}
         .boothStock .bsBadge.out {color: var(--gray-a7);}
         .boothStock .bsBadge.none {border-color: #fff;}
-        /* 옵션이 두 단계면 첫 단계로 묶어 접음 */
         #contents .xans-product-detail .boothStock .bsGroupHead {display: flex; align-items: center; gap: .8rem; width: 100%; text-align: left;}
         .boothStock .bsGroupName {flex: none; font-size: 1.3rem; line-height: 2rem; color: #fff;}
         .boothStock .bsSummary {display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0;}
@@ -62,7 +61,7 @@
     </style>
     <!-- 현장픽업 관련 css end -->
 
-    <!-- 모바일 : 뒤로가기 (헤더 로고 자리로 옮김) -->
+    <!-- 모바일 : 뒤로가기 -->
     <button type="button" class="h_back" title="뒤로가기"><!--@import(/morenvyimg/ico_back.svg)--></button>
 
     <!-- 상세 01 : 이미지 · 상품 정보 -->
@@ -86,7 +85,7 @@
                     <a href="#none" onclick="{$supply_go_action}"><img src="{$supply_go_img}" alt="공급사 바로가기"></a>
                 </div>
                 <div class="prd_top">
-                    <!-- 아티스트 : 분류 경로 중 ARTIST 바로 아래 분류만 보임 -->
+                    <!-- 아티스트 -->
                     <ol module="product_headcategory" class="prd_artist">
                         <li class="{$disp_cate_1|display}"><a href="{$link_product_list_1}">{$name_1}</a></li>
                         <li class="{$disp_cate_2|display}"><a href="{$link_product_list_2}">{$name_2}</a></li>
@@ -132,7 +131,7 @@
                 </div>
             </div>
 
-            <!-- 현장픽업 : 부스 재고 현황 (픽업 상품만, 외부 재고 API 로 그림) -->
+            <!-- 현장픽업 : 부스 재고 현황 -->
             <div id="boothStock" class="boothStock" style="display:none;">
                 <div class="bsHead">
                     <div class="bsTop">
@@ -151,17 +150,17 @@
                 </div>
             </div>
 
-            <!-- 판매 일정 · 배송 일정 : 상품 추가항목 (값이 없으면 숨김) -->
+            <!-- 판매 일정 · 배송 일정 : 상품 추가항목 -->
             <div class="prd_sched">
                 <dl class="sched_sale"><dt>판매 일정</dt><dd>{$custom_option29}</dd></dl>
                 <dl class="sched_ship"><dt>배송 일정</dt><dd>{$custom_option30}</dd></dl>
             </div>
 
-            <!-- 게시판 URL 값 (이벤트 안내 박스가 읽음) -->
+            <!-- 게시판 URL 값 -->
             <div id="detailEventLink" hidden>{$custom_option7}</div>
-            <!-- 한터차트 안내 표시 값 (추가항목 2 HANTEO) -->
+            <!-- 한터차트 안내 표시 값 -->
             <div id="detailHtChk" hidden>{$custom_option2}</div>
-            <!-- 대표 이미지 왼쪽 위 배지 값 : 상품 추가항목 1 (mdetail.js가 글자만 옮김) -->
+            <!-- 대표 이미지 왼쪽 위 배지 값 : 상품 추가항목 1 -->
             <div id="prdFlag" hidden>{$custom_option1}</div>
 
             <!-- 타임세일 박스 -->
@@ -172,10 +171,7 @@
 
             <!-- 상품 정보 -->
             <div module="product_detaildesign" class="spec_box">
-                <!--
-                    출력 갯수 지정 변수, 없으면 설정된 전체가 나옵니다.
-                    count = 10
-                -->
+                <!-- 출력 갯수 지정 변수, 없으면 설정된 전체가 나옵니다. -->
                 <table border="0">
                     <caption>{$name} 기본 정보</caption>
                     <tbody>
@@ -237,7 +233,7 @@
 
             <p class="{$naver_mileage_exception_display|display}"><img src="//img.echosting.cafe24.com/skin/base_ko_KR/product/txt_naver.gif" alt="개인결제창을 통한 결제 시 네이버 마일리지 적립 및 사용이 가능합니다."></p>
 
-            <!-- 옵션 · 총 상품금액 · 버튼 (스크롤하면 아래 고정 구매바가 됨) -->
+            <!-- 옵션 · 총 상품금액 · 버튼 -->
             <div class="option_holder">
             <div id="pop_option_box">
                 <div class="layer_close"></div>
@@ -612,7 +608,6 @@
                                     </td>
                                 </tr>
                                 </tbody>
-                                <!-- 옵션선택 또는 세트상품 선택시 상품이 추가되는 영역입니다. 삭제시 기능이 정상동작 하지 않습니다. -->
                                 <tbody>
                                 </tbody>
                             </table>
@@ -638,7 +633,6 @@
                     <!-- 현장 픽업 부스 재고 현황 hhshin 20261012 -->
                     <button type="button" class="btn_cart actionCart {$basket_display|display}" onclick="return product_buy_chk(2, event);" id="actionCart">장바구니 담기</button>
                     <a href="#none" class="btn_buy {$buy_display|display}" onclick="return product_buy_chk(1, event);">
-                    <!-- 현장 픽업 부스 재고 현황 hhshin 20261012 end -->
                         <span id="{$btn_buy_mobile_id}">구매하기</span>
                         <span class="{$btn_reserve_class|display}" id="{$btn_reserve_mobile_id}">예약주문</span>
                         <span id="{$btn_regular_delivery_id}" class="{$btn_regular_delivery|display}">정기배송 신청하기</span>
@@ -713,7 +707,7 @@
 
         <div class="detail_rest">
             <!-- 상세 : 공통 배너 -->
-            <!-- 앱스토어 - 배너관리자 - [상세 : 공통 배너] 에서 수정가능합니다. (이미지1 = PC, 이미지2 = 모바일) -->
+            <!-- 앱스토어 - 배너관리자 - [상세 : 공통 배너] 에서 수정가능합니다. -->
             <div class="detail_ban" hidden>
                 <div class="swiper">
                     <div class="swiper-wrapper morenvy-banner-area" area_id="d3ba">
@@ -733,7 +727,7 @@
                         <li><a href="#prdInfo">유의사항</a></li>
                     </ul>
 
-                    <!-- 상세 : 한터차트 안내 (#detailHtChk 값이 ht 일 때) -->
+                    <!-- 상세 : 한터차트 안내 -->
                     <div class="chart_ban" hidden>
                         <p>YG SELECT에서 구매하신 음반은</p>
                         <span class="chart_ban_logo"><img src="/morenvyimg/detail_hanteo.svg" alt="HANTEO"><img src="/morenvyimg/detail_circlechart.png" alt="CIRCLE CHART"></span>
@@ -742,7 +736,7 @@
 
                     <div class="detail_view">
                         <div class="view_con">
-                            <!-- 상세 : 이벤트 안내 (상품의 게시판 URL 글을 가져옴) -->
+                            <!-- 상세 : 이벤트 안내 -->
                             <div class="notice_box" hidden>
                                 <div class="notice_con"></div>
                                 <a href="#none" class="notice_go">EVENT GO</a>
@@ -839,7 +833,7 @@
 <script>
     // 현장 픽업 부스 재고 현황 hhshin 20261012 
     var BUY_CHK_API_URL = 'https://select.ygplus.com/product_buy_check.php'; 
-    // 선택된 옵션(상품코드 + 수량) 수집
+    // 선택된 옵션
 
     function is_pickup_product() {
         var $chk = $('.pickup_chk');
@@ -873,10 +867,9 @@
         });
         if (items.length) return items;
 
-        // 옵션 있는 상품인데 아직 선택하지 않은 상태 → 옵션 선택 유도
+        // 옵션 있는 상품인데 아직 선택하지 않은 상태
         if (has_product_option()) return items;
 
-        // 옵션 없는 상품: product_no + 수량만 전송하고 variant 매칭은 서버에 맡긴다
         var quantity = parseInt($('#quantity, input[name="quantity"]').first().val(), 10);
         items.push({
             product_no: get_product_no(),
@@ -885,12 +878,10 @@
         return items;
     }
 
-    // 현장 픽업 부스 재고 현황 hhshin 20261012 end
     var buy_chk_busy = false;
 
     function product_buy_chk(t, e) {
         var caller = this;
-        // #none 이동이 진행되면 콜백의 alert이 브라우저에 의해 닫힌다
         if (e && e.preventDefault) e.preventDefault();
 
         if (!is_pickup_product()) {
@@ -904,7 +895,6 @@
             return false;
         }
 
-        // 요청이 겹치면 한쪽의 페이지 이동이 다른쪽 alert을 닫아버린다
         if (buy_chk_busy) return false;
         buy_chk_busy = true;
 
@@ -916,7 +906,6 @@
             data: JSON.stringify({ items: items, lang: 'ko' }),
             success: function (res) {
                 if (res && res.result === 'success') {
-                    // 구매 가능 → 기존 카페24 주문/장바구니 로직 진행
                     setTimeout(function () { buy_chk_busy = false; }, 5000);
                     product_submit(t, '/exec/front/order/basket/', caller);
                     return;
@@ -939,7 +928,7 @@
                 return false;
             }
         });
-        return false; // 동기 흐름 차단 (실제 진행은 success 콜백에서)
+        return false;
     }
 
     var BOOTH_STOCK_API_URL = 'https://select.ygplus.com/booth_stock.php';
@@ -985,7 +974,6 @@
         return '현장 재고 정보 업데이트 ' + hh + ':' + mm + ' 기준 · ' + ago;
     }
 
-    // 'MEMBER=아현 / 컬러=레드' → { group: '아현', label: '레드' }
     function booth_stock_parse_name(name) {
         var vals = $.map(String(name).split('/'), function (part) {
             var i = part.indexOf('=');
@@ -1105,7 +1093,6 @@
         });
     }
 
-    /* jQuery 는 페이지 맨 아래에서 불러와서, 다 읽힌 뒤에 실행 */
     document.addEventListener('DOMContentLoaded', function () {
         $(document).on('click', '#boothStock .bsGroupHead', function () {
             $(this).closest('.bsGroup').toggleClass('isOpen');
@@ -1116,7 +1103,6 @@
             load_booth_stock();
         }
     });
-    // 현장 픽업 부스 재고 현황 hhshin 20261012  end 
 
 </script>
 <!-- 현장픽업 관련 script end -->

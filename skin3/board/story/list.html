@@ -14,7 +14,7 @@
 
 
     <div module="Board_ListPackage_8">
-        <!-- 게시판 03 : 분류 (board.js 가 select 의 분류로 버튼을 만듦) -->
+        <!-- 게시판 03 : 분류 -->
         <div class="boardSort">
             <span module="board_category_8">{$form.board_category}</span>
         </div>
@@ -26,7 +26,7 @@
 
         <div module="board_title_8"><p class="imgArea">{$board_top_image}</p></div>
 
-        <!-- 게시판 04 : 목록 (메인 STORY 탭이 이 목록을 읽음 — a[data-status] · .subject_txt · .thumbnail img 유지) -->
+        <!-- 게시판 04 : 목록 -->
         <div class="bd_list">
             <div module="board_notice_8">
                 <!--
@@ -126,7 +126,7 @@
         </div>
     </div>
 
-    <!-- 게시판 05 : 페이지 번호 (맨 앞 · 맨 뒤는 mcommon.js 가 만듦 — 모듈 안에는 a 를 더 넣지 않음) -->
+    <!-- 게시판 05 : 페이지 번호 -->
     <div module="board_paging_8" class="ec-base-paginate list_paging">
         <a href="{$param_prev}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>
         <ol>

@@ -25,7 +25,6 @@ display:-webkit-flex; display:-ms-flex; display:-moz-flex; display:flex; -webkit
 .ec-base-fold.theme1.gBottomLine > .contents .ec-base-table,
 .ec-base-fold.theme1.gBottomLine .ec-base-fold > .contents .ec-base-table { border:0; }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     .ec-base-fold.theme1.gMargin { margin-left:16px; margin-right:16px; }
     .ec-base-fold.theme1 > .title { padding:0 16px; }
@@ -36,7 +35,6 @@ display:-webkit-flex; display:-ms-flex; display:-moz-flex; display:flex; -webkit
     .ec-base-fold.theme1 .ec-base-table.typeList { border-color:#e5e5e5 }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     .ec-base-fold.theme1 .title > h2 { font-size:18px; }
 }

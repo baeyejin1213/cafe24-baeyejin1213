@@ -148,7 +148,6 @@ document.addEventListener('DOMContentLoaded', function () {
     officeHourLi.hide();
     $('label[for="delivcompany_store"]').text("상품 수령 옵션");
 
-    /* 상품 수령 옵션이 있으면 그것만 남기고 자동 선택, 수령자는 주문자 정보로 채움 */
     $(".ec-area-shipping-companies").each(function () {
         var $area = $(this), $store = $area.find("#delivcompany_store");
         if (!$store.length || $store.is(":disabled")) {

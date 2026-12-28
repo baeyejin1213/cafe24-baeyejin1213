@@ -1352,7 +1352,7 @@
 
 <!-- 장바구니 : 선택 상품 개수 -->
 <script>
-/* 장바구니 상품 (선택/전체) : 체크박스와 전체선택 버튼을 누를 때마다 다시 셈 */
+/* 장바구니 상품 */
 document.addEventListener("DOMContentLoaded", function () {
     var wrap = document.querySelector(".cart_wrap"), head = wrap && wrap.querySelector(".ec-base-fold > .title h3");
     if (!head) return;
@@ -1368,7 +1368,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- 장바구니 : 스토어픽업 상품 선택 -->
 <script>
-/* 카페24 기본 기능은 체크만 바꾸고 금액을 다시 계산하지 않아서, 체크박스를 누를 때와 같은 계산을 부름 */
 document.addEventListener("DOMContentLoaded", function () {
     if (typeof Basket === "undefined" || !Basket.orderStorePickupSelectBasket || !Basket._callCalcAjax) return;
     var pickupSelect = Basket.orderStorePickupSelectBasket;
@@ -1384,7 +1383,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- 장바구니 : 관심상품 하트 -->
 <script>
-/* 로그인했을 때만 관심상품 목록(wish_ref.html)을 숨은 iframe으로 불러 하트를 맞춤 */
 document.addEventListener("DOMContentLoaded", function () {
     if (!document.querySelector(".xans-layout-statelogon")) return;
     var re = /(?:product_no=|\/product\/[^\/]+\/)(\d+)/;
@@ -1407,10 +1405,10 @@ document.addEventListener("DOMContentLoaded", function () {
         hearts.forEach(function (h) { h.li = items[h.no]; h.el.classList.toggle("on", !!h.li); });
     });
     hearts.forEach(function (h) {
-        /* 빨간 하트를 누르면 관심상품에서 빼기 (카페24 삭제 버튼을 대신 누름) */
+        /* 빨간 하트를 누르면 관심상품에서 빼기 */
         h.group.addEventListener("click", function (e) {
             if (e.target !== h.el) return;
-            /* 담은 뒤 관심상품 페이지로 가지 않고 장바구니에 남기 (카페24가 이 값이 T면 이동 안 함) */
+            /* 담은 뒤 관심상품 페이지로 가지 않고 장바구니에 남기 */
             if (!h.li) { window.sViewWishListBasket = "T"; return; }
             e.preventDefault();
             e.stopPropagation();
@@ -1440,28 +1438,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- 현장픽업 관련 script : 장바구니 픽업 재고 체크 -->
 <script>
-/* ============================================================
-   장바구니 픽업 재고 체크 현작픽업
-   - 체크된 상품의 품목코드/상품번호/수량을 모아 재고 API로 확인
-   - 구매 불가 항목이 있으면 주문 진행을 막고 사유를 알린다
-   - 픽업 대상이 아닌 상품은 API가 그대로 통과시킨다
-   ============================================================ */
 (function () {
     var BUY_CHK_API_URL = 'https://select.ygplus.com/product_buy_check.php';
     var BUY_CHK_LANG = 'ko';
-    // 콘솔에 수집값/응답 출력. 운영 반영 시 false
+    // 콘솔에 수집값/응답 출력
     var BUY_CHK_DEBUG = false;
-    // 화면 좌하단 디버그 패널. 변수 치환 여부를 눈으로 볼 때만 true
+    // 화면 좌하단 디버그 패널
     var BUY_CHK_PANEL = false;
 
     function boot($) {
-        // 카페24가 치환하지 못한 변수는 "{$item_code}" 문자열 그대로 남는다
         function clean(raw) {
             var s = $.trim(String(raw === null || raw === undefined ? '' : raw));
             return s.indexOf('{$') === 0 ? '' : s;
         }
 
-        // {$product_no}가 치환되지 않아도 행의 상품 링크에서 얻을 수 있다
         function productNoFromLink($row) {
             var href = $row.find('a[href*="/product/detail.html"]').first().attr('href') || '';
             var m = /[?&]product_no=(\d+)/.exec(href);
@@ -1476,7 +1466,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return (isNaN(n) || n < 1) ? 1 : n;
         }
 
-        // 응답에는 상품명이 없으므로, 보낼 때 화면의 상품명을 기억해 둔다
         var nameMap = {};
 
         function rowName($row) {
@@ -1507,7 +1496,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 var rowCode = clean($chk.attr('data-item-code')) || clean($chk.attr('data-product-code'));
                 var baseName = rowName($row);
 
-                // 세트상품 등 한 행에 품목이 여러 개면 옵션 단위로 보낸다
                 var $opts = $row.find('li[data-item-code]').filter(function () {
                     return clean($(this).attr('data-item-code')) !== '';
                 });
@@ -1527,7 +1515,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     return;
                 }
 
-                // 코드도 상품번호도 못 얻으면 검사할 수 없으므로 건너뛴다
                 if (!rowCode && !rowNo) return;
                 remember(rowCode, rowNo, baseName);
                 items.push({ item_code: rowCode, product_no: rowNo, quantity: rowQty });
@@ -1552,7 +1539,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 var reason = $.trim(String(item.message || ''));
                 var option = $.trim(String(item.option_value || ''));
 
-                // 서버 메시지 앞의 "[옵션명] "은 상품명 뒤로 옮겨 붙인다
                 var tag = '[' + option + ']';
                 if (option && reason.indexOf(tag) === 0) {
                     reason = $.trim(reason.slice(tag.length));
@@ -1584,7 +1570,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            // 요청이 겹치면 한쪽의 페이지 이동이 다른쪽 alert을 닫아버린다
             if (busy) return;
             busy = true;
 
@@ -1612,7 +1597,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        // 인라인 onclick을 떼어내 재고 확인 뒤에만 실행되도록 바꾼다
         function hijack($targets, collector) {
             $targets.each(function () {
                 var el = this;
@@ -1624,7 +1608,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 el.stockChkBound = true;
                 el.onclick = null;
 
-                // 인라인 onclick과 동일하게 기본 동작만 막고 전파는 그대로 둔다
                 $(el).on('click', function (e) {
                     e.preventDefault();
                     runCheck(collector(el), function () {
@@ -1644,7 +1627,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     .closest('tr, .ec-base-prdInfo');
             };
 
-            // 선택상품 주문(PC/모바일)
+            // 선택상품 주문
             hijack($(
                 'a.normalBuyBtn[onclick], ' +
                 '.xans-order-totalorder a.CSSbuttonBlack[onclick], ' +
@@ -1670,7 +1653,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        /* ---------- 테스트용 디버그 패널 ---------- */
+        /* 테스트용 디버그 패널 ---------- */
         var $panel = null;
 
         function debugLog(label, data) {

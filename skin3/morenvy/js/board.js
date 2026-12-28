@@ -1,17 +1,17 @@
 
 /* 250418 하지인 게시판 카테고리 버튼 커스텀 제작 */
-$(document).ready(function () { // 시작 코드블럭
+$(document).ready(function () {
     /* 정렬 옵션의 value 값 받기 */
-    jQuery('.boardSort #board_category option').each(function () { // 셀렉 박스에 모든 옵션을 확인 
-        var sortIndex = jQuery(this).index(); // 해당 옵션의 인덱스 값
-        var sortValue = jQuery(this).val(); // 해당 옵션의 벨류 값
-        var sortText = jQuery(this).text(); // 해당 옵션의 텍스트 값
+    jQuery('.boardSort #board_category option').each(function () {
+        var sortIndex = jQuery(this).index();
+        var sortValue = jQuery(this).val();
+        var sortText = jQuery(this).text();
 
 
         // console.log(sortIndex); // 값 확인
         // console.log(sortValue); // 값 확인
 
-        /* 카테고리 만큼 자동 추가 : 분류 이름은 관리자 입력값이라 글자로만 넣음 */
+        /* 카테고리 만큼 자동 추가 */
         var li = document.createElement('li'), btn = document.createElement('button');
         li.className = 'swiper-slide';
         btn.type = 'button';
@@ -26,9 +26,9 @@ $(document).ready(function () { // 시작 코드블럭
     });
 
 
-    jQuery('.board_cate_wrap button').click(function () { // 커스텀한 버튼을 클릭하면
-        var changeValue = jQuery(this).attr('value'); // 커스텀 버튼의 벨류값
-        jQuery('#board_category').val(changeValue).trigger('change'); // 셀렉 박스에 벨류 값 집어넣고 강제 실행
+    jQuery('.board_cate_wrap button').click(function () {
+        var changeValue = jQuery(this).attr('value');
+        jQuery('#board_category').val(changeValue).trigger('change');
     });
 
 
@@ -37,7 +37,7 @@ $(document).ready(function () { // 시작 코드블럭
         var faq = document.querySelector('.bd_faq');
         if (!faq) return;
 
-        /* 분류 : 전체 → 전체보기, 고른 분류가 보이게 가로 스크롤 */
+        /* 분류 : 전체 */
         var cate = faq.querySelector('.bd_cate .board_cate_wrap');
         if (cate) {
             var all = cate.querySelector('button[value=""]');
@@ -49,7 +49,7 @@ $(document).ready(function () { // 시작 코드블럭
             }
         }
 
-        /* 검색 : 기간 전체 · 제목으로 (카페24 기본값 '일주일'이면 예전 FAQ가 안 찾아짐) */
+        /* 검색 : 기간 전체 · 제목으로 */
         var date = faq.querySelector('.bd_sch select[name="search_date"]'), key = faq.querySelector('.bd_sch select[name="search_key"]');
         if (date) date.value = 'all';
         if (key && !/[?&]search_key=/.test(location.search)) key.value = 'subject';
@@ -91,12 +91,11 @@ $(document).ready(function () { // 시작 코드블럭
     })();
 
 
-
     /* 커스텀 카테고리 스와이퍼 */
 	var swiper_board_cate = new Swiper('.swiper_board_cate', {
 		observer: true,
 		observeParents: true,
-		watchOverflow: true, // 슬라이드가 부족할 때 스와이프 기능을 끄는 옵션
+		watchOverflow: true,
 		slidesPerView: 'auto',
 		spaceBetween: 4,
 		loop: false,
@@ -118,6 +117,6 @@ $(document).ready(function () { // 시작 코드블럭
         };
     });
 
-}); // 시작 코드블럭 종료
+});
 
 

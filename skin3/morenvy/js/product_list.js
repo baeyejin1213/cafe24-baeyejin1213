@@ -1,4 +1,4 @@
-$(document).ready(function () { // 시작 코드블럭
+$(document).ready(function () {
 
     /* 추천상품 · 신상품 */
     $('.list_slide .swiper').each(function () {
@@ -53,17 +53,17 @@ $(document).ready(function () { // 시작 코드블럭
     initOrDestroySwiper();
     $(window).on('resize', initOrDestroySwiper);
 
-}); // 시작 코드블럭 종료
+});
 
 
 /* ---------------------------------------------------------
-    분류 목록 (product/list.html .list_cate)
+    분류 목록
 ------------------------------------------------------------ */
 (function () {
     var wrap = null;
     var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-    /* 분류 이름 : 태그·특수문자는 글자로만 (DOMParser 는 스크립트·이미지를 실행하지 않음) */
+    /* 분류 이름 : 태그·특수문자는 글자로만 */
     function plain(s) {
         var d = new DOMParser().parseFromString('<body>' + String(s == null ? '' : s), 'text/html');
         return (d.body.textContent || '').replace(/\s+/g, ' ').trim();
@@ -93,8 +93,7 @@ $(document).ready(function () { // 시작 코드블럭
         el.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('a, img')) e.preventDefault(); });
     }
 
-    /* 상단 이미지 : 2장 이상이면 자동 넘김 + 점
-       BAN_OFF = 카페24 분류 관리에 상단 이미지가 있어도 숨길 분류 번호 (29 = BIGBANG. 하위 분류는 따로 적어야 함) */
+    /* 상단 이미지 : 2장 이상이면 자동 넘김 + 점 */
     var BAN_OFF = ['29'];
     function initBan() {
         var ban = wrap.querySelector('.cate_ban'), box = ban && ban.querySelector('.swiper-wrapper');
@@ -136,8 +135,8 @@ $(document).ready(function () { // 시작 코드블럭
         });
     }
 
-    /* 하위 분류 두 줄 : 카페24 분류 데이터에서 지금 분류의 자리를 찾아 그림 */
-    function row(el, list, sel, gap) {  // gap = PC 간격, 모바일은 20
+    /* 하위 분류 두 줄 */
+    function row(el, list, sel, gap) {
         var ul = el.querySelector('ul'), on = -1;
         list.forEach(function (c, i) {
             var li = document.createElement('li'), a = document.createElement('a');
@@ -154,7 +153,6 @@ $(document).ready(function () { // 시작 코드블럭
         var sw = new Swiper(el.querySelector('.swiper'), {slidesPerView: 'auto', spaceBetween: 20, breakpoints: {1025: {spaceBetween: gap}}, freeMode: true, watchOverflow: true, grabCursor: true});
         if (on > 0) sw.slideTo(on - 1, 0);
     }
-    /* 분류 정보(제목 분류·하위 목록)를 다른 기능이 같이 씀 */
     var info = null, infoWait = [];
     function onInfo(fn) { if (info) fn(info); else infoWait.push(fn); }
     function setInfo(v) {
@@ -177,7 +175,7 @@ $(document).ready(function () { // 시작 코드블럭
                     by[no] = {no: no, p: p, name: plain(c.name)};
                     (kids[p] = kids[p] || []).push(by[no]);
                 });
-                /* "표시안함" 분류는 위 데이터에 없음 → 페이지의 경로(.cate_path)로 빈 자리를 채움 (부모 = 경로의 앞 분류) */
+                /* "표시안함" 분류는 위 데이터에 없음 */
                 if (!by[cur]) {
                     var prev = '';
                     each(wrap.querySelectorAll('.cate_path li:not(.displaynone) a'), function (a) {
@@ -191,14 +189,13 @@ $(document).ready(function () { // 시작 코드블럭
                         prev = no;
                     });
                 }
-                /* 대분류 → 지금 분류 */
                 var path = [];
                 for (var n = cur, k = 0; by[n] && k < 10; n = by[n].p, k++) path.unshift(n);
                 if (!path.length) { fallback.kids = kids; setInfo(fallback); return; }
                 var r = (path[0] === wrap.getAttribute('data-group') && path.length > 1) ? 1 : 0;
                 var root = path[r], s1 = path[r + 1], s2 = path[r + 2];
                 if (root !== cur) setTitle(by[root].name);
-                /* artist : ARTIST 바로 아래 분류(OTHER 제외) — SHOP·NEWS·EVENT 탭을 보임 */
+                /* artist : ARTIST 바로 아래 분류 */
                 setInfo({cur: cur, root: root, rootName: by[root].name, kids: kids, artist: r === 1 && norm(by[root].name) !== 'OTHER'});
                 var d1 = kids[root] || [];
                 if (!d1.length) return;
@@ -208,7 +205,7 @@ $(document).ready(function () { // 시작 코드블럭
             })['catch'](function () { if (!info) setInfo(fallback); });
     }
 
-    /* 배너관리자 영역이 다 그려지면 실행 (완료 신호를 놓쳐도 영역의 init 으로 확인, 최대 load + 1.5초) */
+    /* 배너관리자 영역이 다 그려지면 실행 */
     function bannerReady(sels, fn) {
         var done = false;
         function check(force) {
@@ -222,14 +219,13 @@ $(document).ready(function () { // 시작 코드블럭
         check();
     }
 
-    /* 배너 값 검사 : 이미지·링크는 http(s) 또는 이 사이트 경로만 */
+    /* 배너 값 검사 : 이미지·링크는 http */
     var SAFE_PATH = /^\/(?![\/\\])[^\s"'<>\\]*$/;
     var SAFE_URL = /^(https?:)?\/\/[a-z0-9.-]+(:\d+)?(\/[^\s"'<>\\]*)?$|^\/(?![\/\\])[^\s"'<>\\]*$/i;
     function safeUrl(v) { v = String(v || '').trim(); return SAFE_URL.test(v) ? v : ''; }
     function norm(t) { return String(t || '').replace(/\s+/g, ' ').trim().toUpperCase(); }
 
-    /* 상단 비주얼 PC 커서 : 원이 마우스를 따라감 — 끌 수 있으면 ‹ DRAG ›, 링크 있는 누끼 위에선 VIEW, 누르면 작아짐
-       마우스 쓰는 PC 만. 원 위치는 매 프레임 비주얼 기준으로 다시 재서 휠로 스크롤해도 마우스 자리에 붙어 있음 */
+    /* 상단 비주얼 PC 커서 : 원이 마우스를 따라감 */
     function initCursor(vis, box) {
         if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return function () {};
         var cur = document.createElement('div'), ring = document.createElement('div'), label = document.createElement('span');
@@ -277,7 +273,6 @@ $(document).ready(function () { // 시작 코드블럭
         window.addEventListener('pointerup', up);
         window.addEventListener('pointercancel', up);
         window.addEventListener('scroll', go, {passive: true});
-        /* 끌 수 있는지는 화면 크기에 따라 바뀌어서 밖에서 알려 줌 */
         return function (can) {
             base = can ? 'DRAG' : '';
             cur.classList.toggle('drag', can);
@@ -285,7 +280,6 @@ $(document).ready(function () { // 시작 코드블럭
         };
     }
 
-    /* 상단 비주얼 : 지금 아티스트 영역(data-cate_no)만 — 타이틀 "배경" 배너 = 배경, 나머지 = 누끼 */
     function initVisual(inf) {
         var vis = wrap.querySelector('.cate_visual'), no = String(inf.root || '').replace(/\D/g, '');
         if (!vis || !no) return;
@@ -308,7 +302,6 @@ $(document).ready(function () { // 시작 코드블럭
             var pc = bg ? safeUrl(bg.getAttribute('data-pc')) : '', mo = bg ? (safeUrl(bg.getAttribute('data-mo')) || pc) : '';
             if (!pc && !items.length) return;
 
-            /* 배경은 CSS 가 고정(fixed)으로 그림 — 주소만 변수로 넘겨 PC·모바일 중 쓰는 것만 내려받음 */
             var bgBox = vis.querySelector('.cv_bg');
             [['--bg-pc', pc], ['--bg-mo', mo]].forEach(function (b) {
                 if (b[1]) bgBox.style.setProperty(b[0], 'url("' + b[1] + '")');
@@ -337,8 +330,7 @@ $(document).ready(function () { // 시작 코드블럭
                 return el;
             }
 
-            /* PC : 1~4개는 한 줄, 5~10개는 3·4·3 (줄마다 가운데), 11개부터는 같은 엇갈림을 옆으로 이어 붙임 (시안 1920 기준 좌표)
-               가로 좌표는 가운데 기준. 화면보다 넓으면 양끝 30 까지 Swiper 로 끌 수 있고, 처음엔 가운데 */
+            /* PC : 1~4개는 한 줄, 5~10개는 3·4·3 */
             var pcBox = vis.querySelector('.cv_pc'), holder = pcBox, rows = 1, pos = [];
             if (items.length > 10) {
                 var m = Math.ceil((items.length - 1) / 3), n = 0;
@@ -387,7 +379,7 @@ $(document).ready(function () { // 시작 코드블럭
                     if (x !== it) { x.style.removeProperty('--mx'); x.style.removeProperty('--my'); }
                 });
                 if (!it) return;
-                /* 방향만 가운데 쪽, 거리는 모두 같게 (시안 1920 기준 87 = --u 로 화면 폭에 맞춤) */
+                /* 방향만 가운데 쪽, 거리는 모두 같게 */
                 var b = it.getBoundingClientRect(), v = vis.getBoundingClientRect();
                 var dx = v.left + v.width / 2 - b.left - b.width / 2, dy = v.top + v.height / 2 - b.top - b.height / 2, len = Math.sqrt(dx * dx + dy * dy);
                 var k = len > 1 ? 87 / len : 0;
@@ -423,8 +415,6 @@ $(document).ready(function () { // 시작 코드블럭
             var setDrag = initCursor(vis, pcBox);
             if (!window.Swiper) return;
             if (holder !== pcBox) {
-                /* 처음 위치 = 가운데. 화면이 넓어 다 보이면 Swiper 가 스스로 잠김(isLocked) → 커서의 DRAG 도 끔
-                   observer 를 켜면 호버로 바뀌는 style 에도 다시 계산해 맨 왼쪽으로 돌아가서 끔 */
                 var start = function (s) {
                     if (!s.width) return;
                     s.setTranslate(Math.min(0, (s.width - holder.offsetWidth) / 2));
@@ -439,7 +429,7 @@ $(document).ready(function () { // 시작 코드블럭
         });
     }
 
-    /* 아티스트 선택 : 배너관리자 [공통 : 아티스트] — 링크 1 이 비면 이름이 같은 분류로, 둘 다 없으면 뺌 */
+    /* 아티스트 선택 : 배너관리자 [공통 : 아티스트] */
     function initPick(inf) {
         var pop = wrap.querySelector('.artist_pop');
         if (!pop) return;
@@ -510,13 +500,11 @@ $(document).ready(function () { // 시작 코드블럭
         var bar = wrap.querySelector('.cate_tabs'), tabs = wrap.querySelectorAll('.cate_tabs [data-tab]');
         if (!bar || !tabs.length || !inf.artist) return;
         bar.hidden = false;
-        /* 흰 알약 (CSS mcss.css "흰 알약") : 고른 탭 자리·너비로 미끄러짐. 처음·크기 바뀔 땐(글꼴 로드·화면 회전) 움직임 없이 바로 */
         var pill = document.createElement('span');
         pill.className = 'ct_pill';
         pill.setAttribute('aria-hidden', 'true');
         bar.insertBefore(pill, bar.firstChild);
         bar.classList.add('has_pill');
-        /* 도착 자리 : 탭 여백이 아직 바뀌는 중이라 지금 자리를 재면 틀림 → 움직임 없는 복사본을 잠깐 붙여 마지막 자리를 잼 */
         function finalBox(name) {
             var c = bar.cloneNode(true);
             c.style.cssText = 'position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; pointer-events: none;';
@@ -534,7 +522,7 @@ $(document).ready(function () { // 시작 코드블럭
             pill.style.setProperty('--w', box[1] + 'px');
             if (!slide) { void pill.offsetWidth; pill.style.removeProperty('transition'); }
         }
-        /* 누르면 굵기·여백이 바뀌어 막대 너비도 바뀜 → 그때 알림은 미끄러짐을 끊지 않게 (누른 뒤 0.7초 안이면 그대로 미끄러짐) */
+        /* 누르면 굵기·여백이 바뀌어 막대 너비도 바뀜 */
         var clickAt = 0;
         placePill(false);
         if (window.ResizeObserver) new ResizeObserver(function () { placePill(Date.now() - clickAt < 700); }).observe(bar);
@@ -568,7 +556,7 @@ $(document).ready(function () { // 시작 코드블럭
         var tab = wrap.querySelector('.cate_tabs [data-tab="' + name + '"]');
         if (!panel || !tab) return null;
         var url = (tab.getAttribute('data-url') || '').trim(), fixed = '';
-        /* 아티스트별 게시판 (list.html .board_map) : NEWS 는 분류 이름 또는 번호, EVENT 는 게시판 번호 */
+        /* 아티스트별 게시판 */
         var m = info && wrap.querySelector('.board_map li[data-cate_no="' + String(info.root).replace(/\D/g, '') + '"]');
         var v = m ? (m.getAttribute('data-' + name) || '').replace(/\s+/g, ' ').trim().slice(0, 30) : '';
         if (name === 'news') fixed = v;
@@ -588,7 +576,6 @@ $(document).ready(function () { // 시작 코드블럭
         return st;
     }
 
-    /* 게시판 목록 페이지를 받아 글 주소·사진·제목·분류·기간만 꺼내 새로 그림 */
     function boardRows(doc, type) {
         var out = [];
         each(doc.querySelectorAll('[class*="xans-board-list-"] li'), function (li) {
@@ -607,7 +594,6 @@ $(document).ready(function () { // 시작 코드블럭
             if (/198x198\.gif$/.test(img)) img = '';
             var it = {href: href, title: title, img: img, period: period, place: '', status: (a.getAttribute('data-status') || '').trim().slice(0, 20)};
             if (type === 'news') {
-                /* NEWS : data-status 는 아티스트 이름이라, 상태 · 장소 · 기간은 본문(template)에서 (mcommon.js mPostMeta) */
                 var src = li.querySelector('template.bd_src'), pm = window.mPostMeta, meta = src && pm && pm.status ? pm.get(src.content) : null;
                 it.status = meta ? pm.status(meta) : '';
                 it.period = meta ? pm.period(meta) : '';
@@ -658,7 +644,7 @@ $(document).ready(function () { // 시작 코드블럭
         li.appendChild(a);
         return li;
     }
-    /* 게시판 목록 받기 (분류 번호별로 한 번만) : 글 목록 + 분류 이름→번호 */
+    /* 게시판 목록 받기 */
     var BOARD_MAX = 6;
     function boardFetch(st, cateNo) {
         var key = cateNo || 'all';
@@ -682,7 +668,6 @@ $(document).ready(function () { // 시작 코드블럭
     }
     function cateNo(st, v) { return /^\d+$/.test(v) ? v : (st.cats && st.cats[norm(v)]) || ''; }
 
-    /* 6개만 : NEWS 최신순, EVENT 전체 = 진행중 먼저(최신순) → 종료(최신순), 진행중·종료 = 그 분류만 */
     function boardLoad(st) {
         if (!window.fetch || !window.URL || !SAFE_PATH.test(st.url)) return;
         var req = ++st.req, link = '';
@@ -693,7 +678,7 @@ $(document).ready(function () { // 시작 코드블럭
                 var n = cateNo(st, st.fixed);
                 link = n;
                 if (n) return boardFetch(st, n);
-                return st.fixed ? [] : all;  /* 정한 분류가 게시판에 없으면 다른 아티스트 글을 보이지 않게 비움 */
+                return st.fixed ? [] : all;
             }
             /* EVENT : 게시판에 없는 분류 버튼은 숨김 */
             each(st.panel.querySelectorAll('.board_cate [data-cate]'), function (b) {
@@ -706,7 +691,7 @@ $(document).ready(function () { // 시작 코드블럭
                 return c ? boardFetch(st, c) : [];
             }
             var ing = cateNo(st, '진행중'), end = cateNo(st, '종료');
-            link = ing;  /* 전체 MORE VIEW 도 게시판은 진행중 분류로 */
+            link = ing;
             var rank = function (it) { return it.status === '진행중' ? 0 : it.status === '종료' ? 1 : 2; };
             if (!ing) return all.slice().sort(function (a, b) { return rank(a) - rank(b); });
             return boardFetch(st, ing).then(function (a) {
@@ -719,7 +704,6 @@ $(document).ready(function () { // 시작 코드블럭
             var seen = {};
             rows.filter(function (it) { if (seen[it.href]) return false; seen[it.href] = 1; return true; })
                 .slice(0, BOARD_MAX).forEach(function (it) { st.list.appendChild(boardCard(it, st.type)); });
-            /* MORE VIEW : 그 아티스트 게시판(분류)으로 이동 */
             var u = new URL(st.url, location.href);
             if (link) u.searchParams.set('category_no', link);
             st.more.setAttribute('href', u.pathname + u.search);
@@ -743,8 +727,6 @@ $(document).ready(function () { // 시작 코드블럭
         return has;
     }
 
-    /* 검색미노출(추가항목 17 = Y) 상품 숨기고 개수 맞추기 (mcommon.js mNoSearch)
-       이 분류의 상품정보 표시설정에서 "검색미노출"을 켜야 숨겨짐 */
     var noSearch = null;
     function initNoSearch() {
         if (!window.mNoSearch) { wrap.classList.add('srch_ready'); return; }
@@ -755,7 +737,7 @@ $(document).ready(function () { // 시작 코드블럭
         noSearch.start();
     }
 
-    /* MORE VIEW : 다음 페이지 상품을 받아 이어 붙임 (실패하면 그 페이지로 이동) */
+    /* MORE VIEW */
     function pageOf(href) {
         try { return parseInt(new URL(href, location.href).searchParams.get('page'), 10) || 1; } catch (e) { return 1; }
     }
@@ -784,7 +766,7 @@ $(document).ready(function () { // 시작 코드블럭
                     if (window.mStripWon) window.mStripWon(list);
                     btn.hidden = cur >= last;
                     btn.disabled = false;
-                    if (noSearch) noSearch.done(cur >= last);  // 버튼을 푼 뒤에 (모자라면 다음 쪽을 이어 받음)
+                    if (noSearch) noSearch.done(cur >= last);
                 })['catch'](function () {
                     btn.disabled = false;
                     if (!noSearch || !noSearch.fail()) location.href = u.href;
@@ -792,7 +774,6 @@ $(document).ready(function () { // 시작 코드블럭
         });
     }
 
-    /* 내릴 땐 상단 헤더를 숨기고 하위 분류만 위에 고정, 올리면 헤더 다시 */
     function initSticky() {
         var body = document.body, lastY = window.pageYOffset, busy = false;
         function check() {
@@ -809,8 +790,7 @@ $(document).ready(function () { // 시작 코드블럭
         }, {passive: true});
     }
 
-    /* 하위 분류·정렬로 들어오면(#Product_ListMenu) 상품 목록 위치로 :
-       위쪽 비주얼·하위 분류가 늦게 그려져 브라우저가 처음 맞춘 자리가 밀리므로, 다 그려진 뒤 다시 맞춤 (그 사이 직접 스크롤하면 그만둠) */
+    /* 하위 분류·정렬로 들어오면 */
     function keepListPos() {
         var el = document.getElementById('Product_ListMenu');
         if (!el || location.hash !== '#Product_ListMenu') return;
@@ -821,8 +801,6 @@ $(document).ready(function () { // 시작 코드블럭
         window.addEventListener('load', function () { setTimeout(go, 100); });
     }
 
-    /* 인트로 : 지금 분류 번호와 같은 영역(data-cate_no)의 첫 배너만, 쿠키 cate_intro_{번호} = 배너 내용 해시 (24시간)
-       배너 내용이 바뀌면 해시가 달라져 24시간 안이라도 다시 뜸. 배너가 없거나(모두 사용안함) 이미지가 없으면 안 뜸 */
     var INTRO_AGE = 86400;
     function introHash(s) {
         var h = 5381;
@@ -850,17 +828,15 @@ $(document).ready(function () { // 시작 코드블럭
             if (introCookie(key) === hash) { done(); return; }
             document.cookie = key + '=' + hash + '; max-age=' + INTRO_AGE + '; path=/; SameSite=Lax';
 
-            /* 배경 : picture 로 화면에 맞는 한 장만 내려받음 (모바일 = 1024 이하), 한쪽만 있으면 둘 다 그걸로 */
             var pic = document.createElement('picture'), src = document.createElement('source'), img = document.createElement('img');
             src.media = '(max-width: 1024px)';
-            src.srcset = mo || pc;  // safeUrl 이 공백·따옴표를 막아 srcset 이 쪼개지지 않음
+            src.srcset = mo || pc;
             img.alt = '';
             img.src = pc || mo;
             pic.appendChild(src);
             pic.appendChild(img);
             var bgEl = box.querySelector('.ci_bg'), blur = document.createElement('div');
             bgEl.appendChild(pic);
-            /* 이미지(최대 1900)보다 넓은 화면의 양옆 : 같은 이미지를 흐리게 깖. 1900 이하는 빈 그림을 골라 사진을 안 받음 */
             var blurPic = document.createElement('picture'), blurSrc = document.createElement('source'), blurImg = document.createElement('img');
             blurSrc.media = '(max-width: 1900px)';
             blurSrc.srcset = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -876,8 +852,7 @@ $(document).ready(function () { // 시작 코드블럭
             var nameEl = wrap.querySelector('.cate_name');
             box.querySelector('.ci_name').textContent = (nameEl && nameEl.textContent.trim()) || plain(b.getAttribute('data-name'));
 
-            /* 위치 : 헤더 바로 아래부터 화면 끝까지 (분류 상단 비주얼은 완전히 가림)
-               아티스트 이름 줄(PC)은 복사해서 인트로 위에 얹음 — 빨간 화살표도 그대로 아티스트 선택을 엶 (모바일은 헤더에 이름이 있어 CSS 로 숨김) */
+            /* 위치 : 헤더 바로 아래부터 화면 끝까지 */
             var head = wrap.querySelector('.cate_head');
             if (head) {
                 var headCopy = head.cloneNode(true);
@@ -896,8 +871,7 @@ $(document).ready(function () { // 시작 코드블럭
             box.hidden = false;
             document.body.classList.add('intro_open');
             fadeHold();
-            if (window.mFadeKeep) window.mFadeKeep();  /* 닫을 때까지 (6초 넘어도) */
-            /* 가림은 인트로가 다 나타난 뒤(.6s)에 풀기 — 먼저 풀면 반투명한 인트로 뒤로 분류 상단이 비침 */
+            if (window.mFadeKeep) window.mFadeKeep();
             requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); setTimeout(done, 650); }); });
             var go = box.querySelector('.ci_go');
             setTimeout(function () { go.focus({preventScroll: true}); }, 50);
@@ -910,13 +884,12 @@ $(document).ready(function () { // 시작 코드블럭
                 var shop = wrap.querySelector('.cate_tabs [data-tab="shop"]');
                 if (shop && shop.getAttribute('aria-selected') !== 'true') shop.click();
                 setTimeout(function () { box.hidden = true; }, 700);
-                setTimeout(fadeGo, 300);  /* 인트로가 반쯤 걷혔을 때 분류 상단이 올라오게 */
+                setTimeout(fadeGo, 300);
             }
             go.addEventListener('click', close);
             box.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') close();
                 if (e.key !== 'Tab') return;
-                /* 포커스는 인트로 안 버튼(이름 줄 화살표 · SHOP 으로 이동)만 돌게 */
                 var f = Array.prototype.filter.call(box.querySelectorAll('a[href], button'), function (x) { return x.offsetParent; });
                 var i = f.indexOf(document.activeElement);
                 e.preventDefault();
@@ -925,9 +898,6 @@ $(document).ready(function () { // 시작 코드블럭
         });
     }
 
-    /* 페이드인(mcommon.js) 잠깐 멈춤 — 멈춘 까닭이 다 풀려야(fadeWait 0) 다시 시작
-       ① 위쪽(비주얼·탭)이 다 붙기 전 : 상품이 첫 화면에 있다가 밀려 내려가, 효과가 안 보인 채 끝나 버림
-       ② 인트로가 떠 있는 동안 : 분류 상단이 인트로 뒤에서 나타나 버림 */
     var fadeWait = 0;
     function fadeHold() { fadeWait++; document.documentElement.classList.add('fade_hold'); }
     function fadeGo() {
@@ -942,7 +912,7 @@ $(document).ready(function () { // 시작 코드블럭
         onInfo(function () {
             bannerReady(['.cv_src [data-cate_no]', '.artist_pop .ap_list'], function () { setTimeout(fadeGo, 50); });
         });
-        var gnbArtist = document.querySelector('#header .h_artist');  /* 헤더 ARTIST 아래 빨간 선 */
+        var gnbArtist = document.querySelector('#header .h_artist');
         if (gnbArtist) gnbArtist.classList.add('on');
         initIntro();
         keepListPos();
@@ -953,7 +923,7 @@ $(document).ready(function () { // 시작 코드블럭
         onInfo(initTabs);
         initNav();
         if (initEmpty()) initMore();
-        initNoSearch();  // MORE VIEW 버튼 보임 여부를 정한 뒤
+        initNoSearch();
         initSticky();
         if (window.mStripWon) window.mStripWon(wrap);
         window.addEventListener('load', function () { if (window.mStripWon) window.mStripWon(wrap); });

@@ -34,9 +34,6 @@ $(function(){
     $('.xans-mall-supplyinfo, .supplyInfo').find('table > colgroup').find('col').eq(0).width(98);
     $('.xans-mall-supplyinfo, .supplyInfo').find('th, td').css({padding:'13px 10px 12px'});
 
-    /**
-     *  메인카테고리 toggle
-     */
     $('.xans-product-listmain h2').on('click', function() {
         var bClosed = !!$(this).data('is_closed');
         var sUrl;
@@ -61,9 +58,6 @@ $(function(){
         });
     });
 
-    /**
-     *  상단탑버튼
-     */
     var globalTopBtnScrollFunc = function() {
         // 탑버튼 관련변수
         var $btnTop = $('#btnTop');
@@ -81,9 +75,6 @@ $(function(){
         });
     };
 
-    /**
-     *  구매버튼
-     */
     var globalBuyBtnScrollFunc = function() {
         // 구매버튼 관련변수
         var sFixId = $('#orderFixItem').length > 0  ? 'orderFixItem' : 'fixedActionButton',
@@ -169,10 +160,6 @@ var globalLayerCloseFunc = function() {
     }
 };
 
-/**
- * document.location.href split
- * return array Param
- */
 var getQueryString = function(sKey)
 {
     var sQueryString = document.location.search.substring(1);
@@ -233,9 +220,6 @@ $('.ec-base-tooltip-area').find('input').on('focusout', function() {
     findTarget.hide();
 });
 
-/**
- * 팝업창에 리사이즈 관련
- */
 
 function setResizePopup() {
 
@@ -251,7 +235,6 @@ function setResizePopup() {
 }
 setResizePopup();
 
-// 팝업 페이지 로드가 완료된 후에 리사이징 함수를 다시 호출
 $( window ).on('load', function() {
     setResizePopup();
 });

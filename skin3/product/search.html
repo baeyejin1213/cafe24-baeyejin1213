@@ -1,13 +1,11 @@
 <!--@layout(/layout/basic/layout.html)-->
 <!--@js(/morenvy/js/search.js)-->
 
-<!-- 검색 결과 : 상품 카드·정렬·MORE VIEW 는 분류 목록(list_cate)과 같은 모양 -->
 <div class="list_wrap list_cate list_search">
 
     <div module="product_searchdata" class="ls_top">
         <!--@css(/css/module/product/searchdata.css)-->
 
-        <!-- 검색창 줄 : 모바일 = 뒤로 · 검색창 · 장바구니 (헤더 대신), PC = 검색창만 -->
         <div class="ls_head">
             <div module="Layout_MobileAction" class="ls_back">
                 <a href="#none" onclick="{$go_back}"><!--@import(/morenvyimg/ico_back.svg)--><span class="hide_txt">뒤로가기</span></a>
@@ -25,7 +23,7 @@
             </ul>
         </div>
 
-        <!-- 인기 검색어 (카페24 관리자 > 상품 > 검색 설정 > 인기 검색어) : 모바일은 search.js가 Swiper로 -->
+        <!-- 인기 검색어 -->
         <div module="product_HotKeyword" class="ls_hot">
             <ul>
                 <li><a href="{$hot_keyword_search_url}">{$hot_keyword_name}</a></li>
@@ -33,7 +31,7 @@
             </ul>
         </div>
 
-        <!-- 정렬은 카페24 검색 조건 폼으로 다시 검색 (화면엔 안 보임) -->
+        <!-- 정렬은 카페24 검색 조건 폼으로 다시 검색 -->
         <div module="product_searchdata" id="searchContent" class="ls_cond">
             <form class="searchCondition" id="{$searchdata_form}" name="" method="get">
                 <input type="hidden" name="keyword" id="{$searchdata_keyword_hidden}" />
@@ -112,7 +110,7 @@
         </div>
         <button type="button" class="cate_more" hidden>MORE VIEW</button>
 
-        <!-- 페이지 번호 (MORE VIEW 가 다음 페이지를 이어 붙이면 숨김) -->
+        <!-- 페이지 번호 -->
         <div module="search_paging" class="ec-base-paginate list_paging">
             <a href="{$param_first}" class="first"><!--@import(/morenvyimg/list_page2.svg)--><span>첫 페이지</span></a>
             <a href="{$param_before}" class="prev"><!--@import(/morenvyimg/list_page.svg)--><span>이전 페이지</span></a>

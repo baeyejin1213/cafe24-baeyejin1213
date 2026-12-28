@@ -36,7 +36,6 @@
 /* Table - Empty */
 .ec-base-table .message { padding:56px 0; border-bottom:1px solid #e5e5e5; text-align:center; color:#6d6d6d; }
 
-/* Table - typeWrite */
 .ec-base-table.typeWrite th,
 .ec-base-table.typeWrite td { height:auto; }
 .ec-base-table.typeWrite td [class^="btn"],
@@ -73,7 +72,6 @@
   .ec-base-table.typeWrite .ec-address-area select:first-of-type { margin-top:0; }
 
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
   /* gFlow */
   .ec-base-table .gFlow { display:inline-block; width:100%; margin-top:5px; }
@@ -82,7 +80,6 @@
   .ec-base-table tr.gBorderClear td { border-bottom:0; }
   .ec-base-table.typeList tr.gBorderClear { border-bottom:0; }
     
-  /* Table - typeWrite */
   .ec-base-table.typeWrite { padding:10px 0; }
   .ec-base-table.typeWrite tr { display:block; }
   .ec-base-table.typeWrite th { display:block; padding:6px 15px 0; border-bottom:0; text-align:left; background-color:transparent; }
@@ -126,7 +123,6 @@
   .ec-base-table.typeList.gThumb td.chk .boardChk { margin:0; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
   /* gFlow */
   .ec-base-table .gFlow { width:100%; margin-left:20px; }
@@ -137,7 +133,6 @@
   /* Table */
   .ec-base-table th { padding:14px 30px; }
   
-  /* Table - typeWrite */
   .ec-base-table.typeWrite th { padding:10px 30px; }
   .ec-base-table.typeWrite th[scope*="row"] { padding-right:15px; }
   .ec-base-table.typeWrite td { padding:10px 20px; }

@@ -1,6 +1,5 @@
 @charset "utf-8";
 
-/********************* Tablet *********************/
 @media all and (max-width:1024px) {
     /* responsive class */
 	.RW { display:none !important; }
@@ -30,7 +29,6 @@
 
 }
 
-/********************* Mobile *********************/
 @media all and (max-width:767px) {
     /* responsive class */
     .RTB { display:none !important; }
@@ -40,7 +38,6 @@
 	.display_pc_only {display:none !important;}
 }
 
-/********************* Tablet *********************/
 @media all and (min-width:768px) and (max-width:1024px) {
     /* responsive class */
     .RMB { display:none !important; }
@@ -48,7 +45,6 @@
     .RTB { display:block !important; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     /* responsive class */
     .RMB { display:none !important; }

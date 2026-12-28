@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------
-    기획전 목록 (product/project.html .list_project)
+    기획전 목록
 ------------------------------------------------------------ */
 (function () {
     function init() {
@@ -15,13 +15,12 @@
         var vis = wrap.querySelector('.pj_visual');
         if (vis && !vis.querySelector('img')) vis.hidden = true;
 
-        /* 상단 이미지맵 : 좌표(원본 이미지 px 기준)를 화면에 보이는 크기에 맞춤 */
         var maps = [];
         if (vis) each(vis.querySelectorAll('img[usemap]'), function (img) {
             var name = img.getAttribute('usemap').replace(/^#/, '');
             each(vis.querySelectorAll('map'), function (map) {
                 if (map.name.replace(/^#/, '') !== name) return;
-                map.name = name;   /* 카페24 모바일은 이름 앞에 # 이 붙어 나옴 */
+                map.name = name;
                 each(map.querySelectorAll('area[coords]'), function (area) {
                     maps.push({img: img, area: area, base: area.getAttribute('coords').split(',').map(Number)});
                 });
@@ -44,7 +43,6 @@
             window.addEventListener('resize', fitMaps);
         }
 
-        /* 내릴 땐 상단 헤더를 숨기고 탭만 위에 고정, 올리면 헤더 다시 */
         var lastY = window.pageYOffset, busy = false;
         function checkHead() {
             busy = false;
@@ -59,7 +57,7 @@
             if (!busy) { busy = true; requestAnimationFrame(checkHead); }
         }, {passive: true});
 
-        /* 탭 : 구역 이름이 있는 것만 (카페24 가 숨긴 분류는 display:none) */
+        /* 탭 : 구역 이름이 있는 것만 */
         var bar = wrap.querySelector('.pj_tab');
         var tabs = bar ? Array.prototype.filter.call(bar.querySelectorAll('.swiper-slide'), function (li) {
             return li.style.display !== 'none' && li.querySelector('a');
@@ -68,7 +66,6 @@
         tabs[0].classList.add('first');
         tabs[tabs.length - 1].classList.add('last');
 
-        /* href="#{$cate_id}" → 그 구역 (id 로만 찾음. 제목은 페이드인 중 밀려 있어 구역 상자로 잼) */
         var secs = tabs.map(function (li) {
             var h = li.querySelector('a').getAttribute('href') || '';
             var t = h.charAt(0) === '#' ? document.getElementById(h.slice(1)) : null;
@@ -81,7 +78,7 @@
                 slidesPerView: 'auto', freeMode: true, watchOverflow: true,
                 observer: true, observeSlideChildren: true
             });
-            /* 키보드 포커스가 넘김 상자를 스크롤해 버리면 되돌림 (자리는 아래 reveal 이 맞춤) */
+            /* 키보드 포커스가 넘김 상자를 스크롤해 버리면 되돌림 */
             swiper.el.addEventListener('scroll', function () { swiper.el.scrollLeft = 0; });
         }
 
@@ -94,7 +91,6 @@
         bar.classList.add('has_pill');
 
         var cur = -1, upTimer = 0;
-        /* 도착 자리 : 탭 여백이 바뀌는 중이라 지금 자리를 재면 틀림 → 움직임 없는 복사본을 잠깐 붙여 잼 */
         function finalBox() {
             var c = wrapper.cloneNode(true);
             c.style.cssText = 'position: absolute; left: 0; top: 0; transform: none; transition: none; visibility: hidden; pointer-events: none;';
@@ -105,7 +101,7 @@
             bar.removeChild(c);
             return box;
         }
-        /* 고른 탭을 줄 가운데 쪽으로 (양 끝은 넘지 않게) */
+        /* 고른 탭을 줄 가운데 쪽으로 */
         function reveal(box, slide) {
             if (!swiper) return;
             var el = swiper.el, cs = getComputedStyle(el);
@@ -146,7 +142,7 @@
             return bar.offsetHeight + (down || !head ? 0 : head.offsetHeight);
         }
 
-        /* 스크롤 위치의 탭 표시 (탭을 눌러 이동하는 동안은 멈춤) */
+        /* 스크롤 위치의 탭 표시 */
         var lockUntil = 0, spyBusy = false;
         function spy() {
             spyBusy = false;

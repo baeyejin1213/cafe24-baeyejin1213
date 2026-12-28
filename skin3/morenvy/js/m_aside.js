@@ -16,7 +16,7 @@ jQuery(function ($) {
     $side.on('click', '.side_close', function () { sideToggle(false); });
     $(document).on('keydown', function (e) { if (e.key === 'Escape') sideToggle(false); });
 
-    /* 하위 메뉴 열고 닫기(slide) — .on 은 바로 바꾸고, 움직이는 동안만 인라인 display 로 맞춤 */
+    /* 하위 메뉴 열고 닫기 */
     function slide($li, $sub) {
         var open = !$li.hasClass('on');
         $sub.stop(true, true);
@@ -24,7 +24,7 @@ jQuery(function ($) {
         else { $sub.css('display', 'block'); $li.removeClass('on'); $sub.slideUp(300, function () { $sub.css('display', ''); }); }
     }
 
-    /* ARTIST · OTHER : 하위 분류가 있으면 펼치기 */
+    /* ARTIST · OTHER */
     $side.on('click', '.side_artist > a.cate, .side_artist .depth2 > ul > li:not(.noChild) > a.cate', function (e) {
         var $li = $(this).parent();
         if (!$li.children('.depth2, .depth3').length) return;
@@ -32,8 +32,6 @@ jQuery(function ($) {
         slide($li, $li.children('.depth2, .depth3'));
     });
 
-    /* 추가 메뉴 : 배너관리자 HTML 항목(.side_sub)에 하위 메뉴가 있으면 화살표 + 눌러서 펼치기, 없으면 칸을 지움
-       배너가 그려진 뒤(init)에만 봄 — 그리기 전 틀에서 지우면 {#html} 자리가 사라짐 */
     function subMenus() {
         $side.find('.side_menu.morenvy-banner-area.init > li').each(function () {
             var $li = $(this), $sub = $li.children('.side_sub'), $a = $li.children('a');

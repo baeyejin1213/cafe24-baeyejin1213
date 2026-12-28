@@ -182,6 +182,8 @@
 
 /* ── 모바일 (1024 아래) ── */
 @media (max-width:1023px){
+  /* 스킨 공통 #contents의 모바일 좌우 여백(20px)과 아래 16px이 겹쳐 36px이 되던 것: 캘린더 페이지에서만 #contents 여백을 빼고 16px(피그마 MO)만 (12-24 사용자) */
+  #container #contents:has(.ygCalPage){padding-left:0;padding-right:0}
   .ygCalPage{border-top:1px solid var(--yc-g45)}
   .ygCal-inner{padding:0 16px}
   .ygCal-top{padding:16px 0 12px}

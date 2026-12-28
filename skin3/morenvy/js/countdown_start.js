@@ -121,14 +121,12 @@ function addMainTimeSaleBox() {
     // 첫 번째 할인 상품의 할인 기간 데이터 추출
     var $firstPeriod = jQuery('.ec-base-product .layerDiscountPeriod .content p + p').first();
 
-    // 1. 할인 기간 요소가 없는 경우 (이미 이벤트/할인이 종료됨)
     if ($firstPeriod.length === 0) {
         $timerBox.html('Coming Soon');
         $timerShell.show();
         return;
     }
 
-    // 2. 할인 기간 데이터가 있는 경우 날짜 파싱
     var date_data = $firstPeriod.text();
     var date_start_end = date_data.split(' ~ ');
 
@@ -141,7 +139,6 @@ function addMainTimeSaleBox() {
     var start_time = new Date(date_start_end[0].replace(/-/g, '/'));
     var end_time = new Date(date_start_end[1].replace(/-/g, '/'));
 
-    // 3. 시간 비교 후 처리
     if (today < start_time) {
         mainTimerStart($timerBox, start_time, function () {
             window.location.reload();

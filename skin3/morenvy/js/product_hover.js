@@ -1,16 +1,16 @@
-$(document).ready(function () { // ½ÃÀÛ ÄÚµåºí·°
+$(document).ready(function () {
 
-/* Ãß°¡ÀÌ¹ÌÁö */
+/* ï¿½ß°ï¿½ï¿½Ì¹ï¿½ï¿½ï¿½ */
 (function ($) {
 
-	// ¸¶¿ì½º È£¹ö°¡ °¡´ÉÇÑ ±â±â(PC)¿¡¼­¸¸ ½ÇÇà
+	// ï¿½ï¿½ï¿½ì½º È£ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-    var MAX_CONCURRENT = 3; // µ¿½Ã ¿äÃ» ¼ö Á¦ÇÑ
+    var MAX_CONCURRENT = 3;
     var queue = [];
     var running = 0;
 
-    // Ãß°¡ÀÌ¹ÌÁö¸¦ ¹Ì¸® ´Ù¿î·ÎµåÇÑ µÚ »ðÀÔ
+    // ï¿½ß°ï¿½ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½Ù¿ï¿½Îµï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     function applyImg($a, src) {
         if (!src || $a.find('.img_hover').length) return;
         var img = new Image();
@@ -20,15 +20,13 @@ $(document).ready(function () { // ½ÃÀÛ ÄÚµåºí·°
         img.src = src;
     }
 
-    // ÀÀ´ä HTML¿¡¼­ Ãß°¡ÀÌ¹ÌÁö ÁÖ¼Ò ÃßÃâ (DOMParser´Â ÀÌ¹ÌÁö¸¦ ´Ù¿î·ÎµåÇÏÁö ¾ÊÀ½)
     function pickSrc(html) {
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var imgs = doc.querySelectorAll('.xans-product-addimage img');
         for (var i = 0; i < imgs.length; i++) {
             var src = imgs[i].getAttribute('ec-data-src') || imgs[i].getAttribute('src') || '';
-            if (src.indexOf('/extra/') > -1) return src; // Ãß°¡ÀÌ¹ÌÁö ¿ì¼±
+            if (src.indexOf('/extra/') > -1) return src;
         }
-        // /extra/ °æ·Î°¡ ¾øÀ¸¸é µÎ ¹øÂ° ÀÌ¹ÌÁö »ç¿ë (Ã¹ ¹øÂ°´Â ´ëÇ¥ÀÌ¹ÌÁö)
         return imgs[1] ? (imgs[1].getAttribute('ec-data-src') || imgs[1].getAttribute('src')) : '';
     }
 
@@ -46,7 +44,6 @@ $(document).ready(function () { // ½ÃÀÛ ÄÚµåºí·°
         if (!$a.data('prd-no')) return;
 
         if ($a.data('hoverQueued')) {
-            // ´ë±â ÁßÀÎ »óÇ°À» È£¹öÇÏ¸é ¸Ç ¾ÕÀ¸·Î ÀÌµ¿
             var i = queue.indexOf(el);
             if (priority && i > 0) { queue.splice(i, 1); queue.unshift(el); }
             return;
@@ -56,7 +53,7 @@ $(document).ready(function () { // ½ÃÀÛ ÄÚµåºí·°
         next();
     }
 
-    // È­¸é¿¡ º¸ÀÌ´Â »óÇ°ºÎÅÍ ¹Ì¸® ·Îµå
+    // È­ï¿½é¿¡ ï¿½ï¿½ï¿½Ì´ï¿½ ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½Îµï¿½
     var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
             if (en.isIntersecting) { load($(en.target)); io.unobserve(en.target); }
@@ -70,14 +67,12 @@ $(document).ready(function () { // ½ÃÀÛ ÄÚµåºí·°
         });
     }
 
-    // ´õº¸±â µîÀ¸·Î »óÇ°ÀÌ Ãß°¡µÈ µÚ È£Ãâ: window.hoverThumbRefresh();
     window.hoverThumbRefresh = observeAll;
 
     $(observeAll);
     $(window).on('load', observeAll);
 
-    // ¹Ì¸® ·ÎµåµÇÁö ¾ÊÀº »óÇ°Àº È£¹ö ½Ã ¿ì¼± ·Îµå
     $(document).on('mouseenter', '.hover_thumb', function () { load($(this), true); });
 })(jQuery);
 
-}); // ½ÃÀÛ ÄÚµåºí·° Á¾·á
+});

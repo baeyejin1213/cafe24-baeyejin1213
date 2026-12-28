@@ -46,7 +46,7 @@ a[class^='btnSubmit'] {border: 1px solid var(--c-black); border-radius: .8rem; b
 @media (hover: hover) {
     [class^='btnNormal']:hover,
     a[class^='btnNormal']:hover,
-    #contents [class^='btnBasic']:hover {border-color: var(--c-black);}  /* 차오름 효과는 뺌, 테두리만 진하게 */
+    #contents [class^='btnBasic']:hover {border-color: var(--c-black);}
 }
 
 
@@ -206,7 +206,6 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 .ec-base-table th {padding: 2rem; border-bottom: 1px solid var(--c-line); background-color: var(--c-bg); font-size: 1.3rem; font-weight: 500; color: var(--c-black);}
 .ec-base-table td {padding: 2rem; border-bottom: 1px solid var(--c-line); font-size: 1.3rem; color: var(--c-black);}
 
-/* ec-base-table.typeWrite */
 .ec-base-table.typeWrite th {font-weight: 500;}
 .ec-base-table.typeWrite td {padding: 1.6rem 2.4rem;}
 
@@ -214,8 +213,6 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 @media all and (max-width: 1024px) {
 	.ec-base-prdInfo .thumbnail {width: 7.2rem; margin-right: 1.6rem;}
 }
-
-
 
 
 /* 게시판 공통 */
@@ -283,7 +280,7 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 }
 
 
-/* 게시판 이동 (관리자) */
+/* 게시판 이동 */
 #contents .xans-board-catemove,
 #contents .xans-board-function {display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; width: 100%; height: auto; margin: 6.4rem 0 0; padding: 2.4rem 0 0; border: 0; border-top: 1px solid var(--c-line); box-sizing: border-box;}
 #contents .xans-board-catemove + form .xans-board-function {margin: 0; border: 0;}
@@ -363,9 +360,8 @@ p.txtList,ul.txtList {margin: 1.6rem 0 0;}
 
 /* 게시판 읽기 */
 #contents .xans-board-readpackage .xans-board-read {margin-top: 0;}
-/* 신고 버튼 숨김 (회원·비회원 모두) */
 [class*="xans-board-read-"] .report-button {display: none !important;}
-/* 비회원 : 비밀번호 칸 · 수정 · 삭제 숨김 (로그인 전에만 상단에 Layout_statelogoff 가 있음) */
+/* 비회원 */
 body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:has(> input[name="password"]), tr:has(input[name="password"]), a[href*="modify.html"], a[onclick*="article_delete"]) {display: none !important;}
 #contents .xans-board-readpackage .xans-board-read .ec-base-table {padding: 0; border: 0; border-top: 1px solid var(--c-black); border-bottom: 1px solid var(--c-line);}
 #contents .xans-board-readpackage .xans-board-read .ec-base-table .head {display: flex; flex-direction: column; align-items: center; padding: 4rem 0; border-bottom: 1px solid var(--c-line);}
@@ -513,7 +509,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 
 
 /* 게시판 댓글 */
-/* 댓글 영역 숨김 (회원·비회원 모두) */
 [class*="xans-board-commentpackage"] {display: none !important;}
 #contents .xans-board-commentlist {margin: 6.4rem 0 0; border: 0;}
 #contents .xans-board-commentlist ul {border-top: 1px solid var(--c-black);}
@@ -577,7 +572,7 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList .icoArrowBottom {position: static; width: 1.2rem; height: 1.2rem; border: 0; background: url(/morenvyimg/list_arr_d.svg) no-repeat center / 1.2rem; text-indent: 0; transform: none;}
 #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList.on .icoArrowBottom {transform: rotate(180deg);}
 @media (hover: hover) {
-    #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList:hover .icoArrowBottom {filter: invert(1);}  /* 검정 차오름 위에서 화살표 보이게 */
+    #contents .xans-board-commentlist .boardComment li .btnNormal.typeReplyList:hover .icoArrowBottom {filter: invert(1);}
 }
 #contents .xans-board-commentreply {margin: 1.6rem 0 0; padding: 0; background-color: transparent;}
 #contents .xans-board-commentreply::before {display: none;}
@@ -616,7 +611,7 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-/* 게시판 : 상품 후기·문의 (board/product) */
+/* 게시판 : 상품 후기·문의 */
 #contents .xans-board-listpackage-4 tr td.thumb {width: 8.8rem; padding: 1.2rem 0 1.2rem 1.6rem;}
 #contents .xans-board-listpackage-4 tr td.thumb a {display: block; width: 7.2rem;}
 #contents .xans-board-listpackage-4 tr td.thumb img {display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background-color: #fff;}
@@ -805,7 +800,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-
 /* 마이페이지 : 주문상세조회 */
 #contents .xans-myshop-orderhistorydetail .ec-base-fold.theme1.gBottomLine > .title {border-color: var(--c-line);}
 #contents .xans-myshop-orderhistorydetail .ec-base-fold.theme1 > .title h3 {font-size:1.5rem; line-height:2.0rem; padding:1.6rem 0 2.4rem  ; font-weight:400;}
@@ -849,8 +843,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-
-
 /* 마이페이지 : 적립금 */
 #contents .xans-myshop-summary {margin-bottom:4rem;}
 #contents .xans-myshop-summary .data {font-weight:600;}
@@ -873,8 +865,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-
-
 /* 마이페이지 : 예치금 */
 #contents .xans-myshop-depositsummary {margin-bottom:4rem;}
 #contents .xans-myshop-depositsummary .data {font-weight:600;}
@@ -890,8 +880,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 	#contents .xans-myshop-deposithistorylist h3 span a {color: var(--c-grey);}
 	#contents .xans-myshop-deposithistorylist .ec-base-table th {background-color: var(--white);} 
 }
-
-
 
 
 /* 쿠폰 내역 */
@@ -925,9 +913,7 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-
-
-/* 마이페이지 : 배송 주소록 관리 */
+/* 마이페이지 */
 #contents .xans-myshop-addrlist td img {display: block; margin: 0 auto;}
 #contents .xans-myshop-addrlist td:nth-child(2) a {display: flex; align-items: center; justify-content: center; width: 100%; height: 36px; margin: 4px 0 0; color: var(--c-black);}
 #contents .xans-myshop-addrlist td:nth-child(2) a.btnEm {background-color: var(--c-black); color: var(--white);}
@@ -957,7 +943,7 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .xans-myshop-addrlist .ec-base-table table tr td:nth-child(2) span {display:none;}
 
 @media all and (max-width:1024px) {
-	/* 마이페이지 : 배송 주소록 관리 */
+	/* 마이페이지 */
 	#contents .xans-myshop-addrlist .ec-base-table.typeList tr {padding:0;}
 	#contents .xans-myshop-addrlist .ec-base-table.typeList td.message {float: none; text-align: center;}
 	#contents .xans-myshop-addrlist .ec-base-table table tr td:nth-child(2) {width:100%; margin: 0 0 0.8rem; padding:0;}
@@ -988,8 +974,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 	#contents .xans-myshop-addrmodify .ec-base-table.typeWrite #shippingUpdate_detailAddr_wrap input,
 	#contents .xans-myshop-addrregister .ec-base-table.typeWrite #shippingUpdate_detailAddr_wrap input {margin-bottom:0;} 
 }
-
-
 
 
 /* 게시판 : 1:1 문의 */
@@ -1071,7 +1055,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 	#contents .xans-board-write-9 #captcha {flex:auto;}
     #contents .xans-board-9 .captcha td input {margin: 0rem;}
 }
-
 
 
 /* 마이페이지 : 장바구니 */
@@ -1195,7 +1178,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-/* 마이페이지 :최근 본 상품 ,위시리스트 */
 #contents .xans-product-recentlist  .xans-product-listitem, 
 #contents .xans-myshop-wishlist .xans-myshop-wishlistitem {border-top: 1px solid var(--c-line);}
 #contents .xans-myshop-wishlist .optionModifyLayer .prdModify h5 {font-size: 1.3rem;}
@@ -1203,14 +1185,13 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .xans-product-recentlist .ec-base-prdInfo .optionSelect {display:none;}
 
 @media screen and (max-width:1024px) {
-	/* 마이페이지 : 최근 본 상품 ,위시리스트 */
+	/* 마이페이지 */
 	#contents .myshopArea .xans-product-recentlist .xans-product-listitem > li~li {margin-top: 24px; border-top: 1px solid var(--c-line);}
 	#contents .myshopArea .xans-product-recentlist .xans-product-listitem > li .ec-base-prdInfo {border: 0;}
 	#contents .xans-product-recentlist  .ec-base-prdInfo .buttonGroup, 
 	#contents .xans-myshop-wishlist .ec-base-prdInfo .buttonGroup  {margin: 1.6rem 0 0; padding: 0; display: flex;width: 100%; justify-content: flex-end;}
 	#contents .xans-myshop-wishlistbutton .ec-base-button {margin: 2.4rem 0 0;}
 }
-
 
 
 /* 마이페이지 : 게시물 관리 */
@@ -1232,7 +1213,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
     #contents .xans-myshop-boardlistsearch * {margin: 0;}
     #contents .xans-myshop-boardlistsearch input {border-radius: .4rem;}
 }
-
 
 
 /* 마이페이지 : 회원 정보 수정 */
@@ -1259,8 +1239,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-
-/* 마이페이지 : 좋아요 */
 #contents .xans-myshop-likeproductlist {border: 0;}
 #contents .xans-myshop-likeproductlist .ec-base-table td.left > .icon {display: inline-flex; align-items: center; gap: 4px;}
 #contents .xans-myshop-likeproductlist .ec-base-table td.left > .button {display:none;}
@@ -1271,7 +1249,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .xans-myshop-likeproductcontrol .text {margin-left:0; font-weight: 400;}
 
 @media screen and (max-width:1024px) {
-    /* 마이페이지 : 좋아요 */
 	#contents .xans-myshop-likeproductlist .ec-base-table td:first-child {padding-left:0;}
 	#contents .xans-myshop-likeproductcontrol .ec-base-table td.thumb a {}
 	#contents .xans-myshop-likeproductcontrol {margin:2.4rem 0;}
@@ -1323,7 +1300,7 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .login_wrap .login__button > button {display: flex; align-items: center; justify-content: center; padding: 0; width: 100%; height: 5.6rem; font-size: 1.4rem !important; line-height: 1.43; font-weight: 500;}
 #contents .login_wrap .login__button > .btnSubmit {background-color: var(--c-black); color: var(--white); }
 @media (hover: hover) {
-    #contents .login_wrap .login__button > .btnSubmit:hover {color: var(--c-black);}  /* 위 색 지정이 공통 호버(흰색 차오름)보다 세서 */
+    #contents .login_wrap .login__button > .btnSubmit:hover {color: var(--c-black);}
 }
 #contents .login_wrap .login__button > a.btnNormal:hover {border-color: var(--c-line);}
 #contents .login_wrap .login__button > div {text-align: center; font-size: 1.2rem; line-height: 2rem; font-weight: 400; color: var(--c-black); opacity: .5; margin-top: 6px;}
@@ -1352,7 +1329,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .login_wrap.noLogin #historyNoLoginForm {display: block;}
 #contents .login_wrap #historyNoLoginForm .txt_nonmem_check,
 #contents .login_wrap #historyNoLoginForm .txtInfo.typeDot {display: none;}
-
 
 
 @media all and (max-width: 1024px) {
@@ -1434,7 +1410,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 #contents .xans-member-join .ec-base-button.gBottom button {display: flex; align-items: center; justify-content: center; padding: 0; width: 100%; flex: 1; height: 5.6rem; font-size: 1.4rem !important; line-height: 2.0rem; font-weight: 500;}
 
 
-
 @media all and (max-width: 1024px) {
     /* 회원가입 */
 	#contents .xans-member-join {max-width: 100%;}
@@ -1450,9 +1425,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 	#contents .xans-member-join .ec-base-table button,
 	#contents .xans-member-join .ec-base-table a {height: 4.0rem; font-size: 1.3rem; padding: 1.0rem 1.6rem}
 }
-
-
-
 
 
 /* 개별 선택 */
@@ -1568,7 +1540,7 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 }
 
 
-/* 회원 결과 화면 (아이디·비밀번호 찾기 결과, 회원가입 완료) */
+/* 회원 결과 화면 */
 #contents .xans-member-findidresult .ec-base-box.typeMember,
 #contents .xans-member-findpasswdmethod .ec-base-box.typeMember,
 #contents .xans-member-findpasswdresult .ec-base-box.typeMember,
@@ -1641,8 +1613,6 @@ body:has(.xans-layout-statelogoff) [class*="xans-board-read-"] :is(.bd_pw, div:h
 	#contents .xans-member-findid .ec-base-button.gBottom,
 	#contents .xans-member-findpasswd .ec-base-button.gBottom {max-width: 100%;}
 }
-
-
 
 
 /* 개인정보처리방침등 */
@@ -1724,8 +1694,7 @@ body:has(.terms_wrap) #wrap {background-color: #000;}
 .terms_info .terms_date {margin: 0;}
 .terms_info .terms_prev {color: inherit; text-decoration: underline;}
 
-/* 관리자 입력 본문 : 인라인 글꼴·크기만 시안 값으로 덮음(굵게·색은 그대로), 표·긴 주소는 카드 안에서 줄바꿈
-   카페24 에디터 CSS(.fr-view h6:not([class]) 등)를 이기려고 선택자를 길게 씀 */
+/* 관리자 입력 본문 */
 .terms_card .terms_cont {font-family: var(--font-kr); font-size: 1.3rem; line-height: 2rem; color: var(--gray-45); word-break: keep-all; overflow-wrap: anywhere;}
 .terms_card .terms_cont :not(h1, h2, h3, h4, h5, h6) {font-family: inherit !important; font-size: inherit !important; line-height: inherit !important;}
 .terms_card .terms_cont .fr-view > strong:first-child {display: inline-block; font-size: 1.6rem !important; line-height: 2.4rem !important; font-weight: 600; color: #000;}
@@ -1739,7 +1708,7 @@ body:has(.terms_wrap) #wrap {background-color: #000;}
 .terms_card .terms_cont :is(td, th) {height: auto !important; padding: .8rem; border: 1px solid var(--gray-e5); background: none; vertical-align: top; text-align: left;}
 .terms_card .terms_cont tr:first-child > :is(td, th) {padding: 1.8rem .8rem; vertical-align: middle; text-align: center; color: #000;}
 
-/* 모바일 : 제목은 상단 헤더 자리에 (mcommon.js 가 .page_title 을 복사해 넣음) */
+/* 모바일 */
 @media all and (max-width:1024px) {
     body:has(.terms_wrap, .join_wrap) {--head-h: 7.2rem;}
     body:has(.terms_wrap, .join_wrap) #header.h_type02 .h_left {min-width: 0;}
@@ -1752,13 +1721,13 @@ body:has(.terms_wrap) #wrap {background-color: #000;}
     .terms_card .terms_cont {font-size: 1.2rem; line-height: 1.8rem; color: #898989;}
     .terms_card .terms_cont .fr-view > strong:first-child {font-size: 1.4rem !important; line-height: 2rem !important; color: var(--gray-2e);}
     .terms_body .terms_card .terms_cont :is(h1, h2, h3, h4, h5, h6) {font-size: 1.3rem; line-height: 1.8rem; color: var(--gray-2e);}
-    /* 표 : 칸 폭을 똑같이 나눠 화면 안에 */
+    /* 표 */
     .terms_card .terms_cont :is(td, th) {width: auto !important;}
 }
 
 
 /* -------------------------------------------------------------------
-    게시판 : 갤러리 (EVENT · NEWS · STORY)
+    게시판
 ---------------------------------------------------------------------- */
 body:has(.bd_wrap),
 body:has(.bd_wrap) #wrap {background-color: #000;}
@@ -1767,8 +1736,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_wrap :is(a, button) {font-family: var(--font-kr);}
 .bd_wrap ul {margin: 0; padding: 0; list-style: none;}
 
-/* 제목 : 묶음 탭에 있는 게시판은 묶음 이름으로 바뀐 뒤 보임 (mcommon.js .is_named — 스크립트가 멈춰도 2초 뒤엔 보임) */
-.bd_head {border-bottom: 1px solid var(--gray-45);}
+/* 제목 */
 .bd_head .page_title {display: flex; align-items: center; max-width: var(--bd-w); margin: 0 auto; padding: 4rem var(--side-pad);}
 .bd_head .page_back {display: none;}
 .bd_head .page_name {margin: 0; font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; color: #fff;}
@@ -1785,7 +1753,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_group a {display: block; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; color: #898989; white-space: nowrap; transition: color .2s;}
 .bd_group li.on a {font-weight: 600; color: #fff;}
 
-/* 분류 : board.js 가 만든 버튼, 전체는 숨김 (메뉴·탭 링크가 진행중 category_no=1 로 들어옴) */
+/* 분류 */
 .bd_cate {background-color: var(--gray-1e);}
 .bd_cate:not(:has(button:not([value=""]))) {display: none;}
 #contents .bd_gallery .bd_cate .swiper_board_cate {max-width: var(--bd-w); margin: 0 auto; padding: 1.6rem var(--side-pad);}
@@ -1799,14 +1767,14 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     #contents .bd_gallery .bd_cate .board_cate_wrap .swiper-slide button:hover {color: #fff;}
 }
 
-/* 목록 : 카드 (당첨자 발표 분류는 줄 목록) */
+/* 목록 : 카드 */
 .bd_list {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8rem 4rem; max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
 .bd_list > div:not(.displaynone),
 .bd_list > div > ul {display: contents;}
 .bd_list li {min-width: 0; margin: 0;}
 .bd_list li > a {display: flex; flex-direction: column; gap: 2.4rem; color: #fff;}
 .bd_list .thumbnail {display: block; overflow: hidden; aspect-ratio: 1; border-radius: .8rem; background-color: var(--gray-45); transform: translateZ(0);}
-.bd_list .thumbnail img {display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .4s; will-change: scale; backface-visibility: hidden;}  /* 확대할 때 떨림 막음 */
+.bd_list .thumbnail img {display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .4s; will-change: scale; backface-visibility: hidden;}
 .bd_list .thumbnail img[src=""] {visibility: hidden;}
 .bd_list a[data-status="종료"] .thumbnail img {opacity: .4;}
 @media (hover: hover) {
@@ -1817,17 +1785,17 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_list .b_st:empty {display: none;}
 .bd_list a[data-status="종료"] .b_st {border-color: #939393; background-color: #939393;}
 .bd_list .subject {display: flex; align-items: flex-start; gap: .8rem; width: 100%; font-weight: 500;}
-.bd_list .subject > :not(.subject_txt) {flex: none; margin: 0;}  /* 관리자 선택 체크박스 : 제목 첫 줄 가운데 */
+.bd_list .subject > :not(.subject_txt) {flex: none; margin: 0;}
 .bd_list .subject_txt {flex: 1; min-width: 0; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere;}
 .bd_list .subject .comment {margin-left: .4rem; color: var(--point-red);}
 .bd_list .subject .comment:empty,
 .bd_list .summary .date {display: none;}
-/* 기간 : 관리자가 제목 끝에 넣은 <span>기간</span> 을 두 줄 자르기에서 빼서 제목 아래로 */
+/* 기간 */
 .bd_list a:not([data-status="당첨자 발표"]) .summary:has(.subject_txt > span:not(.comment)) {padding-bottom: 3.2rem;}
 .bd_list .subject_txt > span:not(.comment) {position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: .8rem; max-width: 100%; font-size: 1.4rem; line-height: 2rem; font-weight: 400; letter-spacing: -.02em; color: var(--gray-75); white-space: nowrap;}
 .bd_list .subject_txt > span:not(.comment)::before {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_calendar_blank.svg) no-repeat center / 100%;}
 
-/* 당첨자 발표 : 제목 · 날짜 (날짜는 게시판 설정의 작성일 표시를 따름) */
+/* 당첨자 발표 : 제목 · 날짜 */
 .bd_list li:has(> a[data-status="당첨자 발표"]) {grid-column: 1 / -1;}
 .bd_list:not(:has(li > a:not([data-status="당첨자 발표"]))) {row-gap: 0;}
 .bd_list a[data-status="당첨자 발표"] {padding: 3.2rem 0; border-bottom: 1px solid var(--gray-45);}
@@ -1851,14 +1819,14 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_rows li {position: relative; display: flex; align-items: center; gap: 4rem; margin: 0; padding: 3.2rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
 .bd_rows li:not(.is_top) {padding-bottom: 3.1rem;}
 .bd_rows li.is_top {margin-bottom: .8rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
-.bd_rows:not(:has(:is(.xans-board-notice, .xans-board-fixed):not(.displaynone) li.is_top)) .xans-board-list li:first-child {border-top: 1px solid var(--gray-45);}  /* 공지 · 고정글이 없으면 첫 줄 위에 선 */
+.bd_rows:not(:has(:is(.xans-board-notice, .xans-board-fixed):not(.displaynone) li.is_top)) .xans-board-list li:first-child {border-top: 1px solid var(--gray-45);}
 #contents :is(.bd_free, .bd_faq) .xans-board-listpackage {margin-bottom: 0;}
 .bd_rows :is(.bd_no, .bd_ctg, .bd_hit) {flex: none; width: 9.6rem; text-align: center; overflow-wrap: anywhere;}
 .bd_rows .bd_no {display: flex; align-items: center; justify-content: center; gap: .4rem;}
-.bd_rows .bd_no input {position: relative; z-index: 2; margin: 0;}  /* 관리자 선택 체크박스 : 줄 링크보다 위 */
+.bd_rows .bd_no input {position: relative; z-index: 2; margin: 0;}
 .bd_rows .bd_subj {flex: 1; min-width: 0; display: flex; align-items: center; gap: .4rem; color: #fff;}
 .bd_rows .bd_subj a {overflow: hidden; min-width: 0; color: #fff; white-space: nowrap; text-overflow: ellipsis; transition: color .2s;}
-.bd_rows .bd_subj a::after {content: ""; position: absolute; inset: 0; z-index: 1;}  /* 줄 전체를 글 링크로 */
+.bd_rows .bd_subj a::after {content: ""; position: absolute; inset: 0; z-index: 1;}
 .bd_rows .bd_subj img {flex: none; max-height: 1.6rem;}
 .bd_rows .bd_subj .comment {flex: none; color: var(--point-red);}
 .bd_rows .bd_subj .comment:empty {display: none;}
@@ -1868,7 +1836,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_rows li:hover .bd_subj a {color: var(--gray-a7);}
 }
 
-/* FAQ : 검색 · 1:1 문의 (검색 폼은 카페24가 form 으로 감싸서 form 이 칸을 차지) */
+/* FAQ */
 .bd_tools {display: flex; align-items: center; gap: 2.4rem; max-width: var(--bd-w); margin: 4rem auto 0; padding: 0 var(--side-pad);}
 .bd_tools > form,
 .bd_tools > .bd_sch {flex: 1; min-width: 0; margin: 0;}
@@ -1880,23 +1848,23 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #wrap .bd_sch input[name="search"]::placeholder {color: var(--gray-a7);}
 .bd_sch .bd_sch_btn {display: flex; flex: none; width: 3.6rem; height: 3.6rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;}
 :is(.bd_sch_btn, .bd_q_btn) svg {display: block; max-width: none;}
-:is(.bd_sch_btn, .bd_q_btn) svg path {vector-effect: non-scaling-stroke;}  /* 아이콘을 키워도 선 굵기는 1.2 */
+:is(.bd_sch_btn, .bd_q_btn) svg path {vector-effect: non-scaling-stroke;}
 .bd_sch .bd_sch_btn svg {width: 100%; height: 100%;}
 .bd_ask {display: flex; flex: none; align-items: center; justify-content: center; width: 16rem; height: 6.8rem; border: 1px solid var(--btn-line); border-radius: 10rem; font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; color: #fff;}
 .bd_ask .mo_txt {display: none;}
 
-/* FAQ : 분류 (board.js 가 select 의 분류로 버튼을 만듦, 누르면 그 분류 페이지로) */
+/* FAQ : 분류 */
 .bd_faq .bd_cate {max-width: var(--bd-w); margin: 2.4rem auto 0; padding: 0 var(--side-pad); background: none;}
 #contents .bd_faq .bd_cate .board_cate_wrap {display: flex; justify-content: flex-start; gap: 1.6rem; max-width: none; margin: 0; padding: 2.4rem 0; overflow-x: auto; scrollbar-width: none;}
 #contents .bd_faq .bd_cate .board_cate_wrap::-webkit-scrollbar {display: none;}
-#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide {flex: none; width: auto; height: auto;}  /* 탭 사이 간격은 공통 탭 줄(m_swipe)이 줄의 gap 을 읽어 줌 */
+#contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide {flex: none; width: auto; height: auto;}
 #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button {padding: 0; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; color: #898989; white-space: nowrap; transition: color .2s; cursor: pointer;}
 #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide.selected button {font-weight: 600; color: #fff;}
 
 /* FAQ : 질문 · 답 */
 .bd_qa {max-width: var(--bd-w); margin: 2.4rem auto 0; padding: 0 var(--side-pad);}
 .bd_qa li {position: relative; margin: 0;}
-.bd_qa li > input {position: absolute; top: 3.4rem; left: 0; z-index: 1; margin: 0;}  /* 관리자 선택 체크박스 */
+.bd_qa li > input {position: absolute; top: 3.4rem; left: 0; z-index: 1; margin: 0;}
 .bd_q {margin: 0; border-bottom: 1px solid var(--gray-45); font-size: inherit; font-weight: inherit;}
 .bd_q_btn {display: flex; align-items: flex-start; gap: 4rem; width: 100%; height: auto; margin: 0; padding: 3.2rem 1.6rem 3.1rem 0; border: 0; border-radius: 0; background: none; font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; color: #fff; text-align: left; cursor: pointer; transition: padding .25s;}
 .bd_q_btn .bd_ctg {flex: none; width: 16rem; color: var(--gray-a7); text-align: center; overflow-wrap: anywhere;}
@@ -1908,7 +1876,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_qa li.on .bd_q_btn svg {rotate: 180deg; opacity: 1;}
 .bd_a {margin-bottom: 2.4rem;}
 .bd_a_cont {padding: 4rem 4rem 4rem 21.6rem; border-radius: 1.6rem; background-color: var(--gray-1e); font-size: 1.6rem; line-height: 2.4rem; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
-.bd_faq .bd_a_cont :not(h1, h2, h3, h4, h5, h6) {font-family: inherit !important; font-size: inherit !important; line-height: inherit !important;}  /* 관리자 인라인 글꼴·크기만 덮음 */
+.bd_faq .bd_a_cont :not(h1, h2, h3, h4, h5, h6) {font-family: inherit !important; font-size: inherit !important; line-height: inherit !important;}
 @media (hover: hover) {
     #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button:hover {color: #fff;}
     .bd_q_btn:hover .bd_q_txt {color: var(--gray-a7);}
@@ -1918,7 +1886,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #contents :is(.bd_gallery, .bd_free) .xans-board-search {display: none;}
 :is(.bd_gallery, .bd_free, .bd_faq) .board_move {max-width: var(--bd-w); margin: 0 auto; padding: 0 var(--side-pad);}
 
-/* 페이지 번호 : 분류 목록과 같은 .list_paging (켜진 번호만 #454545) */
+/* 페이지 번호 */
 .bd_wrap .list_paging {padding-top: 12rem;}
 :is(.bd_free, .bd_faq) .list_paging {padding-top: 8rem;}
 .bd_wrap .list_paging > a {color: var(--gray-a7);}
@@ -1937,7 +1905,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_info li:not(.displaynone) {display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
 .bd_info li:not(.displaynone) ~ li:not(.displaynone)::before {content: ""; width: 1px; height: 1rem; background-color: var(--gray-45);}
 .bd_info img {max-height: 1.6rem;}
-.bd_info li a {color: inherit;}  /* 관리자로 로그인하면 작성자가 링크로 나옴 */
+.bd_info li a {color: inherit;}
 .bd_free .bd_info li.name:not(.displaynone),
 .bd_free .bd_info li.name a {color: #fff;}
 .bd_pw:not(.displaynone) {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; padding: 2.4rem 0; border-bottom: 1px solid var(--gray-45); font-size: 1.3rem; color: var(--gray-a7);}
@@ -1950,7 +1918,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_free .bd_view .attach a:hover {color: #fff;}
 }
 
-/* 상세 : 본문 · FAQ 답 (관리자 입력 HTML) —관리자가 정한 색은 두고 검정 글자만 흰색, 넓은 이미지·표·영상·긴 주소는 화면 안에 */
+/* 상세 : 본문 · FAQ 답 */
 .bd_view .detail {margin-top: 8rem; font-size: 1.6rem; line-height: 2.4rem; color: #fff; word-break: keep-all; overflow-wrap: anywhere;}
 .bd_view .detail .fr-view {color: inherit;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) * {max-width: 100%;}
@@ -1959,21 +1927,19 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) pre {white-space: pre-wrap;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) table {width: 100% !important; table-layout: auto;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is(td, th) {overflow-wrap: anywhere;}
-/* 관리자 검정·#222 글자 → 흰색. 카페24 묶음 CSS 가 [style*="…"] 안의 띄어쓰기까지 지워서 공백은 \000020 으로 씀 */
+/* 관리자 검정·#222 글자 */
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: #fff !important;}
-/* 관리자가 배경색(흰색·형광 등)을 깐 글자는 원래 색 그대로. 진한 배경(.is_dark_bg, mcommon.js)은 빼서 흰 글자가 그대로 보이게 */
 :is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]):not(.is_dark_bg) {color: #000 !important;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) [style*="background"]:not([style*="transparent"]):not(.is_dark_bg) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:black" i], [style*="color:\000020black" i], [style*="color:rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:#222"], [style*="color:\000020#222"], [style*="color:rgb(34,34,34)"], [style*="color:rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,\00002034,\00002034)"], [style*="color:\000020rgb(34,34,34)"], font[color="#000" i], font[color="#000000" i], font[color="black" i]) {color: inherit !important;}
-/* 관리자가 검정 배경을 깐 곳(라벨 등)은 흰 배경 · 검정 글자로 뒤집음. #000 · #222 는 뒤에 ; ! 공백 이 오거나 끝날 때만(#0000ff 같은 파랑 제외) */
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="background-color:#000;"], [style*="background-color:#000!"], [style*="background-color:#000\000020"], [style*="background-color:#000000"], [style$="background-color:#000"], [style*="background-color:#222;"], [style*="background-color:#222!"], [style*="background-color:#222\000020"], [style*="background-color:#222222"], [style$="background-color:#222"], [style*="background-color:black" i], [style*="background-color:rgb(0,0,0)"], [style*="background-color:rgb(0,\0000200,\0000200)"], [style*="background-color:rgb(34,34,34)"], [style*="background-color:rgb(34,\00002034,\00002034)"], [style*="background-color:\000020#000;"], [style*="background-color:\000020#000!"], [style*="background-color:\000020#000\000020"], [style*="background-color:\000020#000000"], [style$="background-color:\000020#000"], [style*="background-color:\000020#222;"], [style*="background-color:\000020#222!"], [style*="background-color:\000020#222\000020"], [style*="background-color:\000020#222222"], [style$="background-color:\000020#222"], [style*="background-color:\000020black" i], [style*="background-color:\000020rgb(0,0,0)"], [style*="background-color:\000020rgb(0,\0000200,\0000200)"], [style*="background-color:\000020rgb(34,34,34)"], [style*="background-color:\000020rgb(34,\00002034,\00002034)"], [style*="background:#000;"], [style*="background:#000!"], [style*="background:#000\000020"], [style*="background:#000000"], [style$="background:#000"], [style*="background:#222;"], [style*="background:#222!"], [style*="background:#222\000020"], [style*="background:#222222"], [style$="background:#222"], [style*="background:black" i], [style*="background:rgb(0,0,0)"], [style*="background:rgb(0,\0000200,\0000200)"], [style*="background:rgb(34,34,34)"], [style*="background:rgb(34,\00002034,\00002034)"], [style*="background:\000020#000;"], [style*="background:\000020#000!"], [style*="background:\000020#000\000020"], [style*="background:\000020#000000"], [style$="background:\000020#000"], [style*="background:\000020#222;"], [style*="background:\000020#222!"], [style*="background:\000020#222\000020"], [style*="background:\000020#222222"], [style$="background:\000020#222"], [style*="background:\000020black" i], [style*="background:\000020rgb(0,0,0)"], [style*="background:\000020rgb(0,\0000200,\0000200)"], [style*="background:\000020rgb(34,34,34)"], [style*="background:\000020rgb(34,\00002034,\00002034)"]) {background-color: #fff !important; color: #000 !important;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) :is([style*="background-color:#000;"], [style*="background-color:#000!"], [style*="background-color:#000\000020"], [style*="background-color:#000000"], [style$="background-color:#000"], [style*="background-color:#222;"], [style*="background-color:#222!"], [style*="background-color:#222\000020"], [style*="background-color:#222222"], [style$="background-color:#222"], [style*="background-color:black" i], [style*="background-color:rgb(0,0,0)"], [style*="background-color:rgb(0,\0000200,\0000200)"], [style*="background-color:rgb(34,34,34)"], [style*="background-color:rgb(34,\00002034,\00002034)"], [style*="background-color:\000020#000;"], [style*="background-color:\000020#000!"], [style*="background-color:\000020#000\000020"], [style*="background-color:\000020#000000"], [style$="background-color:\000020#000"], [style*="background-color:\000020#222;"], [style*="background-color:\000020#222!"], [style*="background-color:\000020#222\000020"], [style*="background-color:\000020#222222"], [style$="background-color:\000020#222"], [style*="background-color:\000020black" i], [style*="background-color:\000020rgb(0,0,0)"], [style*="background-color:\000020rgb(0,\0000200,\0000200)"], [style*="background-color:\000020rgb(34,34,34)"], [style*="background-color:\000020rgb(34,\00002034,\00002034)"], [style*="background:#000;"], [style*="background:#000!"], [style*="background:#000\000020"], [style*="background:#000000"], [style$="background:#000"], [style*="background:#222;"], [style*="background:#222!"], [style*="background:#222\000020"], [style*="background:#222222"], [style$="background:#222"], [style*="background:black" i], [style*="background:rgb(0,0,0)"], [style*="background:rgb(0,\0000200,\0000200)"], [style*="background:rgb(34,34,34)"], [style*="background:rgb(34,\00002034,\00002034)"], [style*="background:\000020#000;"], [style*="background:\000020#000!"], [style*="background:\000020#000\000020"], [style*="background:\000020#000000"], [style$="background:\000020#000"], [style*="background:\000020#222;"], [style*="background:\000020#222!"], [style*="background:\000020#222\000020"], [style*="background:\000020#222222"], [style$="background:\000020#222"], [style*="background:\000020black" i], [style*="background:\000020rgb(0,0,0)"], [style*="background:\000020rgb(0,\0000200,\0000200)"], [style*="background:\000020rgb(34,34,34)"], [style*="background:\000020rgb(34,\00002034,\00002034)"]) :is([style*="color:#fff"], [style*="color:\000020#fff"], [style*="color:white" i], [style*="color:\000020white" i], [style*="color:rgb(255,255,255)"], [style*="color:\000020rgb(255,255,255)"], [style*="color:rgb(255,\000020255,\000020255)"], [style*="color:\000020rgb(255,\000020255,\000020255)"], font[color="#fff" i], font[color="#ffffff" i], font[color="white" i]) {color: inherit !important;}
 :is(.bd_view .detail, .bd_faq .bd_a_cont) a:not([style*="color"]) {color: inherit; text-decoration: underline;}
-/* 관리자 본문 버튼 이미지 : PC 는 showPc, 모바일은 showMo (대표디자인과 같게) */
+/* 관리자 본문 버튼 이미지 */
 .bd_view .detail a.showPc {display: block !important;}
 .bd_view .detail a.showMo {display: none !important;}
 .bd_view .report-button:not(:has(> a:not(.displaynone))) {display: none;}
 .bd_view .report-button {display: flex; justify-content: flex-end; gap: .8rem;}
-.bd_view .report-button a {line-height: 3rem; text-align: center;}  /* 차단 버튼 : 카페24가 display:inline-block !important 를 인라인으로 넣음 */
+.bd_view .report-button a {line-height: 3rem; text-align: center;}
 
 /* 상세 : 버튼 */
 .bd_btns {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 8rem;}
@@ -1983,7 +1949,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 .bd_btns_r a:not(.displaynone) {display: flex; align-items: center; justify-content: center; min-width: 12rem; height: 4.8rem; margin: 0; padding: 0 1.6rem; border: 1px solid var(--gray-45); border-radius: .8rem; background: none; font-size: 1.4rem; color: #fff; transition: border-color .2s;}
 @media (hover: hover) {
     .bd_btns .bd_list_btn:hover {opacity: .8;}
-    .bd_btns_r a:not(.displaynone):hover {border-color: #fff;}  /* 공통 btnNormal 호버(검정 테두리)보다 우선 */
+    .bd_btns_r a:not(.displaynone):hover {border-color: #fff;}
 }
 
 /* 상세 : 댓글 */
@@ -2015,7 +1981,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #contents .bd_read .xans-board-function {max-width: var(--bd-w); margin-left: auto; margin-right: auto;}
 
 @media all and (max-width:1024px) {
-    /* 제목은 상단 헤더 자리에 (mcommon.js 가 .page_title 을 복사해 넣음) */
+    /* 제목은 상단 헤더 자리에 */
     body:has(.bd_wrap) {--head-h: 7.2rem;}
     body:has(.bd_wrap) #header.h_type02 .h_left {min-width: 0;}
     body:has(.bd_wrap) #header.h_type02 .h_logo {display: none;}
@@ -2062,7 +2028,7 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_ask {width: 8rem; height: 4.8rem; font-size: 1.3rem; line-height: 2rem;}
     .bd_ask .pc_txt {display: none;}
     .bd_ask .mo_txt {display: inline;}
-    /* 분류 : 화면 끝까지 밀어 보기 */
+    /* 분류 */
     .bd_faq .bd_cate {padding: 0;}
     #contents .bd_faq .bd_cate .board_cate_wrap {padding: 0 var(--side-pad);}
     #contents .bd_faq .bd_cate .board_cate_wrap .swiper-slide button {font-size: 1.5rem; line-height: 2rem;}
@@ -2082,7 +2048,6 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_wrap .list_paging > a,
     .bd_wrap .list_paging ol li a {width: 3.2rem; height: 3.2rem; font-size: 1.3rem;}
     .bd_wrap .list_paging ol {gap: .4rem; margin: 0 .8rem;}
-    /* 번호가 8개 이상이면 360 화면에 들어가게 줄임 */
     .bd_wrap .list_paging:has(li:nth-child(8)) > a,
     .bd_wrap .list_paging:has(li:nth-child(8)) ol li a {width: 2.4rem;}
     .bd_wrap .list_paging:has(li:nth-child(8)) ol {gap: 0;}
@@ -2113,8 +2078,6 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
     .bd_story .bd_list {grid-template-columns: minmax(0, 1fr);}
 }
 
-/* 글쓰기 · 수정 · 답변 · 비밀글 · 후기 목록
-   색은 마이페이지 하위 페이지 규칙(:is(.myshopArea, .bd_form))을 같이 씀 */
 #container #contents .bd_form {--c-black: #fff; --c-grey: var(--gray-a7); --c-grey2: var(--gray-a7); --c-grey3: var(--gray-a7); --c-line: var(--gray-45); --c-bg: var(--gray-1e); --white: #000; --black01: #fff; --font-color-heading: #fff; color-scheme: dark;}
 #container #contents .bd_form [class*="xans-board-"] {margin-bottom: 0;}
 #container #contents .bd_form :is(.path, .titleArea) {display: none;}
@@ -2137,8 +2100,8 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #container #contents .bd_form .ec-base-table td .product,
 #container #contents .bd_form .ec-base-table td:is(.writer, .date) {color: var(--gray-a7);}
 #container #contents .bd_form .ec-base-table img[src*="/point0"] {filter: none;}
-/* 비밀글 · 댓글 삭제 : 안내 → 비밀번호 → 버튼 */
-#container #contents .bd_form.bd_wrap .xans-board-commentdeletepackage {max-width: none; margin: 0;}  /* mcommon.css 의 48rem 폭 풀기 (제목 줄까지 좁아짐) */
+/* 비밀글 · 댓글 삭제 : 안내 */
+#container #contents .bd_form.bd_wrap .xans-board-commentdeletepackage {max-width: none; margin: 0;}
 #container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) .ec-base-box {max-width: 40rem; margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: none; text-align: center;}
 #container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) fieldset {margin: 0; padding: 0; border: 0;}
 #container #contents .bd_form :is(.xans-board-secure, .xans-board-commentdel) legend {display: none;}
@@ -2154,10 +2117,10 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #container #contents .bd_form .xans-board-search .form {display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem;}
 #container #contents .bd_form .xans-board-search .form > * {height: 4.4rem; margin: 0; box-sizing: border-box;}
 
-/* 제안 게시판 : 글쓰기 · 접수 완료 */
+/* 제안 게시판 */
 #container #contents .offer-board .offer_intro {margin-bottom: 4rem;}
 #container #contents .offer-board .offer_intro h3 {margin: 0; font-size: 2.4rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
-#container #contents .offer-board .offer_intro h3 font {color: inherit;}  /* 관리자 게시판 제목에 들어간 <font color> */
+#container #contents .offer-board .offer_intro h3 font {color: inherit;}
 #container #contents .offer-board tr.captcha .captcha_box {display: flex; align-items: center; gap: .8rem;}
 #container #contents .offer-board tr.captcha .captcha_box img {display: block; margin: 0;}
 #container #contents .offer-board tr.captcha .captcha_box a {display: block; flex: none;}
@@ -2170,6 +2133,8 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 #container #contents .offer-board .infonotice {padding: 3.2rem; border-radius: 1.6rem; background-color: var(--gray-1e);}
 #container #contents .offer-board .infonotice > div {font-size: 1.4rem; line-height: 2.2rem; color: var(--gray-a7);}
 #container #contents .offer-board .infonotice :is(strong, b) {font-weight: 600; color: #fff;}
+#container #contents .offer-board .infonotice > div:first-child {margin-bottom: .8rem;}
+#container #contents .offer-board .infonotice > div:has(> b) {font-size: 1.4rem !important;}
 #container #contents .offer-board .artist-select {display: flex; align-items: center; gap: 1.6rem; margin: 0 0 1.2rem;}
 #container #contents .offer-board .artist-select dt {font-size: 1.4rem; font-weight: 500; color: #fff;}
 #container #contents .offer-board .artist-select dd {margin: 0;}
@@ -2213,7 +2178,6 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 
 /* -------------------------------------------------------------------
     로그인
-    mcommon.css 의 #contents .login_wrap 규칙보다 뒤에 불려도 이기게 #container #contents 로 씀
 ---------------------------------------------------------------------- */
 body:has(.login_wrap),
 body:has(.login_wrap) #wrap {background-color: #000;}
@@ -2222,8 +2186,7 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents .login_wrap :is(a, button, input, label) {font-family: var(--font-kr);}
 #container #contents .login_wrap :is(a, button, input):focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
 
-/* 좌측 상품 벽 : 메인분류 상품 썸네일을 mcommon.js 가 6줄로 깔고, 줄마다 다른 속도로 흐름
-   벽은 960 x 1280 판을 원근으로 기울인 것. 화면 왼쪽 절반을 덮게 --s 로 키움 */
+/* 좌측 상품 벽 */
 .login_wrap .login_visual {position: sticky; top: 0; flex: 0 0 50%; height: 100vh; overflow: hidden; background-color: #131313;}
 .login_wrap .login_wall_src {display: none;}
 .login_wrap .login_wall_stage {position: absolute; left: 50%; top: 50%; width: 960px; height: 1280px; margin: -640px 0 0 -480px; transform: scale(var(--s, 1));}
@@ -2231,7 +2194,6 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 .login_wrap .login_wall_row {position: absolute; left: -180px; top: calc(var(--r) * 352px); display: flex; width: max-content; animation: loginWallFlow var(--d) linear infinite; animation-delay: calc(var(--d) * var(--p) * -1); will-change: transform;}
 .login_wrap .login_wall_row img {flex: none; display: block; width: 300px; height: 300px; max-width: none; margin: 0 50px 0 0; object-fit: cover; background-color: #080808;}
 @keyframes loginWallFlow {to {transform: translate3d(-50%, 0, 0);}}
-/* 왼쪽으로 갈수록 어두워지고, 오른쪽 끝은 폼 쪽 검정으로 이어짐 */
 .login_wrap .login_visual::after {content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, #000 0, rgba(0,0,0,.85) 8%, rgba(0,0,0,0) 28%), radial-gradient(90% 55% at 0 100%, rgba(22,22,22,.85), rgba(22,22,22,0)), linear-gradient(90deg, rgba(22,22,22,.88) 0, rgba(22,22,22,.8) 13%, rgba(22,22,22,.56) 50%, rgba(22,22,22,.45) 73%, rgba(22,22,22,.36) 100%);}
 @media (prefers-reduced-motion: reduce) {
     .login_wrap .login_wall_row {animation-play-state: paused;}
@@ -2246,7 +2208,6 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 .login_wrap .login_logo svg {width: 100%; height: 100%;}
 .login_wrap .login_msg {margin: 1.6rem 0 0; font-size: 1.8rem; line-height: 2rem; text-align: center; color: #fff;}
 
-/* 입력 · 상태 유지 · 찾기 · 버튼 · SNS : 탭 순서와 보이는 순서가 달라서 grid 줄로 자리를 정함 */
 #container #contents .login_wrap .xans-member-login .form {display: grid; grid-template-columns: auto 1fr; min-width: 0; margin: 4rem 0 0; padding: 0; border: 0;}
 #container #contents .login_wrap .xans-member-login .form legend {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
 #container #contents .login_wrap .xans-member-login .form > :is(label, .login__button, .login__sns) {grid-column: 1 / -1;}
@@ -2256,11 +2217,9 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents .login_wrap .xans-member-login .wrap_find {grid-row: 3; grid-column: 2; justify-content: flex-end; margin: 2.4rem 0 0;}
 #container #contents .login_wrap .xans-member-login .login__button {grid-row: 4; margin: 2.4rem 0 0;}
 #container #contents .login_wrap .xans-member-login .login__sns {grid-row: 5; margin: 8rem 0 0;}
-/* 상태 유지 칸은 카페24가 모바일 기기에서만 그림 : 없으면 찾기만 가운데 */
 #container #contents .login_wrap .xans-member-login .option:not(:has(.auto input)) {display: none;}
 #container #contents .login_wrap .xans-member-login .option:not(:has(.auto input)) + .wrap_find {grid-column: 1 / -1; justify-content: center;}
 
-/* 입력칸 : 회원가입과 같이 씀 */
 #container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]) {height: var(--lg-in); margin: 0; padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff; caret-color: #fff; scroll-margin-bottom: 16rem;}
 #container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):is(:hover, :focus) {background-color: var(--gray-2e);}
 #container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):focus {outline: 1px solid #fff; outline-offset: -1px;}
@@ -2279,7 +2238,7 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents .login_wrap .wrap_find li.line {background-color: var(--gray-45);}
 #container #contents .login_wrap .wrap_find li a {font-size: 1.4rem; line-height: 2rem; color: #fff;}
 
-/* 버튼 : 흰 버튼은 회원가입과 같이 씀 */
+/* 버튼 */
 #container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > :is(a, button) {height: var(--lg-btn); margin: 0; border-radius: 99.9rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
 #container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > .btnSubmit {border: 0; background-color: #fff; color: var(--gray-2e);}
 @media (hover: hover) {
@@ -2288,10 +2247,10 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents .login_wrap .login__button > .line_btn:not(.displaynone) {margin-top: 1.2rem;}
 #container #contents .login_wrap .login__button > div {margin-top: .8rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7); opacity: 1;}
 
-/* 둥근 테두리 버튼 : 일반 회원 가입하기 · 비회원 구매 · 가입 완료 */
+/* 둥근 테두리 버튼 */
 #container #contents :is(.login_wrap, .join_wrap) .line_btn {--btn-line: #fff; display: flex; align-items: center; justify-content: center; width: 100%; height: var(--lg-btn); padding: 0 .8rem; border: 1px solid var(--btn-line); border-radius: 99.9rem; background: none; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700; color: #fff;}
 
-/* SNS : 관리자에서 켠 것만 나오고, 하나도 없으면 문구까지 숨김 */
+/* SNS */
 #container #contents .login_wrap .login__sns:not(:has(.wrap_sns_log > a:not(.displaynone))) {display: none;}
 #container #contents .login_wrap .login__sns .sns_h::before {display: none;}
 #container #contents .login_wrap .login__sns .sns_h span {padding: 0; background: none; font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7);}
@@ -2304,7 +2263,7 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnKakao {background: #fee500;}
 #container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnFacebook {background: #1877f2;}
 #container #contents :is(.login_wrap .login__sns, .join_wrap .join_sns) .wrap_sns_log a.btnLine {background: #06c755;}
-/* 최근 로그인 : 마지막에 누른 SNS (mcommon.js 가 .is_recent) */
+/* 최근 로그인 */
 #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::before {content: ""; position: absolute; left: 50%; top: calc(100% + .7rem); z-index: 2; width: 0; height: 0; border: solid transparent; border-width: 0 .55rem .5rem; border-bottom-color: var(--point-red); translate: -50% 0;}
 #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::after {content: "최근 로그인"; position: absolute; left: 50%; top: calc(100% + 1.1rem); z-index: 1; padding: .8rem; border-radius: .8rem; background-color: var(--point-red); font-size: 1.4rem; line-height: 1.6rem; font-weight: 500; color: #fff; white-space: nowrap; translate: -50% 0;}
 
@@ -2312,7 +2271,7 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 .login_wrap .login_foot {display: flex; flex-direction: column; align-items: center; gap: 2.4rem; margin-top: 16rem;}
 .login_wrap .login_guest {font-size: 1.6rem; line-height: 2.4rem; color: var(--gray-a7); text-decoration: underline; text-underline-position: from-font;}
 
-/* 비회원 주문조회 : 같은 login.html 에 noLogin (mcommon.js) */
+/* 비회원 주문조회 */
 #container #contents .login_wrap #historyNoLoginForm {margin: 4rem 0 0;}
 #container #contents .login_wrap .xans-myshop-orderhistorynologin .login__button {margin: 2.4rem 0 0;}
 .login_wrap:not(.noLogin) :is(.login_notice, .login_back),
@@ -2335,18 +2294,17 @@ body:has(.login_wrap) #wrap {background-color: #000;}
     #container #contents :is(.login_wrap, .join_wrap) :is(.login__sns, .join_sns) .wrap_sns_log a {transition: none;}
 }
 
-/* PC : 상단 · 하단 없이 화면 전체 */
+/* PC */
 @media all and (min-width:1025px) {
     body:has(.login_wrap) :is(.txt_ban2, #header, #footer, .f_fixed) {display: none !important;}
     body:has(.login_wrap) #wrap {min-height: 0;}
 }
 
-/* 모바일 : 제목은 상단 헤더 자리에 뒤로만 (mcommon.js 가 .page_title 을 복사해 넣음) */
+/* 모바일 */
 @media all and (max-width:1024px) {
     body:has(.login_wrap) #header.h_type02 .h_left {min-width: 0;}
     body:has(.login_wrap) #header.h_type02 .h_logo,
     body:has(.login_wrap) #header.h_type02 .h_page .page_name {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);}
-    /* 키보드가 올라오면 하단 메뉴가 버튼을 가리지 않게 */
     body:has(.login_wrap input:focus, .join_wrap :is(input, select):focus) .f_fixed {display: none;}
 
     #container #contents .login_wrap {--lg-in: 4.8rem; --lg-btn: 4.8rem; --lg-sns: 5.6rem; --lg-ico: 2.4rem; min-height: calc(100svh - var(--ban-h) - var(--head-h) - var(--nav-h));}
@@ -2380,7 +2338,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 .join_inner {display: flex; flex-direction: column; gap: 4rem; max-width: calc(44rem + var(--side-pad) * 2); margin: 0 auto; padding: 4rem var(--side-pad) 8rem;}
 .join_tit {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; text-align: center; color: #fff;}
 
-/* SNS 가입 : 켜진 SNS 가 없으면 OR 줄까지 숨김 */
+/* SNS 가입 */
 .join_sns {display: flex; flex-direction: column; gap: 4rem;}
 #container #contents .join_wrap .join_sns .wrap_sns_log {margin: 0;}
 .join_wrap:not(:has(.join_sns .wrap_sns_log a:not(.displaynone))) :is(.join_sns, .join_or) {display: none;}
@@ -2388,7 +2346,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 .join_or::before,
 .join_or::after {content: ""; flex: 1; height: 1px; background-color: var(--gray-45);}
 
-/* 입력 표 : mcommon.css 회원가입 규칙 덮음 */
+/* 입력 표 */
 #container #contents .join_wrap .xans-member-join {max-width: none; margin: 0;}
 #container #contents .join_wrap .xans-member-join :is(.user-type, .basic-type) {margin-bottom: 2.4rem;}
 #container #contents .join_wrap .xans-member-join label {display: inline; padding: 0;}
@@ -2417,7 +2375,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .join_wrap .ec-base-table :is(.txtWarn, .error, .txtInfo .error) {color: var(--point-red);}
 #container #contents .join_wrap .ec-base-table .txtComplete {color: #fff;}
 
-/* 칸 옆 작은 버튼 (중복확인 · 인증번호받기 · 주소검색) */
+/* 칸 옆 작은 버튼 */
 #container #contents .join_wrap .ec-base-table :is(.field_btn, #postBtn) {display: inline-flex; align-items: center; justify-content: center; flex: none; width: auto; height: var(--lg-in); margin: 0; padding: 0 2rem; border: 1px solid var(--gray-a7); border-radius: .8rem; background: none; font-size: 1.4rem; line-height: 2rem; color: #fff; white-space: nowrap; text-indent: 0;}
 #container #contents .join_wrap .ec-base-table :is(.field_btn, #postBtn).displaynone {display: none;}
 
@@ -2431,7 +2389,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 .join_wrap .auth_btn span + svg {width: 1.6rem; height: 1.6rem; margin-left: .8rem;}
 .join_wrap .auth_btn svg :is(path, rect, circle, line) {stroke: var(--gray-2e);}
 
-/* 라디오 : 회원구분 · 인증수단 · 성별 · 양력/음력 */
+/* 라디오 */
 #container #contents .join_wrap .ec-base-table td[role="radiogroup"]:not(.artist_pick),
 #container #contents .join_wrap :is(#personalTypeWrap, .formGroup.date .gFlow) {display: flex; flex-wrap: wrap; align-items: center; row-gap: .8rem;}
 #container #contents .join_wrap .ec-base-table input[type="radio"] {flex: none; width: 2.4rem; height: 2.4rem; margin: 0 .8rem 0 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #1e1e1e 0 .4rem, var(--gray-a7) .4rem .6rem, #1e1e1e .6rem); vertical-align: middle; cursor: pointer;}
@@ -2453,7 +2411,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .join_wrap .ec-base-table .verify .time {top: 50%; right: 2rem; transform: translateY(-50%); font-size: 1.2rem; color: var(--point-red);}
 #container #contents .join_wrap .ec-base-table .formGroup:not(.code) .field_btn {width: auto;}
 
-/* 생년월일 등 날짜 : 칸 · 년월일 글자 한 줄, 양력/음력은 아래 줄 */
+/* 생년월일 등 날짜 */
 #container #contents .join_wrap .ec-base-table .formGroup.date {display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto; align-items: center; column-gap: .8rem; padding-right: 2rem; font-size: 1.4rem; line-height: 2rem; color: var(--gray-a7);}
 #container #contents .join_wrap .ec-base-table .formGroup.date input[type="text"] {width: 100%; height: 4rem; margin: 0;}
 #container #contents .join_wrap .ec-base-table .formGroup.date input:is([id$="_month"], [id$="_day"]) {margin-left: 1.2rem;}
@@ -2461,10 +2419,10 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .join_wrap .ec-base-table .formGroup.date .gFlow {grid-column: 1 / -1; margin: 1.6rem 0 0; padding-bottom: 1.6rem;}
 #container #contents .join_wrap .ec-base-table .formGroup.date .gFlow.displaynone {display: none;}
 
-/* 이름 : 인증 전에는 칸이 비어 있어 같은 모양의 빈 칸으로 */
+/* 이름 */
 #container #contents .join_wrap .ec-base-table #nameContents:not(:has(input)) {display: flex; align-items: center; min-height: var(--lg-in); padding: 0 2rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem;}
 
-/* 비밀번호 : 카페24 눈 버튼 자리 */
+/* 비밀번호 */
 #container #contents .join_wrap .eTooltip {position: relative; width: 100%;}
 #container #contents .join_wrap .ec-base-table .ec-member-pw-input {padding-right: 5.2rem !important;}
 #container #contents .join_wrap .ec-base-table .ec-member-pw-toggle {top: calc(var(--lg-in) / 2) !important; right: 1.6rem !important; height: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--gray-a7) !important; transform: translateY(-50%);}
@@ -2480,7 +2438,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .join_wrap .ec-base-table .ec-address #postBtn {width: auto;}
 #container #contents .join_wrap .ec-base-table .ec-address #join_zipcodeNotFoundMsg_wrap {color: var(--point-red);}
 
-/* 아티스트 선택 (추가항목 1) : 그림은 mcommon.js 가 YG 캘린더 앱 파일에서 넣음 */
+/* 아티스트 선택 */
 #container #contents :is(.join_wrap, .myshopArea) .ec-base-table td.artist_pick {display: grid; grid-template-columns: repeat(4, minmax(0, 6.8rem)); align-items: start; justify-content: start; gap: 2.4rem 3.2rem;}
 #container #contents :is(.join_wrap, .myshopArea) .artist_pick label {position: relative; display: flex !important; margin: 0; flex-direction: column; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 1.6rem; font-weight: 500; letter-spacing: var(--en-ls); text-align: center; white-space: normal !important; word-break: keep-all; color: #fff; cursor: pointer;}
 #container #contents :is(.join_wrap, .myshopArea) .artist_pick input[type="radio"] {position: absolute; top: 0; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0;}
@@ -2528,7 +2486,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 .join_agree .agree_toggle:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
 .join_agree .agree_cont {margin-top: 1.6rem;}
 .join_agree .agree_cont[hidden] {display: none;}
-/* 펼친 약관 : 스크롤은 글 영역에서 하고, 늘 보이는 스크롤 막대는 mcommon.js 가 그림 (모바일 기본 막대는 스크롤할 때만 보여서) */
+/* 펼친 약관 */
 .join_agree .agree_cont .terms_card {position: relative; padding: 0; border-radius: .8rem; overflow: hidden;}
 .join_agree .agree_cont .terms_cont {max-height: 24rem; padding: 2rem 2.8rem 2rem 2rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;}
 .join_agree .agree_cont .terms_cont::-webkit-scrollbar {display: none;}
@@ -2588,7 +2546,6 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 
 /* -------------------------------------------------------------------
     회원 : 아이디 찾기 · 비밀번호 찾기
-    제목 · 바탕 · 버튼 크기는 회원가입(.join_wrap)과 같이 씀. mcommon.css 의 #contents .xans-member-find… 규칙을 #container #contents 로 덮음
 ---------------------------------------------------------------------- */
 #container #contents .find_wrap .memberArea {max-width: none; margin: 0; padding: 0;}
 #container #contents .find_wrap .ec-base-box.typeMember {width: auto; max-width: none; margin: 0; padding: 0; border: 0; background: none;}
@@ -2615,27 +2572,26 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 /* 입력칸 · 선택 */
 #container #contents .find_wrap :is(input:is([type="text"], [type="password"], [type="tel"], [type="email"]), select) {width: 100%; height: var(--lg-in); margin: 0; padding: 0 2rem; border: 0; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2.4rem; color: #fff; caret-color: #fff; box-sizing: border-box;}
 #container #contents .find_wrap :is(input, select):focus {outline: 1px solid #fff; outline-offset: -1px;}
-/* 자동완성 : 브라우저 배경색이 둥근 모서리로 비치지 않게 바뀌는 걸 늦춤 */
+/* 자동완성 */
 #container #contents .find_wrap input:-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff; transition: background-color 600000s 0s, color 600000s 0s;}
 #container #contents .find_wrap input::placeholder {color: var(--gray-75);}
 #container #contents .find_wrap select {appearance: none; -webkit-appearance: none; padding-right: 4.4rem; background: var(--gray-2e) url('/morenvyimg/detail_arr_d16.svg') no-repeat right 2rem center / 1.6rem; cursor: pointer;}
 #container #contents .find_wrap select option {background-color: var(--gray-2e); color: #fff;}
-/* 휴대폰 번호 · 법인번호 : 칸 여러 개를 한 줄에 */
+/* 휴대폰 번호 · 법인번호 */
 #container #contents .find_wrap .ec-base-field.code {display: flex; align-items: center; gap: .8rem; margin: 0; font-size: 1.4rem; color: var(--gray-a7);}
 #container #contents .find_wrap .ec-base-field.code input {flex: 1; width: 0; min-width: 0;}
 #container #contents .find_wrap .ec-base-field.code .ssnHyphen {flex: none;}
 
-/* 라디오 : 찾는 방법 · 임시 비밀번호 받을 곳 */
+/* 라디오 */
 #container #contents .find_wrap .desc .check {display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin: 1.6rem 0 0; padding: 0;}
 #container #contents .find_wrap .desc label {display: inline-flex; align-items: center; gap: .8rem; margin: 0; font-size: 1.4rem; line-height: 2rem; color: #fff; cursor: pointer;}
 #container #contents .find_wrap .desc:not(:has(.check)) label + label {margin-left: 2rem;}
 #container #contents .find_wrap .desc input[type="radio"] {margin: 0;}
-/* 라디오와 글자가 형제로 나오는 곳 (임시 비밀번호 받을 곳 · 본인확인 인증) */
-/* 간격은 gap 으로 : 카페24가 숨긴 선택지 자리는 비우지 않음 */
+/* 간격은 gap 으로 */
 #container #contents .find_wrap .ec-base-desc.gVer .desc:has(> input[type="radio"]) {display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem;}
 #container #contents .find_wrap .desc > input[type="radio"] + label {margin-left: -1.2rem;}
 
-/* 칸 안 작은 버튼 : 아이핀 · 휴대폰 인증 · 인증번호 받기 */
+/* 칸 안 작은 버튼 */
 #container #contents .find_wrap .desc .btnNormal {display: flex; align-items: center; justify-content: center; width: 100%; height: var(--lg-in); margin: 1.2rem 0 0; padding: 0 2rem; border: 1px solid var(--gray-a7); border-radius: .8rem; background: none; font-size: 1.4rem; line-height: 2rem; color: #fff;}
 #container #contents .find_wrap .desc .btnNormal:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
 #container #contents .find_wrap .desc .txtEm + br {display: none;}
@@ -2645,10 +2601,9 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .find_wrap .ec-member-pw-input {padding-right: 5.2rem !important;}
 #container #contents .find_wrap .ec-member-pw-toggle {top: calc(var(--lg-in) / 2) !important; right: 1.6rem !important; height: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--gray-a7) !important; transform: translateY(-50%);}
 
-/* 결과 : 안내 문장 · 찾은 아이디 */
+/* 결과 */
 #container #contents .find_wrap .complete {width: auto; margin: 0; padding: 0; text-align: center;}
 #container #contents .find_wrap .complete .headDesc {margin: 0; font-size: 2.4rem; line-height: 4rem; font-weight: 500; color: #fff; word-break: keep-all;}
-/* 한 줄에 안 들어가는 문구 : 모바일용 줄바꿈(고객님의 /)을 PC 에서도 */
 #container #contents .find_wrap .complete .headDesc br.RMB {display: inline !important;}
 #container #contents .find_wrap .complete .headDesc .displaynone {display: none;}
 #container #contents .find_wrap .complete :is(.infoDesc, p.description) {margin: 1.6rem 0 0; padding: 0; border: 0; font-size: 1.4rem; line-height: 2.4rem; color: var(--gray-a7);}
@@ -2660,7 +2615,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .find_wrap .complete div.description > label {display: flex; align-items: center; gap: .8rem; margin: .8rem 0 0; padding: 1.6rem 2rem; border-radius: .8rem; background-color: var(--gray-2e); font-size: 1.4rem; line-height: 2rem; color: #fff; overflow-wrap: anywhere; cursor: pointer;}
 #container #contents .find_wrap .complete div.description > label:has(input:checked) {outline: 1px solid #fff; outline-offset: -1px;}
 
-/* 버튼 : 흰 버튼 · 테두리 버튼, 취소 · 로그인은 왼쪽 */
+/* 버튼 */
 #container #contents .find_wrap .ec-base-button.gBottom {display: flex; gap: .8rem; width: 100%; max-width: none; margin: 4rem 0 0; padding: 0; border: 0;}
 #container #contents .find_wrap .ec-base-button.gBottom::after {display: none;}
 #container #contents .find_wrap .ec-base-button.gBottom > a {display: flex; align-items: center; justify-content: center; flex: 1 1 0; width: auto; min-width: 0; height: var(--lg-btn); margin: 0; padding: 0 .8rem; border-radius: 99.9rem; font-size: 1.6rem !important; line-height: 2.4rem; font-weight: 700;}
@@ -2682,8 +2637,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 
 
 /* -------------------------------------------------------------------
-    마이페이지 : 메인
-    mcommon.css 의 #contents .xans-myshop-○○ 규칙을 이기게 #container #contents 로 씀
+    마이페이지
 ---------------------------------------------------------------------- */
 body:has(.my_wrap),
 body:has(.my_wrap) #wrap {background-color: #000;}
@@ -2711,7 +2665,7 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .my_chip {display: inline-flex; align-items: center; gap: 1.6rem; padding: 1.2rem 1.2rem 1.2rem 2rem; border-radius: 10rem; background-color: var(--gray-1e); font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; color: #fff;}
 .my_chip svg {flex: none; display: block;}
 
-/* 궤도 : 사진 둘레를 한 바퀴 돈 뒤 아티스트 이름 옆에서 계속 돎 */
+/* 궤도 */
 .my_photo .my_ring {position: absolute; left: -25%; top: -25%; z-index: 0; width: 150%; height: 150%; max-width: none; overflow: visible; pointer-events: none;}
 .my_photo .my_ring.is_front {z-index: 2;}
 .my_photo img {z-index: 1;}
@@ -2722,7 +2676,7 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .my_hello.is_none .my_set_off {display: inline;}
 .my_ring ellipse {fill: none; stroke: rgba(255,255,255,.45); stroke-width: 1.4; stroke-linecap: round;}
 .my_ring circle {fill: rgba(255,255,255,.9); filter: drop-shadow(0 0 5px rgba(255,255,255,.8));}
-/* 이름 둘레 궤도 : 이름 길이만큼 커짐 */
+/* 이름 둘레 궤도 */
 .my_orbit {position: absolute; inset: -.2em -.5em; opacity: 0; pointer-events: none;}
 .my_artist.is_lit .my_orbit {opacity: 1;}
 .my_orbit::before {content: ""; position: absolute; left: 50%; top: 0; width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; border-radius: 50%; background-color: #fff; box-shadow: 0 0 .7rem .3rem rgba(255,255,255,.6), 0 0 1.6rem .5rem rgba(255,255,255,.18); filter: blur(1px);}
@@ -2733,7 +2687,7 @@ body:has(.my_wrap) #wrap {background-color: #000;}
     .my_artist.is_lit .my_orbit::before {left: 85%; animation: none;}
 }
 
-/* 구매내역 · 쿠폰 · 적립금 : 값은 카페24가 나중에 채움 → 빈 동안도 줄 높이 유지 */
+/* 구매내역 · 쿠폰 · 적립금 */
 #container #contents .my_bank {display: flex; align-items: center; flex: none; min-width: 50.7rem; margin: 0; padding: 0 4rem; border: 0; border-radius: 2.4rem; background-color: var(--gray-1e);}
 #container #contents .my_bank::before {display: none;}
 #container #contents .my_bank ul {display: flex; flex: 1 1 auto; align-items: center; gap: 8rem; margin: 0; padding: 0;}
@@ -2746,7 +2700,6 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 #container #contents .my_bank .bk_unit {font-family: var(--font-kr); font-size: 1.6rem; line-height: 2rem; font-weight: 400; letter-spacing: 0;}
 #container #contents .my_bank .bk_num:has(> span:first-child:empty) .bk_unit {display: none;}
 
-/* 메뉴 · 주문처리 현황 · 최근 주문내역 */
 .my_body {display: grid; grid-template-columns: 20rem minmax(0, 1fr); align-items: start; gap: 8rem 4rem;}
 .my_body > :not(.my_side) {grid-column: 2;}
 .my_side {grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 4rem; padding: 2.4rem; border-radius: 1.6rem; background-color: var(--gray-1e);}
@@ -2820,7 +2773,7 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .ord_empty.displaynone {display: none;}
 .my_recent:has(.ord_list > ul.displaynone) .my_more {display: none;}
 
-/* 앱 설정 (브랜드앱 전용) */
+/* 앱 설정 */
 html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 .my_app {align-items: center; gap: .4rem; height: 4rem; padding: 0 2.4rem; border: 1px solid #fff; border-radius: 99.9rem; font-family: var(--font-kr); font-size: 1.5rem; line-height: 2rem; color: #fff;}
 .my_app span {flex: 1 1 auto;}
@@ -2903,7 +2856,6 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 
 /* -------------------------------------------------------------------
     마이페이지 : 출석체크
-    calendarPackage.css 의 .xans-attend-○○ 규칙을 이기게 #container #contents .att_box 로 씀
 ---------------------------------------------------------------------- */
 .att_wrap .my_side {grid-row: 1;}
 #container #contents .my_side .xans-myshop-main .menu li a.on {font-weight: 400; color: #fff;}
@@ -2929,7 +2881,7 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 .att_note li {position: relative; padding-left: .8rem; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7); word-break: keep-all;}
 .att_note li::before {content: ""; position: absolute; left: 0; top: 1rem; width: .4rem; height: 1px; background-color: var(--gray-a7);}
 
-/* 달력 : 연월 · 출석체크 버튼 한 줄, 그 아래 안내 문구 · 달력 */
+/* 달력 */
 #container #contents .att_box .xans-attend-calendarpackage {display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.4rem 1.6rem; margin: 0;}
 #container #contents .att_box .xans-attend-calendarpackage > :is(.xans-attend-message, .xans-attend-calendar) {grid-column: 1 / -1;}
 #container #contents .att_box .xans-attend-calendarhead {text-align: left;}
@@ -2941,7 +2893,7 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
     #container #contents .att_box .xans-attend-calendarhead .date a:hover rect {fill: var(--gray-2e);}
 }
 
-/* 출석체크 버튼 : 앞에 CHECK 표시 */
+/* 출석체크 버튼 */
 #container #contents .att_box .xans-attend-calendarpackage > form {grid-column: 2; margin: 0;}
 #container #contents .att_box .xans-attend-button {margin: 0;}
 #container #contents .att_box .xans-attend-button .ec-base-button {display: flex; align-items: center; justify-content: flex-end; gap: 1.6rem; margin: 0; padding: 0; border: 0;}
@@ -2951,12 +2903,17 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 #container #contents .att_box .xans-attend-button .gRight {display: block; float: none; margin: 0;}
 #container #contents .att_box .xans-attend-button .ec-base-button .btnSubmitFix {display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 0; height: auto; margin: 0; padding: .8rem 1.6rem; border: 0; border-radius: 10rem; background-color: #fff; font-family: var(--font-kr); font-size: 1.3rem; line-height: 2rem; font-weight: 400; color: var(--gray-2e);}
 
-/* 안내 문구 (이미 참여 · 기간 아님 등) */
+/* 안내 문구 */
 #container #contents .att_box .xans-attend-message {display: flex; align-items: center; gap: 1.6rem; margin: 0; padding: 0; border: 0; background: none; text-align: left;}
 #container #contents .att_box .xans-attend-message p {margin: 0; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7); word-break: keep-all;}
 #container #contents .att_box .xans-attend-message:has(p:empty) {display: none;}
+@media (min-width: 1025px) {
+    #container #contents .att_box:not(.is_off) .xans-attend-calendarpackage:has(.xans-attend-message p:not(:empty)) > form {display: none;}
+    #container #contents .att_box:not(.is_off) .xans-attend-message {grid-column: 2; grid-row: 1; justify-content: flex-end;}
+    #container #contents .att_box:not(.is_off) .xans-attend-message::before {display: block;}
+}
 
-/* 달력 표 : 오늘은 빨간 원, 출석한 날은 숫자 아래 빨간 점, 카페24 출석 · 미출석 아이콘은 숨김 */
+/* 달력 표 */
 #container #contents .att_box .xans-attend-calendar {width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; border-radius: 1.6rem; overflow: hidden; table-layout: fixed; background-color: var(--gray-1e);}
 #container #contents .att_box .xans-attend-calendar caption {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
 #container #contents .att_box .xans-attend-calendar col {width: calc(100% / 7) !important;}
@@ -2973,13 +2930,12 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 #container #contents .att_box .xans-attend-calendar td p.is_today::before {content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 2.8rem; height: 2.8rem; margin: -1.4rem 0 0 -1.4rem; border-radius: 50%; background-color: var(--point-red);}
 #container #contents .att_box .xans-attend-calendar td p:has(img:not([alt="미출석"]):not([id]))::after {content: ""; position: absolute; left: 50%; bottom: .5rem; width: .6rem; height: .6rem; margin-left: -.3rem; border-radius: 50%; background-color: var(--point-red);}
 
-/* 이벤트 기간이 아니거나 참여할 수 없을 때 : 안내 문구만 */
 .att_box.is_off .att_sum,
 #container #contents .att_box.is_off .xans-attend-calendarpackage > :not(.xans-attend-message) {display: none;}
 #container #contents .att_box.is_off .xans-attend-message {justify-content: center; padding: 8rem 2.4rem; border-radius: 1.6rem; background-color: var(--gray-1e); text-align: center;}
 #container #contents .att_box.is_off .xans-attend-message p {font-size: 1.4rem; line-height: 2.2rem;}
 
-/* 보안문자 입력 : 카페24 기본 팝업과 같은 모양, 화면 가운데 */
+/* 보안문자 입력 */
 #container #contents .att_box .attendSecurityLayer {position: fixed !important; left: 50% !important; top: 50% !important; right: auto; z-index: 1600; width: 40rem; max-width: calc(100% - 3.2rem); padding: 2.4rem; border: 0; border-radius: 2.4rem; background-color: #fff; box-shadow: 0 0 0 100vmax rgba(0,0,0,.8); translate: -50% -50%; font-family: var(--font-kr); color: var(--gray-2e); color-scheme: light; box-sizing: border-box;}
 #container #contents .att_box .attendSecurityLayer h3 {height: auto; margin: 0; padding: 0 4rem 1.6rem 0; border-bottom: 1px solid #e5e5e5; background: none; font-size: 1.8rem; line-height: 3.2rem; font-weight: 500; letter-spacing: -.072rem; color: var(--gray-2e);}
 #container #contents .att_box .attendSecurityLayer .content {padding: 2.4rem 0 0; border: 0; background: none;}
@@ -3020,7 +2976,6 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
     #container #contents .att_box .xans-attend-calendarhead .date {gap: .8rem; font-size: 1.8rem; line-height: 3rem;}
     #container #contents .att_box .xans-attend-calendarhead .date a {width: 3rem; height: 3rem;}
     #container #contents .att_box :is(.xans-attend-button .ec-base-button, .xans-attend-message)::before {padding-left: 1rem; background-size: .6rem .6rem; background-image: radial-gradient(circle, var(--point-red) .3rem, transparent calc(.3rem + .5px));}
-    /* 모바일은 안내 문구가 있으면 CHECK 를 문구 앞으로 */
     #container #contents .att_box .xans-attend-calendarpackage:has(.xans-attend-message p:not(:empty)) .xans-attend-button .ec-base-button::before {display: none;}
     #container #contents .att_box .xans-attend-message::before {display: block;}
     #container #contents .att_box.is_off .xans-attend-message::before {display: none;}
@@ -3041,7 +2996,6 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
 
 /* -------------------------------------------------------------------
     마이페이지 : 하위 페이지
-    mcommon.css 의 색 변수를 .myshopArea 안에서 어둡게 바꾸고, 변수를 안 쓰는 기본 스킨 색만 따로 덮음
 ---------------------------------------------------------------------- */
 body:has(.myshopArea),
 body:has(.myshopArea) #wrap {background-color: #000;}
@@ -3061,12 +3015,12 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 #container #contents .myshopArea .titleArea--myshop h2 {font-family: var(--font-kr); font-size: 2.4rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
 #container #contents .myshopArea .titleArea h3 {color: #fff;}
 #container #contents :is(.myshopArea, .bd_form) :is(p, li, span, strong, dt, dd, th, td, label, legend, caption) {border-color: var(--gray-45);}
-/* 인라인 흰 바탕 · 검정 글자 → 어두운 톤. 카페24 묶음 CSS 가 [style*="…"] 안의 띄어쓰기까지 지워서 공백은 \000020 으로 씀 */
+/* 인라인 흰 바탕 · 검정 글자 */
 #container #contents :is(.myshopArea, .bd_form) :is([style*="background-color:#fff"], [style*="background-color:\000020#fff"], [style*="background-color:#ffffff"], [style*="background-color:\000020#ffffff"], [style*="background-color:#FFF"], [style*="background-color:\000020#FFF"], [style*="background-color:#FFFFFF"], [style*="background-color:\000020#FFFFFF"], [style*="background-color:white"], [style*="background-color:\000020white"], [style*="background-color:rgb(255,255,255)"], [style*="background-color:\000020rgb(255,255,255)"], [style*="background-color:rgb(255,\000020255,\000020255)"], [style*="background-color:\000020rgb(255,\000020255,\000020255)"], [style*="background:#fff"], [style*="background:\000020#fff"], [style*="background:#ffffff"], [style*="background:\000020#ffffff"], [style*="background:#FFF"], [style*="background:\000020#FFF"], [style*="background:#FFFFFF"], [style*="background:\000020#FFFFFF"], [style*="background:white"], [style*="background:\000020white"], [style*="background:rgb(255,255,255)"], [style*="background:\000020rgb(255,255,255)"], [style*="background:rgb(255,\000020255,\000020255)"], [style*="background:\000020rgb(255,\000020255,\000020255)"]) {background-color: transparent !important;}
 #container #contents :is(.myshopArea, .bd_form) :is([style*="color:#000"], [style*="color:\000020#000"], [style*="color:#000000"], [style*="color:\000020#000000"], [style*="color:black"], [style*="color:\000020black"], [style*="color:rgb(0,0,0)"], [style*="color:\000020rgb(0,0,0)"], [style*="color:rgb(0,\0000200,\0000200)"], [style*="color:\000020rgb(0,\0000200,\0000200)"]) {color: #fff !important;}
 #container #contents :is(.myshopArea, .bd_form) img[src*="/blk_"] {filter: invert(1);}
 
-/* 왼쪽 메뉴 (메인과 같은 회색 상자) */
+/* 왼쪽 메뉴 */
 #container #contents .myshopArea .xans-myshop-main {position: absolute; left: var(--side-pad); top: 0; display: block !important; width: 20rem; margin: 0; padding: 2.4rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e); box-sizing: border-box;}
 #container #contents .myshopArea .xans-myshop-main .my_menu_tit {margin: 0 0 4rem; font-size: 2rem; line-height: 3.6rem; font-weight: 600;}
 #container #contents .myshopArea .xans-myshop-main .subTitle {margin: 0 0 1.2rem; padding: 0; border: 0; background: none;}
@@ -3103,10 +3057,10 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-table tfoot td {background-color: var(--gray-1e);}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-table .message {color: var(--gray-a7);}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-table .message svg {color: var(--gray-75);}
-/* 주문 상세 : 표 앞에 카페24가 넣는 &nbsp; 줄 없앰 */
+/* 주문 상세 */
 #container #contents .myshopArea .ec-base-fold .ec-base-table {font-size: 0; line-height: 0;}
 :where(#container #contents .myshopArea .ec-base-fold) .ec-base-table > * {font-size: 1.3rem; line-height: 2rem;}
-/* 표 안 팝업 (금액 상세내역) : 흰 바탕에 맞게 글자색 되돌림 */
+/* 표 안 팝업 */
 #container #contents .myshopArea .ec-base-table .ec-base-layer :is(p, ul, ol, li, span, strong, em, dt, dd, h3) {color: var(--gray-2e);}
 #container #contents .myshopArea .ec-base-table .ec-base-layer .ec-base-desc .term {color: #898989;}
 #container #contents :is(.myshopArea, .bd_form) :is(.ec-base-box, .ec-base-help, .ec-base-fold, .ec-base-prdInfo, .ec-base-desc) {border-color: var(--gray-45); color: #fff;}
@@ -3117,8 +3071,8 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate a {border-color: var(--gray-45); background-color: transparent; color: var(--gray-a7);}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate :is(a.this, a:hover) {border-color: #fff; color: #fff;}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate img {filter: invert(1);}
-#container #contents .myshopArea .qna_list .icon_ok {color: var(--gray-2e);}  /* 답변완료 : 흰 바탕 위 글자 */
-#container #contents .myshopArea .xans-board-read .qna_list .icon_ok {color: #fff;}  /* 상세의 답변완료는 테두리형(검정 바탕) */
+#container #contents .myshopArea .qna_list .icon_ok {color: var(--gray-2e);}
+#container #contents .myshopArea .xans-board-read .qna_list .icon_ok {color: #fff;}
 
 @media all and (max-width:1440px) {
     #container #contents .myshopArea {padding-left: calc(var(--side-pad) + 24rem);}
@@ -3131,7 +3085,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents:has(.myshopArea) {padding-bottom: 6.4rem !important;}
     #container #contents .myshopArea {min-height: 0; margin: 2.4rem auto 0; padding: 0 var(--side-pad);}
     #container #contents .myshopArea .titleArea--myshop {display: none;}
-    /* 왼쪽 메뉴 : 모바일은 내용 아래 (메인과 같은 모양) */
+    /* 왼쪽 메뉴 */
     #container #contents .myshopArea .xans-myshop-main {position: static; width: auto; margin: 4rem 0 0; padding: 2.4rem;}
     #container #contents .myshopArea .xans-myshop-main .my_menu_tit {display: none;}
     #container #contents .myshopArea .xans-myshop-main .subTitle {margin-bottom: 1.6rem;}
@@ -3141,7 +3095,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents .myshopArea .xans-myshop-main .my_cnt {display: block; margin-left: auto; font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; letter-spacing: var(--en-ls); color: #fff;}
     #container #contents .myshopArea .xans-myshop-main .menu li a:has(.my_cnt)::after {margin-left: 0;}
 
-    /* 입력 표 : 모바일은 항목 제목 바탕 없음 */
+    /* 입력 표 */
     #container #contents .myshopArea .ec-base-table.typeWrite th {background-color: transparent;}
     /* 목록 표 줄 */
     #container #contents .myshopArea .ec-base-table.typeList tr {border-color: var(--gray-45);}
@@ -3154,7 +3108,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody tr {margin: 0; border: 0;}
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td {border-bottom: 1px solid var(--gray-2e);}
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody tr:first-child td:last-child {border-bottom: 0;}
-    /* 할인 칸 : 제목은 왼쪽에 띄우고 내용은 한 덩어리 */
+    /* 할인 칸 */
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td:not(.contents) {position: relative; display: block; padding: 1.2rem 1.6rem 1.2rem calc(30% + 1.6rem); font-size: 1.3rem; line-height: 2rem; text-align: left; color: #fff;}
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td:not(.contents) .display_tablet_only {position: absolute; left: 1.6rem; top: 1.2rem; width: calc(30% - 2.4rem); padding: 0; font-size: 1.3rem; line-height: 2rem; color: var(--gray-a7);}
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.RW {display: none;}
@@ -3165,7 +3119,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 
 }
 
-/* 마이페이지 : 하위 페이지 (상품 · 수량 · 목록 머리) */
+/* 마이페이지 : 하위 페이지 */
 #container #contents :is(.myshopArea, .bd_form) :is(.ec-base-prdInfo, .ec-base-prdInfo .thumbnail) {background-color: transparent;}
 #container #contents :is(.myshopArea, .bd_form) .ec-base-prdInfo :is(.payDetail, .prdBox, .description) {border-color: var(--gray-45);}
 #container #contents :is(.myshopArea, .bd_form) :is(.up, .down, .qtyUp, .qtyDown) {border-color: var(--gray-45); background-color: var(--gray-1e);}
@@ -3197,11 +3151,11 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 /* 찜한 상품 : 옵션 */
 #container #contents .myshopArea .ec-base-prdInfo .optionStr {color: #fff;}
 
-/* 최근 본 상품 · 찜한 상품 : 썸네일 모서리 */
+/* 최근 본 상품 · 찜한 상품 */
 #container #contents .myshopArea :is(.xans-product-recentlist, .xans-myshop-wishlist) .thumbnail {border-radius: .8rem; overflow: hidden;}
 #container #contents .myshopArea :is(.xans-product-recentlist, .xans-myshop-wishlist) .thumbnail img {border-radius: .8rem;}
 
-/* 1:1 문의 목록 : 분류 탭 왼쪽 정렬 */
+/* 1:1 문의 목록 */
 #container #contents .myshopArea .xans-board-listpackage .board_cate_wrap {justify-content: flex-start;}
 
 /* 1:1 문의 글쓰기 · 수정 */
@@ -3235,7 +3189,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email1 {margin-right: .4rem;}
     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email2 {margin-left: .4rem;}
     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td #email3 {width: 100%; margin: .8rem 0 0;}
-    /* 답변 메일 : 질문 다음 줄에 예·아니오 */
+    /* 답변 메일 */
     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 {display: flex; flex-wrap: wrap; align-items: center; row-gap: .8rem;}
     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5::after {content: ""; order: 1; flex-basis: 100%;}
     #container #contents .myshopArea :is(.xans-board-write, .xans-board-modify) .ec-base-table.typeWrite td .gBlank5 :is(input, label) {order: 2;}
@@ -3245,7 +3199,6 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 }
 
 
-/* 내역 없음 (표 밖에 놓인 안내) */
 #container #contents :is(.myshopArea, .bd_form) p.message:not(.displaynone) {display: flex; flex-direction: column; align-items: center; margin: 0; padding: 12rem 0; border: 0; font-size: 1.4rem; line-height: 2rem; text-align: center; color: var(--gray-a7);}
 #container #contents :is(.myshopArea, .bd_form) p.message svg {display: block; width: 4.8rem; height: 4.8rem; margin: 0 auto 1.2rem;}
 
@@ -3257,7 +3210,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 #container #contents .xans-myshop-boardlistsearch .form select {width: 12rem; min-width: 0;}
 #container #contents .xans-myshop-boardlistsearch .form #search {width: 24rem; min-width: 0; padding: 0 1.6rem;}
 #container #contents .xans-myshop-boardlistsearch .form a {display: flex; align-items: center; justify-content: center; width: 8rem; min-width: 0; padding: 0; border-radius: .8rem;}
-/* 배송지 관리 : 고정 · 해제 버튼을 수정 버튼 크기로 */
+/* 배송지 관리 */
 #container #contents .myshopArea .xans-myshop-addrlist td:nth-child(2) a {display: inline-flex; width: auto; height: 3.2rem; margin: 0;}
 #container #contents .myshopArea .xans-myshop-addrlist td:nth-child(2) a.btnEm {color: #fff !important;}
 
@@ -3272,9 +3225,9 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents .xans-myshop-boardlistsearch .form #search {flex: 1; width: auto;}
     #container #contents .xans-myshop-boardlistsearch .form a {flex: none; width: 7.2rem;}
     #container #contents .myshopArea .xans-myshop-addrlist td:nth-child(2) a {height: auto; margin: .8rem 0 .4rem;}
-    /* 회원정보 수정 : 휴대전화 — 번호 칸 한 줄, 수정 버튼은 아래 줄 */
-    #container #contents .myshopArea td.formGroup:has(> #mobile1) {flex-wrap: wrap; align-items: center; gap: .8rem;}
-    #container #contents .myshopArea td.formGroup > :is(#mobile1, #mobile2, #mobile3) {flex: 1 1 0; width: auto; min-width: 0; height: 4.4rem; margin: 0; box-sizing: border-box;}
+    /* 회원정보 수정 */
+    #container #contents .myshopArea td.formGroup:has(> :is(#phone1, #mobile1)) {flex-wrap: wrap; align-items: center; gap: .8rem;}
+    #container #contents .myshopArea td.formGroup > :is(#phone1, #phone2, #phone3, #mobile1, #mobile2, #mobile3) {flex: 1 1 0; width: auto; min-width: 0; height: 4.4rem; margin: 0; box-sizing: border-box;}
     #container #contents .myshopArea td.formGroup:has(> #mobile1) > :is(button, .txtInfo) {flex: 1 1 100%; margin: 0 !important;}
     #container #contents .myshopArea td.formGroup:has(> #mobile1) > button {display: flex; align-items: center; justify-content: center; height: 4.4rem; padding: 0; border-radius: .8rem;}
     #container #contents .myshopArea td.formGroup:has(> #mobile1) > button.displaynone {display: none;}
@@ -3310,7 +3263,6 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_recent:not(:has(.ce_list li)) {display: none;}
 .cart_empty .ce_tit {margin: 0 0 2.4rem; font-size: 2.8rem; line-height: 4rem; font-weight: 700; letter-spacing: -.04em; color: #fff;}
 .cart_empty .ce_slide {position: relative;}
-/* 테두리 · 호버로 커진 카드가 잘리지 않게 바깥 여백 */
 .cart_empty .ce_list {margin: -1rem; padding: 1rem;}
 #contents .cart_empty .ce_list ul {margin: 0; padding: 0; border: 0; list-style: none;}
 .cart_empty .ce_list li {display: flex; flex-direction: column; gap: 2.4rem; margin: 0; padding: 4rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); box-sizing: border-box; height: auto;}
@@ -3335,7 +3287,6 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_arr:is(:disabled, .swiper-button-disabled) {opacity: .4; cursor: default;}
 .cart_empty .ce_arr.swiper-button-lock {display: none;}
 
-/* 장바구니 상품 · 일반상품 제목 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .cart-container {margin: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 {margin: 0; border: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .title {padding: 1.6rem; border: 0; border-radius: .8rem; background-color: var(--gray-1e); pointer-events: none;}
@@ -3380,7 +3331,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap #ec-basketOptionModifyLayer .prdModify .title {margin: 0; font-size: 1.3rem;}
 #wrap #contents .cart_wrap #ec-basketOptionModifyLayer .prdModify li {margin: 0;}
 
-/* 수량 : - 숫자 + 누르면 바로 바뀜 */
+/* 수량 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity {grid-column: 4; grid-row: 1 / -1; align-self: center; display: block;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity .label,
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box [class^="btn"].sizeQty {display: none;}
@@ -3390,7 +3341,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity .ec-base-qty a.down {order: 0; border-right: 1px solid #e5e5e5; background-image: url(/morenvyimg/detail_qty_minus.svg);}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity .ec-base-qty a.up {order: 2; border-left: 1px solid #e5e5e5; background-image: url(/morenvyimg/detail_qty_plus.svg);}
 
-/* 금액 : 할인 전(취소선) · 주문금액 */
+/* 금액 : 할인 전 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price {grid-column: 5; grid-row: 1 / -1; align-self: center; display: none; margin: 0 4.8rem 2rem; text-align: center;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price:has(> li + li:not(.displaynone)) {display: block;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price li {display: none; font-size: 1.2rem; line-height: 2rem; font-weight: 400; color: var(--gray-a7);}
@@ -3404,7 +3355,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .sumPrice .txt,
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .sumPrice .txt strong {font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; font-weight: 400; color: #fff; white-space: nowrap;}
 
-/* 관심상품(하트) · 삭제(X) */
+/* 관심상품 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup {position: absolute !important; width: auto !important; left: 14.8rem; top: 10.8rem; right: auto; bottom: auto; z-index: 1; display: block; margin: 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .buttonGroup a:first-child {display: block; width: 4rem; height: 4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: url(/morenvyimg/nav_heart.svg) no-repeat center / 2.4rem; font-size: 0 !important; text-indent: -999rem; overflow: hidden;}
@@ -3438,7 +3389,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading {font-size: 1.6rem; line-height: 2rem; font-weight: 400; color: #fff;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading .data,
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item .heading strong {font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; font-weight: 600; letter-spacing: -.04em; color: #fff;}
-/* 총 할인금액 : - 붙이고 포인트 레드 */
+/* 총 할인금액 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading :is(.data, strong) {color: var(--point-red);}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item[id] .heading strong::before {content: "- ";}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary__item > .contents {margin: .4rem 0 0; padding: 0; border: 0; background: none;}
@@ -3459,7 +3410,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary .paymentPrice > :not(strong) {display: none;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .totalSummary .paymentPrice strong span {font-size: inherit; color: inherit;}
 
-/* 주문하기 (고른 상품 수) · 쇼핑 계속하기 */
+/* 주문하기 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox > .check:checked {counter-increment: cart_sel;}
 #wrap #contents .cart_wrap .xans-order-basketpackage #orderFixArea {display: none !important;}
 #wrap #contents .cart_wrap .xans-order-basketpackage #orderFixItem {display: block; margin: 1.6rem 0 0; padding: 0; background: none;}
@@ -3506,7 +3457,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .description .price li {line-height: 1.8rem;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity {grid-column: 3 / -1; grid-row: 4; justify-self: start;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .quantity .ec-base-qty {height: 3rem;}
-    /* 옵션 없는 상품 : 옵션 줄 없이 가격 · 수량을 올림 */
+    /* 옵션 없는 상품 */
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:not(:has(.optionGroup, .description > .ec-base-help:not(.displaynone))) > .thumbnail {grid-row: 1 / span 3;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:not(:has(.optionGroup, .description > .ec-base-help:not(.displaynone))) :is(.sumPrice, .description .price) {grid-row: 2;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox:not(:has(.optionGroup, .description > .ec-base-help:not(.displaynone))) .quantity {grid-row: 3;}
@@ -3642,7 +3593,6 @@ body:has(.store_wrap) #wrap {background-color: #000;}
     .bd_banner .m_arrows button:not(.swiper-button-disabled):hover {opacity: 1;}
 }
 
-/* 분류 : 전체 보임 */
 .bd_news .bd_banner.on + div .bd_cate {margin-top: 4rem;}
 #contents .bd_news .bd_cate .board_cate_wrap .swiper-slide:has(> button[value=""]) {display: block;}
 
@@ -3698,7 +3648,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 }
 #container #contents .bd_form .post_meta_row .txtInfo {display: block; width: 100%; margin: .8rem 0 0; padding: 0; font-size: 1.3rem; line-height: 1.8rem;}
 
-/* 게시판 수정 : 첨부파일 이름 · 삭제 */
+/* 게시판 수정 */
 #container #contents .bd_form td:has(input[type="file"]) {overflow-wrap: anywhere;}
 #container #contents .bd_form td input[type="checkbox"] + label {margin-left: .8rem; font-size: 1.4rem; line-height: 2rem; color: #fff; vertical-align: middle; cursor: pointer;}
 @media all and (max-width:1024px) {
@@ -3706,7 +3656,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
     #container #contents .bd_form .post_meta_row input[type="date"] {flex: 1; width: 0; min-width: 0; padding: 0 .8rem 0 1.2rem;}
 }
 
-/* 상세 : 위치 · 날짜 줄 숨김 */
+/* 상세 */
 .bd_view .detail .post_meta {display: none !important;}
 
 
@@ -3720,13 +3670,14 @@ body:has(.store_wrap) #wrap {background-color: #000;}
     --tpl-sub: color-mix(in srgb, #fff 70%, var(--tpl-bg));
 }
 .bd_view .detail .post_tpl {
-    box-sizing: border-box; display: grid; grid-template-columns: 50% minmax(0, calc(56rem + var(--side-pad))); column-gap: clamp(4rem, 4.2vw, 8rem);
+    box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) var(--tpl-vis-w) clamp(4rem, 4.2vw, 8rem) minmax(0, 56rem) minmax(var(--side-pad), 1fr);
+    --tpl-vis-w: max(36rem, min(calc(min(var(--tpl-vw, 100vw), 192rem) / 2), calc((100vh - var(--tpl-top, var(--head-h))) * .75)));
     position: relative; width: min(var(--tpl-vw, 100%), 192rem); max-width: none; margin: 0 0 0 calc((100% - min(var(--tpl-vw, 100%), 192rem)) / 2); padding: 0;
     background-color: var(--tpl-bg); font-family: var(--font-kr); font-size: 1.4rem; line-height: 2rem; color: #fff; text-align: left; word-break: keep-all; overflow-wrap: anywhere;
 }
 .bd_view .detail .post_tpl * {box-sizing: border-box; margin: 0; padding: 0; color: inherit; font-family: inherit;}
 .bd_view .detail .post_tpl > style {display: none;}
-/* 1920 넘는 화면 : 양옆 채움 */
+/* 1920 넘는 화면 */
 .bd_view .detail .post_tpl::before,
 .bd_view .detail .post_tpl::after {content: ""; position: absolute; top: 0; bottom: 0; width: max(0px, calc((var(--tpl-vw, 100%) - 100%) / 2));}
 .bd_view .detail .post_tpl::before {right: 100%; background: linear-gradient(var(--tpl-visual), var(--tpl-visual)) var(--tpl-bg);}
@@ -3737,11 +3688,12 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 .bd_view .detail .post_tpl .tpl_en {font-family: var(--font-en); letter-spacing: var(--en-ls);}
 
 /* 사진 */
-.bd_view .detail .post_tpl .tpl_visual {position: relative; background-color: var(--tpl-visual);}
-.bd_view .detail .post_tpl .tpl_visual img {position: sticky; top: var(--tpl-top, var(--head-h)); aspect-ratio: 3 / 4; object-fit: cover;}
+.bd_view .detail .post_tpl .tpl_visual {position: relative; grid-column: 1 / 3; background-color: var(--tpl-visual);}
+.bd_view .detail .post_tpl .tpl_visual .fr-video {display: contents;}
+.bd_view .detail .post_tpl .tpl_visual :is(img, video) {display: block; position: sticky; width: var(--tpl-vis-w) !important; max-width: 100%; height: auto !important; margin-left: auto; top: var(--tpl-top, var(--head-h)); aspect-ratio: 3 / 4; object-fit: cover;}
 
 /* 본문 */
-.bd_view .detail .post_tpl .tpl_body {display: flex; flex-direction: column; gap: 6.4rem; min-width: 0; padding: 8rem var(--side-pad) 12rem 0;}
+.bd_view .detail .post_tpl .tpl_body {display: flex; flex-direction: column; gap: 6.4rem; grid-column: 4; min-width: 0; padding: 8rem 0 12rem;}
 .bd_view .detail .post_tpl .tpl_top {display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem;}
 .bd_view .detail .post_tpl .tpl_artist {display: inline-flex; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; font-weight: 500; letter-spacing: var(--en-ls); color: var(--tpl-sub);}
 .bd_view .detail .post_tpl .tpl_artist::after,
@@ -3756,6 +3708,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 .bd_view .detail .post_tpl .tpl_more {flex: none; display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; font-size: 1.3rem; line-height: 2rem; color: var(--tpl-sub); cursor: pointer;}
 .bd_view .detail .post_tpl .tpl_more[aria-expanded="true"]::after {rotate: -90deg;}
 .bd_view .detail .post_tpl .tpl_more[aria-expanded="false"]::after {rotate: 90deg;}
+.bd_view .detail .post_tpl a.tpl_more::after {content: none;}
 
 /* 카드 */
 .bd_view .detail .post_tpl .tpl_card {display: flex; flex-direction: column; gap: 1.6rem; padding: 2.4rem; border-radius: .8rem; background-color: var(--tpl-card);}
@@ -3783,10 +3736,13 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 .bd_view .detail .post_tpl .tpl_guide_tit {font-size: 1.6rem; line-height: 2.4rem; font-weight: 600;}
 
 /* 지도 */
-.bd_view .detail .post_tpl .tpl_map {overflow: hidden; border-radius: .8rem;}
+.bd_view .detail .post_tpl .tpl_map {overflow: hidden; border-radius: .8rem; clip-path: inset(0 round .8rem);}
 .bd_view .detail .post_tpl .tpl_map iframe {display: block; width: 100% !important; height: 40rem !important; border: 0;}
 
-/* 접기 : 사진은 200 까지만 보이고 흐리게 */
+/* 사진 */
+.bd_view .detail .post_tpl :is(.tpl_fold, .tpl_img) {overflow: hidden; border-radius: .8rem;}
+
+/* 접기 */
 .bd_view .detail .post_tpl .tpl_fold.is_fold {position: relative; max-height: 20rem; overflow: hidden;}
 .bd_view .detail .post_tpl .tpl_fold.is_fold::after {content: ""; position: absolute; inset: auto 0 0; height: 12rem; background: linear-gradient(transparent, var(--tpl-bg));}
 .bd_view .detail .post_tpl .tpl_hide.is_fold {display: none;}
@@ -3804,19 +3760,19 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 
 /* 영상 */
 .bd_view .detail .post_tpl .tpl_videos {overflow: hidden;}
-.bd_view .detail .post_tpl .tpl_video {position: relative; flex: none; width: 36rem; height: 24rem; overflow: hidden; border-radius: .8rem; background-color: var(--tpl-card);}
+.bd_view .detail .post_tpl .tpl_video {position: relative; flex: none; width: 36rem; height: 24rem; overflow: hidden; border-radius: .8rem; clip-path: inset(0 round .8rem); background-color: var(--tpl-card);}
 .bd_view .detail .post_tpl .tpl_video :is(iframe, video, img, .fr-video) {display: block; width: 100% !important; height: 100% !important; border: 0; object-fit: cover;}
 .bd_view .detail .post_tpl .tpl_cover {position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; cursor: inherit;}
 
-/* 템플릿 글 : 글 제목 · 댓글 · 이전글 다음글 숨김 */
+/* 템플릿 글 */
 .bd_read:has(.post_tpl) :is(.bd_head, .bd_view_head, .bd_pw, .xans-board-commentpackage, .xans-board-movement) {display: none;}
 .bd_read:has(.post_tpl) .bd_view .detail {margin-top: 0;}
 
 @media all and (max-width:1024px) {
     .bd_view .detail .post_tpl {grid-template-columns: minmax(0, 1fr); padding: 0;}
-    .bd_view .detail .post_tpl .tpl_visual {position: static;}
-    .bd_view .detail .post_tpl .tpl_visual img {position: static;}
-    .bd_view .detail .post_tpl .tpl_body {gap: 4rem; padding: 4rem var(--side-pad);}
+    .bd_view .detail .post_tpl .tpl_visual {position: static; grid-column: auto;}
+    .bd_view .detail .post_tpl .tpl_visual :is(img, video) {position: static; width: 100% !important;}
+    .bd_view .detail .post_tpl .tpl_body {grid-column: auto; gap: 4rem; padding: 4rem var(--side-pad);}
     .bd_view .detail .post_tpl .tpl_artist {font-size: 1.4rem; line-height: 2rem;}
     .bd_view .detail .post_tpl .tpl_title {font-size: 2.4rem; line-height: 3.6rem;}
     .bd_view .detail .post_tpl .tpl_head {font-size: 1.8rem; line-height: 3.2rem;}
@@ -3844,7 +3800,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 /* -------------------------------------------------------------------
     회원 : 회원정보 수정
 ---------------------------------------------------------------------- */
-/* 필수 표시 : 회원가입과 같은 빨간 점 · 글자와 8px */
+/* 필수 표시 */
 #container #contents .xans-member-edit th img.icoRequired {margin-right: .8rem;}
 
 /* 주문내역 조회 : 조건 상자 */
@@ -3856,7 +3812,6 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 
 /* -------------------------------------------------------------------
     옵션 선택 레이어 : 사이트 팝업 톤
-    popup.html 로 따로 열려 mcss 변수가 없어 값을 직접 씀
 ---------------------------------------------------------------------- */
 @font-face {font-family: "Klavika"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/klavika/klavika-regular-webfont.woff) format("woff");}
 @font-face {font-family: "Klavika"; font-weight: 500 600; font-style: normal; font-display: swap; src: url(/fonts/klavika/klavika-medium-webfont.woff) format("woff");}
@@ -3921,3 +3876,37 @@ body:has(.store_wrap) #wrap {background-color: #000;}
     #popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal,
     #popup #custom_option .ec-base-button[class*="gColumn"] > a span {font-size: 1.5rem !important;}
 }
+
+/* 옵션 선택 레이어 : 검정 배경 */
+body#popup:has(#custom_option),
+#popup #custom_option,
+#popup #custom_option :is(.header, .content, .ec-base-button) {background-color: #000;}
+@media (min-width: 480px) {
+    body#popup:has(#custom_option)::after {content: ""; position: fixed; top: 0; bottom: 0; left: 0; z-index: 1100; width: 1px; background-color: rgba(255,255,255,.2); pointer-events: none;}
+}
+#popup #custom_option.ec-base-layer > .header {border-bottom-color: #454545;}
+#popup #custom_option.ec-base-layer > .header h2 {color: #fff;}
+#popup #custom_option.ec-base-layer > .header .btnClose svg path {stroke: #fff;}
+#popup #custom_option .productNormal {border-bottom-color: #454545;}
+#popup #custom_option .content .xans-product-option tr th {color: #fff !important;}
+#popup #custom_option .inner .name,
+#popup #custom_option .inner .name strong {color: #fff;}
+#popup #custom_option .content .xans-product-option select {border-color: #fff; background: transparent url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.6rem center / 1.6rem; color: #fff; -webkit-appearance: none; appearance: none;}
+#popup #custom_option .content .xans-product-option select option {background-color: #000; color: #fff;}
+#popup #custom_option .content #totalProducts tbody.option_products tr,
+#popup #custom_option .content #totalProducts tbody.add_products tr {background-color: #1e1e1e;}
+#popup #custom_option .content #totalProducts td .product,
+#popup #custom_option .content #totalProducts td .product strong,
+#popup #custom_option .content #totalProducts .right span {color: #fff;}
+#popup #custom_option .content #totalProducts td .product span {color: #a7a8aa;}
+#popup #custom_option .content #totalProducts .delete {background-image: url(/morenvyimg/detail_opt_close.svg);}
+#popup #custom_option #totalPrice {border-top-color: #454545; background-color: transparent;}
+#popup #custom_option #totalPrice .title,
+#popup #custom_option #totalPrice .total strong,
+#popup #custom_option #totalPrice .total em {color: #fff;}
+#popup #custom_option #totalPrice .title span {color: #a7a8aa;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal {border-color: #454545; background-color: transparent;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal,
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal span {color: #fff;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnSubmit {border-color: #e0270b; background-color: #e0270b;}
+#popup #custom_option .ec-base-button[class*="gColumn"] > a.btnSubmit span {color: #fff;}

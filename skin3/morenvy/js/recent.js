@@ -1,4 +1,4 @@
-/* 최근 검색어 : 이 기기에만 저장, 화면에는 글자로만 그림 */
+/* 최근 검색어 */
 jQuery(function ($) {
     var KEY = 'recent_list';
     var MAX = 10;
@@ -79,10 +79,10 @@ function getCookiefss(name) {
     if (index == -1) {
         return null;
     }
-    index = lims.indexOf("=", index) + 1; // first character
+    index = lims.indexOf("=", index) + 1;
     var endstr = lims.indexOf(';', index);
     if (endstr == -1) {
-        endstr = lims.length; // last character
+        endstr = lims.length;
     }
     return unescape(lims.substring(index, endstr));
 }

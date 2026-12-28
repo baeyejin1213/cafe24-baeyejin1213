@@ -1,16 +1,16 @@
-/**  기존꺼 */
+/* 기존꺼 */
 body #topBanner{height:46px; background-color:#000000; }
 .txt_close em {
     color: #ffffff;
 }
 
 
-/**  기존꺼 */
+/* 기존꺼 */
 
-/**추가 */
+/* 추가 */
 
 #topBanner a:after{background: none !important;}
-/**추가 */
+/* 추가 */
 
 
 #promotionBanner {

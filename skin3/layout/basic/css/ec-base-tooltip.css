@@ -66,7 +66,6 @@
   .shippingFee .wrap td { white-space:normal; }
   .shippingFee .wrap .info { margin:0; color:#7d7d7d; }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     .ec-base-tooltip { width:88%; margin:5px auto 0; }
     .ec-base-tooltip .edge { display:none; }
@@ -75,7 +74,6 @@
     .shippingFee .btnStrong { display:inline-block; padding:12px 20px; height:40px; font-size:13px; box-sizing:border-box; border:1px solid transparent; line-height:1; font-weight:normal; text-decoration:none; vertical-align:middle; word-spacing:-0.5px; letter-spacing:0; text-align:center; white-space:nowrap; color:#fff; background-color:#000; }  
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
 	.shippingFee { position:relative; }
     .shippingFee .ec-base-tooltip { margin:10px 0 0 -150px; width:360px; }

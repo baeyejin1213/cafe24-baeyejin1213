@@ -165,13 +165,11 @@ span.noBorder input { border:none !important; width:auto !important; height:auto
 .ec-base-step li:not(:last-child):after { content:""; display:inline-block; width:8px; height:8px; vertical-align:middle; border-left: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; -webkit-transform: rotate(-135deg); transform: rotate(-135deg); }
 .ec-base-step .selected { color:#000; }
 
-/********************* Mobile *********************/
 @media all and (max-width:767px) {
     .gInnerMargin { margin:0 16px; }
     .titleArea { margin:40px 16px 30px; }
 }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     /* titleArea */
     .titleArea { text-align:center; }
@@ -186,7 +184,6 @@ span.noBorder input { border:none !important; width:auto !important; height:auto
 
 }
 
-/********************* Tablet *********************/
 @media all and (min-width:768px) and (max-width:1024px) {
     .gInnerMargin { margin:0 24px; }
     .titleArea { margin:40px 24px 30px; }
@@ -194,7 +191,6 @@ span.noBorder input { border:none !important; width:auto !important; height:auto
     .path { margin:0 24px; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     .titleArea { margin:45px 0 40px; text-align:center; }
     .titleArea h2 { display:inline-block; color:#000; color:var(--font-color-heading); font-size:30px; }

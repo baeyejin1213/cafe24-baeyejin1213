@@ -10,7 +10,7 @@
 <header id="header" class="h_type02">
 	<div class="h_inner">
 		<div class="h_left">
-			<!-- 상단 : 로고 (페이지가 열릴 때 한 번 움직임. 움직임 = mcss.css "로고 애니메이션") -->
+			<!-- 상단 : 로고 -->
 			<h1 class="h_logo"><a href="/" title="YG SELECT"><!--@import(/morenvyimg/logo_ani.svg)--></a></h1>
 
 			<!-- 상단 : 메뉴 -->
@@ -19,7 +19,7 @@
 				<ul class="h_category">
 					<li class="h_artist"><a href="/product/list.html?cate_no=24" class="cate" cate="?cate_no=24">ARTIST</a></li>
 				</ul>
-				<!-- 상단 : 추가 메뉴 (사이드 메뉴와 같은 영역) -->
+				<!-- 상단 : 추가 메뉴 -->
 				<!-- 앱스토어 - 배너관리자 - [공통 : 수동 카테고리] 에서 수정가능합니다. (타이틀 = 메뉴 이름, 링크1 = 주소, HTML = 하위 메뉴 목록)
 				     HTML 에 하위 메뉴(<ul><li><a>)를 넣은 메뉴만 마우스를 올리면 ARTIST 와 같은 하위 메뉴 상자가 나옴 (mcommon.js). 사이드 메뉴와 같은 HTML -->
 				<ul class="h_add morenvy-banner-area" area_id="5a97">
@@ -34,7 +34,7 @@
 			<li class="wish"><a href="/myshop/wish_list.html" title="좋아요"><!--@import(/morenvyimg/ico_heart.svg)--></a></li>
 			<li class="user">
 				<a href="/myshop/index.html" title="마이페이지"><!--@import(/morenvyimg/ico_my.svg)--></a>
-				<!-- 상단 : 회원 메뉴 (아이콘에 마우스를 올리면 열림, 로그인 전/후 메뉴가 다름) -->
+				<!-- 상단 : 회원 메뉴 -->
 				<div class="user_menu">
 					<ul module="Layout_statelogoff">
 						<li><a href="/member/join.html">회원가입</a></li>
@@ -50,7 +50,7 @@
 				</div>
 			</li>
 			<li class="alarm app_only">
-				<!-- 상단 : 알림함 (브랜드앱 전용) -->
+				<!-- 상단 : 알림함 -->
 				<!--@import(/section/h_app_alarm.html)-->
 			</li>
 			<li class="cart" module="Layout_orderBasketcount"><a href="/order/basket.html" title="장바구니"><!--@import(/morenvyimg/ico_bag.svg)--><span class="count {$basket_count_display|display}">{$basket_count}</span></a></li>
@@ -59,7 +59,7 @@
 				<!-- 상단 : 해외몰 -->
 				<!--@import(/section/h_lang.html)-->
 			</li>
-			<!-- 상단 : 로그아웃 (PC, 로그인했을 때만) -->
+			<!-- 상단 : 로그아웃 -->
 			<li class="logout" module="Layout_stateLogon"><a href="{$action_logout}">로그아웃</a></li>
 		</ul>
 	</div>
@@ -72,7 +72,7 @@
 		$product_page=/product/detail.html
 		$category_page=/product/list.html
 	-->
-	<!-- 검색창 줄 : 모바일 = 뒤로 · 검색창 · 장바구니, PC = 검색창만 -->
+	<!-- 검색창 줄 -->
 	<div class="sch_head">
 		<button type="button" class="sch_close" title="닫기"><!--@import(/morenvyimg/ico_back.svg)--></button>
 		<!-- 검색창 : 문구 수정 -->

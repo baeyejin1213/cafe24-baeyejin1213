@@ -53,12 +53,10 @@
     .ec-base-button.gFixed > .ec-base-button,
 	.ec-base-button.gFixed > .ec-base-button[class*="gColumn"] { margin:10px 11px; }
 
-/********************* Mobile *********************/
 @media all and (max-width:767px) {
     .btnMore {display: block; }
 }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
       /* size */
     [class^='btn'].sizeS { padding:10px 20px; height:32px; font-size:12px; }
@@ -86,7 +84,7 @@
     	.ec-base-button.gBreak > [class^='btn'] + [class^='btn'],
         .ec-base-button.gBreak .gBreak [class^='btn'] + [class^='btn'] { margin:10px 0 0; }
     	.ec-base-button .ec-base-button[class*="gColumn"] { margin:0 -5px; }
-        /* gColumnM (mobile only flex) */
+        /* gColumnM */
         .ec-base-button[class*="gMColumn"] { display:-webkit-flex; display:-moz-flex; display:-ms-flex; display:flex; -webkit-justify-content:center; -moz-justify-content:center; -ms-justify-content:center; justify-content:center; margin-left:11px; margin-right:11px; }
         .ec-base-button[class*="gMColumn"]:after { display:none; }
         .ec-base-button[class*="gMColumn"] [class^='btn'] { margin:0 5px; padding-left:8px; padding-right:8px; word-break:keep-all; word-wrap:break-word; white-space:normal; -webkit-flex:1; -moz-flex:1; -ms-flex:1; flex:1; display:-webkit-flex; display:-moz-flex; display:-ms-flex; display:flex; -webkit-align-items:center; -moz-align-items:center; -ms-align-items:center; align-items:center; -webkit-justify-content:center; -moz-justify-content:center; -ms-justify-content:center; justify-content:center; }
@@ -98,7 +96,6 @@
         .gInnerMargin.ec-base-button.gBottom { margin-left:0; margin-right:0; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     /* size */
     [class^='btn'].sizeS { padding:10px 20px; height:32px; font-size:12px; }

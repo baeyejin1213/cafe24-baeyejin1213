@@ -42,12 +42,11 @@ function toggleClass(element, handler, className){
 }
 
 /* morenvy.com 211208 준호 수정 */
-// function fixedHeader() {
+// function fixedHeader
 //     var header = document.getElementById("header");
 // 	var scrollY = window.pageYOffset || document.documentElement.scrollTop;
 // 	// var banH =  document.querySelector('.mh_banner').offsetHeight;
 
-//     if(scrollY > 0) {
 //         header.classList.add("fixed");
 //     } else {
 //         header.classList.remove("fixed");
@@ -55,17 +54,17 @@ function toggleClass(element, handler, className){
 //     }
 // }
 
-// function handleNav() {
+// function handleNav
 //     var btnNavs = document.querySelectorAll('.eNavFold');
 //     var btnClose = document.querySelector('#aside .btnClose');
 //     var dimmed = document.querySelector('#layoutDimmed');
 //     var elements = document.getElementsByClassName("test");
-//     btnNavs.forEach( function(btnNav) {
-//         btnNav.addEventListener('click', function(){
+// btnNavs.forEach
+// btnNav.addEventListener
 //             document.body.classList.add('expand');
 //         });
 //     });
-//     btnClose.addEventListener('click', function(){
+// btnClose.addEventListener
 //         document.body.classList.remove('expand');
 //     });
 //     handleDimmed(dimmed, document.body, 'expand');
@@ -141,24 +140,21 @@ function bottomScroll(){
     }
 }
 
-// function bottomNav(){
+// function bottomNav
 //     var lastScrollTop = 0;
 //     var btnTop = document.querySelector('.bottom-nav__top');
 //     var fixedButton = document.getElementById("orderFixArea");
-//     if(fixedButton){
 //         document.body.classList.add("button--fixed");
 //     };
 
-// 	window.addEventListener("scroll", function(){
+// window.addEventListener
 // 		var scroll = window.pageYOffset || document.documentElement.scrollTop;
 //         var nav = document.querySelector('.bottom-nav');
-// 		if (scroll > lastScrollTop){
 // 			nav.classList.add('bottom-nav--hide');
 // 		} else {
 // 			nav.classList.remove('bottom-nav--hide');
 // 		}
 // 		// scroll bottom
-// 		if(scroll === document.body.scrollHeight - document.documentElement.offsetHeight){
 // 			nav.classList.remove('bottom-nav--hide');
 // 		}
 // 		lastScrollTop = scroll <= 0 ? 0 : scroll;
@@ -174,7 +170,7 @@ function bottomScroll(){
 
 // //    btnTop.addEventListener('click', function(){
 // //        window.scrollTo({
-// //          top: 0,
+// //          top: 0
 // //          behavior: 'smooth'
 // //        });
 // //    });

@@ -73,14 +73,14 @@ $(document).ready(function(){
                         aHtml.push('<li id="cate'+this.cate_no+'">');
                         var sHref = '#none';
                     }
-                    aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'</a> <span class="open_arr"></span>'); // 중분류
+                    aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'</a> <span class="open_arr"></span>');
 
                     if (aChild != undefined) {
                         aHtml.push('<div class="depth3"><ul>');
                         $(aChild).each(function() {
                             var sCateSelected = (checkInArray(sMyCateList, this.cate_no) == true) ? ' selected' : '';
-                            aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">'); /* 상세분류는 표시 안 함 */
-                            aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'</a> <span class="open_arr"></span>'); // 소분류
+                            aHtml.push('<li class="noChild" id="cate'+this.cate_no+'">');
+                            aHtml.push('<a href="'+this.link_product_list+'" class="cate" cate="'+this.param+'" ">'+this.name+'</a> <span class="open_arr"></span>');
                             aHtml.push('</li>');
                         });
                         aHtml.push('</ul></div>');

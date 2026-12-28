@@ -40,21 +40,18 @@ h1, h3 { margin:0; }
 #popup .ec-base-layer { border:0; }
 #popup .ec-base-layer .btnClose { top:5px; }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     .ec-base-layer { position:fixed; top:50%; left:0; right:0; min-width:320px; width:calc(100% - 32px); margin:0 auto; transform:translateY(calc(-50% + 0.5px)); }
     .ec-base-layer.typeSide {top: 0; left: 0; bottom: 0; width: 100%; transform: initial; }
     #popup .ec-base-layer { position:relative; top:auto; left:auto; width:100%; border:0; transform: initial; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     .ec-base-layer { min-width:308px; }
     .ec-base-layer.typeSide { top: 0; right: 0; left: auto; bottom: 0; width: 458px; }
   	.ec-base-layer.gAlert { width:360px; }
 }
 
-/********************* Mobile *********************/
 @media all and (max-width:440px) {
     #popup .xans-myshop-orderreceiverupdate.ec-base-layer,
     #receiver_update_form .xans-myshop-orderreceiverupdate.ec-base-layer { position:relative; top:0; transform:translateY(0); width:400px; margin:0;}

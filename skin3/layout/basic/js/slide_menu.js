@@ -134,7 +134,6 @@ $(document).ready(function(){
         var iCateNo = Number(methods.getParam(sParam, 'cate_no'));
         var hasClass =  $(this).parent().hasClass('selected');
         
-        //if ($(this).parent().attr('class') == 'xans-record- selected') {
         if(hasClass) {
             methods.close();
         } else {

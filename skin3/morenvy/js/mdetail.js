@@ -3,7 +3,7 @@ jQuery(function ($) {
     var isMo = function () { return window.innerWidth < 1025; };
 
 
-    /* 모바일 뒤로가기 : 이 사이트에서 들어왔으면 이전 페이지, 아니면 메인 */
+    /* 모바일 뒤로가기 */
     (function () {
         var $back = $('.xans-product-detail .h_back').first();
         if (!$back.length) return;
@@ -14,7 +14,7 @@ jQuery(function ($) {
     })();
 
 
-    /* 대표 이미지 슬라이드 + 썸네일 (PC) · 점 (모바일) */
+    /* 대표 이미지 슬라이드 + 썸네일 */
     var $keyImg = $('.swiper_keyimg');
     if ($keyImg.find('.swiper-slide').length) {
         var thumbList = document.querySelector('.imgArea .swiper_thumb .swiper-wrapper');
@@ -46,7 +46,7 @@ jQuery(function ($) {
         $(thumbList).on('click', 'li', function () { keySwiper.slideTo(Number(this.getAttribute('data-i')) || 0); });
     }
 
-    /* 대표 이미지 왼쪽 위 배지 : 상품 추가항목 1(#prdFlag), 비면 상품정보 표의 Flag 줄. 글자만 씀 */
+    /* 대표 이미지 왼쪽 위 배지 : 상품 추가항목 1 */
     (function () {
         var holder = document.getElementById('prdFlag'), txt = window.mFlagText ? window.mFlagText(holder) : '';
         if (!txt && window.mFlagText) txt = window.mFlagText($('.xans-product-detaildesign tr').filter(function () {
@@ -59,7 +59,7 @@ jQuery(function ($) {
         $keyImg[0].appendChild(b);
     })();
 
-    /* 한터차트 안내 이미지 : 추가항목 2(HANTEO) 값이 ht 일 때 */
+    /* 한터차트 안내 이미지 : 추가항목 2 */
     if ($.trim($('#detailHtChk').text()).toLowerCase() === 'ht') $('#prdDetail .chart_ban').prop('hidden', false);
 
     /* 판매 일정 · 배송 일정 : 값이 없으면 숨김 */
@@ -68,7 +68,6 @@ jQuery(function ($) {
         this.hidden = !(dd && ($.trim(dd.textContent) || dd.querySelector('img')));
     });
 
-    /* 가격 "원" 빼기 : 공통 할인율 계산(cal_percent)이 넣은 뒤에 */
     function stripWon() {
         $('.infoArea .prd_price > span, #totalProducts td.right, #totalPrice .total').each(function () {
             var w = document.createTreeWalker(this, NodeFilter.SHOW_TEXT, null, false), n;
@@ -83,7 +82,7 @@ jQuery(function ($) {
         if (box && 'MutationObserver' in window) new MutationObserver(stripWon).observe(box, {childList: true, subtree: true, characterData: true});
     })();
 
-    /* 오른쪽 정보 칸 고정 : 화면보다 길면 아래쪽이 화면 끝에 닿을 때 멈춤 */
+    /* 오른쪽 정보 칸 고정 */
     (function () {
         var info = document.querySelector('.detailArea .infoArea');
         if (!info) return;
@@ -99,7 +98,6 @@ jQuery(function ($) {
         if ('ResizeObserver' in window) new ResizeObserver(setTop).observe(info);
     })();
 
-    /* 세트상품 가격 : 상품정보 표에 판매가 줄이 없으면 공통 할인율 계산(cal_percent)이 돌지 않으므로 직접 계산 */
     function setPrice() {
         var $p = $('.infoArea > .mainArea .prd_price');
         if (!$('.xans-product-setproduct').length || !$p.length || $('.xans-product-detaildesign tr[rel="판매가"]').length) return;
@@ -126,7 +124,7 @@ jQuery(function ($) {
     var $dim = $('<div class="pop_dim"></div>').appendTo('body');
     function openPop($pop) {
         $('body > .layer_pop').removeClass('on');
-        if ($pop[0]) $pop[0].offsetHeight; // 처음 열 때도 올라오는 효과가 보이게
+        if ($pop[0]) $pop[0].offsetHeight;
         $pop.addClass('on');
         $dim.addClass('on');
         $('html').css('overflow', 'hidden');
@@ -152,14 +150,14 @@ jQuery(function ($) {
     $(document).on('click', '.layer_pop .pop_close, .pop_dim', closePop);
     $(document).on('keydown', function (e) { if (e.key === 'Escape') closePop(); });
 
-    /* 쿠폰 받기 완료 팝업이 뜨면 쿠폰 목록 팝업만 닫음 (딤은 유지) */
+    /* 쿠폰 받기 완료 팝업이 뜨면 쿠폰 목록 팝업만 닫음 */
     if (window.MutationObserver) {
         new MutationObserver(function () {
             if (document.getElementById('couponDownLayer')) $('body > #coupon_pop').removeClass('on');
         }).observe(document.body, {childList: true, subtree: true});
     }
 
-    /* 쿠폰 문구 : 77.0% → 77%, 원 단위 콤마 */
+    /* 쿠폰 문구 : 77.0% */
     function formatCoupon() {
         $('#coupon_pop .discount').each(function () {
             var text = $.trim($(this).text()).replace(/(\d+)\.0%/, '$1%');
@@ -204,7 +202,6 @@ jQuery(function ($) {
     });
 
 
-    /* 공통 배너 : 배너가 있으면 보이고, 2장 이상이면 자동 넘김 + 번호 */
     (function () {
         var ban = document.querySelector('.detail_ban');
         var area = ban && ban.querySelector('.morenvy-banner-area');
@@ -234,7 +231,7 @@ jQuery(function ($) {
     })();
 
 
-    /* 이벤트 안내 : 상품의 "게시판 URL" 글을 가져와 허용한 태그만 새로 그림 */
+    /* 이벤트 안내 */
     (function () {
         var box = document.querySelector('#prdDetail .notice_box');
         var $url = $('#detailEventLink');
@@ -244,7 +241,6 @@ jQuery(function ($) {
         }).find('td').first();
         if (!box || !$url.length || !window.fetch || !window.DOMParser || !window.URL) return;
 
-        /* 주소는 그대로 쓰지 않고 게시판 번호·글 번호만 꺼내 다시 만듦 */
         function postPath(v) {
             var u, q;
             try { u = new URL($.trim(v), location.origin); } catch (err) { return ''; }
@@ -262,7 +258,7 @@ jQuery(function ($) {
             var img = a.querySelector('img');
             return SHOP.test(a.textContent) || /^show(Pc|Mo|Mb)$/i.test(a.className) || !!(img && SHOP.test((img.getAttribute('src') || '') + ' ' + (img.getAttribute('alt') || '')));
         }
-        /* 글자색 · 배경색 : 어두운 바탕에 맞춰 검정 글자는 흰색, 검정 배경은 흰 배경 + 검정 글자 (게시판 본문과 같은 규칙) */
+        /* 글자색 · 배경색 */
         function rgb(v) {
             var m = (v || '').match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
             if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
@@ -270,7 +266,6 @@ jQuery(function ($) {
         }
         function isDark(c) { return !!c && c[3] > 0 && c[0] === c[1] && c[1] === c[2] && c[0] <= 34; }
         function isWhite(c) { return !!c && c[3] > 0 && c[0] === 255 && c[1] === 255 && c[2] === 255; }
-        /* 값은 setProperty 로만 넣어 브라우저가 걸러 냄. 돌려주는 값 = 자식이 배경 위에 있는지 */
         function paint(n, el, onBg) {
             var s = n.style, color = s.color || (n.tagName.toUpperCase() === 'FONT' ? n.getAttribute('color') || '' : ''), bg = s.backgroundColor, c, b;
             if (s.display === 'inline-block') el.style.display = 'inline-block';
@@ -299,7 +294,7 @@ jQuery(function ($) {
             Array.prototype.forEach.call(from.childNodes, function (n) {
                 if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.nodeValue)); return; }
                 if (n.nodeType !== 1) return;
-                /* 비어 있는 안내 줄 (원본 글에 None 으로 찍힘) */
+                /* 비어 있는 안내 줄 */
                 if (n.classList.contains('event-notice') && /^(none|null|undefined)?$/i.test($.trim(n.textContent)) && !n.querySelector('img')) return;
                 var tag = n.tagName.toUpperCase(), el, v;
                 if (DROP.test(tag) || (tag === 'A' && isShop(n))) return;
@@ -356,7 +351,7 @@ jQuery(function ($) {
         }).catch(function () {});
     })();
 
-    /* 음반 판매량 집계 안내 : ALBUM 분류 상품만. 분류 경로에 없으면 ALBUM 분류 안에서 상품을 검색 */
+    /* 음반 판매량 집계 안내 : ALBUM 분류 상품만 */
     (function () {
         var box = document.querySelector('.chart_box');
         var no = $('.product_seq').val() || '';
@@ -383,7 +378,6 @@ jQuery(function ($) {
 
         get('/exec/front/Product/SubCategory').then(function (txt) {
             var albums = JSON.parse(txt).filter(function (c) { return isAlbum(String(c.name).replace(/<[^>]*>/g, '')); });
-            /* 아티스트를 알면 그 아티스트의 ALBUM 과 최상위 ALBUM 만 */
             if (path.length > 1 && path[0].name.toUpperCase() === 'ARTIST') {
                 albums = albums.filter(function (c) {
                     return Number(c.parent_cate_no) === 1 || path.some(function (p) { return p.no === String(c.parent_cate_no); });
@@ -401,7 +395,7 @@ jQuery(function ($) {
         }).catch(function () {});
     })();
 
-    /* MORE VIEW : 안내 + 상세정보를 합친 높이로 판단, 이미지가 늦게 떠도 다시 잼 */
+    /* MORE VIEW */
     (function () {
         var view = document.querySelector('#prdDetail .detail_view');
         if (!view) return;
@@ -435,7 +429,7 @@ jQuery(function ($) {
         $('html, body').stop().animate({scrollTop: $target.offset().top - ($('#header').outerHeight() || 0) - gap}, 400);
     });
 
-    /* 상품고시정보 : <hr> 로 나뉜 한·영·일·중 중 이 몰의 언어만 남김 (몰 번호 1~4 순서) */
+    /* 상품고시정보 */
     (function () {
         var info = document.querySelector('#prdInfo .payment_info');
         var hr = info ? info.querySelectorAll('hr') : [];
@@ -490,7 +484,7 @@ jQuery(function ($) {
     }
 
 
-    /* 아래 고정 구매 버튼(#orderFixArea) : 모바일만 */
+    /* 아래 고정 구매 버튼 */
     var $fix = $('#orderFixArea');
     var $box = $('#pop_option_box');
     var $holder = $('.option_holder');
@@ -536,7 +530,6 @@ jQuery(function ($) {
             openOption();
         }, true);
 
-        /* 손잡이 : 구매바에서 누르면 열고, 시트에서 누르면 닫음 */
         $(document).on('click', '#orderFixArea .sheet_handle', openOption);
         $(document).on('click', '#pop_option_box .sheet_handle', closeOption);
 
@@ -553,32 +546,30 @@ jQuery(function ($) {
 });
 
 
-/* 카카오톡 공유 : 카카오 앱 키를 넣고 주석을 풀면 공유 버튼에서 바로 씀 */
+/* 카카오톡 공유 */
 // Kakao.init('');
-// function sendLink() {
+// function sendLink
 //     var newURL = window.location.protocol + "//" + window.location.host + window.location.pathname;
 //     var sharetitle = jQuery(".xans-product-detail .infoArea .prd_name").first().text();
 //     var summary = jQuery(".xans-product-detail .infoArea .prd_desc").first().text();
 //     var shareimg = jQuery(".xans-product-detail .imgArea .swiper_keyimg .swiper-slide:first-child img").attr('src');
-//     Kakao.Link.sendDefault({
-//     objectType: 'feed',
+// Kakao.Link.sendDefault
+// objectType: 'feed'
 //     content: {
-//       title: sharetitle,
-//       description: summary,
-//       imageUrl: 'https:'+shareimg,
+// title: sharetitle
+// description: summary
+// imageUrl: 'https:'+shareimg
 //       link: {
-//         mobileWebUrl: newURL,
+// mobileWebUrl: newURL
 //         webUrl: newURL
 //       }
-//     },
 //     buttons: [
 //       {
-//         title: '웹으로 보기',
+// title: '웹으로 보기'
 //         link: {
-//           mobileWebUrl: newURL,
+// mobileWebUrl: newURL
 //           webUrl: newURL
 //         }
-//       },
 //     ]
 //   });
 // }
@@ -594,7 +585,7 @@ function shareFacebook() {
     var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
     if (isMobile) {
-        // 모바일은 직접 이동 (팝업 차단 방지)
+        // 모바일은 직접 이동
         location.href = shareUrl;
     } else {
         // PC는 팝업

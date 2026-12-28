@@ -22,11 +22,11 @@ body.expand #aside {
     height: calc(100vh - 100%);
     background-color: #fff;
     border-top: 1px solid var(--line01);
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 #header #aside::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera*/
+    display: none;
 }
 #header #aside a {
     display: block;
@@ -123,7 +123,6 @@ body.expand #aside {
     padding-top: 2.4rem;
 }
 
-/********************* Mobile *********************/
 @media all and (max-width: 767px) {
     body.expand {
         left: 292px;
@@ -182,7 +181,6 @@ body.expand #aside {
     }
 }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width: 1024px) {
     .navigation-menu__member .count {
         display: inline-block;
@@ -196,7 +194,6 @@ body.expand #aside {
     }
 }
 
-/********************* Tablet *********************/
 @media all and (min-width: 768px) and (max-width: 1024px) {
     #aside {
         left: -458px;
@@ -204,7 +201,6 @@ body.expand #aside {
     }
 }
 
-/********************* Tablet / PC *********************/
 @media all and (min-width: 768px) {
     #aside .btnClose {
         top: 40px;

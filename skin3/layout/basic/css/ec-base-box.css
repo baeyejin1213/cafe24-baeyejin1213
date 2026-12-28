@@ -32,19 +32,16 @@
 .ec-base-box.typeProduct .thumbnail { width:85px; }
 .ec-base-box.typeProduct .thumbnail img { max-width:65px; }
 
-/********************* Mobile / Tablet *********************/
 @media all and (max-width:1024px) {
     .ec-base-box.gPadding { padding:50px 18px 40px; }
     /* typeMember */
     .ec-base-box.typeMember { padding:50px 18px 40px; }
 }
 
-/********************* Tablet *********************/
 @media all and (min-width:768px) and (max-width:1024px) {
    .additionalInfo { margin:0 24px; }
 }
 
-/********************* PC *********************/
 @media all and (min-width:1025px) {
     .ec-base-box.gPadding { padding:74px 0; }
     /* typeMember */

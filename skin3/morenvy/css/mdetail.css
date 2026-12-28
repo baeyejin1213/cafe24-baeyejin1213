@@ -2,7 +2,7 @@
 
 #container #contents:has(.xans-product-detail) {max-width: none !important; padding: 0 !important;}
 body:has(.xans-product-detail) #wrap {background-color: #000;}
-/* 상세 안 공통 색 : 검은 화면 */
+/* 상세 안 공통 색 */
 #contents .xans-product-detail {--c-black: #fff; --c-grey: var(--gray-a7); --c-line: var(--gray-45); --c-bg: var(--gray-2e); padding: 4rem 0 16rem; font-family: var(--font-kr); color: #fff;}
 #contents .xans-product-detail h2,
 #contents .xans-product-detail h3,
@@ -14,11 +14,10 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 #contents .xans-product-detail .detailArea {box-sizing: border-box; max-width: calc(128rem + var(--side-pad) * 2); margin: 0 auto; padding: 0 var(--side-pad);}
 
 
-/* 상세 01 : 틀 (왼쪽 이미지·상세 / 오른쪽 정보 고정) */
+/* 상세 01 : 틀 */
 #contents .xans-product-detail .detailArea {display: grid; grid-template-columns: minmax(0, 1fr) 45.6rem; grid-template-rows: auto 1fr; column-gap: 6.4rem; align-items: start; font-size: 1.4rem; line-height: 2rem;}
 #contents .xans-product-detail .imgArea {grid-column: 1; grid-row: 1; display: block; width: auto; margin: 0;}
 #contents .xans-product-detail .detail_rest {grid-column: 1; grid-row: 2; min-width: 0; margin-top: 16rem;}
-/* 정보 칸이 화면보다 길면 --info-top(mdetail.js) 으로 아래쪽에 맞춰 멈춤 */
 #contents .xans-product-detail .infoArea {grid-column: 2; grid-row: 1 / span 2; position: sticky; top: var(--info-top, calc(var(--head-h) + 4rem)); display: block; width: auto; min-width: 0; margin: 0; padding: 0; font-size: 1.4rem; line-height: 2rem;}
 
 
@@ -32,8 +31,8 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 .imgArea .swiper_keyimg .swiper-slide {display: flex; align-items: center; justify-content: center; height: auto;}
 .imgArea .swiper_keyimg .swiper-slide img {width: 100%; height: 100%; object-fit: cover;}
 .imgArea .swiper-pagination-keyimg {display: none;}
-.imgArea .swiper_keyimg > .prd_flag {height: 4rem; border-bottom-right-radius: 1.6rem; font-size: 1.8rem; line-height: 4rem; letter-spacing: -.072rem;}  /* 추가항목 1 배지 : 시안 PC 상세 */
-.imgArea .swiper_keyimg:has(> .prd_flag) {border-radius: 0; clip-path: inset(0 round 1.6rem); -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000);}  /* 곡선에 흰빛이 비치지 않게 한 번에 자름 (mcss.css 배지 주석) */
+.imgArea .swiper_keyimg > .prd_flag {height: 4rem; border-bottom-right-radius: 1.6rem; font-size: 1.8rem; line-height: 4rem; letter-spacing: -.072rem;}
+.imgArea .swiper_keyimg:has(> .prd_flag) {border-radius: 0; clip-path: inset(0 round 1.6rem); -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000);}
 
 /* 썸네일 */
 .imgArea .swiper_thumb {margin-top: 1.6rem;}
@@ -128,7 +127,7 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 .spec_box td span {font-family: var(--font-kr) !important; font-size: 1.3rem !important; line-height: 2rem !important; font-weight: 400 !important; color: #fff !important;}
 .spec_box td a {color: inherit;}
 .spec_box td img {vertical-align: middle;}
-/* 적립금 자세히보기 (로그인하면 카페24가 붙임) */
+/* 적립금 자세히보기 */
 #contents .xans-product-detail .mileage_tooltip .button {display: none;}
 .spec_box:not(:has(tr:not([rel=""], [rel*="게시판"], [rel="상품명"], [rel="상품요약정보"], [rel*="간략설명"], [rel*="추가설명"], [rel="판매가"], [rel="소비자가"], [rel="할인판매가"], .displaynone))) {display: none;}
 
@@ -186,12 +185,12 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 #contents .xans-product-detail #pop_option_box .ec-product-radio label {display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.3rem; line-height: 2rem; color: var(--c-black); cursor: pointer;}
 #contents .xans-product-detail #pop_option_box .ec-product-radio input {margin: 0; accent-color: var(--c-black);}
 
-/* 수량 (옵션 없는 상품) */
+/* 수량 */
 #contents .xans-product-detail .pop_layer_content .ec-base-desc.quantity {display: flex; align-items: center; justify-content: space-between; margin: 2.4rem 0 0; padding: 0; border: 0;}
 #contents .xans-product-detail .pop_layer_content .ec-base-desc.quantity dt {width: auto; padding: 0; font-size: 1.4rem; line-height: 2rem; font-weight: 400;}
 #contents .xans-product-detail .pop_layer_content .ec-base-desc.quantity dd {padding: 0;}
 
-/* 세트상품 · 추가구성상품 : 같은 상자 모양 */
+/* 세트상품 · 추가구성상품 */
 #contents .xans-product-detail .pop_layer_content .productSet,
 #contents .xans-product-detail .pop_layer_content .add_item_box {margin: 2.4rem 0 0; padding: 0; border: 1px solid var(--c-line); border-radius: .8rem; overflow: hidden;}
 #contents .xans-product-detail .pop_layer_content .productSet > .title,
@@ -278,7 +277,6 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 #contents .xans-product-detail #totalProducts tbody > tr.option:not(:has(tbody tr)) {display: none;}
 #contents .xans-product-detail #totalProducts tbody td {display: block; padding: 0; border: 0; line-height: 2rem; text-align: left;}
 #contents .xans-product-detail #totalProducts tbody td:first-child {grid-column: 1 / -1; padding-right: 3.6rem; padding-bottom: 1.6rem; font-size: 1.3rem; line-height: 2.4rem; color: #fff; word-break: keep-all;}
-/* 상품명 줄만 흰색, 옵션명 줄은 회색 */
 #contents .xans-product-detail #totalProducts tbody td .product {margin: 0; padding: 0; font-size: 1.3rem; line-height: 2.4rem; font-weight: 400; color: var(--gray-a7);}
 #contents .xans-product-detail #totalProducts tbody td .product::first-line {color: #fff;}
 #contents .xans-product-detail #totalProducts tbody td .product span {font-size: 1.3rem; color: var(--gray-a7);}
@@ -359,7 +357,7 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 #contents .xans-product-detail .chart_box {display: flex; align-items: center; justify-content: center; gap: 4rem; margin-top: 2.4rem; padding: 1.2rem 2.4rem; border-radius: .8rem; background-color: var(--gray-2e);}
 #contents .xans-product-detail .chart_box:not(.on) {display: none;}
 #contents .xans-product-detail .chart_box p {font-size: 1.4rem; line-height: 2rem; letter-spacing: -.028rem; color: #fff; white-space: nowrap;}
-#contents .xans-product-detail .chart_box .chart_logo {display: flex; flex: none; align-items: center; font-size: 0;} /* 이미지 사이에 공백 문자가 들어가서 gap 대신 margin */
+#contents .xans-product-detail .chart_box .chart_logo {display: flex; flex: none; align-items: center; font-size: 0;}
 #contents .xans-product-detail .chart_box .chart_logo img {display: block; width: auto; height: 3.6rem;}
 #contents .xans-product-detail .chart_box .chart_logo img + img {height: 3.2rem; margin-left: 1.6rem;}
 
@@ -373,7 +371,7 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 #contents .xans-product-detail .eventArea {margin-top: 2.4rem;}
 
 
-/* 상세 01 : 아래 고정 구매바 · 옵션 시트 (모바일만, mdetail.js 가 .on / .is_open 을 붙임) */
+/* 상세 01 */
 #wrap #orderFixArea {display: none !important;}
 #wrap #orderFixArea.on {position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: block !important; margin: 0; padding: 6.4rem 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); border: 0; border-radius: 2.4rem 2.4rem 0 0; background-color: #000; box-sizing: border-box;}
 body.fix_option_open #wrap #orderFixArea.on {padding-top: 2.4rem; border-radius: 0;}
@@ -399,12 +397,12 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 .xans-product-additional .detail_menu li a {display: block; padding-bottom: 2.3rem; border-bottom: 1px solid var(--gray-45); font-family: var(--font-kr); font-size: 1.8rem; line-height: 2.4rem; text-align: center; color: var(--gray-a7);}
 .xans-product-additional .detail_menu li.select a {border-bottom-color: #fff; font-weight: 600; color: #fff;}
 
-/* 이벤트 안내 + 상세정보 : --view-h 보다 길면 접고 MORE VIEW */
+/* 이벤트 안내 + 상세정보 */
 /* 한터차트 안내 */
-#prdDetail .chart_ban {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem; margin-top: 8rem;} /* 칸이 좁으면 글 · 로고 단위로 줄바꿈 */
+#prdDetail .chart_ban {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem; margin-top: 8rem;}
 #prdDetail .chart_ban[hidden] {display: none;}
 #prdDetail .chart_ban p {margin: 0; font-size: 1.8rem; line-height: 2.4rem; font-weight: 600; color: #fff; white-space: nowrap;}
-#prdDetail .chart_ban_logo {display: flex; flex: none; align-items: center; font-size: 0;} /* 이미지 사이에 공백 문자가 들어가서 gap 대신 margin */
+#prdDetail .chart_ban_logo {display: flex; flex: none; align-items: center; font-size: 0;}
 #prdDetail .chart_ban_logo img {display: block; width: auto; height: 3.2rem;}
 #prdDetail .chart_ban_logo img + img {margin-left: 2.4rem;}
 #prdDetail .chart_ban:not([hidden]) + .detail_view {margin-top: 8rem;}
@@ -414,7 +412,7 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 #prdDetail .detail_view.open .view_con {max-height: none;}
 #contents .xans-product-detail .view_more {position: absolute; left: 50%; bottom: 8.7rem; display: flex; align-items: center; justify-content: center; gap: .8rem; width: 24rem; height: 5rem; padding: 0 2rem 0 2.4rem; border: 1px solid var(--btn-line); border-radius: 10rem; box-sizing: border-box; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.032rem; color: #fff; translate: -50% var(--btn-y, 0);}
 #contents .xans-product-detail .view_more[hidden] {display: none;}
-/* 버튼 호버 : mcss.css "양옆이 둥근 테두리 버튼 호버" */
+/* 버튼 호버 */
 .view_more::after,
 .notice_go::after {content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: url(/morenvyimg/ico_arrow_r.svg) no-repeat 50% 50% / 100%;}
 .view_more::after {transform: rotate(90deg);}
@@ -462,12 +460,11 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 #contents #prdInfo .prdInfo_text td {padding: 1.6rem 0 1.6rem 2.4rem; border: 0; text-align: left; vertical-align: top;}
 
 
-/* 상세 03 : 관련상품 (카드는 mcss.css "공통 : 상품 카드") */
+/* 상세 03 : 관련상품 */
 #contents .xans-product-detail .product_relation {box-sizing: border-box; max-width: calc(128rem + var(--side-pad) * 2); margin: 16rem auto 0; padding: 0 var(--side-pad);}
 .product_relation .m_title {margin-bottom: 4rem;}
 .product_relation .m_title h2 {font-family: var(--font-en); font-size: 2.8rem; line-height: 4rem; font-weight: 700; color: #fff;}
 .product_relation .slide_wrap {position: relative;}
-/* 여백 1rem = 호버로 커진 카드가 안 잘리게 */
 .product_relation .prd_slide.swiper {margin: -1rem; padding: 1rem; overflow: hidden;}
 .product_relation .swiper-wrapper {margin: 0; padding: 0;}
 .product_relation .prd_item.swiper-slide {box-sizing: border-box; width: calc((100% - 7.2rem) / 4); height: auto; margin: 0;}
@@ -524,10 +521,10 @@ body > .layer_pop button {padding: 0; border: 0; background: none; font-family: 
 #coupon_pop.layer_pop .coupon .button svg {display: block; width: 4rem; height: 4rem;}
 #coupon_pop.layer_pop .coupon .button svg path {stroke: var(--gray-2e);}
 #coupon_pop.layer_pop #btn_all_coupondown {display: flex; align-items: center; justify-content: center; height: 5.6rem; margin-top: 2.4rem; padding: 0; border: 0; border-radius: .8rem; background: var(--gray-1e); font-size: 1.6rem; line-height: 2.4rem; font-weight: 700; color: #fff;}
-/* 쿠폰 받기 결과 : 카페24 가 띄우는 결과 창을 쿠폰 팝업 위로 */
+/* 쿠폰 받기 결과 */
 body #couponDownLayer {z-index: 1600;}
 
-/* 공유 : 카카오는 앱 키를 넣기 전까지 숨김 */
+/* 공유 */
 .sns_popup .share_list {display: flex; justify-content: center; gap: 1.6rem; margin: 0; padding: 0;}
 .sns_popup .share_list li {margin: 0;}
 .sns_popup .share_list li:has(.share_kakao) {display: none;}
@@ -539,7 +536,7 @@ body #couponDownLayer {z-index: 1600;}
 
 
 /* -------------------------------------------------------------------
-    모바일 (1024px 이하)
+    모바일
 ------------------------------------------------------------------- */
 @media all and (max-width:1024px) {
     /* 헤더 : 로고 대신 뒤로가기 */
@@ -560,8 +557,8 @@ body #couponDownLayer {z-index: 1600;}
     #contents .xans-product-detail .detail_rest {margin-top: 8rem;}
 
     .imgArea .swiper_keyimg {border-radius: 0;}
-    .imgArea .swiper_keyimg > .prd_flag {height: 3.2rem; border-bottom-right-radius: .8rem; font-size: 1.4rem; line-height: 3.2rem; letter-spacing: -.056rem;}  /* 시안 MO 상세 */
-    .imgArea .swiper_keyimg:has(> .prd_flag) {clip-path: none; -webkit-mask-image: none; mask-image: none;}  /* 모바일 사진은 각진 모서리 */
+    .imgArea .swiper_keyimg > .prd_flag {height: 3.2rem; border-bottom-right-radius: .8rem; font-size: 1.4rem; line-height: 3.2rem; letter-spacing: -.056rem;}
+    .imgArea .swiper_keyimg:has(> .prd_flag) {clip-path: none; -webkit-mask-image: none; mask-image: none;}
     .imgArea .swiper_thumb {display: none;}
     .imgArea .swiper_keyimg > .swiper-pagination-keyimg {position: absolute; left: 0; right: 0; bottom: 1.6rem; z-index: 2; display: flex; justify-content: center; gap: .8rem;}
     .imgArea .swiper_keyimg > .swiper-pagination-keyimg .swiper-pagination-bullet {width: .6rem; height: .6rem; margin: 0; border-radius: 50%; background-color: var(--gray-2e); opacity: .4;}
@@ -613,7 +610,6 @@ body #couponDownLayer {z-index: 1600;}
 
     .detail_ban {margin: 0 var(--side-pad) 2.4rem;}
     .detail_ban .swiper {height: auto; aspect-ratio: 358 / 89;}
-    /* 모바일 이미지가 없으면 PC 이미지 */
     .detail_ban .ban_mo:has(img) {display: block;}
     .detail_ban .ban_pc:has(+ .ban_mo img) {display: none;}
     .xans-product-additional .detail_menu li a {padding-bottom: 2.3rem; font-size: 1.5rem; line-height: 2rem;}
@@ -624,7 +620,6 @@ body #couponDownLayer {z-index: 1600;}
     #prdDetail .notice_con .n_tit {margin-bottom: 2rem; font-size: 1.4rem; line-height: 2rem;}
     .notice_con .n_sub {margin-top: 2.4rem;}
     #prdDetail .notice_con > img + * {margin-top: 2.4rem;}
-    /* 이미지는 화면 너비까지 · 좁으면 가운데, 글만 좌우 여백 (관리자 인라인 margin·max-width 를 이김) */
     #prdDetail .detail_con {padding: 0; border-radius: 0;}
     #prdDetail .detail_con img {max-width: 100% !important; margin-left: auto !important; margin-right: auto !important;}
     #prdDetail .detail_con :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre, blockquote, div:not(:has(div, p, table))):not(:has(img, iframe, video)) {padding-left: var(--side-pad); padding-right: var(--side-pad);}
@@ -648,7 +643,6 @@ body #couponDownLayer {z-index: 1600;}
     .product_relation .m_arrows {display: none;}
 
     body > .layer_pop {left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 85vh; margin: 0; padding: 2.4rem 1.6rem calc(2.4rem + env(safe-area-inset-bottom)); border-radius: 2.4rem 2.4rem 0 0;}
-    /* 아래에서 올라오고, 닫으면 내려감 */
     body > .layer_pop {display: flex !important; visibility: hidden; transform: translateY(100%); transition: transform .4s cubic-bezier(.16, 1, .3, 1), visibility 0s .4s;}
     body > .layer_pop.on {visibility: visible; transform: none; transition-delay: 0s;}
     .layer_pop .pop_title h3 {font-size: 1.6rem; line-height: 2.4rem; letter-spacing: -.064rem;}
@@ -657,5 +651,5 @@ body #couponDownLayer {z-index: 1600;}
 }
 
 @media all and (max-width:767px) {
-    #prdDetail .chart_ban {flex-direction: column;} /* 휴대폰은 글 · 로고 · 글 세 줄 고정 */
+    #prdDetail .chart_ban {flex-direction: column;}
 }
