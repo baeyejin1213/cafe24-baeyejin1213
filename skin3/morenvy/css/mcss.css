@@ -603,7 +603,8 @@ html.is_app .app_only {display: block !important;}
 
 /* 해외몰 */
 .lang {position: relative;}
-.lang .lang_list {visibility: hidden; opacity: 0; position: absolute; z-index: 20; min-width: 9.6rem; margin: 0; padding: .8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: #000; list-style: none; transition: opacity .2s, visibility .2s;}
+.lang .lang_list {visibility: hidden; opacity: 0; position: absolute; z-index: 20; display: flex; flex-direction: column; min-width: 9.6rem; margin: 0; padding: .4rem .8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: #000; box-shadow: 0 .4rem .2rem rgba(0,0,0,.25); list-style: none; transition: opacity .2s, visibility .2s;}
+:is(#header, #footer) .lang .lang_list {padding: .4rem .8rem;}  /* #header.h_type02 ul {padding: 0} 보다 우선 */
 #header .lang .lang_list {top: calc(100% + 1.2rem); right: -.8rem;}
 #header .lang .lang_list::before {content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1.4rem;}
 .lang.open .lang_list,
@@ -611,9 +612,14 @@ html.is_app .app_only {display: block !important;}
 @media (hover: hover) {
     #header .lang:hover .lang_list {visibility: visible; opacity: 1;}
 }
-.lang .lang_list a {display: block; padding: .4rem .8rem; border-radius: .8rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: rgba(255,255,255,.6) !important; white-space: nowrap;}
-.lang .lang_list a:hover,
-.lang .lang_list .on a {background-color: var(--gray-1e); color: #fff !important;}
+/* 회원 아이콘 하위 메뉴와 같게 */
+.lang .lang_list li {position: relative; z-index: 0; padding: .4rem 0;}
+.lang .lang_list li::before {content: ""; position: absolute; inset: .4rem 0; z-index: -1; border-radius: .8rem; transition: background-color .2s;}
+.lang .lang_list a {display: block; padding: .4rem .8rem; font-family: var(--font-en); font-size: 1.3rem; line-height: 2rem; font-weight: 400; white-space: nowrap; color: #fff !important; transition: color .2s;}
+.lang .lang_list li:hover::before,
+.lang .lang_list li:focus-within::before {background-color: var(--gray-1e);}
+.lang .lang_list:has(> li:hover) > li:not(:hover) > a,
+.lang .lang_list:has(> li:focus-within) > li:not(:focus-within) > a {color: rgba(255,255,255,.4) !important;}
 
 
 /* -------------------------------
