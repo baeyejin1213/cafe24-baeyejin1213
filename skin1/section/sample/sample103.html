@@ -18,7 +18,7 @@
         <div class="p_sec01">
             <picture class="bg">
                 <source srcset="/web/promotion/project/270101_TheYearOfRedFleece/hero_m.webp" media="(max-width: 1024px)">
-                <img src="/web/promotion/project/270101_TheYearOfRedFleece/hero.webp" alt="벨벳 의자 위에 쌓아 올린 골든 플리스 스웨터 다섯 벌" fetchpriority="high">
+                <img src="/web/promotion/project/270101_TheYearOfRedFleece/hero_v2.webp" alt="벨벳 의자 위에 쌓아 올린 골든 플리스 스웨터 다섯 벌" fetchpriority="high">
             </picture>
             <div class="txt fadeEl">
                 <p class="t01 nova fadeCh fadeInUp">2027 · New Year</p>
@@ -74,7 +74,7 @@
             <div class="inner fadeEl">
                 <p class="date nova fadeCh fadeInUp"><span>1.1 (Fri)</span><i></i><span>1.10 (Sun)</span></p>
                 <h3 class="tit freight fadeCh fadeInUp" style="animation-delay: .15s;"><em>New Year Exclusive</em><br><span class="times">15%</span> Coupon</h3>
-                <p class="desc fadeCh fadeInUp" style="animation-delay: .3s;">붉은 양의 해를 맞이하여 브룩스브라더스의 오랜 상징,<br>골든 플리스를 담은 스웨터 셀렉션을 선보입니다.</p>
+                <p class="desc fadeCh fadeInUp" style="animation-delay: .3s;">붉은 양의 해를 기념하는 특별한 혜택.<br>골든 플리스 스웨터 셀렉션을 추가 15% 할인 혜택으로 만나보세요.</p>
                 <a href="/exec/front/newcoupon/IssueDownload?coupon_no=6087049003900000051&amp;is_popup=T" target="_blank" class="coupon nova fadeCh fadeInUp" style="animation-delay: .45s;">
                     <span class="left">
                         <span class="t01">15% OFF</span>
@@ -442,7 +442,7 @@
 
         /* 상품 진열 */
         .xans-project-package .xans-project-list {padding: 0; max-width: 100%;}
-        .xans-project-package .xans-project-list h3 {margin-top: 0;}
+        .xans-project-package .xans-project-list h3 {max-width: 1840px; padding: 0 40px; margin: 0 auto 40px;}
         .xans-project-package .xans-project-list h3 span {padding: 0; z-index: 0;}
         .xans-project-package .xans-project-productlist {max-width: 1840px; padding: 0 40px; margin: 0 auto;}
 
@@ -591,6 +591,7 @@
             #project_wrap .p_sec06 .btn + .btn {margin-left: clamp(.68rem, 2.222vw, 1.2rem);}
 
             /* 상품 진열 */
+            .xans-project-package .xans-project-list h3 {padding: 0 16px; margin-bottom: 16px;}
             .xans-project-package .xans-project-productlist {padding: 0 16px;}
         }
     </style>
@@ -649,9 +650,11 @@
                 const $target = $($(this).attr("href"));
                 if (!$target.length) return;
                 const header = $("#mHeader .box_gnb").outerHeight() || 0;
-                const menu = $(this).closest(".p_sec06").length ? $(".xans-project-package .project_menu").outerHeight() || 0 : 0;
+                const $menu = $(".xans-project-package .project_menu");
+                const isMenu = $(this).closest(".p_sec06").length && $menu.length;
+                const fixed = isMenu ? (parseFloat($menu.css("top")) || header) + $menu.outerHeight() : header;
                 $("html, body").stop().animate({
-                    scrollTop: $target.offset().top - header - menu
+                    scrollTop: $target.offset().top - fixed
                 }, 600);
             });
 
