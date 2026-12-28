@@ -1943,12 +1943,12 @@ body:has(.bd_wrap) #wrap {background-color: #000;}
 
 /* 상세 : 버튼 */
 .bd_btns {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 8rem;}
-.bd_btns .bd_list_btn {display: flex; align-items: center; justify-content: center; width: 12rem; height: 4.8rem; border-radius: .8rem; background-color: #fff; font-size: 1.4rem; line-height: 2rem; color: var(--gray-1e); transition: opacity .2s;}
+.bd_btns .bd_list_btn {display: flex; align-items: center; justify-content: center; width: 12rem; height: 4.8rem; box-sizing: border-box; border: 1px solid var(--gray-45); border-radius: .8rem; background: none; font-size: 1.4rem; line-height: 2rem; color: #fff; transition: border-color .2s;}
 .bd_btns_r,
 .bd_btns_r > span:not(.displaynone) {display: flex; flex-wrap: wrap; gap: .8rem;}
 .bd_btns_r a:not(.displaynone) {display: flex; align-items: center; justify-content: center; min-width: 12rem; height: 4.8rem; margin: 0; padding: 0 1.6rem; border: 1px solid var(--gray-45); border-radius: .8rem; background: none; font-size: 1.4rem; color: #fff; transition: border-color .2s;}
 @media (hover: hover) {
-    .bd_btns .bd_list_btn:hover {opacity: .8;}
+    .bd_btns .bd_list_btn:hover {border-color: #fff;}
     .bd_btns_r a:not(.displaynone):hover {border-color: #fff;}
 }
 

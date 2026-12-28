@@ -412,6 +412,17 @@ $(document).ready(function () {
             noDrag(vis);
             vis.hidden = false;
             wrap.classList.add('has_visual');
+            /* 헤더가 비주얼 위에 있는 동안만 투명 */
+            var hdEl = document.getElementById('header'), underBusy = false;
+            var under = function () {
+                underBusy = false;
+                document.body.classList.toggle('cv_under', vis.getBoundingClientRect().bottom > (hdEl ? hdEl.offsetHeight : 0));
+            };
+            under();
+            window.addEventListener('scroll', function () {
+                if (!underBusy) { underBusy = true; requestAnimationFrame(under); }
+            }, {passive: true});
+            window.addEventListener('resize', under);
             var setDrag = initCursor(vis, pcBox);
             if (!window.Swiper) return;
             if (holder !== pcBox) {
@@ -508,6 +519,7 @@ $(document).ready(function () {
         function finalBox(name) {
             var c = bar.cloneNode(true);
             c.style.cssText = 'position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; pointer-events: none;';
+            c.style.width = bar.style.width;
             each(c.querySelectorAll('button'), function (x) { x.style.transition = 'none'; });
             bar.appendChild(c);
             var b = c.querySelector('[data-tab="' + name + '"]'), box = b ? [b.offsetLeft, b.offsetWidth] : null;
@@ -522,6 +534,28 @@ $(document).ready(function () {
             pill.style.setProperty('--w', box[1] + 'px');
             if (!slide) { void pill.offsetWidth; pill.style.removeProperty('transition'); }
         }
+        /* 탭 전체 너비 : 어느 탭이 켜져도 같게 = 세 경우 중 가장 넓은 값 (남는 폭은 space-between) */
+        function fixWidth() {
+            var c = bar.cloneNode(true), max = 0, btns = c.querySelectorAll('[data-tab]');
+            c.style.cssText = 'position: absolute; left: 0; top: 0; width: max-content; margin: 0; visibility: hidden; pointer-events: none;';
+            each(btns, function (x) { x.style.transition = 'none'; });
+            bar.parentNode.appendChild(c);
+            each(btns, function (on) {
+                each(btns, function (x) { x.classList.toggle('on', x === on); });
+                max = Math.max(max, c.getBoundingClientRect().width);
+            });
+            bar.parentNode.removeChild(c);
+            bar.style.width = Math.ceil(max) + 'px';
+        }
+        fixWidth();
+        var fixAt = window.innerWidth;
+        window.addEventListener('resize', function () {
+            if (window.innerWidth === fixAt) return;
+            fixAt = window.innerWidth;
+            fixWidth();
+            placePill(false);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fixWidth(); placePill(false); });
         /* 누르면 굵기·여백이 바뀌어 막대 너비도 바뀜 */
         var clickAt = 0;
         placePill(false);
@@ -852,7 +886,7 @@ $(document).ready(function () {
             var nameEl = wrap.querySelector('.cate_name');
             box.querySelector('.ci_name').textContent = (nameEl && nameEl.textContent.trim()) || plain(b.getAttribute('data-name'));
 
-            /* 위치 : 헤더 바로 아래부터 화면 끝까지 */
+            /* 위치 : 화면 전체(헤더는 투명하게 위에), 분류 이름은 헤더 아래 */
             var head = wrap.querySelector('.cate_head');
             if (head) {
                 var headCopy = head.cloneNode(true);
@@ -863,13 +897,33 @@ $(document).ready(function () {
             function place() {
                 var hd = document.getElementById('header');
                 box.style.setProperty('--ci-top', Math.max(0, hd ? hd.getBoundingClientRect().bottom : 0) + 'px');
+                tone();
             }
+            /* 헤더 뒤에 보이는 이미지 띠의 평균 밝기 → 밝으면 헤더 글자·아이콘 검정(intro_light) */
+            function tone() {
+                var hd = document.getElementById('header'), h = hd ? hd.offsetHeight : 0;
+                var W = bgEl.clientWidth, H = box.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
+                if (!h || !W || !H || !iw || !ih) return;
+                var s = Math.max(W / iw, H / ih), pos = getComputedStyle(img).objectPosition.split(' ');
+                var x = (W - iw * s) * (parseFloat(pos[0]) || 0) / 100, y = (H - ih * s) * (parseFloat(pos[1]) || 0) / 100;
+                var cv = document.createElement('canvas'), g = cv.getContext('2d'), sum = 0;
+                cv.width = 32;
+                cv.height = 4;
+                try {
+                    g.drawImage(img, -x / s, -y / s, W / s, h / s, 0, 0, 32, 4);
+                    var d = g.getImageData(0, 0, 32, 4).data;
+                    for (var i = 0; i < d.length; i += 4) sum += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+                    document.body.classList.toggle('intro_light', sum / (d.length / 4) > 150);
+                } catch (e) { /* 다른 도메인 이미지면 읽을 수 없음 → 흰색 그대로 */ }
+            }
+            img.addEventListener('load', tone);
+            /* intro_open 이 띠배너를 숨기므로 먼저 붙이고 위치를 잼 */
+            document.body.classList.add('intro_open');
             window.scrollTo(0, 0);
             place();
             window.addEventListener('resize', place);
             window.addEventListener('load', place);
             box.hidden = false;
-            document.body.classList.add('intro_open');
             fadeHold();
             if (window.mFadeKeep) window.mFadeKeep();
             requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); setTimeout(done, 650); }); });
@@ -879,7 +933,13 @@ $(document).ready(function () {
             function close() {
                 if (box.classList.contains('out')) return;
                 box.classList.add('out');
-                document.body.classList.remove('intro_open');
+                /* 띠배너가 위에서 내려오며 헤더를 밀어 내림 */
+                var ban = document.querySelector('.txt_ban2');
+                if (ban) {
+                    ban.classList.add('ban_in');
+                    ban.addEventListener('animationend', function () { ban.classList.remove('ban_in'); }, {once: true});
+                }
+                document.body.classList.remove('intro_open', 'intro_light');
                 window.removeEventListener('resize', place);
                 var shop = wrap.querySelector('.cate_tabs [data-tab="shop"]');
                 if (shop && shop.getAttribute('aria-selected') !== 'true') shop.click();

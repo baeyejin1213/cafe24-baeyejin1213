@@ -173,7 +173,7 @@
         var dotsBox = $('.kv_dots', sec);
         var btnPlay = $('.kv_play', sec);
         var btnPause = $('.kv_pause', sec);
-        var cur = 0, swiper = null, hold = false, moving = false, playT = null;
+        var cur = 0, swiper = null, hold = false, moving = false, playT = null, paused = false;
 
         /* 찰나 : 배너의 플레이어 */
         var vdGo = false;
@@ -257,7 +257,7 @@
             try { yt.f.contentWindow.postMessage(JSON.stringify(msg), YT); } catch (err) {}
         }
         function ytCmd(yt, func, args) { post(yt, {event: 'command', func: func, args: args || [], id: yt.i, channel: 'widget'}); }
-        function ytWant(yt) { return yt.i === cur && !document.hidden && !hold && !moving; }
+        function ytWant(yt) { return yt.i === cur && !document.hidden && !hold && !moving && !paused; }
         function ytApply(yt, restart) {
             if (!yt.ready) return;
             if (ytWant(yt)) {
@@ -388,17 +388,21 @@
         function playMedia() {
             slides.forEach(function (el, i) {
                 $$('video', el).forEach(function (v) {
-                    if (i === cur && !document.hidden && !hold && !moving) {
+                    if (i === cur && !document.hidden && !hold && !moving && !paused) {
                         vdLoad(v);
                         try { v.currentTime = 0; } catch (err) {}
                         var p = v.play();
                         if (p && p.catch) p.catch(function () {});
                     } else {
                         v.pause();
+                        if (i === cur && paused) { try { v.currentTime = 0; } catch (err) {} }
                     }
                 });
             });
-            yts.forEach(function (yt) { ytApply(yt, true); });
+            yts.forEach(function (yt) {
+                ytApply(yt, true);
+                if (paused && yt.i === cur && yt.ready) ytCmd(yt, 'seekTo', [0, true]);
+            });
         }
         function next() { if (swiper) swiper.slideNext(); }
         function autoOn() { return !!(swiper && swiper.autoplay && swiper.autoplay.running); }
@@ -417,9 +421,17 @@
             playMedia();
             if (moving) playT = setTimeout(function () { moving = false; playMedia(); vdNear(); }, activeVideo() ? 200 : 400);
         }
+        /* 재생 · 일시정지 버튼 : 자동 넘김 + 가운데 영상 */
         function setPlaying(on) {
             btnPlay.classList.toggle('on', !on);
             btnPause.classList.toggle('on', on);
+            paused = !on;
+            var v = activeVideo(), yt = activeYT();
+            if (!on) { if (v) v.pause(); if (yt) ytCmd(yt, 'pauseVideo'); }
+            else if (!hold && !moving && !document.hidden) {
+                if (v) { vdLoad(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                if (yt) ytApply(yt, false);
+            }
             if (!swiper || !swiper.autoplay) return;
             if (on) swiper.autoplay.start(); else swiper.autoplay.stop();
         }
@@ -493,7 +505,7 @@
         document.addEventListener('visibilitychange', function () {
             var v = activeVideo(), yt = activeYT();
             if (document.hidden) { if (v) v.pause(); if (yt) ytCmd(yt, 'pauseVideo'); }
-            else if (!hold && !moving) { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
+            else if (!hold && !moving && !paused) { if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (yt) ytApply(yt, false); }
         });
 
         /* 인트로가 돌면 끝날 때까지 자동 넘김을 멈춰 둠 */
