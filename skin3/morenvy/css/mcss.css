@@ -759,7 +759,7 @@ body.searchOn #footer {z-index: 97;}
 html.is_app #footer.f_type02 .f_app {display: none;}
 
 /* 퀵 탑 */
-.quick_top {visibility: hidden; opacity: 0; position: fixed; right: 4rem; bottom: 4rem; z-index: 90; display: flex; align-items: center; justify-content: center; width: 5.2rem; height: 5.2rem; padding: 0; border-radius: 50%; background-color: rgba(255,255,255,.8); color: #000; cursor: pointer; transform: translateY(1rem); transition: opacity .3s, visibility .3s, transform .3s, background-color .2s;}
+.quick_top {visibility: hidden; opacity: 0; position: fixed; right: 4rem; bottom: 4rem; z-index: 100; display: flex; align-items: center; justify-content: center; width: 5.2rem; height: 5.2rem; padding: 0; border-radius: 50%; background-color: rgba(255,255,255,.8); color: #000; cursor: pointer; transform: translateY(1rem); transition: opacity .3s, visibility .3s, transform .3s, background-color .2s;}
 .quick_top.on {visibility: visible; opacity: 1; transform: none;}
 .quick_top svg {display: block; width: 2.8rem; height: 2.8rem;}
 body.searchOn .quick_top {visibility: hidden; opacity: 0;}
@@ -1643,20 +1643,30 @@ body:has(.list_project) #wrap {background-color: #000;}
 body:has(.list_project) #header.h_type02 {transition: top .3s ease;}
 body.h_hide:has(.list_project) #header.h_type02 {top: calc(var(--head-h) * -1);}
 
-/* 상단 비주얼 */
-.list_project .pj_visual img {display: block; width: 100%; height: auto;}
+/* 타이틀 */
+.list_project .pj_head .page_title {max-width: calc(128rem + var(--side-pad) * 2); margin: 0 auto; padding: 4rem var(--side-pad);}
+.list_project .pj_head .page_name {margin: 0; font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; font-weight: 700; color: #fff; word-break: keep-all;}
+.list_project .pj_head .page_name font {color: inherit;}
+.list_project .pj_head:has(.page_name img) .page_title {max-width: none; padding: 0;}
+.list_project .pj_head:has(.page_name img) .page_name {font-size: 0; line-height: 0;}
+
+/* 상단·하단 이미지 (타이틀 이미지 포함) */
+.list_project :is(.pj_visual, .pj_head:has(.page_name img) .page_name) img {display: block; width: 100%; height: auto;}
 @media all and (min-width:1025px) {
-    .list_project .pj_visual img {width: auto; min-width: 77.08vw; max-width: 100%; max-height: 66.67vw; margin: 0 auto; object-fit: contain;}
+    .list_project :is(.pj_visual, .pj_head:has(.page_name img) .page_name) img {width: auto; min-width: 77.08vw; max-width: 100%; max-height: 66.67vw; margin: 0 auto; object-fit: contain;}
 }
-.list_project .pj_visual img:nth-of-type(n+2) {display: none;}
+.list_project .pj_visual[hidden] {display: none;}
+.list_project .pj_bottom {margin-top: 16rem;}
+.list_wrap.list_project:has(.pj_bottom img) {padding-bottom: 0;}
 
 /* 구역 이동 탭 */
 .list_project .pj_tab {position: sticky; top: var(--head-h); z-index: 90; overflow: hidden; margin-top: 6.4rem; padding: 1.6rem var(--side-pad); background-color: #000; transition: top .3s ease;}
 .list_project .pj_visual[hidden] + .pj_tab {margin-top: 2.4rem;}
+.list_project .pj_head:has(.page_name img) + .pj_visual[hidden] + .pj_tab {margin-top: 6.4rem;}
 body.h_hide .list_project .pj_tab {top: 0;}
 .list_project .pj_tab[hidden] {display: none;}
 .list_project .pj_tab .swiper {max-width: 128rem; margin: 0 auto; overflow: hidden;}
-.list_project .pj_tab .swiper-wrapper {width: max-content; margin: 0 auto; border-radius: 10rem; background-color: var(--gray-1e);}
+.list_project .pj_tab .swiper-wrapper {justify-content: space-between; width: max-content; margin: 0 auto; border-radius: 10rem; background-color: var(--gray-1e);}
 .list_project .pj_tab li {flex: none; width: auto; margin: 0; padding: 0 1.2rem; transition: padding .5s cubic-bezier(.16, 1, .3, 1);}
 .list_project .pj_tab li.first {padding-left: 2.4rem;}
 .list_project .pj_tab li.last {padding-right: 2.4rem;}
@@ -1683,8 +1693,9 @@ body.h_hide .list_project .pj_tab {top: 0;}
 
 @media all and (max-width:1024px) {
     .list_wrap.list_project {padding-bottom: 6.4rem;}
-    .list_project .pj_visual:has(img:nth-of-type(2)) img:nth-of-type(1) {display: none;}
-    .list_project .pj_visual img:nth-of-type(2) {display: block;}
+    .list_project .pj_head .page_title {padding: 2.4rem var(--side-pad);}
+    .list_project .pj_head .page_name {font-size: 2.8rem; line-height: 4rem;}
+    .list_project .pj_bottom {margin-top: 12rem;}
 
     .list_project .pj_tab {margin-top: 2.4rem; padding: 1.6rem 0;}
     .list_project .pj_tab .swiper {max-width: none; padding: 0 var(--side-pad);}

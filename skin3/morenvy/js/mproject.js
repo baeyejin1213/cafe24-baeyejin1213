@@ -11,14 +11,16 @@
         if (window.mStripWon) window.mStripWon(wrap);
         window.addEventListener('load', function () { if (window.mStripWon) window.mStripWon(wrap); });
 
-        /* 상단 이미지가 없으면 비주얼 자리 숨김 */
-        var vis = wrap.querySelector('.pj_visual');
-        if (vis && !vis.querySelector('img')) vis.hidden = true;
+        /* 이미지가 없는 상단·하단 이미지 자리는 숨김 */
+        var vis = wrap.querySelectorAll('.pj_visual');
+        each(vis, function (v) { if (!v.querySelector('img')) v.hidden = true; });
 
         var maps = [];
-        if (vis) each(vis.querySelectorAll('img[usemap]'), function (img) {
+        each(wrap.querySelectorAll('.pj_head img[usemap], .pj_visual img[usemap]'), function (img) {
             var name = img.getAttribute('usemap').replace(/^#/, '');
-            each(vis.querySelectorAll('map'), function (map) {
+            var next = img.nextElementSibling;
+            var own = next && next.tagName === 'MAP' ? [next] : img.parentNode.querySelectorAll('map');
+            each(own, function (map) {
                 if (map.name.replace(/^#/, '') !== name) return;
                 map.name = name;
                 each(map.querySelectorAll('area[coords]'), function (area) {
@@ -94,6 +96,7 @@
         function finalBox() {
             var c = wrapper.cloneNode(true);
             c.style.cssText = 'position: absolute; left: 0; top: 0; transform: none; transition: none; visibility: hidden; pointer-events: none;';
+            c.style.width = wrapper.style.width;
             each(c.children, function (x) { x.style.transition = 'none'; });
             bar.appendChild(c);
             var li = c.children[Array.prototype.indexOf.call(wrapper.children, tabs[cur])];
@@ -132,9 +135,35 @@
             clearTimeout(upTimer);
             upTimer = setTimeout(function () { if (swiper) { swiper.update(); placePill(false); } }, slide ? 550 : 0);
         }
+        /* 탭 전체 너비 : 어느 탭이 켜져도 같게 = 가장 넓은 경우 (남는 폭은 space-between) */
+        var tabAt = tabs.map(function (li) { return Array.prototype.indexOf.call(wrapper.children, li); });
+        function fixWidth() {
+            var c = wrapper.cloneNode(true), max = 0;
+            c.style.cssText = 'position: absolute; left: 0; top: 0; width: max-content; transform: none; visibility: hidden; pointer-events: none;';
+            each(c.children, function (x) { x.style.transition = 'none'; });
+            bar.appendChild(c);
+            var kids = tabAt.map(function (k) { return c.children[k]; });
+            kids.forEach(function (on) {
+                kids.forEach(function (x) { x.classList.toggle('on', x === on); });
+                max = Math.max(max, c.getBoundingClientRect().width);
+            });
+            bar.removeChild(c);
+            /* 줄보다 길어 끌어 보는 경우는 고정하지 않음 (끌기 범위가 어긋나지 않게) */
+            var el = bar.querySelector('.swiper'), cs = getComputedStyle(el);
+            var avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            wrapper.style.width = max <= avail ? Math.ceil(max) + 'px' : '';
+            if (swiper) swiper.update();
+        }
+        fixWidth();
         select(0, false);
-        window.addEventListener('resize', function () { placePill(false); });
-        window.addEventListener('load', function () { placePill(false); });
+        var fixAt = window.innerWidth;
+        function refit() { fixWidth(); placePill(false); }
+        window.addEventListener('resize', function () {
+            if (window.innerWidth !== fixAt) { fixAt = window.innerWidth; fixWidth(); }
+            placePill(false);
+        });
+        window.addEventListener('load', refit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
         /* 탭·헤더에 가리지 않는 높이 */
         function topGap(down) {

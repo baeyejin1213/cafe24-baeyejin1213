@@ -30,7 +30,7 @@ input {box-sizing: border-box;}
 .v2 #wrap #mCafe24Order .orderArea {padding: 0;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo {padding: 0;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo + .ec-base-prdInfo {margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--c-line);}
-.v2 #wrap #mCafe24Order .ec-base-prdInfo .thumbnail {align-self: flex-start; width: 8.8rem; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; background-color: #fff; overflow: hidden;}
+.v2 #wrap #mCafe24Order .ec-base-prdInfo .thumbnail {align-self: flex-start; width: 8.8rem; height: auto; aspect-ratio: 1; border: 0; border-radius: .8rem; background-color: #fff; overflow: hidden;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .thumbnail img {border-radius: 0;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .description .prdName {font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: var(--c-black);}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .description .prdName a {color: inherit;}
@@ -39,7 +39,7 @@ input {box-sizing: border-box;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo .btnRemove {height: 2rem;}
 .v2 #wrap #mCafe24Order .ec-base-prdInfo + .ec-base-prdInfo .btnRemove {top: 1.6rem;}
 .v2 #wrap #mCafe24Order .orderArea .totalPrice {margin-top: 2.4rem;}
-.v2 #wrap #mCafe24Order .orderArea .totalPrice .title {padding: 1.4rem 1.6rem; border-radius: 0; background-color: var(--c-bg); font-size: 1.3rem; color: var(--c-grey2);}
+.v2 #wrap #mCafe24Order .orderArea .totalPrice .title {padding: 1.4rem 1.6rem; border-radius: .8rem; background-color: var(--c-bg); font-size: 1.3rem; color: var(--c-grey2);}
 .v2 #wrap #mCafe24Order .orderArea .totalPrice .deliveryFee {font-family: var(--font-en); font-size: 1.4rem; font-weight: 600; line-height: 2rem; color: var(--c-black);}
 
 .v2 #wrap #mCafe24Order .ec-base-tab {margin-bottom: 2.4rem;}
@@ -90,13 +90,14 @@ input {box-sizing: border-box;}
 .v2 #wrap #mCafe24Order .ec-base-table .ec-address .ec-address-zipcode .btnBasic:hover {border-color: var(--c-black);}
 .v2 #wrap #ec-jigsaw-area-paymethod .btnWrap .btnNormal.selected,
 .v2 #wrap #ec-jigsaw-area-paymethod .btnWrap .btnNormal.active {border-color: var(--c-black); font-weight: 600;}
-.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) {padding: 0 2.4rem; border-color: var(--c-line); border-radius: 0; background-color: #fff;}
+.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) {padding: 0 2.4rem; border-color: var(--c-line); border-radius: .8rem; background-color: #fff;}
+.v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) + div:not(#wrappingOriginal) {margin-top: .8rem;}
 .v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal) .inner {padding: 0;}
 .v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .column > div > div:not(#wrappingOriginal):has(> .ec-base-label input[type="radio"]:checked) {border-color: var(--c-black); background-color: var(--c-bg);}
 .v2 #wrap #mCafe24Order #ec-jigsaw-area-paymethod .inner::before {display: none;}
 
 .v2 #wrap #mCafe24Order .discountDetail .control {gap: .8rem;}
-.v2 #wrap #mCafe24Order .discountDetail .ec-base-help {border-radius: 0; background-color: var(--c-bg); font-size: 1.3rem; line-height: 2rem; color: var(--c-grey2);}
+.v2 #wrap #mCafe24Order .discountDetail .ec-base-help {border-radius: .8rem; background-color: var(--c-bg); font-size: 1.3rem; line-height: 2rem; color: var(--c-grey2);}
 .v2 #wrap #mCafe24Order .agreeArea .checkNone ul {border-radius: 0; background-color: #fff; font-size: 1.3rem; line-height: 2rem; color: var(--c-grey2);}
 .v2 #wrap #mCafe24Order .segment .ec-base-table .txtRed,
 .v2 #wrap #mCafe24Order .txtWarn {color: #d10000;}
@@ -268,6 +269,14 @@ body.v2 #wrap {background-color: #000 !important;}
 .v2 #wrap #mCafe24Order :is(.discountDetail .heading, .totalPay .heading, .discountDetail .discountStrong, .discountDetail .discountStrong *, #ec-jigsaw-area-benefit td, #ec-jigsaw-area-benefit td *) {color: #fff;}
 .v2 #wrap #mCafe24Order :is(#ec-jigsaw-heading-billingInfo, .discountDetail .summary, #ec-jigsaw-area-benefit th) {color: var(--gray-a7);}
 .v2 #wrap #mCafe24Order .discountDetail .summary .txtEm {color: #fff;}
+/* 적용 쿠폰 */
+.v2 #wrap #mCafe24Order #divCpn {margin-top: 1.2rem; padding: 1.2rem 1.6rem; border-radius: .8rem; background-color: var(--gray-1e);}
+.v2 #wrap #mCafe24Order #divCpn .couponList {padding-left: 0;}
+.v2 #wrap #mCafe24Order #divCpn .coupon-help-info {margin-left: 0; border-radius: .8rem; background-color: var(--gray-2e);}
+.v2 #wrap #mCafe24Order #divCpn :is(li, li *) {color: var(--gray-a7);}
+.v2 #wrap #mCafe24Order #divCpn :is([id^="txt_cpn_price"], [id^="txt_cpn_period"] > span) {color: #fff;}
+.v2 #wrap #mCafe24Order #divCpn .txt_info::after {filter: invert(1);}
+.v2 #wrap #mCafe24Order #divCpn .btnRemove {background-color: transparent;}
 .v2 #wrap #mCafe24Order :is(.ec-base-help a, #payment_input_icash label) {color: #fff;}
 
 /* 배송지 탭 */

@@ -6,10 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
     let displayText = "";
     if (text === "O") {
       divClass = "icon_ok";
-      displayText = "�亯�Ϸ�";
+      displayText = "답변완료";
     } else if (text === "X") {
       divClass = "icon_no";
-      displayText = "�亯���";
+      displayText = "답변대기";
     }
     if (divClass) {
       const div = document.createElement("div");

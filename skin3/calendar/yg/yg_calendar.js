@@ -666,6 +666,9 @@ function ygCalMain() {
     '.fc .fc-day-sun .fc-daygrid-day-number{color:' + RED + '!important}',
     '.fc .fc-day-sat .fc-daygrid-day-number{color:#2d70ff!important}',
     '.fc .fc-daygrid-day.yg-sel{box-shadow:inset 0 0 0 1px #a7a8aa}', // 고른 날짜: 연한 회색 테두리(12-22 사용자)
+    // 맨 아래 양끝 칸은 달력 전체의 둥근 모서리(16px)에 테두리가 잘려 보여서 그 칸 모서리도 같이 둥글게(12-29 사용자). 주간 보기(한 줄)도 같은 규칙
+    '.fc .fc-daygrid-body tr:last-child>td.yg-sel:first-child{border-bottom-left-radius:16px}',
+    '.fc .fc-daygrid-body tr:last-child>td.yg-sel:last-child{border-bottom-right-radius:16px}',
     '.fc .fc-day-today .fc-daygrid-day-number{background:' + RED + ';color:#fff!important}',
     '.fc .fc-day-other .fc-daygrid-day-top,.fc .fc-day-other .fc-daygrid-day-events{visibility:hidden}',
     '.fc .fc-day-disabled{background:#1e1e1e}',

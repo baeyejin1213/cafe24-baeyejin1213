@@ -457,7 +457,6 @@ $(document).ready(function () {
                 var name = String(b.getAttribute('data-name') || '').replace(/\s+/g, ' ').trim();
                 var cate = cates.filter(function (c) { return norm(c.name) === norm(name); })[0];
                 var href = a ? safeUrl(a.getAttribute('href')) : '';
-                if (!href && cate) href = '/product/list.html?cate_no=' + cate.no;
                 if (!name || !a || !href) { b.parentNode.removeChild(b); return; }
                 a.setAttribute('href', href);
                 if (a.getAttribute('target') === '_blank') a.setAttribute('rel', 'noopener noreferrer');

@@ -4,10 +4,18 @@
 <div module="Project_Package" class="list_wrap list_project">
     <!--@css(/css/module/product/project_package.css)-->
 
-    <!-- 기획전 01 : 상단 비주얼 -->
+    <!-- 기획전 01 : 타이틀 -->
+    <!-- 관리자에서 타이틀 이미지를 넣으면 이름 대신 이미지가 나옵니다 -->
+    <div module="product_headcategory" class="pj_head">
+        <div class="page_title">
+            <h2 class="page_name">{$title_text_or_image}</h2>
+        </div>
+    </div>
+
+    <!-- 기획전 02 : 상단 이미지 -->
     <div class="pj_visual" module="product_headcategory">{$top_image1_tag}{$top_image2_tag}</div>
 
-    <!-- 기획전 02 : 구역 이동 탭 -->
+    <!-- 기획전 03 : 구역 이동 탭 -->
     <div class="pj_tab">
         <div class="swiper">
             <ul class="swiper-wrapper">
@@ -18,7 +26,7 @@
         </div>
     </div>
 
-    <!-- 기획전 03 : 상품 목록 -->
+    <!-- 기획전 04 : 상품 목록 -->
     <div module="project_list" class="pj_sec l_inner">
         <!--
             $basket_result = /product/add_basket.html
@@ -58,5 +66,9 @@
             </ul>
         </div>
     </div>
+
+    <!-- 기획전 05 : 하단 이미지 -->
+    <!-- 관리자 상단 이미지 3번이 여기에 나옵니다 -->
+    <div class="pj_visual pj_bottom" module="product_headcategory">{$top_image3_tag}</div>
 </div>
 <!-- //list_wrap -->

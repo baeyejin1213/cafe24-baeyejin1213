@@ -2427,9 +2427,13 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents .join_wrap .eTooltip {position: relative; width: 100%;}
 #container #contents .join_wrap .ec-base-table .ec-member-pw-input {padding-right: 5.2rem !important;}
 #container #contents .join_wrap .ec-base-table .ec-member-pw-toggle {top: calc(var(--lg-in) / 2) !important; right: 1.6rem !important; height: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--gray-a7) !important; transform: translateY(-50%);}
-#container #contents .join_wrap .ec-base-tooltip {border: 0; border-radius: .8rem; background-color: var(--gray-2e); color: #fff;}
-#container #contents .join_wrap .ec-base-tooltip :is(strong, li) {font-size: 1.2rem; line-height: 1.6rem; color: inherit;}
-#container #contents .join_wrap .ec-base-tooltip .edge {display: none;}
+#container #contents :is(.join_wrap, .myshopArea) .ec-base-tooltip {border: 0; border-radius: .8rem; background-color: var(--gray-2e); color: #fff; box-shadow: none; filter: drop-shadow(0 .2rem .4rem rgba(0,0,0,.8));}
+#container #contents :is(.join_wrap, .myshopArea) .ec-base-tooltip :is(strong, li) {font-size: 1.2rem; line-height: 1.6rem; color: inherit;}
+#container #contents :is(.join_wrap, .myshopArea) .ec-base-tooltip .edge {display: none;}
+#container #contents :is(.join_wrap, .myshopArea) .ec-base-tooltip.typeUpper::before {display: none;}
+#container #contents :is(.join_wrap, .myshopArea) .ec-base-tooltip.typeUpper::after {border-top-color: var(--gray-2e);}
+#container #contents .myshopArea .ec-base-tooltip.typeUpper .btnClose {display: none !important;}
+#container #contents .myshopArea .ec-base-table input:is([type="text"], [type="password"], [type="tel"], [type="email"]):focus-visible {outline: 1px solid #fff; outline-offset: -1px;}
 
 /* 주소 */
 #container #contents .join_wrap .ec-base-table .ec-address {display: flex; flex-direction: column; gap: .8rem; width: 100%;}
@@ -2445,6 +2449,7 @@ body:has(.join_wrap) #wrap {background-color: #000;}
 #container #contents :is(.join_wrap, .myshopArea) .artist_pick input[type="radio"] {position: absolute; top: 0; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0;}
 :is(.join_wrap, .myshopArea) .artist_pick .pick_thumb {position: relative; display: block; width: 100%; max-width: 6.8rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background-color: var(--gray-2e); opacity: .4; transition: opacity .2s;}
 :is(.join_wrap, .myshopArea) .artist_pick .pick_thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
+:is(.join_wrap, .myshopArea) .artist_pick .pick_name {width: max-content; max-width: calc(100% + .8rem);}  /* 칸보다 조금 넓게 : 한 단어 이름은 한 줄, 두 단어는 시안처럼 두 줄 */
 :is(.join_wrap, .myshopArea) .artist_pick .pick_thumb.is-empty::before {content: attr(data-initial); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 2.4rem; line-height: 1; color: #fff;}
 :is(.join_wrap, .myshopArea) .artist_pick .pick_thumb::after {content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: 50%;}
 :is(.join_wrap, .myshopArea) .artist_pick label:has(input:checked) .pick_thumb {opacity: 1;}
@@ -3041,6 +3046,8 @@ body:has(.myshopArea) #wrap {background-color: #000;}
     #container #contents :is(.myshopArea, .bd_form) :is([class^='btnNormal'], [class^='btnBasic'], [class^='btnEm'], [class^='btnLink'], .btnNormal, .btnBasic):hover {border-color: #fff; background-color: transparent; color: #fff;}
     #container #contents :is(.myshopArea, .bd_form) :is([class^='btnSubmit'], [class^='btnStrong'], .btnSubmit, .btnStrong):hover {border-color: #fff; background-color: #fff; color: var(--gray-2e);}
 }
+#container #contents .myshopArea .xans-board-search .form a.btnNormal,
+#container #contents .myshopArea .xans-board-search .form a.btnNormal:hover {border-color: #fff; background-color: #fff; color: var(--gray-2e);}
 
 /* 입력칸 */
 #container #contents :is(.myshopArea, .bd_form) :is(input:is([type="text"], [type="password"], [type="tel"], [type="email"], [type="number"], [type="search"], :not([type])), textarea) {border: 1px solid var(--gray-45); border-radius: .8rem; background-color: var(--gray-1e); color: #fff;}
@@ -3069,9 +3076,18 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 #container #contents :is(.myshopArea, .bd_form) :is(.ec-base-box.typeBg, .ec-base-box.typeThinBg, .ec-base-box.gHalf, .xans-myshop-summary, .xans-myshop-depositsummary) {border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
 #container #contents :is(.myshopArea, .bd_form) :is(.txtInfo, .txtEm, .txtWarn, .txtDesc, .txtList, .info) {color: var(--gray-a7);}
 #container #contents :is(.myshopArea, .bd_form) :is(.txtEm, .txtWarn, .txtNum) {color: #fff;}
-#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate a {border-color: var(--gray-45); background-color: transparent; color: var(--gray-a7);}
-#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate :is(a.this, a:hover) {border-color: #fff; color: #fff;}
-#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate img {filter: invert(1);}
+#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList > a {background-color: var(--gray-a7); transition: background-color .3s;}
+#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList > a:hover {background-color: #fff;}
+#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList ol li a {border: 0; background-color: transparent; color: var(--gray-a7); transition: color .3s, background-color .3s;}
+#container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList ol li a.this {background-color: var(--gray-45); color: #fff;}
+@media (hover: hover) {
+    #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList ol li a:not(.this):hover {background-color: var(--gray-1e); color: #fff;}
+}
+@media all and (max-width: 1024px) {
+    #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList:has(li:nth-child(8)) > a,
+    #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList:has(li:nth-child(8)) ol li a {width: 2.4rem;}
+    #container #contents :is(.myshopArea, .bd_form) .ec-base-paginate.typeList:has(li:nth-child(8)) ol {gap: 0;}
+}
 #container #contents .myshopArea .qna_list .icon_ok {color: var(--gray-2e);}
 #container #contents .myshopArea .xans-board-read .qna_list .icon_ok {color: #fff;}
 
@@ -3158,6 +3174,12 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 
 /* 안내 박스 · 쿠폰번호 등록 */
 #container #contents .myshopArea :is(div.ec-base-help .inner, .xans-myshop-couponserial .couponSerial) {border-radius: 1.6rem;}
+
+/* 검정 바탕에서 안 보이던 화살표 · 기호 */
+#container #contents .myshopArea .xans-myshop-couponlist .layer::after,
+#container #contents .myshopArea .ec-base-fold.theme1 > .title::after,
+#container #contents .myshopArea .icon[class*="icoArrow"] {border-color: #fff;}
+#container #contents .myshopArea .xans-myshop-orderhistorylistitem .payDetail .title::before {color: inherit;}
 
 /* 1:1 문의 목록 */
 #container #contents .myshopArea .xans-board-listpackage .board_cate_wrap {justify-content: flex-start;}
@@ -3897,6 +3919,7 @@ body#popup:has(#custom_option),
 #popup #custom_option .inner .name strong {color: #fff;}
 #popup #custom_option .content .xans-product-option select {border-color: #fff; background: transparent url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.6rem center / 1.6rem; color: #fff; -webkit-appearance: none; appearance: none;}
 #popup #custom_option .content .xans-product-option select option {background-color: #000; color: #fff;}
+#popup #custom_option .content .xans-product-option select option.opt_soldout {color: #a7a8aa;}
 #popup #custom_option .content #totalProducts tbody.option_products tr,
 #popup #custom_option .content #totalProducts tbody.add_products tr {background-color: #1e1e1e;}
 #popup #custom_option .content #totalProducts td .product,
