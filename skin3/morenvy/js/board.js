@@ -91,15 +91,21 @@ $(document).ready(function () {
     })();
 
 
-    /* 커스텀 카테고리 스와이퍼 */
+    /* 커스텀 카테고리 스와이퍼 : 칸 사이는 CSS 값(gap · 칸 오른쪽 margin)으로 계산 */
+    var cateGap = function (sw) {
+        var w = sw.wrapperEl || (sw.el && sw.el.querySelector('.swiper-wrapper')), li = w && w.querySelector('.swiper-slide:not(:last-child)');
+        sw.params.spaceBetween = w ? (parseFloat(getComputedStyle(w).columnGap) || 0) + (li ? parseFloat(getComputedStyle(li).marginRight) || 0 : 0) : 0;
+    };
 	var swiper_board_cate = new Swiper('.swiper_board_cate', {
 		observer: true,
 		observeParents: true,
 		watchOverflow: true,
 		slidesPerView: 'auto',
-		spaceBetween: 4,
+		spaceBetween: 0,
 		loop: false,
 		on: {
+			beforeInit: function () { cateGap(this); },
+			beforeResize: function () { cateGap(this); },
 			init: function () {
 				// 슬라이드 개수가 0개이면 컨테이너 숨김
 				if (this.slides.length === 0) {

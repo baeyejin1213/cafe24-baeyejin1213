@@ -220,6 +220,11 @@ body.v2 #wrap {background-color: #000 !important;}
 .v2 #wrap #mCafe24Order :is(.ec-base-fold > .title, .deliveryInfo > .title)::after,
 .v2 #wrap #mCafe24Order .title h2::before,
 .v2 #wrap #mCafe24Order :is(.btnRemove, .btnAgree, .btnView) {filter: invert(1);}
+/* 최근 배송지 목록 닫기 : 카페24 기본 CSS가 !important라 같이 씀 */
+.v2 #wrap #mCafe24Order #ec-shippingInfo-closeRecentAddressList {width: 2rem !important; height: 2rem !important; padding: 0; border: 0 !important; background-color: transparent !important; background-size: 1.6rem; filter: invert(1);}
+.v2 #wrap #mCafe24Order #ec-shippingInfo-closeRecentAddressList::before,
+.v2 #wrap #mCafe24Order #ec-shippingInfo-closeRecentAddressList::after {display: none;}
+.v2 #wrap #mCafe24Order .shippingList .button .btnText {color: #fff;}
 
 /* 입력칸 */
 .v2 #wrap #mCafe24Order input:is([type="text"], [type="password"], [type="number"], [type="tel"], [type="email"]),
@@ -308,3 +313,10 @@ body.v2 #wrap {background-color: #000 !important;}
     .v2 #wrap #mCafe24Order .agree-msg {padding: 1.2rem 2rem .4rem; border-top: 1px solid var(--gray-45); background: #000;}
     .v2 #wrap #mCafe24Order #agreeMsg[style*="block"] ~ #orderFixItem.ec-base-button.gFull {padding-top: .8rem; border-top-color: transparent;}
 }
+
+/* 탑 버튼 */
+#wrap:has(#frm_order_act) .quick_top {display: none;}
+
+/* 쿠폰 선택 레이어 */
+#couponLayer {top: 0; bottom: 0; height: auto;}
+#couponLayer iframe {height: 100% !important;}

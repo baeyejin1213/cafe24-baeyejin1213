@@ -3937,3 +3937,111 @@ body#popup:has(#custom_option),
 #popup #custom_option .ec-base-button[class*="gColumn"] > a.btnNormal span {color: #fff;}
 #popup #custom_option .ec-base-button[class*="gColumn"] > a.btnSubmit {border-color: #e0270b; background-color: #e0270b;}
 #popup #custom_option .ec-base-button[class*="gColumn"] > a.btnSubmit span {color: #fff;}
+
+/* 쿠폰 상세보기 */
+#container #contents .myshopArea .xans-myshop-couponlist td.layer {cursor: pointer;}
+@media (max-width: 1024px) {
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer {display: flex; align-items: center; gap: .8rem;}
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer a {margin: 0;}
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer::after {position: relative; top: -.2rem; margin: 0;}
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer.selected::after {top: .2rem;}
+}
+
+/* 쿠폰 적용상품보기 버튼 */
+#container #contents .myshopArea .xans-myshop-couponlist li.gButton .content {position: relative; display: inline-flex; flex: none; width: auto; align-items: center; justify-content: center; height: 3.2rem; padding: 0 1.2rem; border: 1px solid var(--gray-75); border-radius: .8rem; font-size: 1.2rem; line-height: 1.8rem; color: #fff; vertical-align: middle; box-sizing: border-box; transition: border-color .3s;}
+#container #contents .myshopArea .xans-myshop-couponlist li.gButton .content::after {content: "적용상품보기";}
+#container #contents .myshopArea .xans-myshop-couponlist li.gButton .content img {position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0;}
+@media (hover: hover) {
+    #container #contents .myshopArea .xans-myshop-couponlist li.gButton .content:hover {border-color: #fff;}
+}
+
+/* 쿠폰적용 가능상품 팝업 */
+html:has(.xans-myshop-couponproductpackage) {font-size: 62.5%;}
+body#popup:has(.xans-myshop-couponproductpackage) {width: auto; min-width: 0; background-color: #000;}
+#popup .xans-myshop-couponproductpackage {background-color: #000; color: #fff;}
+#popup .xans-myshop-couponproductpackage > .header {border-bottom-color: #454545; background-color: #000;}
+#popup .xans-myshop-couponproductpackage > .header h1 {font-size: 1.8rem; line-height: 2.6rem; font-weight: 600; color: #fff;}
+#popup .xans-myshop-couponproductpackage > .content {background-color: #000;}
+#popup .xans-myshop-couponproductsearch {padding: 2.4rem; border: 0; border-radius: 1.6rem; background-color: #1e1e1e; color: #a7a8aa;}
+#popup .xans-myshop-couponproductsearch p {display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;}
+#popup .xans-myshop-couponproductsearch p + p {padding-bottom: 0;}
+#popup .xans-myshop-couponproductpackage :is(select, input.inputTypeText) {height: 4rem; margin: 0; border: 1px solid #454545; border-radius: .8rem; background-color: #2e2e2e; font-size: 1.3rem; color: #fff; box-sizing: border-box;}
+#popup .xans-myshop-couponproductpackage select {padding: 0 4rem 0 1.6rem; background: #2e2e2e url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.6rem center / 1.6rem; -webkit-appearance: none; appearance: none;}
+#popup .xans-myshop-couponproductpackage select option {background-color: #1e1e1e; color: #fff;}
+#popup .xans-myshop-couponproductpackage input.inputTypeText {flex: 1; min-width: 0; padding: 0 1.6rem;}
+#popup .xans-myshop-couponproductpackage input.inputTypeText:focus-visible {outline: 1px solid #fff; outline-offset: -1px;}
+#popup .xans-myshop-couponproductsearch .btnSubmit {display: inline-flex; align-items: center; justify-content: center; height: 4rem; padding: 0 2rem; border: 1px solid #fff; border-radius: .8rem; background-color: #fff; font-size: 1.3rem; font-weight: 600; color: #2e2e2e; box-sizing: border-box;}
+#popup .xans-myshop-couponproductlist .title {display: flex; align-items: center; justify-content: space-between; margin: 3.2rem 0 1.2rem;}
+#popup .xans-myshop-couponproductlist .title .result {float: none; font-size: 1.3rem; color: #a7a8aa;}
+#popup .xans-myshop-couponproductlist .title .result strong {color: #fff;}
+#popup .xans-myshop-couponproductlist .title select {float: none;}
+#popup .xans-myshop-couponproductlist .ec-base-table table {border-top: 1px solid #fff; background-color: transparent;}
+#popup .xans-myshop-couponproductlist .ec-base-table :is(table, th, td) {border-color: #454545;}
+#popup .xans-myshop-couponproductlist .ec-base-table thead th {background-color: #1e1e1e; color: #fff;}
+#popup .xans-myshop-couponproductlist .ec-base-table td {background-color: transparent; color: #fff;}
+#popup .xans-myshop-couponproductlist .ec-base-table td.thumb img {border-radius: .4rem;}
+#popup .xans-myshop-couponproductlist .ec-base-table td a,
+#popup .xans-myshop-couponproductlist .ec-base-table td a strong {font-weight: 500; color: #fff;}
+#popup .xans-myshop-couponproductlist .ec-base-table td.price strong:empty {display: none;}
+#popup .xans-myshop-couponproductlist .ec-base-table td.price strong {color: #a7a8aa; text-decoration: line-through;}
+#popup .xans-myshop-couponproductlist .ec-base-table .message {color: #a7a8aa;}
+#popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList > a {background-color: transparent;}
+#popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList > a::before,
+#popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList > a::after {border-color: #a7a8aa;}
+#popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList ol li a {border: 0; border-radius: .8rem; background-color: transparent; color: #a7a8aa;}
+#popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList ol li a.this {background-color: #454545; font-weight: 400; color: #fff;}
+@media (hover: hover) {
+    #popup .xans-myshop-couponproductsearch .btnSubmit:hover {opacity: .9;}
+    #popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList > a:hover::before,
+    #popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList > a:hover::after {border-color: #fff;}
+    #popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList ol li a:not(.this):hover {background-color: #1e1e1e; color: #fff;}
+}
+@media (max-width: 480px) {
+    #popup .xans-myshop-couponproductsearch {padding: 1.6rem;}
+    #popup .xans-myshop-couponproductsearch .btnSubmit {flex: 1 1 100%;}
+    #popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList > a,
+    #popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList ol li a {width: 2.8rem;}
+    #popup .xans-myshop-couponproductpaging.ec-base-paginate.typeList ol li {margin: 0;}
+}
+
+/* 주문서 쿠폰 선택 팝업 */
+html:has(.xans-coupon-selectnew) {font-size: 62.5%;}
+#popup:has(.xans-coupon-selectnew),
+#popup #mCafe24Order:has(.xans-coupon-selectnew),
+#popup #mCafe24Order .xans-coupon-selectnew,
+#popup #mCafe24Order .xans-coupon-selectnew :is(.wrap, .pannelArea, .ec-base-fold, .ec-base-button) {background-color: #000;}
+#popup #mCafe24Order .xans-coupon-selectnew {display: flex; flex-direction: column; top: 0; bottom: 0; height: auto; padding-bottom: env(safe-area-inset-bottom); color: #a7a8aa;}
+#popup #mCafe24Order .xans-coupon-selectnew > :is(h1, .ec-base-button) {flex: none;}
+#popup #mCafe24Order .xans-coupon-selectnew .wrap {flex: 1 1 auto; min-height: 0; height: auto !important; overflow-y: auto;}
+#popup #mCafe24Order .xans-coupon-selectnew > h1 {border: 0; border-bottom: 1px solid #454545; background-color: #000; font-size: 1.8rem; font-weight: 600; color: #fff;}
+#popup #mCafe24Order .xans-coupon-selectnew .wrap {scrollbar-color: #454545 transparent;}
+#popup #mCafe24Order .xans-coupon-selectnew :is(.pannelArea, .ec-base-fold) {margin: 0; border-bottom: 1px solid #2e2e2e;}
+#popup #mCafe24Order .xans-coupon-selectnew :is(.pannelArea, .ec-base-fold) .title h2 {font-size: 1.4rem; font-weight: 600; color: #fff;}
+#popup #mCafe24Order .xans-coupon-selectnew .pannelArea .ec-base-box {border: 0; border-radius: 1.6rem; background-color: #1e1e1e;}
+#popup #mCafe24Order .xans-coupon-selectnew .prdName {font-size: 1.4rem; line-height: 2rem; font-weight: 500; color: #fff;}
+#popup #mCafe24Order .xans-coupon-selectnew .prdName span {color: #a7a8aa;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-table table {background-color: transparent;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-table th {font-size: 1.3rem; color: #a7a8aa;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-table td {font-size: 1.3rem; color: #fff;}
+#popup #mCafe24Order .xans-coupon-selectnew select {height: 4.4rem; padding: 0 4rem 0 1.6rem; border: 1px solid #454545; border-radius: .8rem; background: #1e1e1e url(/morenvyimg/detail_arr_d16.svg) no-repeat right 1.6rem center / 1.6rem; font-size: 1.3rem; color: #fff; -webkit-appearance: none; appearance: none;}
+#popup #mCafe24Order .xans-coupon-selectnew select option {background-color: #1e1e1e; color: #fff;}
+#popup #mCafe24Order .xans-coupon-selectnew .totalPay {border-radius: 1.6rem; background-color: #1e1e1e;}
+#popup #mCafe24Order .xans-coupon-selectnew .totalPay .heading {font-size: 1.4rem; font-weight: 600; color: #fff;}
+#popup #mCafe24Order .xans-coupon-selectnew :is(.totalPay, .ec-base-fold .title) .txtStrong {color: #e0270b;}
+#popup #mCafe24Order .xans-coupon-selectnew .totalPay .txtStrong {font-size: 1.8rem; font-weight: 600;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-fold .title::after {top: 50%; right: 1.6rem; width: 1.6rem; height: 1.6rem; margin-top: -.8rem; border: 0; background: url(/morenvyimg/detail_arr_d16.svg) no-repeat center / 1.6rem; transform: none;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-fold.selected .title::after {transform: rotate(180deg);}
+#popup #mCafe24Order .xans-coupon-selectnew .helpArea {padding-bottom: 2rem; background-color: transparent;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-help {padding: 1.2rem 1.6rem 1.6rem; border-radius: 1.6rem; background-color: #1e1e1e;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-help li {color: #a7a8aa;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-button {border-top: 1px solid #454545; border-radius: 0;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-button button {border-radius: .8rem; font-size: 1.5rem; font-weight: 600 !important;}
+#popup #mCafe24Order .xans-coupon-selectnew .ordCouponList li:empty {display: none;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-button .btnSubmit {border-color: #fff; background-color: #fff; color: #2e2e2e;}
+#popup #mCafe24Order .xans-coupon-selectnew .ec-base-button .btnEm {border-color: #454545; background-color: transparent; color: #fff;}
+
+/* 1:1 문의 검색 (모바일) */
+@media (max-width: 1024px) {
+    #container #contents .myshopArea .xans-board-search .form select {flex: 1 1 calc((100% - 1.6rem) / 3); width: auto; padding-right: 3.6rem; background-position: right 1.2rem center;}
+    #container #contents .myshopArea .xans-board-search .form #search {flex: 1 1 0; min-width: 0;}
+}
