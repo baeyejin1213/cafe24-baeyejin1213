@@ -13,6 +13,8 @@
     <!-- 현장 픽업 관련 hhshin 20261012  --> 
     <input type="hidden" id="order_cancel_date" value="{$custom_option9}">
     <input type="hidden" class="product_seq" value="{$product_no}">
+    <!-- 찜 여부 : 찜한 상품이면 카페24가 icon_status="on" 을 붙임 -->
+    <img class="ec-product-listwishicon wish_chk" productno="{$product_no}" alt="" hidden>
     <div class="pickup_chk" style="display:none">{$pickup_icon}</div>
     <!-- 현장 픽업 관련 hhshin 20261012 end -->
 
@@ -675,7 +677,7 @@
                 <div id="NaverChk_Button"></div>
                 <div id="{$app_payment_button_box_id}"></div>
 
-                <!-- 음반 판매량 집계 안내 : ALBUM 분류 상품만 -->
+                <!-- 음반 판매량 집계 안내 : 추가항목 2 HANTEO 값이 ht 일 때 -->
                 <div class="chart_box">
                     <p>YG SELECT 음반 판매량은<br>한터차트 및 서클차트에 반영됩니다.</p>
                     <div class="chart_logo">
@@ -1099,7 +1101,7 @@
         });
 
         if (is_pickup_product()) {
-            $(".heart").hide().find("a").attr("onclick", "");
+            $("#actionWish, #actionWishSoldout, #actionWishSoldoutClone").hide().removeAttr("onclick");
             load_booth_stock();
         }
     });

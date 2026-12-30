@@ -746,7 +746,7 @@
             go(cur + d);
             btns[cur].focus();
         });
-        if (window.mSwipeRow) window.mSwipeRow(tabs, '(max-width: 1280px)');
+        if (window.mSwipeRow) window.mSwipeRow(tabs);
         $('.prev', arrows).addEventListener('click', function () { go(cur - 1); });
         $('.next', arrows).addEventListener('click', function () { go(cur + 1); });
         go(groups.indexOf(first));
@@ -900,7 +900,7 @@
             loopedSlides: n,
             autoplay: n > 1 ? {delay: 3500, disableOnInteraction: false} : false,
             navigation: {prevEl: $('.m_arrows .prev', sec), nextEl: $('.m_arrows .next', sec)},
-            breakpoints: {1025: {spaceBetween: 22}}
+            breakpoints: {1025: {spaceBetween: 24}}
         });
     }
 
@@ -1001,7 +1001,7 @@
         new Swiper($('.artist_slide', sec), {
             slidesPerView: 'auto',
             spaceBetween: 12,
-            breakpoints: {1025: {spaceBetween: 24}, 1281: {spaceBetween: 28}}
+            breakpoints: {1025: {spaceBetween: 24}}
         });
     }
     /* 사진 평균색 */

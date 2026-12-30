@@ -59,8 +59,36 @@ jQuery(function ($) {
         $keyImg[0].appendChild(b);
     })();
 
-    /* 한터차트 안내 이미지 : 추가항목 2 */
-    if ($.trim($('#detailHtChk').text()).toLowerCase() === 'ht') $('#prdDetail .chart_ban').prop('hidden', false);
+    /* 한터차트 안내 (상세 배너 · 오른쪽 안내) : 추가항목 2 값이 ht 일 때 */
+    if ($.trim($('#detailHtChk').text()).toLowerCase() === 'ht') {
+        $('#prdDetail .chart_ban').prop('hidden', false);
+        $('.chart_box').addClass('on');
+    }
+
+    /* 관심상품 담기 팝업 : 계속 쇼핑하기 누르면 새로고침 (찜 표시 반영) */
+    $(document).on('click', '.xans-myshop-layerwish .ec-base-button .btnNormal', function (e) {
+        e.preventDefault();
+        location.reload();
+    });
+
+    /* 상세 설명이 글 없이 이미지 · 영상으로 시작하면 .media_top (탭 아래 간격 없앰). 앞의 빈 줄 · 빈 칸은 숨김 */
+    (function () {
+        var con = document.querySelector('#prdDetail .detail_con'), MEDIA = 'img, iframe, video, picture', blank = [], w, n;
+        if (!con || !document.createTreeWalker) return;
+        w = document.createTreeWalker(con, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        while ((n = w.nextNode())) {
+            if (n.nodeType === 3) {
+                if ($.trim(n.nodeValue) && !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.parentNode.tagName)) return;
+                continue;
+            }
+            if (n.matches(MEDIA)) {
+                blank.forEach(function (el) { if (!el.contains(n)) el.style.display = 'none'; });
+                con.parentNode.parentNode.classList.add('media_top');
+                return;
+            }
+            if (n.tagName === 'BR' || (!$.trim(n.textContent) && !n.querySelector(MEDIA))) blank.push(n);
+        }
+    })();
 
     /* 판매 일정 · 배송 일정 : 값이 없으면 숨김 */
     $('.prd_sched dl').each(function () {
@@ -351,47 +379,30 @@ jQuery(function ($) {
         }).catch(function () {});
     })();
 
-    /* 음반 판매량 집계 안내 : ALBUM 분류 상품만 */
+    /* 아티스트 : ARTIST 분류에서 들어와 경로가 ARTIST 하나뿐이면, 분류 번호 없는 상세 주소의 기본 경로에서 가져옴 */
     (function () {
-        var box = document.querySelector('.chart_box');
-        var no = $('.product_seq').val() || '';
-        var name = $.trim($('.infoArea .prd_name').text());
-        if (!box) return;
-
-        function isAlbum(v) { return $.trim(v).toUpperCase() === 'ALBUM'; }
-        function show() { box.classList.add('on'); }
-
-        var path = $('.prd_artist li:not(.displaynone) a').map(function () {
-            var href = this.getAttribute('href') || '';
-            return {name: $.trim(this.textContent), no: (href.match(/\/category\/[^\/]+\/(\d+)/) || href.match(/cate_no=(\d+)/) || [])[1]};
-        }).get();
-        if (path.some(function (p) { return isAlbum(p.name); })) return show();
-        if (!/^\d+$/.test(no) || !name || !window.fetch || !window.DOMParser || !window.Promise) return;
-
-        var KEY = 'album_chart_' + no, saved = null;
-        try { saved = sessionStorage.getItem(KEY); } catch (err) {}
-        if (saved) { if (saved === 'Y') show(); return; }
-
-        function get(url) {
-            return fetch(url, {credentials: 'same-origin'}).then(function (r) { if (!r.ok) throw r.status; return r.text(); });
+        var $li = $('.infoArea .prd_artist li'), no = $('.product_seq').val() || '', KEY = 'artist_path_' + no, saved = null;
+        if ($li.length < 2 || !$li.eq(1).hasClass('displaynone') || !/^\d+$/.test(no) || !window.fetch || !window.DOMParser) return;
+        function fill(list) {
+            list.forEach(function (c, i) {
+                var $item = $li.eq(i + 1);
+                if (!$item.length || !c.n || !/^\/(?![\/\\])[^\s"'<>]*$/.test(c.h)) return;
+                $item.find('a').attr('href', c.h).text(c.n);
+                $item.removeClass('displaynone');
+            });
         }
-
-        get('/exec/front/Product/SubCategory').then(function (txt) {
-            var albums = JSON.parse(txt).filter(function (c) { return isAlbum(String(c.name).replace(/<[^>]*>/g, '')); });
-            if (path.length > 1 && path[0].name.toUpperCase() === 'ARTIST') {
-                albums = albums.filter(function (c) {
-                    return Number(c.parent_cate_no) === 1 || path.some(function (p) { return p.no === String(c.parent_cate_no); });
-                });
-            }
-            return Promise.all(albums.map(function (c) {
-                return get('/product/search.html?category_no=' + Number(c.cate_no) + '&keyword=' + encodeURIComponent(name)).then(function (html) {
-                    return !!new DOMParser().parseFromString(html, 'text/html').getElementById('anchorBoxId_' + no);
-                });
-            }));
-        }).then(function (found) {
-            var yes = found.indexOf(true) > -1;
-            if (yes) show();
-            try { sessionStorage.setItem(KEY, yes ? 'Y' : 'N'); } catch (err) {}
+        try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (err) {}
+        if ($.isArray(saved)) return fill(saved);
+        fetch('/product/detail.html?product_no=' + no, {credentials: 'same-origin'}).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html'), list = [];
+            $(doc).find('.prd_artist li').slice(1).each(function () {
+                var a = this.querySelector('a');
+                if ($(this).hasClass('displaynone') || !a) return false;
+                list.push({n: $.trim(a.textContent), h: a.getAttribute('href') || ''});
+            });
+            if (!list.length) return;
+            try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch (err) {}
+            fill(list);
         }).catch(function () {});
     })();
 

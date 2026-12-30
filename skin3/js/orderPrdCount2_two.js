@@ -62,7 +62,7 @@ $(document).ready(function(){
 
     var model_name = jQuery(".mutual_name").next().find('a');
     jQuery(model_name).each(function(){
-        var prd_no = jQuery(this).attr('href').split("/");
+        var prd_no = jQuery(this).attr('href').replace(/^\/skin-[^\/]+/, '').split("/");
         var this_mutual = jQuery(this).parent().siblings(".mutual_name");
         var this_pick = jQuery(this).parent().siblings(".pick_name");
         var this_only = jQuery(this).parent().siblings(".only_name");

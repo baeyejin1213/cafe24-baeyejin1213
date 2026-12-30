@@ -1,6 +1,15 @@
 /* morenvy.com 250829 이동혁 */
 jQuery(document).ready(function () {
 
+    /* iOS : 입력칸을 누를 때 화면이 확대되지 않게 (두 손가락 확대는 iOS 가 그대로 허용) */
+    (function () {
+        var vp = document.querySelector('meta[name="viewport"]'), ua = navigator.userAgent;
+        var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        if (!ios || !vp) return;
+        var c = vp.getAttribute('content') || '';
+        vp.setAttribute('content', /maximum-scale=/.test(c) ? c.replace(/maximum-scale=[\d.]+/, 'maximum-scale=1') : c + ', maximum-scale=1');
+    })();
+
     /* 0.1초 후 화면 출력 */
     setTimeout(function () {
         jQuery('body').css('opacity', '1');
@@ -483,13 +492,14 @@ window.mSwipeRow = function (list, mq) {
 (function () {
     function init() {
         Array.prototype.forEach.call(document.querySelectorAll('.ec-base-tab.typeNav .menu'), function (el) { window.mSwipeRow(el, '(max-width: 1024px)'); });
-        Array.prototype.forEach.call(document.querySelectorAll('.bd_group ul, .bd_faq .bd_cate .board_cate_wrap, .m_sec06 .board_tabs'), function (el) { window.mSwipeRow(el); });
+        Array.prototype.forEach.call(document.querySelectorAll('.bd_group ul, .bd_faq .bd_cate .board_cate_wrap, .m_sec06 .board_tabs, .cart_empty .ce_artist.init'), function (el) { window.mSwipeRow(el); });
     }
     if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
     /* 메인 NEW 탭 : 배너관리자가 그린 뒤 */
     document.addEventListener('after-morenvy-banner-area', function (e) {
         var el = e && e.elem;
         if (el && el.classList && el.classList.contains('new_tabs') && el.querySelector('.m_tab')) setTimeout(function () { window.mSwipeRow(el); }, 0);
+        if (el && el.classList && el.classList.contains('ce_artist') && el.querySelector('.morenvy-banner')) setTimeout(function () { window.mSwipeRow(el); }, 0);
     });
 })();
 
@@ -504,6 +514,29 @@ function mStripWon(root) {
         while ((n = w.nextNode())) { if (n.nodeValue.indexOf('원') > -1) n.nodeValue = n.nodeValue.replace(/\s*원/g, ''); }
     });
     mFlagBadge(root);
+    mNameBreak(root);
+}
+
+/* 상품명이 "[" 로 시작하면 첫 "]" 뒤에서 줄바꿈 (글자는 건드리지 않고 <br> 만 끼움) */
+function mNameBreak(root) {
+    if (root && root.jquery) root = root[0];
+    var list = (root || document).querySelectorAll('.prd_item .name a');
+    Array.prototype.forEach.call(list, function (a) {
+        if (a.getAttribute('data-nb')) return;
+        a.setAttribute('data-nb', '1');
+        var all = a.textContent || '', j = all.indexOf(']');
+        /* "[" 로 시작하고 "]" 뒤에 글자가 있을 때만 */
+        if (!/^\s*\[/.test(all) || j < 0 || !all.slice(j + 1).trim()) return;
+        var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null, false), n, i;
+        while ((n = w.nextNode())) {
+            i = n.nodeValue.indexOf(']');
+            if (i < 0) continue;
+            var rest = n.splitText(i + 1);
+            rest.nodeValue = rest.nodeValue.replace(/^\s+/, '');
+            n.parentNode.insertBefore(document.createElement('br'), rest);
+            return;
+        }
+    });
 }
 
 var M_FLAG_TITLE = 'flag';
@@ -931,8 +964,48 @@ jQuery(function ($) {
                 pick.classList.add('has_thumb');
             });
         }
+        /* 마이페이지에서 #artist 로 오면 선호 아티스트 칸이 화면 가운데 오게 부드럽게 이동 */
+        var moved = false, started = false;
+        function goPick() {
+            if (location.hash !== '#artist' || moved) return;
+            var row = picks[0].closest('tr') || picks[0], head = document.getElementById('header');
+            var hh = head ? head.offsetHeight : 0, box = row.getBoundingClientRect(), view = window.innerHeight - hh;
+            var top = box.top + window.pageYOffset - hh - Math.max(24, (view - box.height) / 2);
+            var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
+            started = true;
+        }
+        ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
         drawThumbs();
-        document.addEventListener('ygcal:artists', drawThumbs);
+        if (document.readyState === 'complete') setTimeout(goPick, 300);
+        else window.addEventListener('load', function () { setTimeout(goPick, 300); });
+        document.addEventListener('ygcal:artists', function () { drawThumbs(); if (started) goPick(); });
+    })();
+
+    /* 회원정보 수정 : 저장 후 들어오기 전 페이지로 */
+    (function () {
+        var key = 'edit_return', flag = 'edit_saved';
+        function safe(u) { return typeof u === 'string' && u.charAt(0) === '/' && u.charAt(1) !== '/' && u.charAt(1) !== '\\'; }
+        try {
+            /* 저장 뒤 도착한 페이지 */
+            var t = +sessionStorage.getItem(flag) || 0, back = sessionStorage.getItem(key);
+            sessionStorage.removeItem(flag);
+            if (t && Date.now() - t < 60000 && safe(back) && back !== location.pathname + location.search) {
+                location.replace(back);
+                return;
+            }
+            /* 수정 페이지 : 들어오기 전 페이지 기억 */
+            var form = document.getElementById('editForm');
+            if (!form) return;
+            var ref = document.referrer ? new URL(document.referrer) : null;
+            if (ref && ref.origin === location.origin && !/\/member\/(modify|login)\.html/.test(ref.pathname)) sessionStorage.setItem(key, ref.pathname + ref.search);
+            var send = form.submit;
+            form.submit = function () {
+                try { sessionStorage.setItem(flag, String(Date.now())); } catch (e) {}
+                return send.apply(form, arguments);
+            };
+            form.addEventListener('submit', function () { try { sessionStorage.setItem(flag, String(Date.now())); } catch (e) {} });
+        } catch (e) {}
     })();
 
     /* 마이페이지 : 최애 아티스트 */
@@ -1791,7 +1864,7 @@ var mPostMeta = {
         row('place', meta.place);
         row('period', mPostMeta.period(meta));
     }
-    [].forEach.call(wrap.querySelectorAll('.bd_list li'), function (li) {
+        [].forEach.call(wrap.querySelectorAll('.bd_list li'), function (li) {
         var src = li.querySelector('template.bd_src'), a = li.querySelector('a[href]');
         var root = src && src.content;
         if (root && root.childNodes.length && !/\{\$content\}/.test(root.textContent)) {
@@ -1822,7 +1895,7 @@ var mPostMeta = {
             loopedSlides: n,
             autoplay: n > 1 ? {delay: 3500, disableOnInteraction: false} : false,
             navigation: {prevEl: sec.querySelector('.m_arrows .prev'), nextEl: sec.querySelector('.m_arrows .next')},
-            breakpoints: {1025: {spaceBetween: 22}}
+            breakpoints: {1025: {spaceBetween: 24}}
         });
     }
     document.addEventListener('after-morenvy-banner-area', init);
@@ -2008,7 +2081,7 @@ var mPostMeta = {
     }
 
     var FOLD = '.tpl_fold, .tpl_hide';
-    [].forEach.call(tpl.querySelectorAll('.tpl_more:not(a)'), function (el, i) {
+        [].forEach.call(tpl.querySelectorAll('.tpl_more:not(a)'), function (el, i) {
         var target = null, sib = el.closest('.tpl_row, .tpl_head_row');
         while (sib && !target && (sib = sib.nextElementSibling) && !sib.matches('.tpl_row, .tpl_head_row')) target = sib.matches(FOLD) ? sib : sib.querySelector(FOLD);
         if (!target) {
@@ -2032,7 +2105,7 @@ var mPostMeta = {
     });
 
     /* 영상 : Swiper 로 넘기고, 누르면 재생 */
-    [].forEach.call(tpl.querySelectorAll('.tpl_videos'), function (box) {
+        [].forEach.call(tpl.querySelectorAll('.tpl_videos'), function (box) {
         var slides = [].slice.call(box.querySelectorAll('.tpl_video'));
         if (!slides.length) return;
         var wrap = document.createElement('div');
@@ -2098,4 +2171,16 @@ var mPostMeta = {
             });
         }).catch(function () {});
     });
+})();
+
+/* 쿠폰 내역 : 금액 자릿수 구분 */
+(function () {
+    function run() {
+        [].forEach.call(document.querySelectorAll('.xans-myshop-couponlist .notranslate'), function (el) {
+            if (el.children.length || !/^\d{4,}(원)?$/.test(el.textContent.trim())) return;
+            el.textContent = el.textContent.trim().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
 })();

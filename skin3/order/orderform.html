@@ -172,7 +172,88 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+<!-- 현장픽업 : 상품명 [헤더]와 같은 수령지만 노출 -->
+<script>
+(function () {
+  var PICKUP_PLACEHOLDER = '281'; // "현장수령 옵션을 선택해주세요" 수령지 값. 수령지를 새로 만들면 교체
+  var MAX_REFILTER = 20;
+  var pickupTag = '';
+  var observer = null;
+  var refilterCount = 0;
+
+  function normalizePickupText(text) {
+    return text.replace(/[！-～]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).toUpperCase();
+  }
+
+  function getPickupTag(text) {
+    var m = /\[[^\]]+\]/.exec(normalizePickupText(text));
+    return m ? m[0] : '';
+  }
+
+  function findPickupTag() {
+    var storeTags = $('#delivstore option').map(function () {
+      return getPickupTag($(this).text());
+    }).get();
+
+    var found = [];
+    $('#mCafe24Order .prdName').each(function () {
+      var tag = getPickupTag($(this).text());
+      if (tag && storeTags.indexOf(tag) !== -1 && found.indexOf(tag) === -1) found.push(tag);
+    });
+    return found.length === 1 ? found[0] : '';
+  }
+
+  function filterPickupStores(select, fireChange) {
+    var $select = $(select);
+    if (!$select.find('option[value="' + PICKUP_PLACEHOLDER + '"]').length) return;
+    var $remove = $select.find('option').filter(function () {
+      return this.value !== PICKUP_PLACEHOLDER && (!pickupTag || getPickupTag($(this).text()) !== pickupTag);
+    });
+    if (!$remove.length) return;
+
+    if (observer) observer.disconnect();
+    var removedSelected = $remove.is(':selected');
+    $remove.remove();
+    if (removedSelected) {
+      $select.val(PICKUP_PLACEHOLDER);
+      if (fireChange) $select.trigger('change');
+    }
+    if (observer) observer.observe(select, { childList: true });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var select = document.getElementById('delivstore');
+    if (!select) return;
+
+    pickupTag = findPickupTag();
+    filterPickupStores(select, true);
+
+    observer = new MutationObserver(function () {
+      if (++refilterCount > MAX_REFILTER) {
+        observer.disconnect();
+        return;
+      }
+      filterPickupStores(select, false);
+    });
+    observer.observe(select, { childList: true });
+  });
+})();
+</script>
 <!-- 현장픽업 관련 script end -->
+
+<!-- 구매 제한 : 주문 상품마다 추가항목 값이 들어갈 자리 -->
+<script>
+document.querySelectorAll('#ec-jigsaw-area-orderProduct .prdName').forEach(function (name) {
+    ['prd_time', 'mutual_limit', 'only_name', 'pick_name', 'mutual_name'].forEach(function (cls) {
+        var span = document.createElement('span');
+        span.className = cls + ' displaynone';
+        name.parentNode.insertBefore(span, name);
+    });
+});
+</script>
 </body>
 <!--@js(/js/orderPrdCount2_two.js)-->
 <!--@js(/js/mutualBuyLimit_two.js)-->

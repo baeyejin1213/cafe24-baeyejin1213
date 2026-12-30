@@ -22,7 +22,7 @@
         <div class="my_top">
             <div class="my_hello">
                 <div class="my_photo" aria-hidden="true"></div>
-                <a href="/member/modify.html" class="my_add"><span class="hide_txt">최애 아티스트 선택하기</span></a>
+                <a href="/member/modify.html#artist" class="my_add"><span class="hide_txt">최애 아티스트 선택하기</span></a>
                 <div class="my_txt">
                     <div class="my_msg">
                         <p class="my_hi">반가워요, <span class="xans-member-var-name"></span>님!</p>
@@ -30,7 +30,7 @@
                     </div>
                     <div class="my_links">
                         <a href="/calendar/calendar.html" class="my_chip">캘린더 보기<!--@import(/morenvyimg/my_arr_r16.svg)--></a>
-                        <a href="/member/modify.html" class="my_chip"><span class="my_set_on">내 아티스트 설정</span><span class="my_set_off">아티스트 선택하기</span><!--@import(/morenvyimg/my_arr_r16.svg)--></a>
+                        <a href="/member/modify.html#artist" class="my_chip"><span class="my_set_on">내 아티스트 설정</span><span class="my_set_off">아티스트 선택하기</span><!--@import(/morenvyimg/my_arr_r16.svg)--></a>
                     </div>
                 </div>
             </div>
@@ -38,15 +38,15 @@
             <div module="myshop_asyncbankbook" class="my_bank">
                 <ul>
                     <li>
-                        <strong class="bk_tit">구매내역</strong>
+                        <a href="/myshop/order/list.html" class="bk_tit">구매내역</a>
                         <span class="bk_num">{$total_order_count}<span class="bk_unit">회</span></span>
                     </li>
                     <li class="{$display_coupon|display}">
-                        <strong class="bk_tit">쿠폰</strong>
+                        <a href="/myshop/coupon/coupon.html" class="bk_tit">쿠폰</a>
                         <span class="bk_num">{$coupon_cnt}<span class="bk_unit">장</span></span>
                     </li>
                     <li class="{$display_mileage|display}">
-                        <strong class="bk_tit">{$mileage_name}</strong>
+                        <a href="/myshop/mileage/historyList.html" class="bk_tit">{$mileage_name}</a>
                         <span class="bk_num">{$avail_mileage}</span>
                     </li>
                     <li class="{$display_deposit|display}">

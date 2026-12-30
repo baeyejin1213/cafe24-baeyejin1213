@@ -94,12 +94,9 @@ $(document).ready(function () {
     }
 
     /* 상단 이미지 : 2장 이상이면 자동 넘김 + 점 */
-    var BAN_OFF = ['29'];
     function initBan() {
         var ban = wrap.querySelector('.cate_ban'), box = ban && ban.querySelector('.swiper-wrapper');
         if (!box) return;
-        var no = location.search.match(/[?&]cate_no=(\d+)/) || location.pathname.match(/\/category\/[^\/]+\/(\d+)/);
-        if (no && BAN_OFF.indexOf(no[1]) > -1) { ban.hidden = true; return; }
         var items = Array.prototype.filter.call(box.children, function (el) { return el.tagName === 'IMG' || el.querySelector('img'); });
         if (!items.length) { ban.hidden = true; return; }
         items.forEach(function (el) {
@@ -194,7 +191,8 @@ $(document).ready(function () {
                 if (!path.length) { fallback.kids = kids; setInfo(fallback); return; }
                 var r = (path[0] === wrap.getAttribute('data-group') && path.length > 1) ? 1 : 0;
                 var root = path[r], s1 = path[r + 1], s2 = path[r + 2];
-                if (root !== cur) setTitle(by[root].name);
+                /* 표시안함 분류는 카페24가 이름을 빈칸으로 줌 → 경로에서 찾은 이름으로 */
+                if (root !== cur || !(nameEl && nameEl.textContent.trim())) setTitle(by[root].name);
                 /* artist : ARTIST 바로 아래 분류 */
                 setInfo({cur: cur, root: root, rootName: by[root].name, kids: kids, artist: r === 1 && norm(by[root].name) !== 'OTHER'});
                 var d1 = kids[root] || [];
@@ -964,6 +962,19 @@ $(document).ready(function () {
         if (window.mFadeRecheck) window.mFadeRecheck();
         else document.documentElement.classList.remove('fade_hold');
     }
+    /* 정렬 : "기본 정렬" 빼고, 고른 정렬이 없으면 신상품(sort_method=5)이 선택된 것으로
+       (실제 처음 순서는 관리자 분류 진열 "자동정렬 / 최근 등록상품이 위로"가 맞춰 줌) */
+    function initSort() {
+        var sel = wrap.querySelector('.cate_sort #selArray');
+        if (!sel) return;
+        var base = Array.prototype.filter.call(sel.options, function (o) { return o.value === ''; })[0];
+        var fresh = Array.prototype.filter.call(sel.options, function (o) { return /[?&]sort_method=5(?!\d)/.test(o.value); })[0];
+        if (!base || !fresh) return;
+        var picked = /[?&]sort_method=\d/.test(location.search);
+        sel.removeChild(base);
+        if (!picked) fresh.selected = true;
+    }
+
     function init() {
         wrap = document.querySelector('.list_cate');
         if (!wrap) return;
@@ -977,6 +988,7 @@ $(document).ready(function () {
         keepListPos();
         headTitle();
         initBan();
+        initSort();
         onInfo(initVisual);
         onInfo(initPick);
         onInfo(initTabs);

@@ -2207,6 +2207,8 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 .login_wrap .login_head .page_title {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
 .login_wrap .login_logo {display: block; width: 19rem; height: 2rem; margin: 0 auto; line-height: 0;}
 .login_wrap .login_logo svg {width: 100%; height: 100%;}
+/* 모바일은 헤더와 같은 움직이는 로고 */
+.login_wrap .login_logo .logo_ani {display: none;}
 .login_wrap .login_msg {margin: 1.6rem 0 0; font-size: 1.8rem; line-height: 2rem; text-align: center; color: #fff;}
 
 #container #contents .login_wrap .xans-member-login .form {display: grid; grid-template-columns: auto 1fr; min-width: 0; margin: 4rem 0 0; padding: 0; border: 0;}
@@ -2225,7 +2227,7 @@ body:has(.login_wrap) #wrap {background-color: #000;}
 #container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):is(:hover, :focus) {background-color: var(--gray-2e);}
 #container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):focus {outline: 1px solid #fff; outline-offset: -1px;}
 #container #contents .login_wrap .login input:is([type="text"], [type="password"])::placeholder {color: #fff; opacity: 1;}
-#container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff;}
+#container #contents :is(.login_wrap .login, .join_wrap .ec-base-table) input:is([type="text"], [type="password"]):-webkit-autofill {-webkit-box-shadow: 0 0 0 10rem var(--gray-2e) inset; -webkit-text-fill-color: #fff; transition: background-color 600000s 0s, color 600000s 0s;}
 #container #contents .login_wrap .xans-myshop-orderhistorynologin .form input:not(:first-of-type) {margin-top: 1.2rem;}
 
 /* 상태 유지 · 찾기 */
@@ -2313,12 +2315,15 @@ body:has(.login_wrap) #wrap {background-color: #000;}
     #container #contents .login_wrap .left {padding: 4rem var(--side-pad);}
     #container #contents .login_wrap .left .login_inner {flex: 1; max-width: 44rem; margin: 0 auto;}
     .login_wrap .login_logo {width: 15.1rem; height: 1.6rem;}
+    .login_wrap .login_logo svg:not(.logo_ani) {display: none;}
+    .login_wrap .login_logo .logo_ani {display: block;}
     .login_wrap .login_msg {font-size: 1.4rem;}
     #container #contents .login_wrap .login input:is([type="text"], [type="password"]) {padding: 0 1.6rem; font-size: 1.3rem; line-height: 2rem;}
     #container #contents .login_wrap .wrap_find li a {font-size: 1.3rem; line-height: 1.8rem;}
     #container #contents :is(.login_wrap .login__button, .join_wrap .join_btn) > :is(a, button),
     #container #contents :is(.login_wrap, .join_wrap) .line_btn {font-size: 1.5rem !important; line-height: 2rem;}
     #container #contents .login_wrap .xans-member-login .login__sns {margin-top: 4rem;}
+    #container #contents .login_wrap .login__sns .sns_h span {font-size: 1.4rem; line-height: 2rem;}
     #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::after {top: calc(100% + 1.2rem);}
     #container #contents .login_wrap .login__sns .wrap_sns_log a.is_recent::before {top: calc(100% + .8rem);}
     .login_wrap .login_foot {margin-top: auto; padding-top: 8rem;}
@@ -2702,6 +2707,7 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 #container #contents .my_bank li::after {display: none;}
 #container #contents .my_bank li:not(:first-child)::before {content: ""; position: absolute; left: -4rem; top: 50%; width: 1px; height: 6.4rem; margin-top: -3.2rem; background-color: var(--gray-45);}
 #container #contents .my_bank .bk_tit {margin: 0; font-size: 1.6rem; line-height: 2.4rem; font-weight: 400; color: var(--gray-a7); white-space: nowrap;}
+#container #contents .my_bank a.bk_tit::after {content: ""; position: absolute; inset: 0;}
 #container #contents .my_bank .bk_num {display: flex; align-items: center; gap: .4rem; min-height: 3.6rem; font-family: var(--font-en); font-size: 2.4rem; line-height: 3.6rem; font-weight: 600; letter-spacing: .035em; color: #fff; white-space: nowrap;}
 #container #contents .my_bank .bk_unit {font-family: var(--font-kr); font-size: 1.6rem; line-height: 2rem; font-weight: 400; letter-spacing: 0;}
 #container #contents .my_bank .bk_num:has(> span:first-child:empty) .bk_unit {display: none;}
@@ -2710,7 +2716,7 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .my_body > :not(.my_side) {grid-column: 2;}
 .my_side {grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 4rem; padding: 2.4rem; border-radius: 1.6rem; background-color: var(--gray-1e);}
 .my_side_tit {margin: 0; font-size: 2rem; line-height: 3.6rem; font-weight: 600; color: #fff;}
-:is(.my_side_tit, .my_menu_tit) a {color: #fff;}
+:is(.my_side_tit, .my_menu_tit) a {font-weight: inherit; color: #fff;}
 .my_side .my_menu_tit {display: none;}
 #container #contents .my_side .xans-myshop-main {position: static; display: block !important; width: auto; margin: 0; padding: 0; border: 0;}
 #container #contents .my_side .xans-myshop-main .subTitle {margin: 0 0 1.2rem; padding: 0; border: 0;}
@@ -3012,7 +3018,7 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 .my_sub_head .page_name {font-family: var(--font-en); font-size: 4.8rem; line-height: 6.4rem; letter-spacing: 0;}
 
 #container #contents .myshopArea {
-    --c-black: #fff; --c-grey: var(--gray-a7); --c-grey2: var(--gray-a7); --c-grey3: var(--gray-a7); --c-line: var(--gray-45); --c-bg: var(--gray-1e); --white: #000; --black01: #fff; --font-color-heading: #fff;
+    --c-black: #fff; --c-grey: var(--gray-a7); --c-grey2: var(--gray-a7); --c-grey3: var(--gray-a7); --c-line: var(--gray-45); --c-bg: var(--gray-1e); --c-point: #fff; --white: #000; --black01: #fff; --font-color-heading: #fff;
     position: relative; box-sizing: border-box; max-width: calc(128rem + var(--side-pad) * 2); min-height: 76rem; margin: 8rem auto 0; padding: 0 var(--side-pad) 0 calc(var(--side-pad) + 24rem);
     font-family: var(--font-kr); color: #fff; color-scheme: dark;
 }
@@ -3168,9 +3174,9 @@ body:has(.myshopArea) #wrap {background-color: #000;}
 /* 찜한 상품 : 옵션 */
 #container #contents .myshopArea .ec-base-prdInfo .optionStr {color: #fff;}
 
-/* 최근 본 상품 · 찜한 상품 */
-#container #contents .myshopArea :is(.xans-product-recentlist, .xans-myshop-wishlist) .thumbnail {border-radius: .8rem; overflow: hidden;}
-#container #contents .myshopArea :is(.xans-product-recentlist, .xans-myshop-wishlist) .thumbnail img {border-radius: .8rem;}
+/* 상품 썸네일 */
+#container #contents .myshopArea :is(.thumbnail, td.thumb a) {border-radius: .8rem; overflow: hidden;}
+#container #contents .myshopArea :is(.thumbnail, td.thumb a) img {border-radius: .8rem;}
 
 /* 안내 박스 · 쿠폰번호 등록 */
 #container #contents .myshopArea :is(div.ec-base-help .inner, .xans-myshop-couponserial .couponSerial) {border-radius: 1.6rem;}
@@ -3278,7 +3284,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_top {display: flex; align-items: center; justify-content: space-between; gap: 4rem; padding-bottom: 6.4rem; border-bottom: 1px solid var(--gray-45);}
 .cart_empty .ce_txt {flex: none; margin: 0; font-size: 2.4rem; line-height: 4rem; color: #fff;}
 .cart_empty .ce_txt em {font-style: normal; color: var(--point-red);}
-.cart_empty .ce_artist {display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2.4rem 4rem; margin: 0; padding: 0; list-style: none;}
+.cart_empty .ce_artist {display: flex; flex: 0 1 auto; gap: 4rem; min-width: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none;}
+.cart_empty .ce_artist li {flex: none;}
 .cart_empty .ce_artist li {margin: 0;}
 .cart_empty .ce_artist li[data-name="OTHER" i] {display: none;}
 .cart_empty .ce_artist a {display: flex; flex-direction: column; align-items: center; gap: 1.6rem; color: #fff;}
@@ -3348,6 +3355,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li + li {margin-top: .4rem;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup > li > .name {display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; font-size: 1.3rem; line-height: 1.6rem; color: var(--gray-a7);}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box .optionGroup .name > span {font-size: 1.3rem; line-height: 1.6rem; color: var(--gray-a7);}
+/* 옵션 추가금액 : 기본 CSS의 span:first-child 블록 처리를 되돌림 */
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box .optionStr span {display: inline !important;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span:last-child {flex: 0 0 100%;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .optionGroup .name > span:last-child:has(a:not(.displaynone)) {margin-top: 2.4rem;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .info_box a.btnText[onclick*="showOptionChangeLayer"] {display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; height: 3.2rem; padding: 0 2rem; border: 1px solid #fff; border-radius: .4rem; background: none; font-size: 1.2rem !important; line-height: 1.6rem; color: #fff; text-decoration: none;}
@@ -3457,8 +3466,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .cart-container {display: block;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .cart-total {width: auto; margin: 2.4rem 0 0;}
     .cart_empty .ce_top {flex-direction: column; align-items: stretch; gap: 2.4rem; padding-bottom: 0; border: 0;}
-    .cart_empty .ce_artist {display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.4rem 2rem;}
-    .cart_empty .ce_artist .img {width: 100%; max-width: 12rem;}
+    .cart_empty .ce_artist {gap: 2rem;}
 
     /* 상품 줄 : 모바일 */
     #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .prdBox {grid-template-columns: 2.4rem 8rem auto minmax(0, 1fr); grid-template-rows: auto; gap: .8rem 1.2rem; min-height: 0; padding: 0;}
@@ -3508,7 +3516,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     .cart_empty .ce_arr {display: none;}
 }
 @media all and (max-width: 767px) {
-    .cart_empty .ce_artist {grid-template-columns: repeat(3, minmax(0, 1fr));}
+    .cart_empty .ce_artist {margin: 0 calc(var(--side-pad) * -1); padding: 0 var(--side-pad);}
+    .cart_empty .ce_artist .img {width: 9.6rem;}
 }
 
 
@@ -3598,7 +3607,7 @@ body:has(.store_wrap) #wrap {background-color: #000;}
 .bd_banner {max-width: var(--bd-w); margin: 0 auto; padding: 4rem var(--side-pad) 0;}
 .bd_banner .slide_wrap {position: relative;}
 .bd_banner .trend_slide {overflow: hidden;}
-.bd_banner .swiper-slide {width: calc((100% - 4.4rem) / 3); height: auto;}
+.bd_banner .swiper-slide {width: calc((100% - 4.8rem) / 3); height: auto;}
 .bd_banner .swiper-slide a {display: flex; flex-direction: column; color: #fff;}
 .bd_banner .img {position: relative; display: block; height: 22.9rem; overflow: hidden; border-radius: 1.6rem; background-color: var(--gray-2e);}
 .bd_banner .img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .4s;}
@@ -3946,6 +3955,12 @@ body#popup:has(#custom_option),
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer::after {position: relative; top: -.2rem; margin: 0;}
     #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer.selected::after {top: .2rem;}
 }
+@media (min-width: 1025px) {
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer {font-size: 0;}
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer a {font-size: 1.3rem; line-height: 2rem; vertical-align: middle;}
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer::after {vertical-align: middle; margin: -.4rem 0 0 .8rem;}
+    #container #contents .myshopArea .xans-myshop-couponlist .ec-base-table tbody td.layer.selected::after {top: 0; margin-top: .2rem;}
+}
 
 /* 쿠폰 적용상품보기 버튼 */
 #container #contents .myshopArea .xans-myshop-couponlist li.gButton .content {position: relative; display: inline-flex; flex: none; width: auto; align-items: center; justify-content: center; height: 3.2rem; padding: 0 1.2rem; border: 1px solid var(--gray-75); border-radius: .8rem; font-size: 1.2rem; line-height: 1.8rem; color: #fff; vertical-align: middle; box-sizing: border-box; transition: border-color .3s;}
@@ -4040,8 +4055,39 @@ html:has(.xans-coupon-selectnew) {font-size: 62.5%;}
 #popup #mCafe24Order .xans-coupon-selectnew .ec-base-button .btnSubmit {border-color: #fff; background-color: #fff; color: #2e2e2e;}
 #popup #mCafe24Order .xans-coupon-selectnew .ec-base-button .btnEm {border-color: #454545; background-color: transparent; color: #fff;}
 
+/* 1:1 문의 본문 : 에디터 글자색 */
+#container #contents .myshopArea .xans-board-read :is(.qna_question, .qna_reply_cont) [style*="color"] {color: inherit !important;}
+
 /* 1:1 문의 검색 (모바일) */
 @media (max-width: 1024px) {
     #container #contents .myshopArea .xans-board-search .form select {flex: 1 1 calc((100% - 1.6rem) / 3); width: auto; padding-right: 3.6rem; background-position: right 1.2rem center;}
     #container #contents .myshopArea .xans-board-search .form #search {flex: 1 1 0; min-width: 0;}
 }
+
+/* 목록 표 */
+@media (min-width: 1025px) {
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) {border: 0;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) table {border: 0; border-collapse: separate; border-spacing: 0;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) thead::after {content: ""; display: table-row; height: 1.6rem;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) thead th {height: 6rem; padding: 0 1.2rem; border: 0; background-color: var(--gray-1e); font-size: 1.4rem; line-height: 2rem; font-weight: 400; color: #fff; vertical-align: middle;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) thead th:first-child {border-radius: 1.6rem 0 0 1.6rem;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) thead th:last-child {border-radius: 0 1.6rem 1.6rem 0;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) thead th:only-child {border-radius: 1.6rem;}
+    #container #contents .myshopArea .ec-base-table:has(> table > thead) tbody td {padding: 2rem 1.2rem; border: 0; border-bottom: 1px solid var(--gray-45); font-size: 1.3rem; line-height: 2rem; color: #fff; vertical-align: middle;}
+}
+
+/* 항목형 표 */
+#container #contents .myshopArea :is(.item, .order) > h3 {padding-left: 1.6rem; padding-right: 1.6rem; border: 0; border-radius: 1.6rem;}
+#container #contents .myshopArea .ec-base-table:not(.typeWrite, :has(> table > thead)) {border-top: 0;}
+#container #contents .myshopArea .ec-base-table:not(.typeWrite, :has(> table > thead)) table {border: 0;}
+#container #contents .myshopArea .ec-base-table:not(.typeWrite, :has(> table > thead)) tbody :is(th, td) {border: 0; border-bottom: 1px solid var(--gray-45); background-color: transparent;}
+#container #contents .myshopArea .ec-base-table:not(.typeWrite, :has(> table > thead)) tbody th {font-weight: 400; color: var(--gray-a7);}
+
+/* 입력 폼 표 */
+#container #contents .myshopArea .ec-base-table.typeWrite th {background-color: transparent;}
+
+/* 주문 내역 : 주문일자 · 주문번호 */
+#container #contents .myshopArea .xans-myshop-orderhistorylistitem .order__number {padding: 1.6rem; border: 0; border-radius: 1.6rem; background-color: var(--gray-1e);}
+#container #contents .myshopArea .xans-myshop-orderhistorylistitem .order__number span a {color: var(--gray-a7);}
+#container #contents .myshopArea .xans-myshop-orderhistorylistitem .btnDetail {right: 1.6rem;}
+#container #contents .myshopArea .xans-myshop-orderhistorylistitem .ec-base-prdInfo :is(.prdBox, .prdFoot, .payDetail) {padding-left: 1.6rem; padding-right: 1.6rem;}

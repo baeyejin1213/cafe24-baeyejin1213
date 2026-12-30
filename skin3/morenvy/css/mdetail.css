@@ -26,10 +26,10 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 
 
 /* 상세 01 : 이미지 */
-.imgArea .swiper_keyimg {aspect-ratio: 1 / 1; border-radius: 1.6rem; background-color: #fff; overflow: hidden;}
+.imgArea .swiper_keyimg {aspect-ratio: 1 / 1; border-radius: 1.6rem; overflow: hidden;}  /* 흰 바탕은 img 에 (둥근 모서리에 흰 선 비침) */
 .imgArea .swiper_keyimg .swiper-wrapper {margin: 0; padding: 0;}
 .imgArea .swiper_keyimg .swiper-slide {display: flex; align-items: center; justify-content: center; height: auto;}
-.imgArea .swiper_keyimg .swiper-slide img {width: 100%; height: 100%; object-fit: cover;}
+.imgArea .swiper_keyimg .swiper-slide img {width: 100%; height: 100%; background-color: #fff; object-fit: cover;}
 .imgArea .swiper-pagination-keyimg {display: none;}
 .imgArea .swiper_keyimg > .prd_flag {height: 4rem; border-bottom-right-radius: 1.6rem; font-size: 1.8rem; line-height: 4rem; letter-spacing: -.072rem;}
 .imgArea .swiper_keyimg:has(> .prd_flag) {border-radius: 0; clip-path: inset(0 round 1.6rem); -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000);}
@@ -38,9 +38,9 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 .imgArea .swiper_thumb {margin-top: 1.6rem;}
 .imgArea .swiper_thumb:not(:has(li + li)) {display: none;}
 .imgArea .swiper_thumb .swiper-wrapper {margin: 0; padding: 0;}
-.imgArea .swiper_thumb li {width: 12rem; aspect-ratio: 1 / 1; border-radius: 1.6rem; background-color: #fff; overflow: hidden; opacity: .4; cursor: pointer; transition: opacity .2s;}
+.imgArea .swiper_thumb li {width: 12rem; aspect-ratio: 1 / 1; border-radius: 1.6rem; overflow: hidden; opacity: .4; cursor: pointer; transition: opacity .2s;}
 .imgArea .swiper_thumb li.on {opacity: 1;}
-.imgArea .swiper_thumb li img {display: block; width: 100%; height: 100%; object-fit: cover;}
+.imgArea .swiper_thumb li img {display: block; width: 100%; height: 100%; background-color: #fff; object-fit: cover;}
 @media (hover: hover) {
     .imgArea .swiper_thumb li:hover {opacity: 1;}
 }
@@ -57,6 +57,9 @@ body:has(.xans-product-detail) #wrap {background-color: #000;}
 .infoArea .prd_artist li:nth-child(2):not(.displaynone) {display: block;}
 .infoArea .prd_artist a {display: flex; align-items: center; gap: .8rem; font-family: var(--font-en); font-size: 1.4rem; line-height: 2rem; font-weight: 600; color: var(--gray-a7);}
 .infoArea .prd_artist a::after {content: ""; width: 1.2rem; height: 1.2rem; background: url(/morenvyimg/detail_arr_r12.svg) no-repeat center / 100%;}
+/* 찜한 상품 : 채운 하트 */
+#contents .xans-product-detail > .wish_chk {display: none;}  /* 찜 여부 표시용 (hidden 이 img display:block 에 덮임) */
+#contents .xans-product-detail:has(> .wish_chk[icon_status="on"]) #actionWish svg path {fill: var(--point-red); stroke: var(--point-red);}
 .infoArea .util_btns {display: flex; align-items: center; gap: 1.2rem; flex: none; margin-left: auto;}
 .infoArea .util_btns .xans-product-action {margin: 0;}
 .infoArea .util_btns button {display: block; width: 1.6rem; height: 1.6rem;}
@@ -421,6 +424,7 @@ body.fix_option_open #wrap #orderFixArea.on .sheet_handle {display: none;}
 #prdDetail .chart_ban_logo img + img {margin-left: 2.4rem;}
 #prdDetail .chart_ban:not([hidden]) + .detail_view {margin-top: 8rem;}
 #prdDetail .detail_view {--view-h: 158.1rem; position: relative; margin-top: 12rem;}
+#prdDetail .chart_ban[hidden] + .detail_view.media_top:has(.notice_box[hidden]) {margin-top: 0;}  /* 탭 바로 아래 이미지 */
 #prdDetail .view_con {max-height: var(--view-h); overflow: hidden;}
 #prdDetail .detail_view.cut .view_con {-webkit-mask-image: linear-gradient(to top, transparent, #000 40rem); mask-image: linear-gradient(to top, transparent, #000 40rem);}
 #prdDetail .detail_view.open .view_con {max-height: none;}
