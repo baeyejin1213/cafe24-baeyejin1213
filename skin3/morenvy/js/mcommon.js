@@ -1642,11 +1642,12 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
 /* 공통 : 양옆이 둥근 테두리 버튼 호버 */
 (function () {
     var BTN = '.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn';
-    var NO = '.sch_close_btn, .line_btn';
-    function fit(btn) {
+    var NO = '.sch_close_btn, .line_btn, .m_btn.calendar';
+    function fit(btn, keep) {
         var w = btn.clientWidth, h = btn.clientHeight;
         if (!w || !h) return;
         var orb = btn.querySelector('.btn_orb');
+        if (keep && orb && orb.getAttribute('data-size') === w + 'x' + h && orb.firstChild.classList.contains('run')) return;
         if (!orb) {
             orb = document.createElement('span');
             orb.className = 'btn_orb';
@@ -1657,11 +1658,15 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
         var dot = orb.firstChild, T = -.5, B = h + .5, r = (h + 1) / 2, L = r - .5, R = w + .5 - r, arc = 'A' + r + ' ' + r + ' 0 0 1 ';
         dot.style.offsetPath = 'path("M' + w / 2 + ' ' + T + 'H' + R + arc + R + ' ' + B + 'H' + L + arc + L + ' ' + T + 'Z")';
         dot.style.setProperty('--orb-len', (2 * (R - L) + 2 * Math.PI * r).toFixed(1));
+        orb.setAttribute('data-size', w + 'x' + h);
+        if (keep && dot.classList.contains('run')) return;
         dot.classList.remove('run');
         void dot.offsetWidth;
         dot.classList.add('run');
     }
+    var touch = window.matchMedia ? window.matchMedia('(hover: none)') : null;
     function on(e) {
+        if (touch && touch.matches && e.type === 'mouseover') return;
         var btn = e.target && e.target.closest ? e.target.closest(BTN) : null;
         if (!btn || btn.matches(NO) || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
         if (e.type === 'focusin' && !btn.matches(':focus-visible')) return;
@@ -1669,6 +1674,47 @@ window.mNoSearch = function (wrap, file, params, onEmpty) {
     }
     document.addEventListener('mouseover', on);
     document.addEventListener('focusin', on);
+
+    /* 터치 기기 : 화면 안에 있는 동안 반복 */
+    if (!touch || !window.IntersectionObserver) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), io = null, seen = [], timer = 0;
+    function loop(btn, go) {
+        btn.classList.toggle('orb_loop', go);
+        if (go) fit(btn, true);
+        else { var dot = btn.querySelector('.btn_orb i'); if (dot) dot.classList.remove('run'); }
+    }
+    function scan() {
+        timer = 0;
+        if (!io) return;
+        Array.prototype.forEach.call(document.querySelectorAll(BTN), function (btn) {
+            if (btn.matches(NO) || seen.indexOf(btn) > -1) return;
+            seen.push(btn);
+            io.observe(btn);
+        });
+    }
+    function later() { if (!timer) timer = setTimeout(scan, 200); }
+    function start() {
+        if (io || !touch.matches || calm.matches) return;
+        io = new IntersectionObserver(function (list) {
+            list.forEach(function (en) { loop(en.target, en.isIntersecting); });
+        });
+        scan();
+    }
+    function stop() {
+        if (!io) return;
+        io.disconnect(); io = null;
+        seen.forEach(function (btn) { loop(btn, false); });
+        seen = [];
+    }
+    function apply() { if (touch.matches && !calm.matches) start(); else stop(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+    window.addEventListener('load', later);
+    document.addEventListener('after-morenvy-banner-area', later);
+    if (window.MutationObserver) new MutationObserver(later).observe(document.documentElement, {childList: true, subtree: true});
+    window.addEventListener('resize', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.orb_loop'), function (btn) { fit(btn, true); });
+    });
+    [touch, calm].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', apply); else if (m.addListener) m.addListener(apply); });
 })();
 
 /* 매장안내 : PC 는 카드 */

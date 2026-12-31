@@ -6,7 +6,7 @@
 #container #contents:has(> .main_wrap),
 body.is_main #container #contents {max-width: none !important; margin: 0 auto; padding: 0 !important;}
 body.is_main,
-body.is_main #wrap {background-color: #000;}
+body.is_main, body.is_main #wrap {background-color: #000;}
 .main_wrap {overflow: hidden; background-color: #000; font-family: var(--font-kr); color: #fff;}
 .main_wrap h2,
 .main_wrap p {margin: 0;}
@@ -432,7 +432,7 @@ body.is_main #wrap {background-color: #000;}
 .m_sec01.kv_intro .morenvy-banner img {transition: opacity .4s;}
 .m_sec01 .kv_late img {opacity: 0;}
 
-body:has(.main_wrap) #wrap {background-color: #000;}
+body:has(.main_wrap), body:has(.main_wrap) #wrap {background-color: #000;}
 
 /* ----------------------------------------------------------------
     메인 04 : NEW 배경 사진 고정

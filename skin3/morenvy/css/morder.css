@@ -271,6 +271,8 @@ body.v2 #wrap {background-color: #000 !important;}
 .v2 #wrap #mCafe24Order :is(.optionItem, .totalPrice .title h3, .ec-base-help li, .checkNone label) {color: var(--gray-a7);}
 .v2 #wrap #mCafe24Order #ec-jigsaw-area-payment td :is(.price, .price *) {color: #fff;}
 .v2 #wrap #mCafe24Order #ec-jigsaw-area-payment :is(.discountView, .paymentList) td :is(.price, .price *) {color: var(--point-red);}
+.v2 #wrap #mCafe24Order .paymentList .discountName::before {content: "ㄴ ";}
+.v2 #wrap #mCafe24Order .paymentList li {padding-left: 0;}
 .v2 #wrap #mCafe24Order .totalPay :is(.txtEm, .txtEm *) {color: #fff;}
 .v2 #wrap #mCafe24Order :is(.discountDetail .heading, .totalPay .heading, .discountDetail .discountStrong, .discountDetail .discountStrong *, #ec-jigsaw-area-benefit td, #ec-jigsaw-area-benefit td *) {color: #fff;}
 .v2 #wrap #mCafe24Order :is(#ec-jigsaw-heading-billingInfo, .discountDetail .summary, #ec-jigsaw-area-benefit th) {color: var(--gray-a7);}

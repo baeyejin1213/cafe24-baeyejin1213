@@ -1074,8 +1074,8 @@
 
                         <div class="title shipping totalSummary__item">
                             <div class="heading">
-                                <h4 class="title">총 배송비</h4>
-                                <div class="data">
+                                <h4 class="title">쿠폰 적용 가격과 배송비는<br>주문서에서 확인해주세요.</h4>
+                                <div class="data displaynone">
                                     {$total_delv_price_front_head}<strong id="{$total_delv_price_front_id}">{$total_delv_price_front}</strong>{$total_delv_price_front_tail}
                                     <span class="refer {$total_delv_price_ref_display|display}">{$total_delv_price_back_head}{$total_delv_price_back}{$total_delv_price_back_tail}</span>
                                     <div class="shippingArea {$order_shipfee_sale_info_display|display}">
@@ -1378,6 +1378,52 @@ document.addEventListener("DOMContentLoaded", function () {
         Basket._callCalcAjax({ checked_product: Basket._getCheckedProductList().join(","), all_checked: window.sAllChecked });
         return result;
     };
+});
+</script>
+
+<!-- 장바구니 : 전체선택 · 전체해제 -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("product_select_all");
+    if (!btn) return;
+    function boxes() {
+        return [].filter.call(document.querySelectorAll('[id^="basket_chk_id_"]'), function (c) { return !c.disabled; });
+    }
+    function sync() {
+        var all = boxes();
+        var on = all.length > 0 && all.every(function (c) { return c.checked; });
+        var status = on ? "on" : "off";
+        btn.textContent = on ? "전체해제" : "전체선택";
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        // 카페24 전체선택은 data('status')로 선택·해제를 정함
+        btn.setAttribute("data-status", status);
+        if (window.jQuery) window.jQuery(btn).data("status", status);
+        if (window.EC$ && window.EC$ !== window.jQuery) window.EC$(btn).data("status", status);
+    }
+    document.addEventListener("click", function () { setTimeout(sync, 0); });
+    document.addEventListener("change", function (e) { if (e.target.id && e.target.id.indexOf("basket_chk_id_") === 0) sync(); });
+    sync();
+
+    // 들어올 때 전체선택 : 카페24 버튼 동작(선택 · 금액 계산)이 붙는 대로 바로 누름, 못 찾으면 load 뒤
+    var done = false, tries = 0;
+    function selectAll() {
+        if (done) return;
+        done = true;
+        sync();
+        if (boxes().length && btn.getAttribute("data-status") === "off") btn.click();
+    }
+    function bound() {
+        var q = window.EC$ || window.jQuery, ev = q && q._data ? q._data(btn, "events") : null;
+        if (!ev || !ev.click) return false;
+        var code = ev.click.map(function (h) { return String(h.handler); }).join(" ");
+        return code.indexOf("status") > -1 && code.indexOf("_callCalcAjax") > -1;
+    }
+    (function wait() {
+        if (done) return;
+        if (bound()) return selectAll();
+        if (++tries < 100) setTimeout(wait, 30);
+    })();
+    window.addEventListener("load", function () { setTimeout(selectAll, 0); });
 });
 </script>
 

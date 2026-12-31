@@ -363,8 +363,10 @@ jQuery(function ($) {
             });
         }
 
-        var path = postPath($url.text());
+        var path = postPath($url.text()), pre = (location.pathname.match(/^\/skin-[^\/]+/) || [''])[0];
         if (!path) return;
+        /* 미리보기 : 카페24가 이 주소엔 앞머리를 안 붙여서 대표 디자인(모바일이면 m. 도메인)으로 가므로 직접 붙임 */
+        if (pre && path.indexOf(pre + '/') !== 0) path = pre + path;
         fetch(path, {credentials: 'same-origin'}).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
             var doc = new DOMParser().parseFromString(html, 'text/html');
             var read = doc.querySelector('.xans-board-read .detail');
@@ -456,7 +458,8 @@ jQuery(function ($) {
         if (no > 1) cut(null, hr[no - 2]);
     })();
 
-    /* 안내 펼침 */
+    /* 안내 펼침 (현장수령 안내는 현장픽업 상품만) */
+    if (!/pickup/i.test($('.pickup_chk').html() || '')) $('#prdInfo .info_t04').addClass('empty');
     $('#prdInfo .info_t').each(function () {
         var $text = $(this).find('.prdInfo_text');
         if (!$.trim($text.text()) && !$text.find('img').length) $(this).addClass('empty');

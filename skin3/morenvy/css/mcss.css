@@ -475,6 +475,12 @@ body.searchOn #dimmedSlider {visibility: visible; opacity: 1;}
 }
 :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn):focus-visible {--btn-line: #fff; --btn-y: -.4rem; outline: none;}
 :focus-visible > .btn_orb {opacity: 1;}
+.orb_loop > .btn_orb {opacity: 1;}
+.orb_loop > .btn_orb i.run {opacity: 1; animation: btn_orb_loop calc(var(--orb-len) / var(--orb-speed) * 2s) linear infinite;}
+@keyframes btn_orb_loop {
+    from {offset-distance: 0%;}
+    to {offset-distance: 100%;}
+}
 @media (hover: hover) {
     :is(.m_btn, .pick_more, .cate_more, .view_more, .notice_go, .sch_close_btn, .line_btn):not(:disabled):hover {--btn-y: -.4rem;}
     :not(:disabled):hover > .btn_orb {opacity: 1;}
