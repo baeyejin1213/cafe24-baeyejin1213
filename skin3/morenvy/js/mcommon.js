@@ -520,7 +520,8 @@ function mStripWon(root) {
 /* 상품명이 "[" 로 시작하면 첫 "]" 뒤에서 줄바꿈 (글자는 건드리지 않고 <br> 만 끼움) */
 function mNameBreak(root) {
     if (root && root.jquery) root = root[0];
-    var list = (root || document).querySelectorAll('.prd_item .name a');
+    /* 상품카드 + 빈 장바구니 "최근 본 상품" */
+    var list = (root || document).querySelectorAll('.prd_item .name a, .ce_list .name a');
     Array.prototype.forEach.call(list, function (a) {
         if (a.getAttribute('data-nb')) return;
         a.setAttribute('data-nb', '1');
@@ -982,6 +983,32 @@ jQuery(function ($) {
         document.addEventListener('ygcal:artists', function () { drawThumbs(); if (started) goPick(); });
     })();
 
+    /* 찜한 상품 : 전체선택 (지금 페이지) */
+    (function () {
+        var btn = document.querySelector('.wish_top .wish_all');
+        if (!btn) return;
+        var SEL = '.xans-myshop-wishlist .prdBox .check input[type="checkbox"]';
+        function boxes() { return [].filter.call(document.querySelectorAll(SEL), function (c) { return !c.disabled; }); }
+        function allOn(b) { return b.length > 0 && b.every(function (c) { return c.checked; }); }
+        function sync() {
+            var on = allOn(boxes());
+            btn.textContent = on ? '선택해제' : '전체선택';
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var b = boxes(), on = !allOn(b);
+            b.forEach(function (c) {
+                if (c.checked === on) return;
+                c.checked = on;
+                c.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            sync();
+        });
+        document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches(SEL)) sync(); });
+        sync();
+    })();
+
     /* 회원정보 수정 : 저장 후 들어오기 전 페이지로 */
     (function () {
         var key = 'edit_return', flag = 'edit_saved';
@@ -1031,7 +1058,7 @@ jQuery(function ($) {
         function draw() {
             if (mine === null) return;
             wrap.querySelector('.my_hello').classList.toggle('is_none', !mine);
-            if (!mine) { on.hidden = true; off.hidden = false; return; }
+            if (!mine) { on.hidden = true; off.hidden = false; var add = wrap.querySelector('.my_add'); if (add) orbit(add); return; }
             var d = window.YGCAL_ARTISTS, key = norm(mine), item = null;
             if (d && Array.isArray(d.items)) d.items.forEach(function (it) { if (!item && (norm(it.group) === key || (it.name && norm(it.name) === key))) item = it; });
             name.textContent = (item && (item.group || item.name)) || mine;
@@ -1042,7 +1069,7 @@ jQuery(function ($) {
                 photo.classList.remove('is_empty');
                 photo.textContent = '';
                 var pic = img('my_pic', '');
-                pic.onload = pic.onerror = orbit;
+                pic.onload = pic.onerror = function () { orbit(); };
                 photo.appendChild(img('my_glow', src));
                 photo.appendChild(pic);
                 pic.src = src;
@@ -1053,10 +1080,12 @@ jQuery(function ($) {
             }
         }
         var orbited = false;
-        function orbit() {
+        /* 빛 궤도 : 아티스트가 없으면 + 원 둘레만 한 바퀴 */
+        function orbit(box) {
             if (orbited) return;
             orbited = true;
-            var artist = wrap.querySelector('.my_artist'), star = artist && artist.querySelector('.my_orbit');
+            box = box || photo;
+            var artist = box === photo ? wrap.querySelector('.my_artist') : null, star = artist && artist.querySelector('.my_orbit');
             function lit() { if (artist) artist.classList.add('is_lit'); }
             if (!window.requestAnimationFrame || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return lit();
             var NS = 'http://www.w3.org/2000/svg', RX = 138, RY = 34, rings = [], dots = [];
@@ -1099,8 +1128,8 @@ jQuery(function ($) {
                 return svg;
             }
             var back = ring('is_back', false), front = ring('is_front', true);
-            photo.insertBefore(back, photo.firstChild);
-            photo.appendChild(front);
+            box.insertBefore(back, box.firstChild);
+            box.appendChild(front);
             var HEAD = 1400, TAIL_DELAY = 450, END = TAIL_DELAY + 1400, t0 = null, lapped = false;
             function inOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
             function cl(v) { return Math.min(Math.max(v, 0), 1); }
@@ -1119,7 +1148,7 @@ jQuery(function ($) {
                 });
                 if (!lapped && t >= HEAD - 60) { lapped = true; lap(); }
                 if (t < END) requestAnimationFrame(frame);
-                else { photo.removeChild(back); photo.removeChild(front); }
+                else { box.removeChild(back); box.removeChild(front); }
             }
             requestAnimationFrame(frame);
         }

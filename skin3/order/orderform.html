@@ -31,6 +31,7 @@
     <!-- 현장픽업 관련 css -->
     <style>
         .v2 #wrap #mCafe24Order.orderStore .ec-area-shipping-companies .ec-base-label:has(> #delivcompany_store) {margin-left: 0;}
+        .v2 #wrap #mCafe24Order.orderStore .ec-area-shipping-companies .ec-base-label:is(:has(> #delivcompany_store), :has(> #delivstore)) {vertical-align: middle;}
         .v2 #wrap #mCafe24Order .ec-area-shipping-companies .segment > span#delivery_app_list {margin-right: 0;}
         .v2 #wrap #mCafe24Order .ec-area-shipping-companies .ec-base-label.dsStore,
         .v2 #wrap #mCafe24Order .ec-area-shipping-companies .ec-base-label.dsStore + .ec-base-label {display: none;}
@@ -239,6 +240,13 @@ document.addEventListener('DOMContentLoaded', function () {
       filterPickupStores(select, false);
     });
     observer.observe(select, { childList: true });
+
+    // 주소가 비어 "|"만 남으면 그 줄 숨김
+    var addr = document.getElementById('store_receive_addr');
+    if (!addr) return;
+    var toggleAddr = function () { addr.parentNode.hidden = $.trim(addr.textContent) === '|'; };
+    new MutationObserver(toggleAddr).observe(addr, { childList: true, characterData: true, subtree: true });
+    toggleAddr();
   });
 })();
 </script>

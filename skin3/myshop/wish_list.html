@@ -26,6 +26,15 @@
                 <a href="#none" onclick="{$go_back}"><img src="/morenvyimg/blk_arr_d.svg" alt="뒤로가기"></a>
             </div>
         </div>
+        <div module="Myshop_WishlistButton" class="wish_top">
+            <div class="ec-base-button">
+            <span class="gRight">
+                <a href="#none" class="btnNormal sizeS wish_all" role="button" aria-pressed="false">전체선택</a>
+                <a href="#none" class="btnNormal sizeS" onclick="{$action_delete}">선택삭제</a>
+            </span>
+            </div>
+        </div>
+
         <div module="myshop_wishlist">
             <!--@css(/css/module/myshop/wishlist.css)-->
             <!--
@@ -45,6 +54,7 @@
                                 <li>
                                     <strong class="{$discount}" title="판매가">{$product_price}{$product_tax_type_text}</strong>
                                 </li>
+                                <li class="{$product_sale_price_display|display}"><strong title="할인판매가">{$product_sale_price}</strong></li>
                             </ul>
                             <ul class="optionGroup" module="Myshop_optionAll">
                                 <li><span class="product {$product_name_display|display}">{$product_name}</span><span class="optionStr">{$option_str}</span> <span class="{$qty_display|display}">({$qty}개)</span><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a>
@@ -131,6 +141,7 @@
                                 <li>
                                     <strong class="{$discount}" title="판매가">{$product_price}{$product_tax_type_text}</strong>
                                 </li>
+                                <li class="{$product_sale_price_display|display}"><strong title="할인판매가">{$product_sale_price}</strong></li>
                             </ul>
                             <ul class="optionGroup" module="Myshop_optionAll">
                                 <li><span class="product {$product_name_display|display}">{$product_name}</span><span class="optionStr">{$option_str}</span> <span class="{$qty_display|display}">({$qty}개)</span><a href="#none" onclick="{$action_option_change}" class="btnText {$option_change_display|display}">옵션변경</a>
@@ -211,12 +222,6 @@
         </div>
 
         <div module="Myshop_WishlistButton">
-            <div class="ec-base-button">
-            <span class="gRight">
-                <a href="#none" class="btnNormal sizeS" onclick="{$action_delete_all}">전체삭제</a>
-                <a href="#none" class="btnNormal sizeS" onclick="{$action_delete}">선택삭제</a>
-            </span>
-            </div>
             <div class="ec-base-button gBottom">
                 <a href="#none" class="btnSubmitFix sizeM" onclick="{$action_order_all}">전체상품주문</a>
             </div>

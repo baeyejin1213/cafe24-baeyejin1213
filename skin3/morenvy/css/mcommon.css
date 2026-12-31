@@ -2677,11 +2677,12 @@ body:has(.my_wrap) #wrap {background-color: #000;}
 .my_chip svg {flex: none; display: block;}
 
 /* 궤도 */
-.my_photo .my_ring {position: absolute; left: -25%; top: -25%; z-index: 0; width: 150%; height: 150%; max-width: none; overflow: visible; pointer-events: none;}
-.my_photo .my_ring.is_front {z-index: 2;}
+.my_photo .my_ring, .my_add .my_ring {position: absolute; left: -25%; top: -25%; z-index: 0; width: 150%; height: 150%; max-width: none; overflow: visible; pointer-events: none;}
+.my_photo .my_ring.is_front, .my_add .my_ring.is_front {z-index: 2;}
 .my_photo img {z-index: 1;}
 /* 최애 아티스트 미선택 */
-.my_add {display: none; flex: none; width: 20rem; height: 20rem; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M8.33 20H31.67M20 8.33V31.67' stroke='%23fff' stroke-width='2.5' stroke-linejoin='bevel'/%3E%3C/svg%3E") no-repeat center / 20% var(--gray-1e); box-shadow: 0 0 20px 4px rgba(222,222,222,.38), inset 0 0 11px 1px rgba(222,222,222,.16);}
+.my_add {display: none; position: relative; isolation: isolate; flex: none; width: 20rem; height: 20rem; border-radius: 50%;}
+.my_add::before {content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M8.33 20H31.67M20 8.33V31.67' stroke='%23fff' stroke-width='2.5' stroke-linejoin='bevel'/%3E%3C/svg%3E") no-repeat center / 20% var(--gray-1e); box-shadow: 0 0 20px 4px rgba(222,222,222,.38), inset 0 0 11px 1px rgba(222,222,222,.16);}
 .my_hello.is_none .my_photo, .my_set_off, .my_hello.is_none .my_set_on {display: none;}
 .my_hello.is_none .my_add {display: block;}
 .my_hello.is_none .my_set_off {display: inline;}
@@ -2814,7 +2815,8 @@ html.is_app .my_wrap .my_app.app_only {display: flex !important;}
     .my_top {flex-direction: column; gap: 2.4rem;}
     .my_hello {gap: 2rem;}
     .my_photo {--ph: 10rem;}
-    .my_add {width: 10rem; height: 10rem; box-shadow: 0 0 15px 4px rgba(222,222,222,.38), inset 0 0 8px 1px rgba(222,222,222,.16);}
+    .my_add {width: 10rem; height: 10rem;}
+    .my_add::before {box-shadow: 0 0 15px 4px rgba(222,222,222,.38), inset 0 0 8px 1px rgba(222,222,222,.16);}
     .my_photo .my_glow {filter: blur(6px);}
     .my_photo.is_empty {font-size: 3.2rem;}
     .my_txt {gap: 1.6rem;}
@@ -3288,17 +3290,20 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_artist li {flex: none;}
 .cart_empty .ce_artist li {margin: 0;}
 .cart_empty .ce_artist li[data-name="OTHER" i] {display: none;}
+/* 숨긴 OTHER가 마지막이라 그 앞 칸 간격 없앰 */
+#wrap .cart_empty .ce_artist .swiper-slide:nth-last-child(2):has(+ [data-name="OTHER" i]) {margin-right: 0 !important;}
 .cart_empty .ce_artist a {display: flex; flex-direction: column; align-items: center; gap: 1.6rem; color: #fff;}
 .cart_empty .ce_artist .img {display: block; width: 12rem; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background-color: #000;}
 .cart_empty .ce_artist .img img {display: block; width: 100%; height: 100%; object-fit: cover;}
 .cart_empty .ce_artist .name {font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.02em; white-space: nowrap;}
 .cart_empty .ce_recent {margin-top: 6.4rem;}
 .cart_empty .ce_recent:not(:has(.ce_list li)) {display: none;}
+.cart_empty:not(:has(.ce_list li)) .ce_top {border-bottom: 0;}
 .cart_empty .ce_tit {margin: 0 0 2.4rem; font-size: 2.8rem; line-height: 4rem; font-weight: 700; letter-spacing: -.04em; color: #fff;}
 .cart_empty .ce_slide {position: relative;}
 .cart_empty .ce_list {margin: -1rem; padding: 1rem;}
 #contents .cart_empty .ce_list ul {margin: 0; padding: 0; border: 0; list-style: none;}
-.cart_empty .ce_list li {display: flex; flex-direction: column; gap: 2.4rem; margin: 0; padding: 4rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); box-sizing: border-box; height: auto;}
+.cart_empty .ce_list li {display: flex; flex-direction: column; gap: 2.4rem; margin: 0; padding: 2.4rem; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; background-color: rgba(46,46,46,.2); box-sizing: border-box; height: auto;}
 @media (hover: hover) {
     .cart_empty .ce_list li {transform-origin: 50% 80%; transition: transform .3s cubic-bezier(0, 0, .5, 1), border-color .3s; will-change: transform;}
     .cart_empty .ce_list li:hover {border-color: rgba(255,255,255,.4); transform: scale(1.02);}
@@ -3307,7 +3312,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 .cart_empty .ce_list .thumb a,
 .cart_empty .ce_list .thumb img {display: block; width: 100%; height: 100%; object-fit: cover;}
 .cart_empty .ce_list .name {margin: 0; font-size: 1.6rem; line-height: 2.4rem;}
-.cart_empty .ce_list .name a {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #fff;}
+/* 상품카드처럼 3줄, "[긴브랜드]" 가 칸보다 길면 칸 안에서 줄바꿈 */
+.cart_empty .ce_list .name a {display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; min-height: 7.2rem; color: #fff;}
 .cart_empty .ce_list .price {display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: -2rem 0 0; font-family: var(--font-en); font-size: 1.6rem; line-height: 2.4rem; font-weight: 600; letter-spacing: -.04em; color: #fff;}
 .cart_empty .ce_list .price .custom {order: 2; font-size: 1.2rem; font-weight: 400; color: var(--gray-a7); text-decoration: line-through;}
 .cart_empty .ce_list .price strong {font-weight: inherit;}
@@ -3398,6 +3404,8 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-prdInfo .btnDelete {top: calc((100% - 2.4rem) / 2); right: 1.6rem; width: 2.4rem; height: 2.4rem; margin-top: -1.2rem; background: url(/morenvyimg/cart_close.svg) no-repeat center / 2.4rem;}
 
 /* 전체선택 · 선택삭제 */
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .contents {display: flex; flex-direction: column;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .ec-base-fold.theme1 > .contents > .xans-order-selectorder {order: -1;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder {padding: 2.4rem 0 0;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder .gLeft {gap: 1.2rem;}
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder .gRight > a:not([onclick*="pickup"], [onclick*="Pickup"]) {display: none;}
@@ -3406,6 +3414,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder [class^="btn"]:hover {border-color: #fff;}
 }
 #wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder [class^="btn"].displaynone {display: none;}
+#wrap #contents .cart_wrap .xans-order-basketpackage .xans-order-selectorder #product_select_all {border-color: #fff;}
 
 /* 합계 */
 #wrap #contents .cart_wrap .xans-order-basketpackage .cart-total {padding: 0;}
@@ -3512,6 +3521,7 @@ body:has(.cart_wrap) #wrap {background-color: #000;}
     .cart_empty .ce_list {margin: -1rem calc(var(--side-pad) * -1); padding: 1rem var(--side-pad);}
     .cart_empty .ce_list li {width: 16.4rem; gap: 1.6rem; padding: 1.2rem; border-radius: .8rem;}
     .cart_empty .ce_list .name {font-size: 1.4rem; line-height: 2rem;}
+    .cart_empty .ce_list .name a {min-height: 6rem;}
     .cart_empty .ce_list .price {margin-top: -1.2rem; font-size: 1.4rem; line-height: 2rem;}
     .cart_empty .ce_arr {display: none;}
 }
@@ -4091,3 +4101,25 @@ html:has(.xans-coupon-selectnew) {font-size: 62.5%;}
 #container #contents .myshopArea .xans-myshop-orderhistorylistitem .order__number span a {color: var(--gray-a7);}
 #container #contents .myshopArea .xans-myshop-orderhistorylistitem .btnDetail {right: 1.6rem;}
 #container #contents .myshopArea .xans-myshop-orderhistorylistitem .ec-base-prdInfo :is(.prdBox, .prdFoot, .payDetail) {padding-left: 1.6rem; padding-right: 1.6rem;}
+
+/* 찜한 상품 : 옵션변경 */
+#container #contents .myshopArea .xans-myshop-wishlist .optionGroup a.btnText {display: flex; align-items: center; justify-content: center; width: fit-content; height: 3.2rem; margin: 1.6rem 0 0; padding: 0 2rem; border: 1px solid #fff; border-radius: .4rem; background: none; font-size: 1.2rem; line-height: 1.6rem; color: #fff; text-decoration: none;}
+#container #contents .myshopArea .xans-myshop-wishlist .optionGroup a.btnText.displaynone {display: none;}
+@media all and (max-width: 1279px) {
+    #container #contents .myshopArea .xans-myshop-wishlist .optionGroup a.btnText {height: 3rem; padding: 0 1.6rem; line-height: 1.4rem;}
+}
+
+/* 찜한 상품 : 삭제 버튼 */
+#container #contents .myshopArea .wish_top .ec-base-button {display: flex; justify-content: flex-start; margin: 0 0 1.6rem; text-align: left;}
+#container #contents .myshopArea .wish_top .ec-base-button .gRight {display: flex; gap: .8rem; float: none; margin: 0;}
+#container #contents .myshopArea .wish_top .ec-base-button .gRight a {margin: 0;}
+
+/* 찜한 상품 : 판매가 · 할인판매가 */
+#container #contents .myshopArea .xans-myshop-wishlist .description .price {display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem;}
+#container #contents .myshopArea .xans-myshop-wishlist .description .price li + li {order: -1;}
+#container #contents .myshopArea .xans-myshop-wishlist .description .price li.displaynone {display: none;}
+#container #contents .myshopArea .xans-myshop-wishlist .description .price li strong {font-family: var(--font-en); font-size: 1.6rem; line-height: 2rem; font-weight: 400; color: #fff; text-decoration: none;}
+#container #contents .myshopArea .xans-myshop-wishlist .description .price:has(> li + li:not(.displaynone)) li:first-child strong {font-size: 1.2rem; line-height: 1.8rem; color: var(--gray-a7); text-decoration: line-through;}
+
+/* 찜한 상품 : 빈 목록 */
+#container #contents .myshopArea:has(.xans-myshop-wishlist .ec-base-prdEmpty:not(.displaynone)) .wish_top {display: none;}

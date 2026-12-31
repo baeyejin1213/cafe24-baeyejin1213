@@ -21,6 +21,11 @@ function ygCalMain() {
     // 앱 관리자 화면에서 저장한 이름(아티스트 파일 memberField)이 있으면 그것만 쓰고, 없을 때(비움·파일 없음·만료) 이 목록(12-15)
     // 시험몰은 '아티스트', 고객 쇼핑몰은 'SELECT ARTIST'(12-14)
     artistFieldTitles: ['아티스트', 'ARTIST'],
+    // ALL ARTIST 동그라미(12-31 사용자): 앱에 올린 ALL 이미지가 이 파일이면(지금 기본 이미지) 사진 대신 스킨이 빨간 동그라미 + YG 로고(SVG)를 그린다.
+    // 320px 사진을 40px로 줄이면 PC에서 흰 로고 가장자리가 번져 보여서. 앱에서 다른 이미지를 올리면 파일 이름이 바뀌어 그 이미지가 그대로 나온다.
+    // 로고를 바꾸려면 아래 allLogoSvg의 path를, 색·크기는 yg_calendar.css의 .ygCal-thumb.is-all을 고친다.
+    allSvgFiles: ['b9202bae60d7ab96f83024cc69b38bde.png'],
+    allLogoSvg: '<svg viewBox="0 0.28 34.9 17.48" aria-hidden="true"><path fill="#fff" d="M0 0.28877V10.2032L9.90105 0.28877H0Z"/><path fill="#fff" d="M17.447 0.28877L0 17.7594H7.93045L17.447 8.22995L26.9635 17.7594H34.894V8.3262H29.7031V12.7059L22.4456 5.4385H34.894V0.28877H17.447Z"/></svg>',
     guestDefault: 'ALL',          // 비로그인·관심 아티스트 없음: 'ALL' | 'RANDOM' | '그룹 이름'
     mobileMax: 1023,              // 이 폭 이하가 모바일
     scrollOffset: 80,             // 목록으로 스크롤할 때 위 고정 헤더만큼 덜 내려감(px)
@@ -131,8 +136,11 @@ function ygCalMain() {
   function thumbHtml(g) {
     if (!hasArtistData()) return '';
     if (!g) {
-      var all = artistData().allImage;
-      return all ? '<span class="ygCal-thumb"><img src="' + esc(safeUrl(all)) + '" alt=""></span>' : '<span class="ygCal-thumb is-all"></span>';
+      var all = safeUrl(artistData().allImage);
+      var file = String(all || '').split('?')[0].split('/').pop();
+      return all && CONFIG.allSvgFiles.indexOf(file) < 0
+        ? '<span class="ygCal-thumb"><img src="' + esc(all) + '" alt=""></span>'
+        : '<span class="ygCal-thumb is-all">' + CONFIG.allLogoSvg + '</span>';
     }
     var a = artistInfo(g), img = a && safeUrl(a.image);
     return img
@@ -508,8 +516,13 @@ function ygCalMain() {
     return '';
   }
 
+  // 고객 캘린더 연동(관리자 설정 "고객 캘린더 연동"): 카페24는 이 버튼을 일정 상세 팝업에 그리는데 우리는 그 팝업을 숨기고 카드로 보여 주므로 카드에 넣는다(12-31 사용자)
+  function useGcal(ev) {
+    try { return !ev.is_promotion && typeof CAC_VIEW.checkUseThirdPartyCal === 'function' && !!CAC_VIEW.checkUseThirdPartyCal(); } catch (e) { return false; }
+  }
+
   function hasBody(ev) {
-    return !!(ev.description || (ev.link_products || []).length || ev.external_link_url || moreLink(ev));
+    return !!(ev.description || (ev.link_products || []).length || ev.external_link_url || moreLink(ev) || useGcal(ev));
   }
 
   function cleanHtml(html) {
@@ -541,11 +554,13 @@ function ygCalMain() {
     var h = '';
     if (ev.description) h += '<div class="ygCal-desc fr-view">' + cleanHtml(ev.description) + '</div>';
     if ((ev.link_products || []).length) h += '<ul class="ygCal-prds" data-prds="' + esc(ev._id) + '"><li class="ygCal-loading">상품을 불러오는 중…</li></ul>';
-    var url = safeUrl(ev.external_link_url);
+    var url = safeUrl(ev.external_link_url), links = '';
     if (url) {
       var t = String(ev.external_link_type || 'other');
-      h += '<div class="ygCal-links"><a class="is-' + esc(t) + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t) + '</a></div>';
+      links += '<a class="is-' + esc(t) + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t) + '</a>';
     }
+    if (useGcal(ev)) links += '<button type="button" class="ygCal-gcal" title="구글 캘린더로 일정 가져가기"><span class="blind">구글 캘린더로 일정 가져가기</span></button>';
+    if (links) h += '<div class="ygCal-links">' + links + '</div>';
     var more = moreLink(ev);
     if (more) h += '<a class="ygCal-more" href="' + esc(more) + '">MORE VIEW</a>';
     return h;
@@ -600,6 +615,14 @@ function ygCalMain() {
   function bindDayList() {
     var box = $('ygCalDay');
     box && box.addEventListener('click', function (e) {
+      var gc = e.target.closest('.ygCal-gcal');
+      if (gc) {
+        var gid = gc.closest('.ygCal-card').getAttribute('data-id');
+        var gev = state.filtered.filter(function (x) { return x._id === gid; })[0];
+        // 카페24 원본 함수: 구글 캘린더 일정 만들기 창을 열고 클릭 수도 카페24에 남김
+        if (gev) { try { CAC_VIEW.handleThirdPartyCalClick('google', gev.calendar_group_id || '', gev._id || '', gev.title || '', gev.start_datetime || '', gev.end_datetime || '', '', gev.is_day || 'F'); } catch (err) { console.warn('[YG캘린더] 구글 캘린더 연결 실패', err); } }
+        return;
+      }
       var b = e.target.closest('.ygCal-cardInfo');
       if (!b || b.disabled) return;
       var card = b.closest('.ygCal-card'), id = card.getAttribute('data-id');

@@ -1041,7 +1041,7 @@
                             <div class="gRight">
                                 <a href="#none" class="btnNormal sizeS" onclick="{$action_estimate}" link="/estimate/userform.html">견적서출력</a>
                                 <a href="#none" onclick="{$action_move_oversea}" class="btnNormal sizeS">해외장바구니로 이동</a>
-                                <a href="#none" onclick="{$action_order_store_pickup_select}" class="btnNormal sizeS {$action_order_store_pickup_select_display|display}" link-order="/order/orderform.html{$param}" link-login="/member/login.html">스토어픽업 상품 선택</a>
+                                <a href="#none" onclick="{$action_order_store_pickup_select}" class="btnNormal sizeS {$action_order_store_pickup_select_display|display}" link-order="/order/orderform.html{$param}" link-login="/member/login.html">현장픽업 상품 선택</a>
                             </div>
                         </div>
                     </div>
@@ -1423,6 +1423,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     var slide = document.querySelector(".cart_empty .ce_slide");
+    if (slide && window.mNameBreak) window.mNameBreak(slide);
     if (!slide || !slide.offsetParent || !slide.querySelector(".ce_list li") || typeof Swiper === "undefined") return;
     new Swiper(slide.querySelector(".ce_list"), {
         slidesPerView: "auto",
